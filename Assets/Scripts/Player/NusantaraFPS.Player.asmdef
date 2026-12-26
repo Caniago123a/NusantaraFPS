@@ -1,0 +1,14 @@
+{
+  "name": "NusantaraFPS.Player",
+  "rootNamespace": "NusantaraFPS.Player",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}
