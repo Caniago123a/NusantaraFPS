@@ -70,7 +70,7 @@ public class MobileHUDBuilder : MonoBehaviour
         RectTransform panel = CreatePanel(canvasRoot, "Match Scoreboard",
             new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(620f, 90f),
             new Vector2(0f, -65f), new Color(0f, 0f, 0f, 0.48f));
-        Text blue = CreateLabel(panel, "BLUE  0", new Vector2(-190f, 0f), new Vector2(180f, 65f), TextAnchor.MiddleCenter);
+        Text blue = CreateLabel(panel, "GARUDA  0", new Vector2(-190f, 0f), new Vector2(180f, 65f), TextAnchor.MiddleCenter);
         Text timer = CreateLabel(panel, "05:00", Vector2.zero, new Vector2(150f, 65f), TextAnchor.MiddleCenter);
         Text red = CreateLabel(panel, "RED  0", new Vector2(190f, 0f), new Vector2(180f, 65f), TextAnchor.MiddleCenter);
         Text result = CreateLabel(panel, "", new Vector2(0f, -55f), new Vector2(420f, 45f), TextAnchor.MiddleCenter);
