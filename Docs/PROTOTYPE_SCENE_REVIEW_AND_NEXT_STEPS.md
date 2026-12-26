@@ -138,3 +138,11 @@ The local `TeamDeathmatchManager` has a timer, score limit, and elimination scor
 - The bot still approaches its target using the existing lightweight movement and does not navigate around complex obstacles; this is not a NavMesh/pathfinding implementation. Collider/layer setup must be checked in Unity because a wrongly configured mask can block or permit attacks unexpectedly.
 - Source verified after update: blob `853ada16bb9bf352741df827b43088ee15e7df77`; commit `0ba936e373ef31fef05eaf91c5ac266f25a8cde3`.
 - No Unity compilation, Play Mode, obstacle test, or Android test has been performed.
+
+
+## Practice-bot target scan throttling (2026-12-27)
+
+- `EnemyChase.cs` now refreshes its nearest valid opposing-player target on a configurable interval (`targetRefreshInterval`, default 0.5 seconds) instead of searching all objects every frame when no target exists. Periodic refresh also allows reacquisition after a target dies and selection of a nearer opponent.
+- The scan still uses `GameObject.FindGameObjectsWithTag("Player")`; this is a small-prototype safeguard, not a scalable target registry for a large online match. The default tag and team components must exist on the player root.
+- Verified source blob after final correction: `477cf8673bf34328e6b0c5ff54f041fbe2875605`; commit `0710a6daf9c3671e6097b2395141004fbc88bfd8`.
+- No Unity compile, performance profile, Play Mode, or Android test has been performed.
