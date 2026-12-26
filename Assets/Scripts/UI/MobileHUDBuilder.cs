@@ -59,6 +59,42 @@ public class MobileHUDBuilder : MonoBehaviour
         fireButton.targetGraphic = fireRect.GetComponent<Image>();
         fireButton.onClick.AddListener(fire.Fire);
         fireRect.SetAsLastSibling();
+        BuildMatchScoreboard(canvasObject.transform);
+    }
+
+    private void BuildMatchScoreboard(Transform canvasRoot)
+    {
+        TeamDeathmatchManager manager = FindObjectOfType<TeamDeathmatchManager>();
+        if (manager == null) return;
+
+        RectTransform panel = CreatePanel(canvasRoot, "Match Scoreboard",
+            new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(620f, 90f),
+            new Vector2(0f, -65f), new Color(0f, 0f, 0f, 0.48f));
+        Text blue = CreateLabel(panel, "BLUE  0", new Vector2(-190f, 0f), new Vector2(180f, 65f), TextAnchor.MiddleCenter);
+        Text timer = CreateLabel(panel, "05:00", Vector2.zero, new Vector2(150f, 65f), TextAnchor.MiddleCenter);
+        Text red = CreateLabel(panel, "RED  0", new Vector2(190f, 0f), new Vector2(180f, 65f), TextAnchor.MiddleCenter);
+        Text result = CreateLabel(panel, "", new Vector2(0f, -55f), new Vector2(420f, 45f), TextAnchor.MiddleCenter);
+        MatchHUD matchHud = canvasRoot.gameObject.AddComponent<MatchHUD>();
+        matchHud.Configure(manager, blue, red, timer, result);
+    }
+
+    private Text CreateLabel(Transform parent, string label, Vector2 position, Vector2 size, TextAnchor alignment)
+    {
+        GameObject labelObject = new GameObject(label + " Label", typeof(RectTransform));
+        labelObject.transform.SetParent(parent, false);
+        RectTransform rect = labelObject.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = size;
+        rect.anchoredPosition = position;
+        Text text = labelObject.AddComponent<Text>();
+        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.fontSize = 34;
+        text.alignment = alignment;
+        text.color = Color.white;
+        text.text = label;
+        text.raycastTarget = false;
+        return text;
     }
 
     private RectTransform CreatePanel(Transform parent, string objectName, Vector2 anchorMin,
