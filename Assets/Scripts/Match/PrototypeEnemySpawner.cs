@@ -1,7 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Spawns a small red-team practice squad and replaces eliminated bots.
+/// Spawns a small RAJAWALI practice-bot squad and replaces eliminated bots.
+/// This is a local greybox helper, not an online player roster or network spawner.
 /// Replace primitive capsules with designed enemy prefabs later.
 /// </summary>
 public class PrototypeEnemySpawner : MonoBehaviour
@@ -16,9 +17,10 @@ public class PrototypeEnemySpawner : MonoBehaviour
     private void Start()
     {
         matchManager = FindObjectOfType<TeamDeathmatchManager>();
-        for (int i = 0; i < enemyCount; i++)
-            SpawnEnemy(GetSpawnPosition(i));
-        nextRespawnCheck = Time.time + respawnDelay;
+        int desiredCount = Mathf.Max(1, enemyCount);
+        for (int i = 0; i < desiredCount; i++)
+            SpawnEnemy(GetSpawnPosition(i, desiredCount));
+        nextRespawnCheck = Time.time + Mathf.Max(0f, respawnDelay);
     }
 
     private void Update()
@@ -27,37 +29,48 @@ public class PrototypeEnemySpawner : MonoBehaviour
         if (Time.time < nextRespawnCheck) return;
 
         nextRespawnCheck = Time.time + Mathf.Max(0.5f, respawnDelay);
-        int aliveRedBots = 0;
-        TeamIdentity[] identities = FindObjectsOfType<TeamIdentity>();
-        foreach (TeamIdentity identity in identities)
-        {
-            if (identity != null && identity.Team == GameTeam.Red)
-                aliveRedBots++;
-        }
+        int desiredCount = Mathf.Max(1, enemyCount);
+        int aliveRedBots = CountAlivePracticeBots();
 
-        while (aliveRedBots < enemyCount)
+        while (aliveRedBots < desiredCount)
         {
-            SpawnEnemy(GetSpawnPosition(aliveRedBots));
+            SpawnEnemy(GetSpawnPosition(aliveRedBots, desiredCount));
             aliveRedBots++;
         }
     }
 
-    private Vector3 GetSpawnPosition(int index)
+    private int CountAlivePracticeBots()
     {
-        float angle = index * Mathf.PI * 2f / enemyCount + Time.time * 0.15f;
-        Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * spawnRadius;
+        // Count only this prototype's AI objects; do not mistake future human
+        // RAJAWALI players for bots if this helper is accidentally reused.
+        int count = 0;
+        EnemyChase[] bots = FindObjectsOfType<EnemyChase>();
+        foreach (EnemyChase bot in bots)
+        {
+            if (bot == null) continue;
+            TeamIdentity identity = bot.GetComponent<TeamIdentity>();
+            if (identity != null && identity.Team == GameTeam.Rajawali)
+                count++;
+        }
+        return count;
+    }
+
+    private Vector3 GetSpawnPosition(int index, int count)
+    {
+        float angle = index * Mathf.PI * 2f / Mathf.Max(1, count) + Time.time * 0.15f;
+        Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * Mathf.Max(2f, spawnRadius);
         return transform.position + offset;
     }
 
     private void SpawnEnemy(Vector3 position)
     {
         GameObject enemy = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-        enemy.name = "Red Team Bot";
+        enemy.name = "Rajawali Practice Bot";
         enemy.transform.position = position + Vector3.up;
         enemy.transform.localScale = new Vector3(0.85f, 1f, 0.85f);
 
         TeamIdentity identity = enemy.AddComponent<TeamIdentity>();
-        identity.SetTeam(GameTeam.Red);
+        identity.SetTeam(GameTeam.Rajawali);
 
         enemy.AddComponent<TargetHealth>();
         enemy.AddComponent<EnemyChase>();
