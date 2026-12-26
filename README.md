@@ -36,8 +36,8 @@ The repository now includes a first greybox environment builder and an Editor me
 2. Wait for scripts and packages to import.
 3. In the Unity menu, choose **NusantaraFPS > Build First Prototype Scene**.
 4. Open `Assets/Scenes/Prototype_DesaNusantara.unity` and press Play.
-5. The prototype creates a simple village layout from Unity primitives, a player, a camera, a directional light, and a practice target.
-6. This is a desktop/editor greybox test only. Touch controls, HUD, enemy AI placement, art, audio, and Android performance still need integration and testing.
+5. The prototype creates a simple village layout from Unity primitives, a player, a camera, a directional light, a practice target, and a generated touch HUD (left movement joystick, right-side look area, and fire button).
+6. This is still a greybox prototype, not a finished game. The generated touch controls are wired in code but must be tested on a real touchscreen. Enemy AI placement, art, audio, match flow, and Android performance still need integration and testing.
 
 The map data catalog contains all 18 planned map IDs. `MapSelectionManager` can load map scenes after those scenes are created and added to Build Settings. The five tournament environments remain fictional regional-inspired arenas and do not recreate disaster sites.
 
