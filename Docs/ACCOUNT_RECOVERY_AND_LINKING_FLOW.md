@@ -60,3 +60,8 @@ If the identity is already linked to another game account, reject the automatic 
 - [ ] Google Play and applicable Indonesian privacy/legal requirements reviewed.
 
 Do not enable paid purchases or transferable tournament prizes until account recovery has been tested end-to-end.
+
+
+## Kontrak teknis lanjutan
+
+`Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md` menetapkan bahwa linking harus menggunakan challenge acak sekali pakai yang terikat ke akun/sesi, token diverifikasi server-side, dan identity yang sudah dimiliki akun lain tidak boleh dipindah atau digabung otomatis. Login perangkat baru harus memetakan identity provider ke internal game account yang sama. Recovery tanpa bukti cukup tidak boleh mengambil alih akun. Dokumen ini masih rancangan; tidak ada UI, provider, endpoint, atau backend recovery yang berjalan.
