@@ -1,12 +1,15 @@
 /// <summary>
-/// Two playable sides. Blue/Red aliases are retained for compatibility
-/// with existing prototype scripts and serialized references.
+/// Official playable team identities for NusantaraFPS.
+/// Numeric values remain stable for compatibility with existing prototype data.
 /// </summary>
 public enum GameTeam
 {
-    Aparat = 0,
-    KelompokLawan = 1,
+    Garuda = 0,
+    Rajawali = 1,
 
-    Blue = Aparat,
-    Red = KelompokLawan
+    // Legacy aliases preserve compatibility with earlier prototype scripts.
+    Aparat = Garuda,
+    KelompokLawan = Rajawali,
+    Blue = Garuda,
+    Red = Rajawali
 }
