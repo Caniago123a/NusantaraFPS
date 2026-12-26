@@ -5,6 +5,7 @@
 - `NusantaraTeamAssignment.TryCreateBalancedTeams` accepts exactly ten unique, non-empty player IDs and deterministically assigns five Garuda and five Rajawali.
 - `NusantaraRoomRosterSnapshot.TryCreate` validates up to ten unique accounts/participants. A locked roster must contain exactly ten assigned players split 5/5.
 - `NusantaraTeamRosterApplier.TryApplyAssignments` validates ten assignment IDs, ten distinct player objects, and a 5/5 split before applying team identities. It is a local helper; it must receive trusted host/server assignments.
+- `NusantaraRoomStartReadiness.TryValidate` is a local start gate: it accepts only a locked 10-player roster with five players per team, all assigned, and every participant currently Connected. It does not start a match or replace authoritative server validation.
 - `TeamIdentity` stores a combatant's team.
 - `EnemyChase` now selects living players with a known opposing team only.
 - `PlayerHealth.TakeDamage(amount, attacker)` now rejects damage when attacker and victim have the same known team.
@@ -21,8 +22,9 @@ These components are not yet wired into one authoritative match flow. In particu
 3. The current local prototype creates five markers per team, but production scenes still need reviewed, safe spawn placement. The selector checks nearby colliders and living opposing combatants within 8 metres. It does not yet check line of sight, spawn camping beyond that radius, moving hazards, or network authority.
 4. Online respawn selection must run on the trusted server and replicate the result; the current selector is local prototype logic.
 5. Match start must wait until the authoritative roster is locked and all required player objects are ready.
-6. Online damage, elimination, respawn, score, and match-end state must be server-authoritative. The current MonoBehaviour prototype is local-only and is not a secure online implementation.
-7. Add Unity tests for exact 10-player roster, duplicate/missing IDs, 5/5 lock, assignment application, friendly-fire rejection, opposing-team damage, correct scoring, and team-specific respawn.
+6. The room start gate is currently a local validation helper only. The trusted host/server must own roster locking, connection-state truth, and the actual match-start decision.
+7. Online damage, elimination, respawn, score, and match-end state must be server-authoritative. The current MonoBehaviour prototype is local-only and is not a secure online implementation.
+8. Add Unity tests for exact 10-player roster, duplicate/missing IDs, 5/5 lock, disconnected/reconnecting start rejection, assignment application, friendly-fire rejection, opposing-team damage, correct scoring, and team-specific respawn.
 
 ## Acceptance checklist for the first local prototype
 
@@ -37,4 +39,4 @@ These components are not yet wired into one authoritative match flow. In particu
 
 ## Status
 
-This document describes integration requirements. Existing source helpers, friendly-fire safeguards, team spawn markers, and local team-specific respawn selection have been committed. The local roster-to-player application helper and basic spawn safety filters are now present. Host/server wiring, line-of-sight and advanced spawn-camping checks, Unity tests, authoritative online combat, and Android verification are not complete.
+This document describes integration requirements. Existing source helpers, friendly-fire safeguards, team spawn markers, and local team-specific respawn selection have been committed. The local roster-to-player application helper, local room-start readiness gate, and basic spawn safety filters are now present. Host/server wiring, line-of-sight and advanced spawn-camping checks, Unity tests, authoritative online combat, and Android verification are not complete.
