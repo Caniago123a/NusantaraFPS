@@ -16,7 +16,7 @@ namespace NusantaraFPS.Player
 
     /// <summary>
     /// One server-authored bonus on one owned equipment item.
-    /// Percent is a positive improvement from 0 to 5 inclusive.
+    /// Every individual item may provide up to 5 percent.
     /// </summary>
     [Serializable]
     public sealed class NusantaraAttributeBonus
@@ -52,8 +52,8 @@ namespace NusantaraFPS.Player
     }
 
     /// <summary>
-    /// Combined bonuses for an equipped loadout. Bonuses of the same stat
-    /// are capped at 5 percent total to prevent stacking exploits.
+    /// Totals bonuses from equipped items. The 5 percent limit applies
+    /// individually to each item; valid bonuses stack without a shared cap.
     /// </summary>
     [Serializable]
     public sealed class NusantaraAttributeBonusSet
@@ -77,7 +77,6 @@ namespace NusantaraFPS.Player
                     totalPercent += bonus.bonusPercent;
             }
 
-            totalPercent = Math.Min(totalPercent, 5f);
             return true;
         }
 
