@@ -17,6 +17,7 @@ public static class NusantaraPrototypeSceneBuilder
 
         GameObject world = new GameObject("Prototype Village World");
         world.AddComponent<PrototypeVillageBuilder>();
+        new GameObject("Match Manager").AddComponent<TeamDeathmatchManager>();
 
         GameObject player = new GameObject("Player");
         player.tag = "Player";
@@ -26,6 +27,7 @@ public static class NusantaraPrototypeSceneBuilder
         controller.radius = 0.35f;
         PlayerMobileController movement = player.AddComponent<PlayerMobileController>();
         player.AddComponent<PlayerHealth>();
+        player.AddComponent<TeamIdentity>();
         PlayerWeapon weapon = player.AddComponent<PlayerWeapon>();
         MobileHUDBuilder hud = player.AddComponent<MobileHUDBuilder>();
 
