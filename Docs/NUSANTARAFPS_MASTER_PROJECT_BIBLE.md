@@ -89,7 +89,7 @@ Ketiga alur merupakan perspektif naratif dalam satu konteks cerita fiktif/terola
 - Validator menargetkan 18 entri katalog dan memeriksa keberadaan `Assets/Scenes/Map_<ID>.unity` serta status aktif di Build Settings. Perubahan kode validator sudah diverifikasi di branch, tetapi belum dikompilasi atau dijalankan di Unity.
 - Rencana produksi dan checklist map ada di `Docs/MAP_LOCATION_CATALOG.md` dan `Docs/MAP_SCENE_PRODUCTION_PLAN.md`.
 - `PrototypeVillageBuilder.cs` diperbaiki agar proses Build menghapus geometri anak yang dibuat builder sebelum membangun ulang dan memakai `System.Random` lokal dengan seed; ini mencegah geometri menumpuk saat build berulang dan tidak mengubah urutan random global Unity. Perubahan sumber diverifikasi di branch, tetapi belum dikompilasi/dijalankan di Unity.
-- Tinjauan kode scene prototipe ada di `Docs/PROTOTYPE_SCENE_REVIEW_AND_NEXT_STEPS.md`. Builder membuat satu greybox prototipe; belum ada bukti scene asset telah dibuat. HUD sudah diperbarui agar menampilkan GARUDA/RAJAWALI dan hasil SERI/MENANG dalam bahasa Indonesia. `TeamDeathmatchManager` menyediakan alias skor Garuda/Rajawali dan menghitung skor berdasarkan identitas resmi. `EnemyChase.cs` kini hanya mencari pemain hidup dari tim lawan; bot tanpa `TeamIdentity`, target tanpa identitas tim, dan rekan satu tim tidak dipilih sebagai target. Perubahan sumber sudah diverifikasi di branch, tetapi belum diuji di Unity.
+- Tinjauan kode scene prototipe ada di `Docs/PROTOTYPE_SCENE_REVIEW_AND_NEXT_STEPS.md`. Builder membuat satu greybox prototipe; belum ada bukti scene asset telah dibuat. HUD sudah diperbarui agar menampilkan GARUDA/RAJAWALI dan hasil SERI/MENANG dalam bahasa Indonesia. HUD kini juga membuat tombol JUMP/LOMPAT yang memanggil `PlayerMobileController.RequestJump()`; ini baru diverifikasi pada sumber di branch, belum diuji di Unity atau perangkat Android. `TeamDeathmatchManager` menyediakan alias skor Garuda/Rajawali dan menghitung skor berdasarkan identitas resmi. `EnemyChase.cs` kini hanya mencari pemain hidup dari tim lawan; bot tanpa `TeamIdentity`, target tanpa identitas tim, dan rekan satu tim tidak dipilih sebagai target. Perubahan sumber sudah diverifikasi di branch, tetapi belum diuji di Unity.
 - `PlayerHealth.TakeDamage(amount, attacker)` kini menolak damage jika identitas tim penyerang dan korban sama, sehingga friendly fire diblokir pada jalur damage ini.
 - Rincian integrasi roster 5v5, penerapan `TeamIdentity`, spawn khusus tim, respawn, dan tes penerimaan dicatat di `Docs/TEAM_COMBAT_AND_SPAWN_INTEGRATION.md`. Assignment/roster helper dan perlindungan friendly fire tersedia, tetapi belum terhubung ke server atau alur spawn online.
 - `NusantaraTeamRosterApplier.cs` ditambahkan untuk memvalidasi sepuluh assignment, sepuluh objek pemain yang berbeda, dan komposisi 5 Garuda/5 Rajawali sebelum menerapkan `TeamIdentity`. Ini helper lokal; penerapannya tetap harus dipanggil oleh alur tepercaya dari host/server, belum ada sinkronisasi jaringan.
@@ -194,7 +194,7 @@ Prioritas disarankan:
 1. Buka proyek di Unity 6.3 LTS, kompilasi, dan selesaikan error terlebih dahulu.
 2. Jalankan `NusantaraFPS/Build First Prototype Scene` di Unity Editor; verifikasi scene hasil, Console, dan Build Settings.
 3. Uji satu map prototipe: kamera, kontrol sentuh, tombol tembak, bot latihan, damage, respawn, HUD, timer, skor, dan hasil match.
-4. Tambahkan serta uji tombol lompat dan safe-area HUD Android.
+4. Uji tombol JUMP/LOMPAT yang kini sudah ditambahkan di sumber HUD; periksa perilaku sentuh, safe area/notch, dan posisi tombol pada berbagai rasio layar Android.
 5. Uji di perangkat Android untuk kontrol, performa, memori, panas, dan kompatibilitas.
 6. Setelah satu vertical slice lulus, siapkan modular map kit dan produksi 17 scene lain sesuai katalog.
 7. Integrasikan katalog atribut dan store ke UI/inventori dengan data item eksplisit.
@@ -332,3 +332,12 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Commit review: `b6475b82762c58a5fb58e70c54fd6221f39038e5`; blob SHA terverifikasi setelah fetch: `dd2973bb497c57ff4b75ece9a69f6aa62f8fac59`.
 - Pembaruan Master Project ini mencatat hasil audit sumber dan mengutamakan compile/scene/playtest satu vertical slice, termasuk jump control dan Android device test.
 - Belum ada Unity compile, eksekusi menu scene builder, scene asset terverifikasi, Play Mode, tes perangkat Android, profiling, atau APK. Semua status runtime tetap belum diverifikasi.
+
+
+## 24. Tombol lompat HUD mobile (ditambahkan 2026-12-27)
+
+- `Assets/Scripts/UI/MobileHUDBuilder.cs` kini membuat tombol `JUMP` berlabel `LOMPAT` di sisi kiri tombol FIRE pada area kanan bawah.
+- Tombol menghubungkan `Button.onClick` ke `PlayerMobileController.RequestJump()`; method controller sudah tersedia sebelumnya.
+- Perubahan kode commit `63edf9e261e7d9a364f4b179e8e452499117e33e`; blob SHA `4ab684b162cb82f5bd952ea92a8158d5ec1f022d`.
+- Dokumen review prototipe ikut diperbarui.
+- Verifikasi hanya melalui fetch sumber dari branch kerja. Belum ada kompilasi Unity, Play Mode, uji sentuh, pemeriksaan safe area/notch, uji berbagai rasio layar, atau tes perangkat Android. Tombol belum boleh dinyatakan berfungsi saat runtime.
