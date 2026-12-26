@@ -5,7 +5,7 @@
 - `NusantaraTeamAssignment.TryCreateBalancedTeams` accepts exactly ten unique, non-empty player IDs and deterministically assigns five Garuda and five Rajawali.
 - `NusantaraRoomRosterSnapshot.TryCreate` validates up to ten unique accounts/participants. A locked roster must contain exactly ten assigned players split 5/5.
 - `NusantaraTeamRosterApplier.TryApplyAssignments` validates ten assignment IDs, ten distinct player objects, and a 5/5 split before applying team identities. It is a local helper; it must receive trusted host/server assignments.
-- `NusantaraRoomStartReadiness.TryValidate` is a local start gate: it accepts only a locked 10-player roster with five players per team, all assigned, and every participant currently Connected. It does not start a match or replace authoritative server validation.
+- `NusantaraRoomStartReadiness.TryValidate` is a local start gate: it accepts only a locked 10-player roster with five players per team, all assigned, and every participant currently Connected. `NusantaraRoomService.TryValidateCurrentRoomStart` additionally compares that roster count with the active Unity session count and checks room capacity. These are local preflight checks only; they do not prove host authority, lock a service-side roster, or start gameplay.
 - `TeamIdentity` stores a combatant's team.
 - `EnemyChase` now selects living players with a known opposing team only.
 - `PlayerHealth.TakeDamage(amount, attacker)` now rejects damage when attacker and victim have the same known team.
@@ -39,4 +39,4 @@ These components are not yet wired into one authoritative match flow. In particu
 
 ## Status
 
-This document describes integration requirements. Existing source helpers, friendly-fire safeguards, team spawn markers, and local team-specific respawn selection have been committed. The local roster-to-player application helper, local room-start readiness gate, and basic spawn safety filters are now present. Host/server wiring, line-of-sight and advanced spawn-camping checks, Unity tests, authoritative online combat, and Android verification are not complete.
+This document describes integration requirements. Existing source helpers, friendly-fire safeguards, team spawn markers, and local team-specific respawn selection have been committed. The local roster-to-player application helper, local room-start readiness gate, session-count preflight check, and basic spawn safety filters are now present. Host/server wiring, line-of-sight and advanced spawn-camping checks, Unity tests, authoritative online combat, and Android verification are not complete.
