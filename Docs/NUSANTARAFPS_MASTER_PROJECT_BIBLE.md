@@ -88,6 +88,7 @@ Ketiga alur merupakan perspektif naratif dalam satu konteks cerita fiktif/terola
 - `Assets/Editor/NusantaraMapSceneValidator.cs` menyediakan menu `NusantaraFPS/Validate Map Scenes`. Jika asset ScriptableObject `MapCatalog` belum dibuat, validator memakai katalog default dari `MapCatalog.cs`; validator hanya membaca dan melaporkan scene yang hilang/tidak aktif, tidak membuat scene.
 - Validator menargetkan 18 entri katalog dan memeriksa keberadaan `Assets/Scenes/Map_<ID>.unity` serta status aktif di Build Settings. Perubahan kode validator sudah diverifikasi di branch, tetapi belum dikompilasi atau dijalankan di Unity.
 - Rencana produksi dan checklist map ada di `Docs/MAP_LOCATION_CATALOG.md` dan `Docs/MAP_SCENE_PRODUCTION_PLAN.md`.
+- `PrototypeVillageBuilder.cs` diperbaiki agar proses Build menghapus geometri anak yang dibuat builder sebelum membangun ulang dan memakai `System.Random` lokal dengan seed; ini mencegah geometri menumpuk saat build berulang dan tidak mengubah urutan random global Unity. Perubahan sumber diverifikasi di branch, tetapi belum dikompilasi/dijalankan di Unity.
 - Tinjauan kode scene prototipe ada di `Docs/PROTOTYPE_SCENE_REVIEW_AND_NEXT_STEPS.md`. Builder membuat satu greybox prototipe; belum ada bukti scene asset telah dibuat. HUD sudah diperbarui agar menampilkan GARUDA/RAJAWALI dan hasil SERI/MENANG dalam bahasa Indonesia. `TeamDeathmatchManager` menyediakan alias skor Garuda/Rajawali dan menghitung skor berdasarkan identitas resmi. `EnemyChase.cs` kini hanya mencari pemain hidup dari tim lawan; bot tanpa `TeamIdentity`, target tanpa identitas tim, dan rekan satu tim tidak dipilih sebagai target. Perubahan sumber sudah diverifikasi di branch, tetapi belum diuji di Unity.
 - `PlayerHealth.TakeDamage(amount, attacker)` kini menolak damage jika identitas tim penyerang dan korban sama, sehingga friendly fire diblokir pada jalur damage ini.
 - Rincian integrasi roster 5v5, penerapan `TeamIdentity`, spawn khusus tim, respawn, dan tes penerimaan dicatat di `Docs/TEAM_COMBAT_AND_SPAWN_INTEGRATION.md`. Assignment/roster helper dan perlindungan friendly fire tersedia, tetapi belum terhubung ke server atau alur spawn online.
@@ -305,3 +306,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Rute API di dokumen hanya contoh kontrak; belum ada endpoint aktif, database profil, result ingestion, leaderboard backend, UI publik, deployment, atau integrasi produksi.
 - File kontrak dibuat pada commit `3477bb0400e3f83b4ffd920462fe58870e52f652`; blob SHA diverifikasi melalui fetch ulang: `b165f0b0727178d8561ff33ca4bd3d21f76db4cc`.
 - Pembaruan Master Project ini hanya dokumentasi di branch kerja. Belum ada compile Unity, tes backend, deployment, atau tes Android.
+
+
+## 22. Penyempurnaan sumber greybox prototipe (ditambahkan 2026-12-27)
+
+- File `Assets/Scripts/World/PrototypeVillageBuilder.cs` diperbaiki agar Build berulang membersihkan geometri anak yang dikelola builder sebelum membuat ulang jalan, rumah, pohon, dan cover.
+- Penempatan pohon/cover menggunakan generator acak lokal `System.Random` dengan seed konfigurasi, sehingga tidak mengubah state/urutan `UnityEngine.Random` global yang mungkin dipakai sistem gameplay lain.
+- Batas Inspector untuk jumlah pohon dan cover tidak boleh negatif.
+- Source blob SHA terverifikasi: `9131b552a01e9dfdd65ff937e351116ca9f2e9cf`; commit: `2d2ae4289beb516074820c9398ead42db23516aa`.
+- Dokumen review prototipe diperbarui untuk mencatat perubahan dan batas verifikasi.
+- Belum ada compile Unity, eksekusi menu Builder, scene asset yang dihasilkan, playtest, atau pengujian Android. Greybox tetap placeholder dan belum merupakan map final.
