@@ -52,8 +52,9 @@ public class TeamDeathmatchManager : MonoBehaviour
         if (!IsRunning || IsFinished || attacker == null || victim == null) return;
         if (attacker.Team == victim.Team) return;
 
-        if (attacker.Team == GameTeam.Aparat) BlueScore++;
-        else RedScore++;
+        if (attacker.Team == GameTeam.Garuda) BlueScore++;
+        else if (attacker.Team == GameTeam.Rajawali) RedScore++;
+        else return;
 
         if (BlueScore >= scoreLimit || RedScore >= scoreLimit)
             FinishMatch();
@@ -72,7 +73,7 @@ public class TeamDeathmatchManager : MonoBehaviour
         IsFinished = true;
         GameTeam winner = BlueScore == RedScore
             ? (GameTeam)(-1)
-            : (BlueScore > RedScore ? GameTeam.Aparat : GameTeam.KelompokLawan);
+            : (BlueScore > RedScore ? GameTeam.Garuda : GameTeam.Rajawali);
         onMatchEnded?.Invoke(winner);
     }
 }
