@@ -39,8 +39,8 @@ public class MatchHUD : MonoBehaviour
     private void Refresh()
     {
         if (matchManager == null) return;
-        if (blueScoreText != null) blueScoreText.text = "BLUE  " + matchManager.BlueScore;
-        if (redScoreText != null) redScoreText.text = "RED  " + matchManager.RedScore;
+        if (blueScoreText != null) blueScoreText.text = "GARUDA  " + matchManager.GarudaScore;
+        if (redScoreText != null) redScoreText.text = "RAJAWALI  " + matchManager.RajawaliScore;
         if (timerText != null) timerText.text = matchManager.GetFormattedTime();
     }
 
