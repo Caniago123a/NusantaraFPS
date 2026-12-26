@@ -214,3 +214,4 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - File sudah dikirim ke branch kerja melalui commit `c4767bc395a7bec84251eb417892f350d40f969f`.
 - Belum diverifikasi melalui Unity Editor atau kompilasi C# karena lingkungan proyek belum dijalankan. Penggunaan pertama harus dilakukan saat proyek dibuka di Unity; periksa Console dan hasil dialog.
 
+- Perbaikan tambahan: `NusantaraPrototypeSceneBuilder.cs` sebelumnya mengganti seluruh daftar Build Settings dengan satu scene prototipe. Kini builder hanya menambahkan scene prototipe bila belum terdaftar, sehingga daftar scene lain tidak sengaja terhapus. Perubahan ini sudah dikirim melalui commit `c3dc5af35b705a729a27c6f974d83082dbd40e88`; belum diuji di Unity Editor.
