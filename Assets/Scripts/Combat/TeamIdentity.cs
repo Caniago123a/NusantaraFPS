@@ -1,12 +1,12 @@
 using UnityEngine;
 
 /// <summary>
-/// Identifies a combatant's side and selected scenario faction.
-/// Faction selection is descriptive game data; it does not imply endorsement.
+/// Identifies a combatant's official match team and scenario character category.
+/// Garuda and Rajawali are the only public team names.
 /// </summary>
 public class TeamIdentity : MonoBehaviour
 {
-    [SerializeField] private GameTeam team = GameTeam.Aparat;
+    [SerializeField] private GameTeam team = GameTeam.Garuda;
     [SerializeField] private FactionType faction = FactionType.TNI;
 
     public GameTeam Team => team;
@@ -15,11 +15,11 @@ public class TeamIdentity : MonoBehaviour
     public void SetTeam(GameTeam value)
     {
         team = value;
-        // Keep the faction compatible with the selected side.
-        if (team == GameTeam.Aparat &&
+        // Keep the selected scenario character category compatible with its side.
+        if (team == GameTeam.Garuda &&
             faction != FactionType.TNI && faction != FactionType.POLRI)
             faction = FactionType.TNI;
-        else if (team == GameTeam.KelompokLawan &&
+        else if (team == GameTeam.Rajawali &&
                  (faction == FactionType.TNI || faction == FactionType.POLRI))
             faction = FactionType.PemberontakFiktif;
     }
@@ -28,7 +28,7 @@ public class TeamIdentity : MonoBehaviour
     {
         faction = value;
         team = (value == FactionType.TNI || value == FactionType.POLRI)
-            ? GameTeam.Aparat
-            : GameTeam.KelompokLawan;
+            ? GameTeam.Garuda
+            : GameTeam.Rajawali;
     }
 }
