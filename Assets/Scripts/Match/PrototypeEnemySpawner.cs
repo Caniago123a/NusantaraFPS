@@ -8,7 +8,6 @@ public class PrototypeEnemySpawner : MonoBehaviour
 {
     [SerializeField, Min(1)] private int enemyCount = 4;
     [SerializeField] private float spawnRadius = 13f;
-    [SerializeField] private int enemyHealth = 100;
 
     private void Start()
     {
@@ -30,7 +29,7 @@ public class PrototypeEnemySpawner : MonoBehaviour
         TeamIdentity identity = enemy.AddComponent<TeamIdentity>();
         identity.SetTeam(GameTeam.Red);
 
-        TargetHealth health = enemy.AddComponent<TargetHealth>();
-        EnemyChase chase = enemy.AddComponent<EnemyChase>();
+        enemy.AddComponent<TargetHealth>();
+        enemy.AddComponent<EnemyChase>();
     }
 }
