@@ -79,7 +79,7 @@ public class PrototypeEnemySpawner : MonoBehaviour
         CharacterController controller = enemy.AddComponent<CharacterController>();
         controller.height = 2f;
         controller.radius = 0.35f;
-        controller.center = Vector3.up;
+        controller.center = Vector3.zero;
         controller.stepOffset = 0.3f;
         controller.skinWidth = 0.08f;
 
