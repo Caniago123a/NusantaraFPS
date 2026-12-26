@@ -27,6 +27,7 @@ public static class NusantaraPrototypeSceneBuilder
         PlayerMobileController movement = player.AddComponent<PlayerMobileController>();
         player.AddComponent<PlayerHealth>();
         PlayerWeapon weapon = player.AddComponent<PlayerWeapon>();
+        MobileHUDBuilder hud = player.AddComponent<MobileHUDBuilder>();
 
         GameObject cameraObject = new GameObject("Player Camera");
         cameraObject.tag = "MainCamera";
@@ -42,6 +43,11 @@ public static class NusantaraPrototypeSceneBuilder
         SerializedObject weaponData = new SerializedObject(weapon);
         weaponData.FindProperty("aimCamera").objectReferenceValue = camera;
         weaponData.ApplyModifiedProperties();
+
+        SerializedObject hudData = new SerializedObject(hud);
+        hudData.FindProperty("player").objectReferenceValue = movement;
+        hudData.FindProperty("weapon").objectReferenceValue = weapon;
+        hudData.ApplyModifiedProperties();
 
         GameObject lightObject = new GameObject("Sun");
         Light sun = lightObject.AddComponent<Light>();
