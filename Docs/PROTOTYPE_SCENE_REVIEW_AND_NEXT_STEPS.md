@@ -130,3 +130,11 @@ The local `TeamDeathmatchManager` has a timer, score limit, and elimination scor
 - This remains a local greybox spawner; it is not a network roster spawner and does not create human 5v5 participants.
 - Source blob verified after update: `042c07dc55e06231d790bac71aefd73731200447`; commit `00f12bc4eeaaee2969199fd4ff7a41d4a72b4df2`.
 - No Unity compile, Play Mode, bot respawn test, or Android test has been performed.
+
+
+## Practice-bot line-of-sight safeguard (2026-12-27)
+
+- `EnemyChase.cs` now requires a clear raycast path between bot and player before applying close-range damage. The ray ignores trigger colliders and uses a configurable `lineOfSightMask`.
+- The bot still approaches its target using the existing lightweight movement and does not navigate around complex obstacles; this is not a NavMesh/pathfinding implementation. Collider/layer setup must be checked in Unity because a wrongly configured mask can block or permit attacks unexpectedly.
+- Source verified after update: blob `853ada16bb9bf352741df827b43088ee15e7df77`; commit `0ba936e373ef31fef05eaf91c5ac266f25a8cde3`.
+- No Unity compilation, Play Mode, obstacle test, or Android test has been performed.
