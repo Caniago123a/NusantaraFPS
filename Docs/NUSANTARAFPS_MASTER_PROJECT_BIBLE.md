@@ -341,3 +341,20 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Perubahan kode commit `63edf9e261e7d9a364f4b179e8e452499117e33e`; blob SHA `4ab684b162cb82f5bd952ea92a8158d5ec1f022d`.
 - Dokumen review prototipe ikut diperbarui.
 - Verifikasi hanya melalui fetch sumber dari branch kerja. Belum ada kompilasi Unity, Play Mode, uji sentuh, pemeriksaan safe area/notch, uji berbagai rasio layar, atau tes perangkat Android. Tombol belum boleh dinyatakan berfungsi saat runtime.
+
+
+## 25. Android HUD safe-area container (ditambahkan 2026-12-27)
+
+- File baru: `Assets/Scripts/UI/MobileSafeArea.cs`. Komponen membaca `Screen.safeArea`, mengubah nilai safe area menjadi normalized anchors, dan memperbarui saat safe area atau resolusi layar berubah.
+- `MobileHUDBuilder.cs` kini membuat child `Safe Area HUD` di bawah Canvas. Joystick, touch-look, tombol LOMPAT, tombol FIRE, dan scoreboard ditempatkan di dalam container tersebut agar seluruh HUD mengikuti inset/cutout perangkat.
+- File metadata Unity `MobileSafeArea.cs.meta` ditambahkan dengan GUID unik.
+- Perubahan kode dan metadata tersimpan di branch kerja; source akan diverifikasi ulang melalui fetch. Belum ada kompilasi Unity, eksekusi Editor, uji berbagai rasio layar, uji notch, uji sentuh, atau tes perangkat Android. Perilaku Canvas child anchors dan touch-look harus diperiksa saat pengujian nyata.
+
+### Prioritas HUD yang diperbarui
+
+- Setelah compile dan scene prototipe tersedia, verifikasi safe-area container, posisi joystick/LOOK/LOMPAT/FIRE, serta interaksi sentuh pada beberapa rasio layar dan perangkat Android.
+- Jangan menyatakan HUD sudah kompatibel dengan semua perangkat sebelum pengujian fisik.
+
+| Tanggal | Catatan |
+|---|---|
+| 2026-12-27 | Safe-area HUD: `MobileSafeArea.cs` ditambahkan dan `MobileHUDBuilder.cs` mengelompokkan kontrol di dalam container safe area. Source-level verification saja; Unity dan Android belum diuji. |
