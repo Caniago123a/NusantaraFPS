@@ -30,6 +30,7 @@ public static class NusantaraTeamRosterApplier
 
         int garudaCount = 0;
         int rajawaliCount = 0;
+        var uniquePlayerObjects = new HashSet<TeamIdentity>();
 
         // Validate every entry before changing any TeamIdentity.
         foreach (KeyValuePair<string, GameTeam> assignment in assignments)
@@ -54,6 +55,12 @@ public static class NusantaraTeamRosterApplier
                 identity == null)
             {
                 error = "Identitas pemain tidak ditemukan untuk ID: " + assignment.Key;
+                return false;
+            }
+
+            if (!uniquePlayerObjects.Add(identity))
+            {
+                error = "Satu objek pemain tidak boleh dipakai untuk beberapa ID akun.";
                 return false;
             }
         }
