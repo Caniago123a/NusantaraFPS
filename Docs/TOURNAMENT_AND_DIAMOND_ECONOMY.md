@@ -8,13 +8,15 @@ NusantaraFPS memakai dua saldo diamond yang dipisahkan berdasarkan sumber:
 
 | Jenis saldo | Sumber | Dapat ditransfer? | Catatan |
 |---|---|---:|---|
-| Diamond Top-Up | Pembelian dalam aplikasi | Tidak | Terikat pada akun pembeli. |
+| Diamond Top-Up | Pembelian dalam aplikasi | Ya, hanya di dalam game | Tetap dicatat sebagai saldo hasil pembelian. |
 | Diamond Turnamen | Hadiah resmi turnamen | Ya, hanya di dalam game | Harus memiliki catatan asal hadiah dan riwayat transfer. |
 
 - Match biasa tidak memberikan diamond.
 - Diamond Top-Up dan Diamond Turnamen tidak boleh digabung menjadi satu saldo yang menghilangkan informasi asalnya.
 - UI boleh menampilkan total gabungan, tetapi backend wajib mempertahankan dua ledger terpisah.
-- Transfer hanya boleh mengurangi saldo Diamond Turnamen. Saldo Top-Up tidak pernah dapat dikirim.
+- Transfer dapat menggunakan saldo Diamond Top-Up maupun Diamond Turnamen.
+- Backend wajib mempertahankan bucket asal untuk setiap unit diamond yang dikirim dan diterima; transfer tidak boleh menghapus jejak asal saldo.
+- Tentukan urutan pemotongan saldo secara konsisten (misalnya pemain memilih bucket yang akan digunakan) dan tampilkan sumber diamond sebelum konfirmasi.
 - Transfer tidak boleh menjadi penarikan uang tunai, penukaran uang, atau mekanisme taruhan.
 - Tetapkan batas transfer, cooldown, konfirmasi penerima, proteksi akun, dan audit log. Tinjau pembatasan akun baru dan deteksi pola penyalahgunaan.
 
@@ -84,7 +86,8 @@ Setiap transaksi ledger minimal menyimpan:
 Aturan:
 1. Saldo tidak boleh negatif.
 2. Transfer harus atomik: debit pengirim dan kredit penerima berhasil bersama-sama atau keduanya batal.
-3. Transfer hanya dari bucket TournamentReward.
+3. Transfer dapat berasal dari bucket TopUp atau TournamentReward sesuai pilihan pengirim.
+4. Transfer harus tetap berada di dalam game dan tidak boleh menjadi penarikan uang tunai atau penukaran uang.
 4. Pengirim tidak boleh mengirim ke dirinya sendiri.
 5. Idempotensi wajib untuk callback pembayaran dan permintaan transfer.
 6. Perubahan saldo admin harus memiliki alasan dan audit trail.
@@ -94,7 +97,7 @@ Aturan:
 
 - Store: daftar paket top-up, termasuk paket awal Rp5.000 untuk 50 diamond, harga lokal, dan tombol pembelian Google Play.
 - Wallet: saldo Top-Up dan saldo Hadiah Turnamen dipisahkan.
-- Transfer: hanya saldo Hadiah Turnamen yang dapat dipilih; tampilkan nama/ID penerima, jumlah, biaya jika ada (default tanpa biaya), dan konfirmasi.
+- Transfer: pemain dapat memilih saldo Top-Up atau saldo Hadiah Turnamen; tampilkan sumber saldo, nama/ID penerima, jumlah, biaya jika ada (default tanpa biaya), dan konfirmasi.
 - Tournament: jadwal, aturan, status pendaftaran, biaya partisipasi yang transparan, hadiah diamond, bracket, hasil, dan masa sanggah.
 - Riwayat: pembelian, hadiah turnamen, transfer masuk/keluar, refund/reversal.
 
