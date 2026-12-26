@@ -121,3 +121,12 @@ The local `TeamDeathmatchManager` has a timer, score limit, and elimination scor
 - This closes a source-level gap for raycast hits against objects carrying PlayerHealth and preserves neutral target-dummy practice. It does not prove bot prefab composition, collider/layer setup, animation, network replication, or authoritative scoring.
 - Re-fetched PlayerWeapon.cs and TargetHealth.cs after updates; source blobs: PlayerWeapon 1591783517328956500c0fbdb98136ead98ca387, TargetHealth c6b611cd87a810423e8691ddc6af0b836237f59c.
 - No Unity compilation, Play Mode, combat test, or Android test has been performed.
+
+
+## Local practice-bot population guard (2026-12-27)
+
+- `PrototypeEnemySpawner.cs` now counts only objects carrying `EnemyChase` plus a RAJAWALI `TeamIdentity`, rather than counting every RAJAWALI identity in the scene. This prevents a future human RAJAWALI player from being mistaken for one of the four local practice bots if the prototype helper is reused accidentally.
+- The spawner clamps the desired bot count and spawn radius at runtime and labels spawned capsules as RAJAWALI practice bots.
+- This remains a local greybox spawner; it is not a network roster spawner and does not create human 5v5 participants.
+- Source blob verified after update: `042c07dc55e06231d790bac71aefd73731200447`; commit `00f12bc4eeaaee2969199fd4ff7a41d4a72b4df2`.
+- No Unity compile, Play Mode, bot respawn test, or Android test has been performed.
