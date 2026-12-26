@@ -21,12 +21,14 @@ public class PlayerHealth : MonoBehaviour
     private Vector3 initialPosition;
     private Quaternion initialRotation;
     private Coroutine respawnRoutine;
+    private TeamDeathmatchManager matchManager;
 
     private void Awake()
     {
         CurrentHealth = Mathf.Max(1, maxHealth);
         characterController = GetComponent<CharacterController>();
         teamIdentity = GetComponent<TeamIdentity>();
+        matchManager = FindObjectOfType<TeamDeathmatchManager>();
         initialPosition = transform.position;
         initialRotation = transform.rotation;
     }
@@ -45,9 +47,8 @@ public class PlayerHealth : MonoBehaviour
         if (CurrentHealth > 0) return;
 
         IsDead = true;
-        TeamDeathmatchManager manager = FindObjectOfType<TeamDeathmatchManager>();
-        if (manager != null && attacker != null && teamIdentity != null)
-            manager.RegisterElimination(attacker, teamIdentity);
+        if (matchManager != null && attacker != null && teamIdentity != null)
+            matchManager.RegisterElimination(attacker, teamIdentity);
 
         onDeath?.Invoke();
         if (respawnRoutine == null)
@@ -121,6 +122,13 @@ public class PlayerHealth : MonoBehaviour
         if (characterController != null) characterController.enabled = false;
 
         yield return new WaitForSeconds(respawnDelay);
+
+        // A finished match must not bring eliminated players back into combat.
+        if (matchManager != null && matchManager.IsFinished)
+        {
+            respawnRoutine = null;
+            yield break;
+        }
 
         Transform point = FindTeamSpawnPoint();
         if (point == null)
