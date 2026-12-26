@@ -13,10 +13,12 @@ public class EnemyChase : MonoBehaviour
     [SerializeField, Min(1)] private int attackDamage = 10;
     [SerializeField, Min(0f)] private float turnSpeed = 8f;
     [SerializeField, Min(0.1f)] private float targetRefreshInterval = 0.5f;
+    [SerializeField, Min(0f)] private float gravity = 20f;
     [SerializeField] private LayerMask lineOfSightMask = ~0;
 
     private float nextAttackTime;
     private float nextTargetRefreshTime;
+    private float verticalVelocity;
     private PlayerHealth playerHealth;
     private CharacterController characterController;
     private TeamIdentity teamIdentity;
@@ -57,18 +59,26 @@ public class EnemyChase : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, desired, turnSpeed * Time.deltaTime);
         }
 
+        Vector3 horizontalMove = Vector3.zero;
         if (distance > attackRange)
-        {
-            Vector3 step = offset.normalized * moveSpeed * Time.deltaTime;
-            if (characterController != null)
-                characterController.Move(step);
-            else
-                transform.position += step;
-        }
+            horizontalMove = offset.normalized * moveSpeed;
         else if (Time.time >= nextAttackTime && HasLineOfSight())
         {
             nextAttackTime = Time.time + Mathf.Max(0.1f, attackInterval);
             playerHealth.TakeDamage(Mathf.Max(1, attackDamage), teamIdentity);
+        }
+
+        if (characterController != null)
+        {
+            if (characterController.isGrounded && verticalVelocity < 0f)
+                verticalVelocity = -2f;
+            verticalVelocity -= Mathf.Max(0f, gravity) * Time.deltaTime;
+            Vector3 velocity = horizontalMove + Vector3.up * verticalVelocity;
+            characterController.Move(velocity * Time.deltaTime);
+        }
+        else if (horizontalMove.sqrMagnitude > 0f)
+        {
+            transform.position += horizontalMove * Time.deltaTime;
         }
     }
 
