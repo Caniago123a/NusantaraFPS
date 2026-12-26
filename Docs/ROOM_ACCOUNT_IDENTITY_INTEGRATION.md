@@ -24,8 +24,8 @@ Do not expose access tokens, provider credentials, email addresses, or internal 
 - Authenticate players before protected competitive actions.
 - Resolve the internal account from a verified token on trusted infrastructure.
 - Enforce one active participant mapping per account per match, subject to reviewed reconnect/spectator rules.
-- The server creates the 10-player roster and assigns exactly five players to Aparat and five to Kelompok Lawan.
-- `NusantaraTeamAssignment` is currently a deterministic helper only, not an authority mechanism; clients must not choose or overwrite teams.
+- The trusted server creates the 10-player roster and assigns exactly five players to **GARUDA (Biru)** and five to **RAJAWALI (Merah)**. These are the public competitive team identities; campaign perspectives remain separate.
+- `NusantaraTeamAssignment` is currently a deterministic helper only, not an authority mechanism; clients must not choose or overwrite GARUDA/RAJAWALI assignments.
 - If fewer than ten eligible players are present, do not start a full 5v5 match.
 - On reconnect, verify the same authenticated account and restore the existing participant; never create a second wallet or duplicate tournament entry.
 
@@ -58,12 +58,12 @@ The future room roster may display a server-approved public player tag, display 
 1. Select and verify the identity provider and Unity 6.3-compatible SDK versions.
 2. Implement account linking/recovery and trusted token verification.
 3. Add server-side mapping from verified account to room participant.
-4. Add server-authoritative roster creation, team assignment, reconnect, and duplicate-session handling.
+4. Add server-authoritative roster creation, team assignment, reconnect, and duplicate-session handling. The server must own a monotonically increasing roster version, lock transition, participant membership set, connection state, and start decision. A locked roster is immutable for that match; any leave/disconnect before start invalidates readiness and requires a new authoritative snapshot/version.
 5. Integrate Netcode and authoritative gameplay; Relay/session setup alone does not synchronize FPS state.
 6. Add room roster UI using only public profile fields.
 7. Test two devices, reinstall/recovery, reconnect, duplicate login, full/partial rooms, private password, and account/wallet consistency.
 
-## Release gates
+## Host and match-start authority contract\n\nThe current `NusantaraRoomService` uses Unity Multiplayer Services 2.6.0 for session create/join/leave and exposes a **local preflight** (`TryValidateCurrentRoomStart`). The package manifest confirms the dependency version, but this is not evidence of host authorization or a server-side lock API being wired. Do not infer host status from being the room creator, knowing the join code, or possessing a client-side roster object.\n\nBefore implementing a start button, select and document the trusted authority model (for example, a dedicated trusted game server or a verified host-authority design). That authority must: (1) authenticate/map each participant to an internal account; (2) derive the actual room membership and connection state from trusted transport/session events; (3) assign exactly five GARUDA and five RAJAWALI; (4) publish a versioned roster snapshot; (5) atomically lock that exact version; (6) reject stale versions, duplicate accounts, missing participants, and any non-connected player; and (7) emit one idempotent match-start decision. A client-side `IsLocked` flag or local `TryValidateCurrentRoomStart` result is never sufficient. If a participant leaves or disconnects before start, the authority must invalidate readiness and prevent start until a new valid 10-player snapshot is locked.\n\nNo authoritative host/server adapter, roster-lock operation, membership-to-account mapping, or match-start operation is currently verified in this repository. Do not add a fake `StartMatchAsync` that only toggles local state.\n\n## Release gates
 
 Do not claim online 5v5 is ready until real device tests verify movement, firing, damage, health, respawn, score, timer, team assignment, disconnect/reconnect, and server-authoritative results.
 
