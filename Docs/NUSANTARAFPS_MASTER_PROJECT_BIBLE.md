@@ -170,6 +170,7 @@ Rujukan utama: `Assets/Scripts/Economy/`, `Docs/DIAMOND_WALLET_BACKEND_API.md`, 
 - Autentikasi anonim UGS merupakan prototipe saat ini.
 - Belum ada bukti akun permanen, account linking, recovery UI, endpoint recovery, atau backend profil produksi.
 - Rencana pemulihan akun dan kontrak identitas tersedia di folder Docs.
+- Kontrak profil, statistik karier, leaderboard, dan riwayat match tersedia di `Docs/PLAYER_PROFILE_STATS_LEADERBOARD_CONTRACT.md`; kontrak ini menggunakan model C# yang sudah ada dan tidak menggandakannya.
 - Pemulihan akun harus dirancang sebelum pembelian uang sungguhan diaktifkan.
 
 ## 11. Batasan teknis dan cara bekerja
@@ -294,3 +295,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Endpoint, provider, UI, token verification backend, email/SMS, dan tes reinstall/perangkat kedua belum dibuat. Ini spesifikasi desain saja.
 - Dokumen ini dibuat pada commit `6beacd75e4ab6f07cff00c749b4c1be08a96aa70`; blob SHA akan dicatat setelah fetch verifikasi.
 - Pembaruan dokumen akun, recovery flow, dan Master Project hanya dokumentasi di branch kerja; belum ada compile Unity, deployment backend, atau tes Android.
+
+
+## 21. Kontrak profil pemain, statistik, leaderboard, dan riwayat match (ditambahkan 2026-12-27)
+
+- Audit branch menemukan model C# yang sudah ada: `PlayerProfile`, `PlayerCareerStatistics`, `PlayerProfileSummary`, `PlayerMatchHistoryEntry`, `PlayerLeaderboardEntry`, `PlayerTournamentProfile`, `CompetitiveSeason`, `PlayerAchievementHistoryEntry`, dan `PlayerSeasonAward`, beserta `PlayerProfileService` dan transport autentikasi.
+- Tidak dibuat ulang model-model tersebut. Dokumen baru `Docs/PLAYER_PROFILE_STATS_LEADERBOARD_CONTRACT.md` menetapkan kontrak kepemilikan berbasis internal `game_account_id`, batas privasi, statistik authoritative server, hasil match idempoten, pagination, leaderboard berbasis definisi board, snapshot musim, dan penerimaan hadiah turnamen.
+- Kontrak menegaskan `playerId` publik bukan bukti autentikasi; rank/rating dan hasil match harus berasal dari backend tepercaya. Tidak ada formula rating atau kebijakan tie-break yang ditetapkan tanpa keputusan produk.
+- Rute API di dokumen hanya contoh kontrak; belum ada endpoint aktif, database profil, result ingestion, leaderboard backend, UI publik, deployment, atau integrasi produksi.
+- File kontrak dibuat pada commit `3477bb0400e3f83b4ffd920462fe58870e52f652`; blob SHA diverifikasi melalui fetch ulang: `b165f0b0727178d8561ff33ca4bd3d21f76db4cc`.
+- Pembaruan Master Project ini hanya dokumentasi di branch kerja. Belum ada compile Unity, tes backend, deployment, atau tes Android.
