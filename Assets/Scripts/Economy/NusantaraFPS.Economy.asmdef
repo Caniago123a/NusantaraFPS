@@ -1,0 +1,14 @@
+{
+  "name": "NusantaraFPS.Economy",
+  "rootNamespace": "NusantaraFPS.Economy",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}
