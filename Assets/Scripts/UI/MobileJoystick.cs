@@ -14,6 +14,18 @@ public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, 
 
     public Vector2 Value { get; private set; }
 
+    public void Configure(RectTransform backgroundRect, RectTransform handleRect)
+    {
+        background = backgroundRect;
+        handle = handleRect;
+    }
+
+    public void SetValueChangedListener(UnityAction<Vector2> listener)
+    {
+        if (onValueChanged == null) onValueChanged = new Vector2UnityEvent();
+        onValueChanged.AddListener(listener);
+    }
+
     private void Awake()
     {
         if (background == null) background = transform as RectTransform;
