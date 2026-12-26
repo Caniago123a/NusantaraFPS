@@ -56,3 +56,8 @@ Collect the minimum data needed. Publish a privacy policy and account deletion/s
 ## Implementation gate
 
 Do not implement provider-specific token handling until the project has selected the identity provider and confirmed the current Unity 6.3 LTS package/API documentation. The current `NusantaraRoomService` anonymous sign-in is only a prototype room identity; it is not a complete recoverable player account system and is not yet connected to the wallet backend.
+
+
+## Kontrak siklus hidup akun
+
+Rincian linking/recovery, model data konseptual, challenge sekali pakai, pencegahan identity ganda, login perangkat baru, audit keamanan, dan acceptance test ada di `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`. Kontrak ini provider-agnostic. Provider, metode linking, endpoint, dan backend belum dipilih atau diimplementasikan. Wallet, progres campaign, entitlement, dan histori harus tetap terikat pada internal `game_account_id` yang sama setelah linking/recovery.
