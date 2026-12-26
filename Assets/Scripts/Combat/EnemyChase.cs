@@ -22,16 +22,21 @@ public class EnemyChase : MonoBehaviour
     private PlayerHealth playerHealth;
     private CharacterController characterController;
     private TeamIdentity teamIdentity;
+    private TeamDeathmatchManager matchManager;
 
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
         teamIdentity = GetComponent<TeamIdentity>();
+        matchManager = FindObjectOfType<TeamDeathmatchManager>();
         RefreshTarget();
     }
 
     private void Update()
     {
+        if (matchManager != null && (!matchManager.IsRunning || matchManager.IsFinished))
+            return;
+
         bool targetInvalid = target == null || playerHealth == null || playerHealth.IsDead ||
             teamIdentity == null || !IsEnemyTarget();
 
