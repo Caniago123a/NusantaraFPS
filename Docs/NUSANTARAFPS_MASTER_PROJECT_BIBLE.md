@@ -1,0 +1,206 @@
+# NUSANTARAFPS — MASTER PROJECT BIBLE
+
+> Dokumen induk proyek. Perbarui dokumen ini setiap kali keputusan penting berubah atau pekerjaan baru benar-benar diverifikasi.
+> Repository: `Caniago123a/NusantaraFPS`
+> Branch kerja: `feature/faksi-skenario-nusantara`
+> Engine target: Unity 6.3 LTS
+> Platform target: Android
+
+## 1. Tujuan dokumen dan aturan pencatatan
+
+Dokumen ini menyatukan keputusan produk, rancangan sistem, status implementasi, batasan, dan urutan pekerjaan NusantaraFPS agar proyek dapat dilanjutkan tanpa mengulang pembahasan.
+
+Gunakan tiga status berikut:
+- **ADA DI REPOSITORY**: file/kode/dokumen ditemukan di branch; ini tidak otomatis berarti fitur berjalan.
+- **RANCANGAN / KONTRAK**: spesifikasi atau model data tersedia, tetapi belum terhubung ke sistem produksi.
+- **BELUM DIVERIFIKASI / BELUM ADA**: belum ada bukti implementasi, build, pengujian, deployment, atau integrasi yang berfungsi.
+
+Jangan menyebut fitur sudah berfungsi hanya karena ada file C# atau dokumen. Unity harus dibuka, dikompilasi, diuji, dan bila relevan diuji di perangkat sebelum status runtime dapat dinaikkan. Jangan menganggap branch kerja sudah digabung ke `main`.
+
+## 2. Prinsip produk
+
+- NusantaraFPS adalah game FPS Android berlatar inspirasi sejarah dan wilayah Indonesia.
+- Pertandingan kompetitif utama menggunakan dua tim fiktif/identitas publik: **GARUDA (Biru)** dan **RAJAWALI (Merah)**.
+- Format pertandingan utama yang direncanakan: **5 lawan 5**.
+- Sediakan Quick Match dan Private Room sebagai sasaran fitur multiplayer; status produksi keduanya belum terverifikasi.
+- Hormati korban dan masyarakat. Jangan menjadikan warga sipil, tempat ibadah, sekolah, rumah sakit, makam, monumen/peringatan korban, atau lokasi pemakaman massal sebagai sasaran permainan.
+- Untuk mode kompetitif global, gunakan lawan fiktif bila penggambaran kelompok nyata berisiko menimbulkan glorifikasi, kebencian, atau salah representasi.
+- Jangan menambahkan detail taktis dunia nyata atau mengubah sejarah menjadi panduan kekerasan.
+
+## 3. Tim dan mode permainan
+
+### Identitas pertandingan
+- Garuda = Biru.
+- Rajawali = Merah.
+- Kapasitas roster terkunci: 10 pemain, tepat 5 Garuda dan 5 Rajawali.
+- Nama lama seperti “Tim Aparat” dan “Tim Kelompok Lawan” bukan label publik pertandingan; gunakan Garuda/Rajawali.
+
+### Skenario cerita
+Rancangan kampanye memiliki tiga perspektif/alur yang wajib diselesaikan:
+1. Perspektif TNI.
+2. Perspektif Polri.
+3. Perspektif Pemberontak.
+
+Ketiga alur merupakan perspektif naratif dalam satu konteks cerita fiktif/terolah. Penyelesaian seluruh tiga jalur menjadi prasyarat sistem progresi sesuai keputusan proyek. Jangan menyamakan tiga perspektif kampanye ini dengan dua tim publik pertandingan Garuda/Rajawali.
+
+### Status teknis multiplayer
+- Ada layanan room berbasis Unity Gaming Services Multiplayer 2.6.0 untuk autentikasi anonim dan operasi dasar create/join/leave room serta kode/jumlah pemain.
+- Ada model roster snapshot dan helper pembagian tim lokal.
+- Model roster memvalidasi maksimum 10 pemain dan komposisi 5/5 saat roster dikunci.
+- Belum ada bukti authoritative server, Netcode gameplay sync, combat replication, matchmaking Quick Match produksi, sinkronisasi roster server, atau reconnect produksi. Room UI masih memerlukan wiring Inspector.
+- Jangan menjanjikan 5v5 online sudah dapat dimainkan sebelum integrasi dan pengujian nyata.
+
+## 4. Katalog map
+
+### Map utama — 13 entri
+| ID | Nama tampilan | Wilayah |
+|---|---|---|
+| `aceh-kota-bersejarah` | Kota Bersejarah Banda Aceh | Aceh |
+| `medan-kota-lama` | Kota Lama Medan | Sumatera Utara |
+| `bukittinggi` | Benteng Bukittinggi | Sumatera Barat |
+| `kuto-besak` | Benteng Kuto Besak | Sumatera Selatan |
+| `kota-tua-jakarta` | Kota Tua Jakarta | DKI Jakarta |
+| `bandung-bersejarah` | Bandung Bersejarah | Jawa Barat |
+| `kota-keraton` | Kota Keraton Yogyakarta | DI Yogyakarta |
+| `kota-lama-semarang` | Kota Lama Semarang | Jawa Tengah |
+| `jembatan-merah` | Jembatan Merah | Jawa Timur |
+| `desa-tradisional-bali` | Desa Tradisional Bali | Bali |
+| `fort-rotterdam` | Fort Rotterdam | Sulawesi Selatan |
+| `kesultanan-ternate` | Kesultanan Ternate | Maluku Utara |
+| `pesisir-nusantara-timur` | Pesisir Nusantara Timur Papua | Papua |
+
+### Map turnamen — 5 entri
+| ID | Nama tampilan | Inspirasi wilayah |
+|---|---|---|
+| `turnamen-samudra` | Samudra | Pesisir Aceh |
+| `turnamen-merapi` | Merapi | Dataran tinggi Yogyakarta |
+| `turnamen-teluk` | Teluk | Sulawesi Tengah |
+| `turnamen-pesisir-selatan` | Pesisir Selatan | Jawa Barat |
+| `turnamen-lereng-semeru` | Lereng Semeru | Jawa Timur |
+
+**Penting:** daftar di atas adalah katalog desain, bukan bukti bahwa 18 scene Unity telah dibuat. Nama scene yang diharapkan mengikuti pola `Map_<ID>`. Inspirasi map turnamen tidak boleh merekonstruksi lokasi tragedi, monumen korban, tempat ibadah, makam, atau penderitaan korban. Hubungan historis spesifik untuk tiap map turnamen masih perlu riset dan tinjauan editorial. Untuk Aceh, arena bukan masjid atau tempat ibadah.
+
+### Status map
+- `Assets/Scripts/Maps/MapCatalog.cs` memiliki 18 entri katalog.
+- `MapSelectionManager.cs` mengharapkan scene bernama `Map_` + ID dan memeriksa apakah scene dapat dimuat.
+- `NusantaraPrototypeSceneBuilder.cs` menyediakan menu Editor untuk membangun satu scene prototipe, bukan seluruh 18 map.
+- Belum ada bukti 18 scene tersedia atau tercantum seluruhnya di Build Settings.
+- Rencana produksi dan checklist map ada di `Docs/MAP_LOCATION_CATALOG.md` dan `Docs/MAP_SCENE_PRODUCTION_PLAN.md`.
+
+## 5. Progresi, pangkat, dan hadiah senjata
+
+- Total 21 tingkat: **16 tingkat pangkat** diikuti **5 tingkat penghargaan**.
+- Tingkat 1–16: hadiah senjata acak dengan masa trial **3 hari / 72 jam**.
+- Tingkat 17–21: hadiah senjata acak **permanen**.
+- Semua tiga campaign (TNI, Polri, Pemberontak) harus diselesaikan sebelum tingkat pertama dapat dibuka.
+- Tingkat dibuka berurutan; penghargaan dibuka setelah tingkat 16 dengan syarat pencapaian tambahan yang ditentukan server.
+- Nama tingkat saat ini merupakan label progresi game, bukan klaim struktur pangkat resmi gabungan TNI/Polri.
+- Model entitlement memvalidasi kepemilikan trial 72 jam, waktu UTC, dan kepemilikan permanen tanpa tanggal kedaluwarsa.
+- Pemilihan senjata acak, klaim hadiah, inventori, timer server, UI, dan integrasi backend belum terbukti berjalan. Klaim hadiah harus idempoten dan otoritatif di server.
+
+Rujukan: `Assets/Scripts/Player/NusantaraProgressionCatalog.cs`, `Assets/Scripts/Player/NusantaraWeaponEntitlement.cs`, `Docs/PROGRESSION_16_RANKS_5_COMMENDATIONS.md`, `Docs/WEAPON_ENTITLEMENT_AND_TRIAL_EXPIRY.md`.
+
+## 6. Atribut karakter, perlengkapan, dan kosmetik
+
+Aturan yang tidak boleh berubah tanpa persetujuan pengguna:
+- Bonus **bukan otomatis kecepatan**. Efek setiap item hanya atribut yang secara eksplisit ditetapkan pada katalog item tersebut.
+- Contoh kemungkinan pemetaan (bukan pemetaan final): alas kaki dapat memengaruhi gerak; sarung tangan dapat memengaruhi reload; helm/vest dapat memengaruhi perlindungan; tas dapat memengaruhi kapasitas. Jangan menganggap contoh ini sudah disetujui sebagai isi katalog.
+- Batas maksimal **5% untuk setiap atribut pada setiap item**.
+- Item berbeda boleh menumpuk jika memengaruhi atribut yang sama dan kompatibel. Tidak ada batas gabungan 5% untuk seluruh item.
+- Satu item boleh memberi beberapa jenis bonus berbeda; item yang sama tidak boleh menggandakan bonus untuk stat yang sama.
+- Item kosmetik murni tidak otomatis memberi bonus atribut.
+- Bonus hanya berlaku pada perlengkapan yang secara eksplisit dikonfigurasi dan kompatibel.
+
+Kode kontrak atribut dan kontrak store telah ditambahkan, tetapi integrasi ke controller pemain, senjata, UI, katalog produksi, dan server belum diverifikasi.
+
+Rujukan: `Assets/Scripts/Player/NusantaraAttributeBonus.cs`, `Assets/Scripts/Economy/NusantaraStoreContracts.cs`, `Docs/ATTRIBUTE_BONUSES_AND_WEAPON_SPECS.md`, `Docs/INVENTORY_AND_STORE_SHOP.md`.
+
+## 7. Store, inventori, dan item
+
+- Store direncanakan menjual item menggunakan diamond.
+- Tipe item kontrak: `Cosmetic` dan `AttributeEquipment`.
+- Cosmetic tidak boleh mempunyai bonus atribut.
+- AttributeEquipment hanya kategori Outfit, Headgear, Backpack, Gloves, atau Footwear dan harus memiliki bonus yang didefinisikan secara eksplisit.
+- Setiap bonus harus merujuk ke ID item sumber yang benar dan mematuhi batas 5% per atribut per item.
+- Harga diamond, daftar produk final, gambar, UI store, transaksi server, dan pengiriman item belum ditetapkan/terverifikasi.
+- Jangan mengarang harga atau menyatakan toko sudah aktif.
+
+## 8. Diamond, top-up, dan transfer
+
+Keputusan ekonomi:
+- Ada dua bucket/sumber saldo: **TopUp** dan **TournamentReward**.
+- Diamond top-up awalnya masuk ke akun pembeli dan dapat ditransfer setelah diterima.
+- Diamond hadiah turnamen dapat ditransfer antarpemain.
+- Transfer harus mempertahankan asal: TopUp tetap TopUp dan TournamentReward tetap TournamentReward.
+- Match biasa tidak memberi diamond.
+- Paket perencanaan: Rp5.000 = 50 diamond; belum dikonfigurasi atau aktif.
+- Biaya masuk turnamen yang pernah direncanakan: Rp5.000 per pemain; Guild War Rp25.000 per tim. Ini masih rancangan.
+- Pendapatan uang biaya masuk direncanakan menjadi pendapatan owner; hadiah pemenang berupa diamond, bukan pembagian uang tunai.
+- Tidak ada cash-out; transfer hanya dalam game.
+- QR/QRIS belum aktif.
+
+Status teknis:
+- Ada kontrak wallet, service orchestration, interface transport, rancangan API/OpenAPI, skema PostgreSQL, dan rencana keamanan/transaksi.
+- Belum ada backend wallet produksi, database ter-deploy, payment provider aktif, atau bukti transaksi nyata.
+- Saldo dan transfer harus authoritative di server, menggunakan identitas pengirim dari autentikasi, idempotency key, transaksi atomik, ledger append-only, rate limit, dan audit.
+- Jangan mengaktifkan uang sungguhan sebelum review aturan Google Play, hukum/pembayaran Indonesia, keamanan, pencegahan fraud, dan pemulihan akun.
+
+Rujukan utama: `Assets/Scripts/Economy/`, `Docs/DIAMOND_WALLET_BACKEND_API.md`, `Docs/DIAMOND_WALLET_OPENAPI.yaml`, `Docs/DIAMOND_WALLET_UI_FLOW.md`, `Docs/WALLET_BACKEND_SECURITY_TEST_PLAN.md`, `Backend/postgres/`.
+
+## 9. Turnamen dan Guild War
+
+- Mode turnamen dan Guild War adalah sasaran desain.
+- Biaya masuk yang disebutkan di atas masih rencana, bukan konfigurasi live.
+- Hadiah pemenang berupa diamond; tidak ada cash-out atau pembagian pendapatan tunai.
+- Aturan bracket, jadwal, anti-cheat, verifikasi hasil, refund, pembatalan, dan sistem hadiah server perlu spesifikasi dan implementasi lebih lanjut.
+- Jangan menjalankan turnamen berbayar sebelum backend dan tinjauan hukum/platform selesai.
+
+## 10. Akun, profil, dan statistik
+
+- Ada model profil pemain, statistik karier, ringkasan profil, riwayat match, leaderboard, profil turnamen, musim kompetitif, penghargaan musim, dan service/interface transport.
+- Autentikasi anonim UGS merupakan prototipe saat ini.
+- Belum ada bukti akun permanen, account linking, recovery UI, endpoint recovery, atau backend profil produksi.
+- Rencana pemulihan akun dan kontrak identitas tersedia di folder Docs.
+- Pemulihan akun harus dirancang sebelum pembelian uang sungguhan diaktifkan.
+
+## 11. Batasan teknis dan cara bekerja
+
+Kondisi pengerjaan: pemilik proyek hanya memiliki ponsel Android dan dana sangat terbatas. Prioritaskan langkah yang bisa dilakukan lewat ponsel, GitHub, dokumentasi, dan perubahan kecil yang dapat diverifikasi. Jangan mensyaratkan PC berbayar sebagai langkah pertama.
+
+Asisten wajib:
+- Memeriksa file dan SHA terbaru sebelum mengubah file yang sudah ada.
+- Menggunakan branch `feature/faksi-skenario-nusantara` untuk pekerjaan proyek kecuali pengguna mengubah keputusan.
+- Memverifikasi hasil commit dengan mengambil ulang file.
+- Menyebutkan path dan tautan file yang benar-benar ada.
+- Membedakan file kode, kontrak, dokumentasi, dan fitur runtime.
+- Tidak mengklaim Unity compile, test, profiling Android, APK, deployment backend, atau multiplayer online berhasil tanpa bukti langsung.
+- Tidak menyatakan perubahan sudah masuk `main` tanpa merge yang diverifikasi.
+- Menghindari biaya layanan yang tidak perlu; jelaskan biaya tersembunyi/limit layanan gratis sebelum menyarankan layanan.
+
+## 12. Urutan pekerjaan berikutnya
+
+Prioritas disarankan:
+1. Audit repository dan selaraskan dokumen ini dengan file aktual jika ada perubahan baru.
+2. Buat alat validasi Editor untuk memeriksa 18 scene map yang diharapkan dan Build Settings; jangan mengklaim scene dibuat oleh validator.
+3. Selesaikan satu map prototipe secara benar, lalu validasi scene, spawn 5v5, batas arena, objective, navigasi aman, pencahayaan, dan performa Android.
+4. Integrasikan katalog atribut dan store ke UI/inventori dengan data item eksplisit.
+5. Rancang dan implementasikan server authoritative untuk progresi, hadiah trial/permanen, wallet, transfer, dan inventori.
+6. Selesaikan identitas akun dan recovery.
+7. Integrasikan multiplayer authoritative 5v5, roster 5/5, reconnect, Quick Match, dan Private Room; lakukan pengujian nyata.
+8. Tinjau legal/platform, anti-cheat, keamanan, monetisasi, dan kesiapan rilis sebelum transaksi uang sungguhan.
+
+## 13. Riwayat perubahan dan pembaruan dokumen
+
+Setiap pembaruan proyek harus menambahkan catatan singkat:
+- Tanggal.
+- File yang diubah.
+- Commit SHA.
+- Apa yang benar-benar diverifikasi.
+- Apa yang masih belum diuji.
+
+| Tanggal | Catatan |
+|---|---|
+| 2026-12-27 | Dokumen induk dibuat dari keputusan dan status proyek yang telah dibahas. Isi harus terus diselaraskan dengan repository dan hasil verifikasi terbaru. |
+
+---
+**Aturan utama:** bila ada konflik antara dokumen ini dan keputusan terbaru yang dinyatakan langsung oleh pemilik proyek, keputusan terbaru pemilik proyek yang berlaku; perbarui dokumen ini setelahnya.
