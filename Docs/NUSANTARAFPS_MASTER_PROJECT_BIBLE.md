@@ -204,3 +204,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 
 ---
 **Aturan utama:** bila ada konflik antara dokumen ini dan keputusan terbaru yang dinyatakan langsung oleh pemilik proyek, keputusan terbaru pemilik proyek yang berlaku; perbarui dokumen ini setelahnya.
+
+## 14. Alat validasi scene map (ditambahkan 2026-12-27)
+
+- File: `Assets/Editor/NusantaraMapSceneValidator.cs`.
+- Menu Unity Editor: `NusantaraFPS/Validate Map Scenes`.
+- Validator mencari asset `MapCatalog`, memeriksa ID kosong/duplikat, memeriksa keberadaan setiap file scene dengan pola `Assets/Scenes/Map_<ID>.unity`, dan memeriksa apakah scene tercantum serta aktif di Build Settings.
+- Validator bersifat **read-only**: tidak membuat scene, tidak mengubah Build Settings, dan tidak membuktikan scene dapat dimainkan.
+- File sudah dikirim ke branch kerja melalui commit `c4767bc395a7bec84251eb417892f350d40f969f`.
+- Belum diverifikasi melalui Unity Editor atau kompilasi C# karena lingkungan proyek belum dijalankan. Penggunaan pertama harus dilakukan saat proyek dibuka di Unity; periksa Console dan hasil dialog.
+
