@@ -60,11 +60,33 @@ public class EnemyChase : MonoBehaviour
         }
     }
 
+    private bool IsEnemyTarget()
+    {
+        if (teamIdentity == null || playerHealth == null) return false;
+        TeamIdentity targetTeam = playerHealth.GetComponent<TeamIdentity>();
+        return targetTeam != null && targetTeam.Team != teamIdentity.Team;
+    }
+
     private void FindTarget()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player == null) return;
-        target = player.transform;
-        playerHealth = player.GetComponent<PlayerHealth>();
+        // Fail closed: an enemy without a team identity must not attack.
+        if (teamIdentity == null) return;
+
+        GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
+        float nearestDistance = float.MaxValue;
+        foreach (GameObject player in players)
+        {
+            PlayerHealth candidateHealth = player.GetComponent<PlayerHealth>();
+            TeamIdentity candidateTeam = player.GetComponent<TeamIdentity>();
+            if (candidateHealth == null || candidateHealth.IsDead ||
+                candidateTeam == null || candidateTeam.Team == teamIdentity.Team)
+                continue;
+
+            float distance = (player.transform.position - transform.position).sqrMagnitude;
+            if (distance >= nearestDistance) continue;
+            nearestDistance = distance;
+            target = player.transform;
+            playerHealth = candidateHealth;
+        }
     }
 }
