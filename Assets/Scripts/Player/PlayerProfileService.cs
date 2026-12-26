@@ -9,7 +9,8 @@ namespace NusantaraFPS.Player
         Success = 0,
         NotConfigured = 1,
         EmptyResponse = 2,
-        InvalidResponse = 3
+        InvalidResponse = 3,
+        Unauthorized = 4
     }
 
     /// <summary>
@@ -72,8 +73,17 @@ namespace NusantaraFPS.Player
 
             cancellationToken.ThrowIfCancellationRequested();
 
-            PlayerProfileSummary summary =
-                await transport.GetMyProfileSummaryAsync(cancellationToken);
+            PlayerProfileSummary summary;
+            try
+            {
+                summary = await transport.GetMyProfileSummaryAsync(cancellationToken);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return PlayerProfileLoadResult.Failure(
+                    PlayerProfileLoadStatus.Unauthorized,
+                    "profile_authentication_required");
+            }
 
             cancellationToken.ThrowIfCancellationRequested();
 
