@@ -41,7 +41,7 @@ public class EnemyChase : MonoBehaviour
 
         // Do not scan every frame when no valid player is available. Periodic
         // refresh also lets a bot switch to a nearer opposing player.
-        if (targetInvalid || Time.time >= nextTargetRefreshTime)
+        if (Time.time >= nextTargetRefreshTime)
             RefreshTarget();
 
         if (target == null || playerHealth == null || teamIdentity == null)
