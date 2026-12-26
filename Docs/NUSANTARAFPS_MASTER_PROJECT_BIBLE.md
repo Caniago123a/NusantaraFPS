@@ -191,14 +191,17 @@ Asisten wajib:
 ## 12. Urutan pekerjaan berikutnya
 
 Prioritas disarankan:
-1. Audit repository dan selaraskan dokumen ini dengan file aktual jika ada perubahan baru.
-2. Buat alat validasi Editor untuk memeriksa 18 scene map yang diharapkan dan Build Settings; jangan mengklaim scene dibuat oleh validator.
-3. Selesaikan satu map prototipe secara benar, lalu validasi scene, spawn 5v5, batas arena, objective, navigasi aman, pencahayaan, dan performa Android.
-4. Integrasikan katalog atribut dan store ke UI/inventori dengan data item eksplisit.
-5. Rancang dan implementasikan server authoritative untuk progresi, hadiah trial/permanen, wallet, transfer, dan inventori.
-6. Selesaikan identitas akun dan recovery.
-7. Integrasikan multiplayer authoritative 5v5, roster 5/5, reconnect, Quick Match, dan Private Room; lakukan pengujian nyata.
-8. Tinjau legal/platform, anti-cheat, keamanan, monetisasi, dan kesiapan rilis sebelum transaksi uang sungguhan.
+1. Buka proyek di Unity 6.3 LTS, kompilasi, dan selesaikan error terlebih dahulu.
+2. Jalankan `NusantaraFPS/Build First Prototype Scene` di Unity Editor; verifikasi scene hasil, Console, dan Build Settings.
+3. Uji satu map prototipe: kamera, kontrol sentuh, tombol tembak, bot latihan, damage, respawn, HUD, timer, skor, dan hasil match.
+4. Tambahkan serta uji tombol lompat dan safe-area HUD Android.
+5. Uji di perangkat Android untuk kontrol, performa, memori, panas, dan kompatibilitas.
+6. Setelah satu vertical slice lulus, siapkan modular map kit dan produksi 17 scene lain sesuai katalog.
+7. Integrasikan katalog atribut dan store ke UI/inventori dengan data item eksplisit.
+8. Rancang dan implementasikan server authoritative untuk progresi, hadiah trial/permanen, wallet, transfer, dan inventori.
+9. Selesaikan identitas akun dan recovery.
+10. Integrasikan multiplayer authoritative 5v5, roster 5/5, reconnect, Quick Match, dan Private Room; lakukan pengujian multi-perangkat nyata.
+11. Tinjau legal/platform, anti-cheat, keamanan, monetisasi, dan kesiapan rilis sebelum transaksi uang sungguhan diaktifkan.
 
 ## 13. Riwayat perubahan dan pembaruan dokumen
 
@@ -316,3 +319,16 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Source blob SHA terverifikasi: `9131b552a01e9dfdd65ff937e351116ca9f2e9cf`; commit: `2d2ae4289beb516074820c9398ead42db23516aa`.
 - Dokumen review prototipe diperbarui untuk mencatat perubahan dan batas verifikasi.
 - Belum ada compile Unity, eksekusi menu Builder, scene asset yang dihasilkan, playtest, atau pengujian Android. Greybox tetap placeholder dan belum merupakan map final.
+
+
+## 23. Audit lanjutan scene prototipe dan batas uji lokal (ditambahkan 2026-12-27)
+
+- Audit ulang `Assets/Editor/NusantaraPrototypeSceneBuilder.cs`, `PrototypeEnemySpawner.cs`, `EnemyChase.cs`, `PlayerMobileController.cs`, `MobileHUDBuilder.cs`, `PlayerWeapon.cs`, `TargetHealth.cs`, dan `TeamDeathmatchManager.cs`.
+- Builder menyiapkan satu pemain lokal default GARUDA, empat bot latihan RAJAWALI (alias RED), sepuluh marker spawn (5/5), kamera, senjata, HUD, manager TDM, lampu, dan target latihan. Ini hanya setup greybox lokal, bukan 5v5 online atau sepuluh pemain.
+- `EnemyChase.cs` memfilter target berdasarkan identitas tim dan hanya mengejar pemain hidup dari tim lawan. `PlayerHealth.TakeDamage(amount, attacker)` menolak friendly fire bila identitas kedua pihak tersedia. Perlindungan ini bersifat lokal; otoritas server dan replikasi belum ada.
+- HUD membangun joystick, touch-look, FIRE, dan scoreboard GARUDA/RAJAWALI. Controller memiliki `RequestJump()`, tetapi HUD belum menyediakan tombol lompat; perlu ditambahkan dan diuji.
+- `TeamDeathmatchManager` dan bot spawner adalah fondasi latihan lokal, bukan authoritative match result atau multiplayer. Bot tidak menggantikan roster 5 pemain manusia per tim.
+- `Docs/PROTOTYPE_SCENE_REVIEW_AND_NEXT_STEPS.md` diperbarui agar klaim lama tentang label BLUE/RED dan filter target yang sudah tidak sesuai kode dihapus. Dokumen juga mencatat urutan verifikasi yang benar dan batasan 1 pemain + 4 bot.
+- Commit review: `b6475b82762c58a5fb58e70c54fd6221f39038e5`; blob SHA terverifikasi setelah fetch: `dd2973bb497c57ff4b75ece9a69f6aa62f8fac59`.
+- Pembaruan Master Project ini mencatat hasil audit sumber dan mengutamakan compile/scene/playtest satu vertical slice, termasuk jump control dan Android device test.
+- Belum ada Unity compile, eksekusi menu scene builder, scene asset terverifikasi, Play Mode, tes perangkat Android, profiling, atau APK. Semua status runtime tetap belum diverifikasi.
