@@ -97,6 +97,19 @@ Contoh kode kegagalan stabil:
 - `account_restricted`
 - `transfer_temporarily_unavailable`
 
+## Batas integrasi Unity dan autentikasi
+
+Unity client harus memakai satu lapisan transport wallet yang bertanggung jawab mengirim kredensial sesi ke backend melalui HTTPS. Kode UI tidak boleh membuat saldo sendiri atau menyimpan secret server.
+
+Repository menyediakan interface `IDiamondWalletTransport` sebagai batas integrasi:
+- `GetWalletAsync` meminta snapshot akun yang sedang terautentikasi.
+- `TransferAsync` mengirim request transfer beserta request ID yang stabil.
+- Interface tersebut belum memiliki implementasi HTTP dan belum terhubung ke endpoint produksi.
+
+Sebelum backend menerima token dari Unity Authentication, implementasi server harus menetapkan mekanisme verifikasi token yang didukung dan memeriksa signature, issuer, audience, expiry, serta identitas subjek sesuai dokumentasi layanan yang dipilih. Jangan sekadar mempercayai player ID yang dikirim di body atau header buatan klien.
+
+Untuk akun anonim, rencanakan proses account linking dan pemulihan akun sebelum menyimpan nilai ekonomi yang dibeli atau diperoleh. Pemain harus diberi penjelasan tentang cara mempertahankan akses akun ketika berganti perangkat atau kehilangan instalasi. Jangan menganggap akun anonim otomatis dapat dipulihkan.
+
 ## Skema data konseptual
 
 ### wallet_balances
