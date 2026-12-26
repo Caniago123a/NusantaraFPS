@@ -154,3 +154,11 @@ The local `TeamDeathmatchManager` has a timer, score limit, and elimination scor
 - This is collision-aware movement, not route planning: bots can still stop at walls or fail to navigate around complex geometry. Grounding, step handling, collider layers, and movement feel require Unity scene tests.
 - Source blob verified after update: `608afdc0f88fef6c557bd3f1707d05313d58f9e0`; commit `58721306b082919312e0816c23d7c3c55dd56ef7`.
 - No Unity compile, Play Mode, obstacle/step test, or Android test has been performed.
+
+
+## Practice-bot controller grounding correction (2026-12-27)
+
+- Corrected the spawned bot `CharacterController.center` to `Vector3.zero`, matching the capsule root placement at one unit above the ground. The prior `Vector3.up` center offset would have placed the controller capsule too high relative to the visible capsule.
+- `EnemyChase` now applies vertical gravity and grounded downward bias while using `CharacterController.Move`, including while standing in attack range. Horizontal pursuit stops at attack range, but vertical grounding continues.
+- These changes address source-level placement/movement consistency only. Ground contact, slopes, steps, and collision behavior must still be validated in Unity; no Unity compile, Play Mode, or Android test has been performed.
+- Verified source blobs: `EnemyChase.cs` `0317cae056eca04424b172fb8c50dfabb9181d91`; `PrototypeEnemySpawner.cs` `81bc75eb5afc39f2d320d4dd773e78a6bd0b08a0`. Commits: `296900d78efe0c2fe8ad21ff5d78fe4db1706bc2` and `f2b69a2982ef24af45037beb688495a079968ec9`.
