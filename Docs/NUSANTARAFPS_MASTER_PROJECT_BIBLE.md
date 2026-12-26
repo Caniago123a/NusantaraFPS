@@ -412,3 +412,11 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Ini hanya gerak yang menghormati collision, bukan pathfinding. Bot masih dapat berhenti di depan dinding atau gagal mencari jalan memutari geometri kompleks. Grounding, step offset, layer collider, dan rasa gerak harus diuji di scene Unity.
 - Source blob terverifikasi: `608afdc0f88fef6c557bd3f1707d05313d58f9e0`; commit `58721306b082919312e0816c23d7c3c55dd56ef7`.
 - Belum ada compile Unity, Play Mode, uji rintangan/tangga, atau tes Android.
+
+
+## 32. Koreksi grounding dan gravitasi bot latihan (ditambahkan 2026-12-27)
+
+- `PrototypeEnemySpawner.cs` mengatur `CharacterController.center = Vector3.zero` agar kapsul controller sejajar dengan root bot yang ditempatkan satu unit di atas permukaan. Offset `Vector3.up` sebelumnya berisiko menempatkan kapsul controller terlalu tinggi dibanding kapsul visual.
+- `EnemyChase.cs` kini menerapkan gravitasi vertikal dan bias ke bawah saat grounded melalui `CharacterController.Move`, termasuk ketika bot sedang berhenti dalam jarak serang. Gerak horizontal berhenti pada jarak serang, tetapi grounding vertikal tetap berjalan.
+- Ini memperbaiki konsistensi penempatan/gerak pada tingkat source. Kontak tanah, lereng, step, dan collision tetap harus diuji di Unity; belum ada compile Unity, Play Mode, atau tes Android.
+- Source blob terverifikasi: `EnemyChase.cs` `0317cae056eca04424b172fb8c50dfabb9181d91`; `PrototypeEnemySpawner.cs` `81bc75eb5afc39f2d320d4dd773e78a6bd0b08a0`. Commit: `296900d78efe0c2fe8ad21ff5d78fe4db1706bc2` dan `f2b69a2982ef24af45037beb688495a079968ec9`.
