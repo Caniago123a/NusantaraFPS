@@ -6,72 +6,82 @@ Target: Unity 6.3 LTS / Android
 
 ## Purpose
 
-This review records what the current first-prototype scene builder and its referenced scripts appear to assemble. It is a source-code review, not a Unity execution report.
+This document records a source-code review of the first greybox scene builder and its referenced components. It is not a Unity execution, compile, or playtest report.
 
 ## What the editor builder currently creates
 
-`Assets/Editor/NusantaraPrototypeSceneBuilder.cs` creates one scene at:
+`Assets/Editor/NusantaraPrototypeSceneBuilder.cs` defines the menu `NusantaraFPS/Build First Prototype Scene` and targets:
 
 `Assets/Scenes/Prototype_DesaNusantara.unity`
 
-The builder adds:
+The builder creates:
 - A world object with `PrototypeVillageBuilder`.
-- Match manager and enemy-spawner components.
-- A player object with CharacterController, mobile movement, health, team identity, weapon, and mobile HUD components.
-- A child camera tagged MainCamera and references wired to movement, weapon, and HUD.
-- Directional light and a practice target.
-- The prototype scene to Build Settings only if it is not already listed; other entries are preserved.
+- A `TeamDeathmatchManager` and `PrototypeEnemySpawner`.
+- Ten team spawn markers: five GARUDA and five RAJAWALI.
+- One local player object with CharacterController, mobile movement, health, TeamIdentity, weapon, and mobile HUD.
+- A child MainCamera with references assigned to movement, weapon, and HUD.
+- A directional light and one practice target.
+- The prototype scene in Build Settings only if it is not already listed; existing entries are preserved.
 
-This is one greybox prototype only. It does not create the 18 catalog scenes.
+The builder creates one prototype only, not all 18 catalog map scenes. The scene asset is not confirmed to exist until the menu has actually been run in Unity Editor and the result verified.
 
-## Existing greybox environment
+## Greybox environment
 
-`PrototypeVillageBuilder.cs` builds simple primitive geometry at runtime:
-- Ground plane and two intersecting roads.
+`PrototypeVillageBuilder.cs` generates placeholder primitive geometry at runtime:
+- Ground and two intersecting roads.
 - Eight simple houses.
 - Configurable tree and low-cover counts.
 - One objective/outpost placeholder.
 
-These are blockout shapes, not final art, historically accurate reconstructions, or optimized production assets. Review collision, scale, visibility, navigation, and mobile performance in Unity before expanding.
+The builder clears its generated child geometry before rebuilding and uses a seeded local `System.Random` for tree/cover placement. These shapes are blockout geometry, not final art or historically accurate reconstructions. Collision, scale, sightlines, navigation, and mobile performance still require Unity review.
 
-## Existing mobile controls
+## Local combat prototype — not 5v5 online
 
-`MobileHUDBuilder.cs` creates a screen-space Canvas, EventSystem if missing, movement joystick, touch-look area, fire button, and scoreboard when a match manager is present. The joystick and look-area scripts provide touch input components.
+The current editor builder assembles one local player whose default team identity is GARUDA and four practice bots assigned to the legacy RED alias for RAJAWALI. The bots are spawned by `PrototypeEnemySpawner`; they are not five connected human players and do not prove multiplayer synchronization.
 
-The current scoreboard source labels sides as BLUE and RED. Before public release, update presentation consistently to GARUDA (Biru) and RAJAWALI (Merah), without changing the underlying team IDs.
+The ten team spawn markers are present in the scene-builder source. The local practice bots are spawned by their own spawner and do not demonstrate authoritative online roster-to-spawn integration.
 
-## Important gameplay limitation found in source review
+`EnemyChase.cs` now requires explicit team identities and selects only living player targets on the opposing team. `PlayerHealth.TakeDamage(amount, attacker)` rejects same-team damage when both identities are present. These are local prototype safeguards, not server-authoritative anti-cheat or network combat.
 
-`EnemyChase.cs` searches for the GameObject tagged `Player` and attacks its `PlayerHealth`. The reviewed implementation does not check whether the enemy and player have opposing `GameTeam` values before chasing/attacking. Treat it as a simple practice dummy/enemy prototype, not as a valid 5v5 team-combat implementation.
+## Mobile controls and HUD
 
-Before using it in a team mode:
-1. Define explicit team assignment for every combatant.
-2. Add a same-team rejection check to target acquisition and damage.
-3. Ensure damage, elimination, and score are authoritative for online play; client-side MonoBehaviour logic is not sufficient for competitive multiplayer.
-4. Add tests for same-team protection, opposing-team damage, disconnects, and simultaneous eliminations.
+`MobileHUDBuilder.cs` creates:
+- An EventSystem if none exists.
+- A screen-space Canvas.
+- Movement joystick.
+- Right-side touch-look area.
+- FIRE button.
+- Match scoreboard when a `TeamDeathmatchManager` exists.
 
-## Recommended production order
+The scoreboard source uses GARUDA and RAJAWALI labels. `PlayerMobileController` has a `RequestJump()` method, but the current HUD builder does not create a jump button or wire a jump control. A dedicated jump control and on-device layout/safe-area review remain outstanding.
 
-1. Open the project in Unity 6.3 LTS and resolve compile errors first.
-2. Run `NusantaraFPS/Build First Prototype Scene` from the Unity Editor menu.
-3. Open `Assets/Scenes/Prototype_DesaNusantara.unity` and inspect Console for errors.
-4. Run the scene in Editor; check camera, movement, look, fire, target damage, HUD, and score/timer.
-5. Test on a real Android device for touch layout, safe areas, frame rate, memory, and heat.
-6. Fix the team identity/targeting issue before treating bots as team combatants.
-7. Only after the prototype passes, produce a reusable modular map kit and then the remaining 17 scenes.
+## Match flow limits
+
+The local `TeamDeathmatchManager` has a timer, score limit, and elimination scoring. It is a local MonoBehaviour rules prototype. The practice target is not a team combatant; bot elimination can increment local score when the attacker/victim identities are available. This does not implement authoritative online match results, player replication, reconnect, or persistent match history.
+
+## Recommended verification order
+
+1. Open the project in Unity 6.3 LTS and resolve all compile errors.
+2. Run `NusantaraFPS/Build First Prototype Scene` from Unity Editor.
+3. Confirm the generated scene exists at the expected path and inspect Console.
+4. Enter Play Mode and verify camera, joystick, look, FIRE, target damage, bot targeting, respawn, scoreboard, timer, and match ending.
+5. Add and test a jump control; check touch layout and safe areas.
+6. Test on a real Android device for input behavior, frame rate, memory, heat, and device compatibility.
+7. Only after this one-map vertical slice passes, formalize the reusable map kit and produce the remaining map scenes.
+8. Treat online 5v5 as a separate milestone requiring authoritative roster, networking, replication, server-side combat/results, and multi-device tests.
 
 ## Status and limitations
 
-- Source files and menu commands are present in the branch.
-- The prototype scene asset is not confirmed to exist in the repository.
-- No Unity compilation, editor execution, playtest, Android device test, profiling, or APK build has been performed as part of this source review.
-- Do not describe the prototype, all 18 maps, or online 5v5 as playable until those steps have actually been completed and verified.
-
+- Builder and referenced source files are present in the working branch.
+- The scene asset is not confirmed to exist in the repository.
+- No Unity compilation, Editor execution, scene save, Play Mode test, Android device test, profiling, or APK build has been performed in this review.
+- Do not describe this local one-player/four-bot prototype as a playable 5v5 online match.
+- Do not describe all 18 maps as built; the 18 entries are a catalog and require individual scene production/validation.
 
 ## Source refinement — repeatable greybox generation (2026-12-27)
 
-- `PrototypeVillageBuilder.Build()` now clears the geometry children owned by the builder before rebuilding, preventing repeated context-menu/build calls from stacking duplicate roads, houses, trees, and cover.
-- Tree and cover placement now use a local `System.Random` seeded from the configured seed. Building the village no longer resets or consumes Unity's global `UnityEngine.Random` sequence, reducing unintended effects on unrelated gameplay randomization.
+- `PrototypeVillageBuilder.Build()` clears the geometry children owned by the builder before rebuilding, preventing repeated builds from stacking duplicate geometry.
+- Tree and cover placement use a local seeded `System.Random`, avoiding changes to Unity's global random sequence.
 - Tree/cover counts have non-negative Inspector constraints.
-- Verified by fetching the updated source from the working branch (commit `2d2ae4289beb516074820c9398ead42db23516aa`, blob SHA `9131b552a01e9dfdd65ff937e351116ca9f2e9cf`).
-- This is source-level verification only. No Unity compile, Editor execution, scene save, playtest, or Android performance test has been run. The generated environment remains greybox placeholder geometry.
+- Source was verified by fetching the working-branch file (commit `2d2ae4289beb516074820c9398ead42db23516aa`, blob SHA `9131b552a01e9dfdd65ff937e351116ca9f2e9cf`).
+- Source-level verification only; no Unity compile or runtime test has been performed.
