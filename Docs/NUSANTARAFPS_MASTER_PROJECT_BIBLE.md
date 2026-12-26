@@ -88,6 +88,7 @@ Ketiga alur merupakan perspektif naratif dalam satu konteks cerita fiktif/terola
 - `Assets/Editor/NusantaraMapSceneValidator.cs` menyediakan menu `NusantaraFPS/Validate Map Scenes`. Jika asset ScriptableObject `MapCatalog` belum dibuat, validator memakai katalog default dari `MapCatalog.cs`; validator hanya membaca dan melaporkan scene yang hilang/tidak aktif, tidak membuat scene.
 - Validator menargetkan 18 entri katalog dan memeriksa keberadaan `Assets/Scenes/Map_<ID>.unity` serta status aktif di Build Settings. Perubahan kode validator sudah diverifikasi di branch, tetapi belum dikompilasi atau dijalankan di Unity.
 - Rencana produksi dan checklist map ada di `Docs/MAP_LOCATION_CATALOG.md` dan `Docs/MAP_SCENE_PRODUCTION_PLAN.md`.
+- Tinjauan kode scene prototipe ada di `Docs/PROTOTYPE_SCENE_REVIEW_AND_NEXT_STEPS.md`. Builder membuat satu greybox prototipe; belum ada bukti scene asset telah dibuat. HUD saat ini masih menampilkan BLUE/RED, dan `EnemyChase.cs` belum memeriksa tim lawan sebelum menyerang. Keduanya dicatat sebagai pekerjaan sebelum mode tim dianggap siap.
 
 ## 5. Progresi, pangkat, dan hadiah senjata
 
