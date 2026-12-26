@@ -112,3 +112,12 @@ The local `TeamDeathmatchManager` has a timer, score limit, and elimination scor
 - The practice target uses TargetHealth but has no TeamIdentity; it is a target dummy, not an opposing player, and cannot demonstrate team elimination scoring. Enemy/player damage and bot setup still require a full scene-level test.
 - The player weapon currently resolves TargetHealth only. Do not claim that player-vs-player or player-vs-bot shooting is implemented from this script alone.
 - The source wiring and behavior were reviewed by fetching files from the working branch. No Unity compilation, builder execution, Play Mode, combat test, or Android device test was performed.
+
+
+## Combat hit-routing source update (2026-12-27)
+
+- PlayerWeapon now resolves PlayerHealth on the hit collider/parent before falling back to TargetHealth. It ignores a hit against its own PlayerHealth and passes the shooter's TeamIdentity to damage handling.
+- TargetHealth now rejects damage when both attacker and victim have known matching team identities. Neutral practice targets without TeamIdentity remain damageable; team-identified targets can register an elimination with the local TDM manager.
+- This closes a source-level gap for raycast hits against objects carrying PlayerHealth and preserves neutral target-dummy practice. It does not prove bot prefab composition, collider/layer setup, animation, network replication, or authoritative scoring.
+- Re-fetched PlayerWeapon.cs and TargetHealth.cs after updates; source blobs: PlayerWeapon 1591783517328956500c0fbdb98136ead98ca387, TargetHealth c6b611cd87a810423e8691ddc6af0b836237f59c.
+- No Unity compilation, Play Mode, combat test, or Android test has been performed.
