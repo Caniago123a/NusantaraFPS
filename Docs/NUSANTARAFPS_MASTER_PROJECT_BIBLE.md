@@ -85,6 +85,8 @@ Ketiga alur merupakan perspektif naratif dalam satu konteks cerita fiktif/terola
 - `MapSelectionManager.cs` mengharapkan scene bernama `Map_` + ID dan memeriksa apakah scene dapat dimuat.
 - `NusantaraPrototypeSceneBuilder.cs` menyediakan menu Editor untuk membangun satu scene prototipe, bukan seluruh 18 map.
 - Belum ada bukti 18 scene tersedia atau tercantum seluruhnya di Build Settings.
+- `Assets/Editor/NusantaraMapSceneValidator.cs` menyediakan menu `NusantaraFPS/Validate Map Scenes`. Jika asset ScriptableObject `MapCatalog` belum dibuat, validator memakai katalog default dari `MapCatalog.cs`; validator hanya membaca dan melaporkan scene yang hilang/tidak aktif, tidak membuat scene.
+- Validator menargetkan 18 entri katalog dan memeriksa keberadaan `Assets/Scenes/Map_<ID>.unity` serta status aktif di Build Settings. Perubahan kode validator sudah diverifikasi di branch, tetapi belum dikompilasi atau dijalankan di Unity.
 - Rencana produksi dan checklist map ada di `Docs/MAP_LOCATION_CATALOG.md` dan `Docs/MAP_SCENE_PRODUCTION_PLAN.md`.
 
 ## 5. Progresi, pangkat, dan hadiah senjata
