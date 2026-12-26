@@ -1,0 +1,162 @@
+# NusantaraFPS — Kontrak Siklus Hidup Akun, Linking, dan Recovery
+
+**Status:** rancangan provider-agnostic. Bukan implementasi login/recovery. Identity provider, metode pemulihan, dan backend belum dipilih atau di-deploy. Dokumen ini melengkapi `PLAYER_ACCOUNT_AND_AUTHENTICATION_PLAN.md`, `ACCOUNT_RECOVERY_AND_LINKING_FLOW.md`, dan `PLAYER_IDENTITY_CONTRACT.md`.
+
+## 1. Tujuan dan aturan yang tidak boleh dilanggar
+
+1. Satu pemain memiliki satu internal `game_account_id` yang stabil.
+2. Authentication subject dari provider bukan public player tag dan bukan wallet ID.
+3. Menghubungkan identitas baru harus mempertahankan `game_account_id`, profil, progres campaign, entitlement senjata, statistik, histori, dan wallet yang sudah dimiliki.
+4. Identitas provider yang sama tidak boleh ditautkan ke dua akun game.
+5. Login dari perangkat baru harus menemukan akun yang sudah ada; jangan membuat akun/wallet baru bila identitas sudah terhubung.
+6. Nama tampilan, player tag, screenshot, atau klaim kepemilikan tanpa bukti provider tidak cukup untuk mengambil alih akun.
+7. Jangan meminta atau menyimpan password provider, OTP, recovery code, refresh token, atau bearer token dalam tiket dukungan maupun log.
+8. Semua perubahan identitas dan hak akses dilakukan server-side, diaudit, dan idempoten.
+
+## 2. Model data konseptual
+
+### game_accounts
+- `game_account_id`: ID internal permanen, dibuat server.
+- `account_state`: ACTIVE, RESTRICTED, RECOVERY_REVIEW, atau DELETION_PENDING.
+- `created_at`, `updated_at`.
+- Jangan pernah memakai display name sebagai primary key.
+
+### external_identities
+- `identity_id`: ID internal.
+- `provider_key`: nama provider yang dipilih setelah evaluasi.
+- `provider_issuer`: issuer tervalidasi.
+- `provider_subject`: subject stabil dari token yang sudah diverifikasi.
+- `game_account_id`: akun internal yang memiliki identity.
+- `verified_at`, `linked_at`, `revoked_at`.
+- Unique constraint pada pasangan provider/issuer/subject yang aktif agar satu identity tidak mengarah ke dua akun.
+
+### account_security_events
+- `event_id`, `game_account_id`, `event_type`, `actor_type`, `created_at`, `result`, `risk_reason`.
+- Simpan metadata minimum untuk audit; jangan simpan token, password, OTP, atau recovery secret.
+
+### recovery_cases
+- `case_id`, `game_account_id` bila sudah diketahui, `case_state`, `opened_at`, `reviewed_at`, `closed_at`, `decision_code`.
+- Bukti pendukung disimpan terpisah dengan akses terbatas dan retensi yang ditetapkan.
+- Jangan menyimpan salinan dokumen identitas kecuali benar-benar diperlukan, dasar hukumnya jelas, dan kontrol akses/retensinya sudah disetujui.
+
+## 3. Alur akun baru / guest
+
+1. Pada peluncuran pertama, provider yang dipilih boleh menerbitkan identitas guest/anonymous sementara.
+2. Backend memverifikasi token sesuai dokumentasi provider dan membuat satu `game_account_id`.
+3. Semua profil, progres, dan wallet (bila kelak dibuat) mengacu pada ID internal ini.
+4. UI memberi peringatan bahwa guest-only mungkin tidak bisa dipulihkan setelah data aplikasi dihapus atau perangkat diganti.
+5. Tampilkan ajakan mengamankan akun sebelum pembelian, transfer diamond, hadiah turnamen bernilai, atau progres kompetitif penting diaktifkan.
+6. Jangan menyebut guest aman dipulihkan kecuali provider dan pengujian end-to-end membuktikannya.
+
+## 4. Alur linking yang aman
+
+1. Pemain sudah masuk ke akun game yang hendak diamankan.
+2. Server membuat challenge linking acak, singkat masa berlakunya, sekali pakai, dan mengikatnya ke `game_account_id` serta sesi yang sedang terautentikasi.
+3. Klien memulai autentikasi melalui SDK resmi provider yang dipilih.
+4. Klien mengirim bukti/credential hasil provider ke backend melalui jalur TLS.
+5. Backend memverifikasi signature, issuer, audience, expiry, nonce/state dan ketentuan khusus provider.
+6. Dalam transaksi, backend memastikan provider identity belum terhubung ke akun lain, challenge belum dipakai/kedaluwarsa, dan akun asal masih memenuhi syarat.
+7. Backend menyimpan link pada akun yang sama dan menulis security event.
+8. Klien mengambil ulang status keamanan akun dari backend.
+
+Jika identity sudah dimiliki akun lain: tolak linking otomatis, jangan pindahkan identity, jangan gabungkan akun, dan jangan memindahkan wallet. Arahkan ke proses dukungan/review.
+
+## 5. Login pada perangkat baru
+
+1. Pemain memilih metode yang sebelumnya ditautkan.
+2. SDK provider melakukan autentikasi.
+3. Backend memverifikasi credential/token dan mengambil pasangan provider/issuer/subject.
+4. Backend mencari external identity aktif dan mengembalikan internal `game_account_id` yang sama.
+5. Klien memuat ulang profil, progres, dan wallet snapshot dari server.
+6. Jika identity tidak dikenal, jangan menganggapnya sebagai akun lama dan jangan menampilkan profil milik orang lain. Ikuti alur akun baru/guest secara eksplisit dan beri peringatan yang jelas.
+7. Bila identity terhubung ke akun RESTRICTED atau RECOVERY_REVIEW, batasi operasi sensitif sesuai keputusan backend.
+
+## 6. Recovery ketika metode utama hilang
+
+- Tidak ada bypass hanya berdasarkan player tag, nama tampilan, screenshot, atau pengetahuan tentang item.
+- Sediakan proses dukungan yang menjelaskan data minimum yang diperlukan untuk menilai klaim.
+- Verifikasi harus menggunakan bukti kepemilikan yang ditetapkan setelah kajian keamanan dan privasi; jangan mengarang prosedur verifikasi berbasis bukti yang mudah dipalsukan.
+- Perubahan identity link pada akun yang memiliki pembelian atau diamond transfer harus mendapat pemeriksaan tambahan.
+- Selama review, backend dapat membatasi transfer, top-up, hadiah, dan perubahan identity untuk melindungi pemilik sah.
+- Keputusan recovery harus diaudit; notifikasi keamanan dikirim ke kanal lama/baru bila provider dan kebijakan privasi memungkinkan.
+- Jangan pernah meminta password, OTP, refresh token, atau bearer token melalui chat/dukungan.
+- Jika bukti tidak cukup, tolak pemulihan dengan penjelasan aman; jangan mengambil alih akun orang lain.
+
+## 7. Pencegahan pengambilalihan dan duplikasi
+
+- Unique constraint provider/issuer/subject aktif.
+- Challenge linking acak, sekali pakai, pendek masa berlaku, terikat pada akun dan sesi.
+- Rate limit untuk login, link, unlink, dan recovery.
+- Step-up authentication sebelum unlink metode terakhir atau mengubah metode pemulihan.
+- Jangan izinkan unlink metode pemulihan terakhir jika akun tidak memiliki metode aman lain, kecuali proses recovery yang disetujui.
+- Deteksi percobaan linking berulang, pergantian identitas berisiko, dan recovery yang tidak biasa.
+- Jangan mengekspos apakah suatu email/nomor tertentu terdaftar; gunakan respons yang tidak membocorkan akun.
+- Session revocation dan notifikasi perangkat setelah perubahan keamanan penting.
+- Internal account ID ditetapkan server dan tidak bisa diubah oleh klien.
+
+## 8. Dampak ke wallet, progres, dan reward
+
+- Wallet owner adalah `game_account_id` internal, bukan provider subject dan bukan device ID.
+- Linking/recovery tidak membuat wallet baru, tidak memindahkan saldo, dan tidak mengubah provenance TopUp/TournamentReward.
+- Saldo TopUp dan TournamentReward tetap terpisah sebagaimana keputusan Master Project.
+- Purchase receipt tetap diverifikasi server-side dan dicatat pada akun internal yang benar.
+- Progres 16 tingkat pangkat, 5 tingkat penghargaan, trial 72 jam, serta hadiah permanen tetap terikat pada akun internal yang sama.
+- Jangan mengaktifkan top-up, transfer diamond, paid tournament entry, atau reward bernilai sebelum linking/recovery dan token validation lulus tes end-to-end.
+
+## 9. Kontrak endpoint konseptual (belum aktif)
+
+Nama dan bentuk berikut adalah rancangan; sesuaikan setelah provider dipilih.
+
+- `POST /v1/account/identity-link-challenges`: meminta challenge untuk akun terautentikasi.
+- `POST /v1/account/identities/link`: menukar bukti provider yang sudah diverifikasi untuk menghubungkan identity ke akun saat ini.
+- `GET /v1/account/security`: membaca status guest/linked identity secara aman tanpa mengungkap subject sensitif.
+- `POST /v1/account/identities/unlink`: melepas identity dengan step-up auth dan pemeriksaan agar akun tidak terkunci.
+- `POST /v1/account/recovery-cases`: membuka permintaan review melalui proses dukungan yang ditentukan.
+- `GET /v1/account/recovery-cases/{caseId}`: membaca status kasus setelah pemohon terverifikasi.
+
+Semua operasi mutasi perlu autentikasi, otorisasi, rate limit, idempotency yang sesuai, audit, dan respons error yang tidak membocorkan apakah identitas orang lain terdaftar.
+
+## 10. Status UI yang perlu dirancang
+
+- Akun tamu — belum diamankan.
+- Menghubungkan metode pemulihan.
+- Link berhasil.
+- Autentikasi provider dibatalkan.
+- Metode sudah terhubung ke akun lain — perlu dukungan.
+- Jaringan/layanan tidak tersedia.
+- Akun sedang ditinjau.
+- Pemulihan disetujui/ditolak.
+- Login berhasil di perangkat baru.
+- Akun dibatasi demi keamanan.
+
+## 11. Acceptance test sebelum rilis
+
+- Guest dapat dibuat satu kali dan semua data mengarah ke satu internal account ID.
+- Linking identity baru mempertahankan account ID dan semua relasi data.
+- Identity yang sudah dipakai akun lain ditolak tanpa merge.
+- Dua request linking bersamaan tidak membuat duplicate link.
+- Challenge expired/used/wrong-account ditolak.
+- Token salah issuer/audience/signature/expiry ditolak.
+- Login di perangkat kedua memuat akun dan wallet yang sama.
+- Reinstall tanpa metode pemulihan menunjukkan keterbatasan guest secara jujur; tidak menjanjikan recovery.
+- Recovery tanpa bukti cukup ditolak dan tidak mengubah identity link.
+- Unlink metode terakhir ditolak kecuali ada jalur aman yang telah disetujui.
+- Perubahan keamanan dicatat tanpa token/secret di log.
+- Pembatasan akun mencegah transfer/top-up sensitif sesuai kebijakan server.
+- Tidak ada wallet ganda atau perubahan provenance setelah linking/recovery.
+
+## 12. Keputusan yang masih terbuka
+
+Sebelum implementasi, pilih setelah verifikasi dokumentasi Unity 6.3 LTS, dukungan Android, biaya, dan kemampuan server-side:
+- Identity provider dan metode linking yang didukung.
+- Apakah guest account dapat di-upgrade/link oleh provider tersebut.
+- Cara token server-side diverifikasi.
+- Kanal notifikasi dan dukungan recovery.
+- Kebijakan unlink, account deletion, retensi data, dan proses banding.
+- Persyaratan hukum/privasi Indonesia dan Google Play.
+
+Jangan memilih provider hanya karena gratis sementara. Periksa batas penggunaan, biaya setelah melewati kuota, kebutuhan kartu, egress, email/SMS, penyimpanan, dan risiko lock-in.
+
+## 13. Status implementasi
+
+Belum ada provider dipilih, endpoint dibuat, login/link/recovery UI, email/SMS delivery, backend token validation, atau pengujian reinstall/perangkat kedua. Dokumen ini hanya kontrak desain di repository. Jangan menyebut akun NusantaraFPS sudah bisa dipulihkan sebelum tes end-to-end pada perangkat nyata.
