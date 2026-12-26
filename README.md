@@ -53,4 +53,4 @@ The online target is **5v5 global Quick Match plus Create Room / Join Room**. Th
 
 ## Tournament and diamond economy design
 
-The initial proposed store pack is **50 diamonds for Rp5.000**. The design for separate Top-Up and Tournament Reward balances, Google Play Billing planning, transfer rules, tournament categories, security ledger requirements, and policy/compliance gates is documented in `Docs/TOURNAMENT_AND_DIAMOND_ECONOMY.md`. This is a product decision recorded for planning only: payments, wallet, transfers, brackets, and automated prizes are not implemented or enabled.
+The initial proposed store pack is **50 diamonds for Rp5.000**. Both Top-Up and Tournament Reward diamonds are planned to be transferable in-game while preserving their source buckets. Product rules are documented in `Docs/TOURNAMENT_AND_DIAMOND_ECONOMY.md`; the conceptual secure backend API, atomic transfer flow, and ledger requirements are documented in `Docs/DIAMOND_WALLET_BACKEND_API.md`. These are planning documents and DTO scaffolding only: payments, backend wallet, transfers, brackets, and automated prizes are not implemented or enabled.
