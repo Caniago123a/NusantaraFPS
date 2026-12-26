@@ -14,7 +14,7 @@ public static class NusantaraTeamAssignment
     /// <summary>
     /// Builds a stable roster from exactly ten unique, non-empty player IDs.
     /// IDs are sorted ordinally so the same input set produces the same result.
-    /// The first five IDs become Aparat; the next five become KelompokLawan.
+    /// The first five IDs become Garuda; the next five become Rajawali.
     /// </summary>
     public static bool TryCreateBalancedTeams(
         IReadOnlyList<string> connectedPlayerIds,
@@ -65,8 +65,8 @@ public static class NusantaraTeamAssignment
         for (int i = 0; i < sortedIds.Count; i++)
         {
             GameTeam team = i < PlayersPerTeam
-                ? GameTeam.Aparat
-                : GameTeam.KelompokLawan;
+                ? GameTeam.Garuda
+                : GameTeam.Rajawali;
 
             assignments.Add(sortedIds[i], team);
         }
