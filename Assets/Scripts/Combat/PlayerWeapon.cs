@@ -22,7 +22,7 @@ public class PlayerWeapon : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit, range, hitMask, QueryTriggerInteraction.Ignore))
         {
             TargetHealth target = hit.collider.GetComponentInParent<TargetHealth>();
-            if (target != null) target.TakeDamage(damage);
+            if (target != null) target.TakeDamage(damage, GetComponentInParent<TeamIdentity>());
         }
     }
 }
