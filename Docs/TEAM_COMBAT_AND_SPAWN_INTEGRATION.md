@@ -4,6 +4,7 @@
 
 - `NusantaraTeamAssignment.TryCreateBalancedTeams` accepts exactly ten unique, non-empty player IDs and deterministically assigns five Garuda and five Rajawali.
 - `NusantaraRoomRosterSnapshot.TryCreate` validates up to ten unique accounts/participants. A locked roster must contain exactly ten assigned players split 5/5.
+- `NusantaraTeamRosterApplier.TryApplyAssignments` validates ten assignment IDs, ten distinct player objects, and a 5/5 split before applying team identities. It is a local helper; it must receive trusted host/server assignments.
 - `TeamIdentity` stores a combatant's team.
 - `EnemyChase` now selects living players with a known opposing team only.
 - `PlayerHealth.TakeDamage(amount, attacker)` now rejects damage when attacker and victim have the same known team.
@@ -16,7 +17,7 @@
 
 These components are not yet wired into one authoritative match flow. In particular:
 1. A trusted host/server must create the ten-player roster and publish the locked snapshot.
-2. The roster assignment must be applied to each spawned player's `TeamIdentity`; clients must not self-assign.
+2. `NusantaraTeamRosterApplier` can apply a validated assignment to local player objects. Production integration must call it only after the trusted host/server locks the roster; clients must not self-assign.
 3. The current local prototype creates five markers per team, but production scenes still need reviewed, safe spawn placement. The selector checks nearby colliders and living opposing combatants within 8 metres. It does not yet check line of sight, spawn camping beyond that radius, moving hazards, or network authority.
 4. Online respawn selection must run on the trusted server and replicate the result; the current selector is local prototype logic.
 5. Match start must wait until the authoritative roster is locked and all required player objects are ready.
@@ -27,7 +28,7 @@ These components are not yet wired into one authoritative match flow. In particu
 
 - [ ] Ten test players can be represented as five Garuda and five Rajawali.
 - [ ] A locked roster with fewer/more than ten or an uneven team split is rejected.
-- [ ] Every player receives the server-selected team identity.
+- [ ] Every player receives the server-selected team identity (local application helper added; network integration pending).
 - [ ] Same-team damage does not reduce health or award score.
 - [ ] Opposing-team damage can eliminate and award exactly one score.
 - [ ] Respawn returns the player to a safe spawn belonging to their team (source logic added; Unity runtime verification pending).
@@ -36,4 +37,4 @@ These components are not yet wired into one authoritative match flow. In particu
 
 ## Status
 
-This document describes integration requirements. Existing source helpers, friendly-fire safeguards, team spawn markers, and local team-specific respawn selection have been committed. Roster-to-player wiring, spawn safety checks, Unity tests, authoritative online combat, and Android verification are not complete.
+This document describes integration requirements. Existing source helpers, friendly-fire safeguards, team spawn markers, and local team-specific respawn selection have been committed. The local roster-to-player application helper and basic spawn safety filters are now present. Host/server wiring, line-of-sight and advanced spawn-camping checks, Unity tests, authoritative online combat, and Android verification are not complete.
