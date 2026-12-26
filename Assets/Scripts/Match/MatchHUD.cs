@@ -13,6 +13,15 @@ public class MatchHUD : MonoBehaviour
     [SerializeField] private Text timerText;
     [SerializeField] private Text resultText;
 
+    public void Configure(TeamDeathmatchManager manager, Text blue, Text red, Text timer, Text result)
+    {
+        matchManager = manager;
+        blueScoreText = blue;
+        redScoreText = red;
+        timerText = timer;
+        resultText = result;
+    }
+
     private void Start()
     {
         if (matchManager == null)
