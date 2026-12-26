@@ -89,6 +89,8 @@ Ketiga alur merupakan perspektif naratif dalam satu konteks cerita fiktif/terola
 - Validator menargetkan 18 entri katalog dan memeriksa keberadaan `Assets/Scenes/Map_<ID>.unity` serta status aktif di Build Settings. Perubahan kode validator sudah diverifikasi di branch, tetapi belum dikompilasi atau dijalankan di Unity.
 - Rencana produksi dan checklist map ada di `Docs/MAP_LOCATION_CATALOG.md` dan `Docs/MAP_SCENE_PRODUCTION_PLAN.md`.
 - Tinjauan kode scene prototipe ada di `Docs/PROTOTYPE_SCENE_REVIEW_AND_NEXT_STEPS.md`. Builder membuat satu greybox prototipe; belum ada bukti scene asset telah dibuat. HUD sudah diperbarui agar menampilkan GARUDA/RAJAWALI dan hasil SERI/MENANG dalam bahasa Indonesia. `TeamDeathmatchManager` menyediakan alias skor Garuda/Rajawali dan menghitung skor berdasarkan identitas resmi. `EnemyChase.cs` kini hanya mencari pemain hidup dari tim lawan; bot tanpa `TeamIdentity`, target tanpa identitas tim, dan rekan satu tim tidak dipilih sebagai target. Perubahan sumber sudah diverifikasi di branch, tetapi belum diuji di Unity.
+- `PlayerHealth.TakeDamage(amount, attacker)` kini menolak damage jika identitas tim penyerang dan korban sama, sehingga friendly fire diblokir pada jalur damage ini.
+- Rincian integrasi roster 5v5, penerapan `TeamIdentity`, spawn khusus tim, respawn, dan tes penerimaan dicatat di `Docs/TEAM_COMBAT_AND_SPAWN_INTEGRATION.md`. Assignment/roster helper dan perlindungan friendly fire tersedia, tetapi belum terhubung ke server atau alur spawn online.
 
 ## 5. Progresi, pangkat, dan hadiah senjata
 
