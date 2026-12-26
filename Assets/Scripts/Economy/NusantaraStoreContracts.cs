@@ -1,8 +1,15 @@
 using System;
 using System.Collections.Generic;
+using NusantaraFPS.Player;
 
 namespace NusantaraFPS.Economy
 {
+    public enum NusantaraStoreItemType
+    {
+        Cosmetic = 0,
+        AttributeEquipment = 1
+    }
+
     public enum NusantaraStoreCategory
     {
         WeaponSkin = 0,
@@ -25,6 +32,8 @@ namespace NusantaraFPS.Economy
         public string itemId;
         public string displayName;
         public NusantaraStoreCategory category;
+        public NusantaraStoreItemType itemType;
+        public List<NusantaraAttributeBonus> attributeBonuses = new List<NusantaraAttributeBonus>();
         public long diamondPrice;
         public bool isAvailable;
         public string cosmeticAssetId;
@@ -54,6 +63,58 @@ namespace NusantaraFPS.Economy
             {
                 errorCode = "store_item_category_invalid";
                 return false;
+            }
+
+            if (!Enum.IsDefined(typeof(NusantaraStoreItemType), itemType))
+            {
+                errorCode = "store_item_type_invalid";
+                return false;
+            }
+
+            if (attributeBonuses == null || attributeBonuses.Count > 8)
+            {
+                errorCode = "store_item_attribute_collection_invalid";
+                return false;
+            }
+
+            bool categoryCanHaveAttributes =
+                category == NusantaraStoreCategory.CharacterOutfit ||
+                category == NusantaraStoreCategory.Headgear ||
+                category == NusantaraStoreCategory.Backpack ||
+                category == NusantaraStoreCategory.Gloves ||
+                category == NusantaraStoreCategory.Footwear;
+
+            if (itemType == NusantaraStoreItemType.Cosmetic && attributeBonuses.Count != 0)
+            {
+                errorCode = "cosmetic_item_cannot_have_attributes";
+                return false;
+            }
+
+            if (itemType == NusantaraStoreItemType.AttributeEquipment &&
+                (!categoryCanHaveAttributes || attributeBonuses.Count == 0))
+            {
+                errorCode = "attribute_equipment_category_or_effect_invalid";
+                return false;
+            }
+
+            for (int i = 0; i < attributeBonuses.Count; i++)
+            {
+                NusantaraAttributeBonus bonus = attributeBonuses[i];
+                if (bonus == null || !bonus.TryValidate(out _) ||
+                    !string.Equals(bonus.sourceItemId, itemId, StringComparison.Ordinal))
+                {
+                    errorCode = "store_item_attribute_invalid";
+                    return false;
+                }
+
+                for (int j = 0; j < i; j++)
+                {
+                    if (attributeBonuses[j].stat == bonus.stat)
+                    {
+                        errorCode = "store_item_attribute_stat_duplicate";
+                        return false;
+                    }
+                }
             }
 
             return true;
