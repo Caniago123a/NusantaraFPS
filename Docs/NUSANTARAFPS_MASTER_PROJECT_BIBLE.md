@@ -269,3 +269,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Provider autentikasi permanen, sumber membership tepercaya, model server authoritative, dan database transaksional masih belum dipilih. Tidak ada endpoint, database, deployment, atau integrasi Unity yang dibuat pada tahap ini.
 - File baru dibuat dengan commit `28fd406f0bc989d1e01ff6d72b869908d58d423d`, lalu diverifikasi melalui fetch ulang; blob SHA `9f558fe34e244d69ee55fff62326bcba04e684c7`.
 - Master Project diperbarui untuk mencatat kontrak dan statusnya. Tidak ada compile Unity atau tes perangkat pada pembaruan ini.
+
+
+## 19. Rancangan database roster room 5v5 (ditambahkan 2026-12-27)
+
+- Dokumen baru: `Docs/ROOM_ROSTER_DATABASE_SCHEMA.md`.
+- Menetapkan model logis `rooms`, `room_participants`, `room_roster_locks`, `room_commands`, dan `matches), termasuk keunikan membership aktif, snapshot lock per versi, idempotency key, dan satu match maksimum per room.
+- Menjelaskan transaksi join/leave/reconnect sebelum start, lock roster, dan start match dengan serialisasi, versi roster, pemeriksaan 10 akun unik, 5 GARUDA/5 RAJAWALI, serta verifikasi koneksi segar dari sumber sesi/transport tepercaya.
+- Reconnect sebelum start harus mengikat kembali akun yang sama ke membership yang sama, menaikkan versi roster, dan membatalkan lock lama. Kebijakan reconnect setelah STARTED dan host transfer belum diputuskan.
+- Contoh SQL PostgreSQL hanya ilustrasi; provider/database belum dipilih, SQL belum dijalankan, dan belum ada backend/deployment.
+- Dokumen API `Docs/AUTHORITATIVE_ROOM_ROSTER_API.md` ditautkan ke rancangan database tersebut.
+- Commit dokumen database: `1a4cc96cfc6a2e2dc74f63b0754aae7f2047a8e0`; blob SHA diverifikasi melalui fetch ulang: `9e956a203f3d832d21dd9cc65a4c24bac3187319`.
+- Pembaruan ini hanya dokumentasi di branch kerja; belum ada compile Unity, pengujian concurrency, deployment, atau tes Android.
