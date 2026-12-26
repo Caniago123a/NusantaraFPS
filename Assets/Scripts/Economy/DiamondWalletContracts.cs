@@ -3,8 +3,8 @@ using System;
 namespace NusantaraFPS.Economy
 {
     /// <summary>
-    /// Identifies the origin of a diamond balance. Keep these buckets separate
-    /// in the authoritative backend ledger even when the UI shows a combined total.
+    /// Identifies the origin of a diamond balance. The backend must preserve
+    /// this provenance when diamonds are transferred between players.
     /// </summary>
     public enum DiamondBucket
     {
@@ -36,21 +36,51 @@ namespace NusantaraFPS.Economy
 
         public long GetBalance(DiamondBucket bucket)
         {
-            return bucket == DiamondBucket.TopUp
-                ? topUpBalance
-                : tournamentRewardBalance;
+            switch (bucket)
+            {
+                case DiamondBucket.TopUp:
+                    return topUpBalance;
+                case DiamondBucket.TournamentReward:
+                    return tournamentRewardBalance;
+                default:
+                    throw new ArgumentOutOfRangeException(
+                        nameof(bucket), bucket, "Unknown diamond bucket.");
+            }
+        }
+
+        /// <summary>
+        /// Returns false for invalid negative balances or integer overflow.
+        /// This is display/data validation, not an authority to spend diamonds.
+        /// </summary>
+        public bool TryGetTotalBalance(out long total)
+        {
+            total = 0;
+
+            if (topUpBalance < 0 || tournamentRewardBalance < 0)
+                return false;
+
+            try
+            {
+                total = checked(topUpBalance + tournamentRewardBalance);
+                return true;
+            }
+            catch (OverflowException)
+            {
+                total = 0;
+                return false;
+            }
         }
     }
 
     /// <summary>
-    /// Request to transfer diamonds between players. This is only a request
-    /// contract; the server must authenticate, validate, and commit it atomically.
+    /// Transfer request sent by an authenticated client.
+    /// Deliberately contains no senderPlayerId: the backend must derive the
+    /// sender identity from the verified authentication token/session.
     /// </summary>
     [Serializable]
     public sealed class DiamondTransferRequest
     {
         public string requestId;
-        public string senderPlayerId;
         public string recipientPlayerId;
         public DiamondBucket sourceBucket;
         public long amount;
@@ -86,11 +116,17 @@ namespace NusantaraFPS.Economy
 
     public static class DiamondTransferRequestValidator
     {
+        public const int MaxRequestIdLength = 128;
+        public const int MaxRecipientPlayerIdLength = 128;
+
         /// <summary>
         /// Performs basic client-side input checks only. This is not a security
-        /// boundary and must be repeated by the authoritative backend.
+        /// boundary; the backend must repeat validation and derive the sender
+        /// identity from the authenticated session.
         /// </summary>
-        public static bool TryValidate(DiamondTransferRequest request, out string errorCode)
+        public static bool TryValidate(
+            DiamondTransferRequest request,
+            out string errorCode)
         {
             errorCode = null;
 
@@ -106,19 +142,21 @@ namespace NusantaraFPS.Economy
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(request.senderPlayerId) ||
-                string.IsNullOrWhiteSpace(request.recipientPlayerId))
+            if (request.requestId.Length > MaxRequestIdLength)
             {
-                errorCode = "player_id_missing";
+                errorCode = "request_id_too_long";
                 return false;
             }
 
-            if (string.Equals(
-                request.senderPlayerId.Trim(),
-                request.recipientPlayerId.Trim(),
-                StringComparison.Ordinal))
+            if (string.IsNullOrWhiteSpace(request.recipientPlayerId))
             {
-                errorCode = "same_sender_and_recipient";
+                errorCode = "recipient_player_id_missing";
+                return false;
+            }
+
+            if (request.recipientPlayerId.Length > MaxRecipientPlayerIdLength)
+            {
+                errorCode = "recipient_player_id_too_long";
                 return false;
             }
 
