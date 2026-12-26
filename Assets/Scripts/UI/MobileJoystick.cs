@@ -1,18 +1,18 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-/// <summary>
-/// Attach to a joystick background UI Image. Assign the handle RectTransform.
-/// Hook OnValueChanged to PlayerMobileController.SetMoveInput.
-/// </summary>
+[System.Serializable]
+public class Vector2UnityEvent : UnityEvent<Vector2> { }
+
 public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
     [SerializeField] private RectTransform background;
     [SerializeField] private RectTransform handle;
     [SerializeField, Range(0.1f, 1f)] private float handleRange = 0.65f;
+    [SerializeField] private Vector2UnityEvent onValueChanged;
 
     public Vector2 Value { get; private set; }
-    public System.Action<Vector2> OnValueChanged;
 
     private void Awake()
     {
@@ -30,19 +30,19 @@ public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, 
 
         Vector2 halfSize = background.rect.size * 0.5f;
         if (halfSize.x <= 0f || halfSize.y <= 0f) return;
-        Value = new Vector2(localPoint.x / halfSize.x, localPoint.y / halfSize.y);
-        Value = Vector2.ClampMagnitude(Value, 1f);
+        Value = Vector2.ClampMagnitude(
+            new Vector2(localPoint.x / halfSize.x, localPoint.y / halfSize.y), 1f);
 
         if (handle != null)
             handle.anchoredPosition = new Vector2(Value.x * halfSize.x * handleRange,
                                                   Value.y * halfSize.y * handleRange);
-        OnValueChanged?.Invoke(Value);
+        onValueChanged?.Invoke(Value);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
         Value = Vector2.zero;
         if (handle != null) handle.anchoredPosition = Vector2.zero;
-        OnValueChanged?.Invoke(Value);
+        onValueChanged?.Invoke(Value);
     }
 }
