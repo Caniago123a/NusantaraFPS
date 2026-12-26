@@ -162,3 +162,12 @@ The local `TeamDeathmatchManager` has a timer, score limit, and elimination scor
 - `EnemyChase` now applies vertical gravity and grounded downward bias while using `CharacterController.Move`, including while standing in attack range. Horizontal pursuit stops at attack range, but vertical grounding continues.
 - These changes address source-level placement/movement consistency only. Ground contact, slopes, steps, and collision behavior must still be validated in Unity; no Unity compile, Play Mode, or Android test has been performed.
 - Verified source blobs: `EnemyChase.cs` `0317cae056eca04424b172fb8c50dfabb9181d91`; `PrototypeEnemySpawner.cs` `81bc75eb5afc39f2d320d4dd773e78a6bd0b08a0`. Commits: `296900d78efe0c2fe8ad21ff5d78fe4db1706bc2` and `f2b69a2982ef24af45037beb688495a079968ec9`.
+
+
+## Match-end combat shutdown guard (2026-12-27)
+
+- `EnemyChase` now stops target acquisition, movement, and attacks once the local `TeamDeathmatchManager` is not running or has finished.
+- `PlayerWeapon.Fire()` now rejects shots when its owner is dead or the local match is not running/has finished.
+- `PlayerHealth` caches the local match manager and cancels its pending respawn after the match finishes. The eliminated player's CharacterController remains disabled at match end; a separate end-of-match presentation/return-to-lobby flow is still required.
+- This is a local prototype safeguard only. It is not authoritative server enforcement and does not prove online anti-cheat or network match-state synchronization. No Unity compile, Play Mode, or Android test has been run.
+- Verified source blobs: `EnemyChase.cs` `088470deedfac162190cf351ac7166c2fb0b0f85`; `PlayerWeapon.cs` `9bafcc842f0fa3528e90b75d906307bc6e706197`; `PlayerHealth.cs` `4c2e90abef934630e5d431e546e0a4497f2c65bf`.
