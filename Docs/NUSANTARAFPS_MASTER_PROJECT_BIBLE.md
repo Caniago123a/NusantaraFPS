@@ -93,6 +93,7 @@ Ketiga alur merupakan perspektif naratif dalam satu konteks cerita fiktif/terola
 - Rincian integrasi roster 5v5, penerapan `TeamIdentity`, spawn khusus tim, respawn, dan tes penerimaan dicatat di `Docs/TEAM_COMBAT_AND_SPAWN_INTEGRATION.md`. Assignment/roster helper dan perlindungan friendly fire tersedia, tetapi belum terhubung ke server atau alur spawn online.
 - `NusantaraTeamRosterApplier.cs` ditambahkan untuk memvalidasi sepuluh assignment, sepuluh objek pemain yang berbeda, dan komposisi 5 Garuda/5 Rajawali sebelum menerapkan `TeamIdentity`. Ini helper lokal; penerapannya tetap harus dipanggil oleh alur tepercaya dari host/server, belum ada sinkronisasi jaringan.
 - `NusantaraRoomStartReadiness.TryValidate` ditambahkan sebagai gerbang validasi lokal sebelum pertandingan: roster harus terkunci, tepat 10 pemain, komposisi 5/5, semua pemain memiliki assignment, dan seluruh status koneksi `Connected`. Helper ini tidak memulai match, tidak mengautentikasi koneksi, dan bukan pengganti validasi authoritative host/server.
+- `NusantaraRoomService.TryValidateCurrentRoomStart` menggabungkan pemeriksaan kesiapan roster dengan jumlah pemain dan kapasitas sesi Unity aktif. Ini hanya preflight lokal; belum membuktikan pemanggil adalah host, belum mengunci roster di server, dan tidak memulai gameplay.
 - Fondasi spawn lokal ditambahkan: `TeamSpawnPoint.cs`, pemilihan acak titik spawn sesuai `TeamIdentity` pada `PlayerHealth`, dan builder scene prototipe membuat lima marker Garuda serta lima marker Rajawali. Pemilihan kini menyaring collider di sekitar titik dan pemain lawan hidup dalam radius 8 meter; bila tidak ada titik aman, sistem kembali ke respawn point lama atau posisi awal. Pemeriksaan line-of-sight, anti-spawn-camping lanjutan, server authority, dan pengujian Unity masih belum selesai.
 
 ## 5. Progresi, pangkat, dan hadiah senjata
@@ -231,3 +232,10 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Menolak roster null/tidak terkunci, jumlah bukan 10, komposisi bukan 5/5, assignment tim yang belum lengkap, serta pemain yang statusnya bukan `Connected` (termasuk Connecting, Reconnecting, Disconnected, Removed).
 - Ini hanya helper validasi lokal yang sudah diverifikasi ada di branch; belum dipanggil oleh `NusantaraRoomService`, belum memulai pertandingan, belum memiliki otoritas server, dan belum diuji/ dikompilasi di Unity.
 - Commit file: `3f8250c300450c11189866ce9907aaf344db09c0`; blob SHA terverifikasi: `0b3d006198ec05d7f25248aed4a3066171287f06`.
+
+
+## 16. Pemeriksaan awal room terhadap sesi Unity (ditambahkan 2026-12-27)
+
+- File: `Assets/Scripts/Multiplayer/NusantaraRoomService.cs`.
+- Metode `TryValidateCurrentRoomStart` menolak bila tidak ada sesi aktif, kapasitas sesi bukan 10, jumlah pemain sesi bukan 10, jumlah peserta snapshot berbeda dari sesi, atau snapshot gagal validasi kesiapan 5v5.
+- Ini pemeriksaan lokal berbasis data sesi yang tersedia pada klien. Belum ada pembuktian host authority, sinkronisasi roster server, operasi lock roster, atau pemanggilan start match. Belum dikompilasi/dijalankan di Unity.
