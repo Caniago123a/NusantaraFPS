@@ -69,6 +69,20 @@ public class PrototypeEnemySpawner : MonoBehaviour
         enemy.transform.position = position + Vector3.up;
         enemy.transform.localScale = new Vector3(0.85f, 1f, 0.85f);
 
+        // Keep the primitive's visual capsule, but let CharacterController own
+        // movement collision so bots slide against level geometry instead of
+        // moving their transform directly through walls.
+        CapsuleCollider visualCollider = enemy.GetComponent<CapsuleCollider>();
+        if (visualCollider != null)
+            visualCollider.enabled = false;
+
+        CharacterController controller = enemy.AddComponent<CharacterController>();
+        controller.height = 2f;
+        controller.radius = 0.35f;
+        controller.center = Vector3.up;
+        controller.stepOffset = 0.3f;
+        controller.skinWidth = 0.08f;
+
         TeamIdentity identity = enemy.AddComponent<TeamIdentity>();
         identity.SetTeam(GameTeam.Rajawali);
 
