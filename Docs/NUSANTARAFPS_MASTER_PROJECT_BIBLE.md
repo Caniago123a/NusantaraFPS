@@ -257,3 +257,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 | Tanggal | Catatan |
 |---|---|
 | 2026-12-27 | Docs/ROOM_ACCOUNT_IDENTITY_INTEGRATION.md diperbarui dengan kontrak host/otoritas dan roster lock 5v5, termasuk versi roster, invalidasi saat disconnect, dan identitas GARUDA/RAJAWALI. Commit verifikasi: 011e0ed6874f3d5759e16f0e1c2884dcc297ef8d. Master Project diperbarui untuk mencatat batas implementasi dan persyaratan berikutnya. |
+
+
+## 18. Kontrak API roster authoritative 5v5 (ditambahkan 2026-12-27)
+
+- Dokumen baru: `Docs/AUTHORITATIVE_ROOM_ROSTER_API.md`.
+- Menentukan rancangan provider-agnostic untuk membaca roster, meminta lock, dan meminta start: `GET /v1/rooms/{roomId}/roster`, `POST /v1/rooms/{roomId}/lock`, dan `POST /v1/rooms/{roomId}/start`. Semua URL tersebut contoh kontrak, bukan endpoint aktif.
+- Menetapkan lifecycle `FORMING`, `LOCKED`, `STARTED`, `CANCELLED`; snapshot berversi; lock atomik; idempotency key; pemeriksaan 10 akun unik, 5 GARUDA/5 RAJAWALI, seluruh pemain connected; dan invalidasi lock jika ada perubahan sebelum start.
+- Server wajib memverifikasi token, pemetaan akun, hak host, membership, serta status koneksi dari sumber tepercaya. Klien tidak boleh mengirim klaim `isHost`, `team`, atau connection state sebagai bukti.
+- Menambahkan error contract, model data logis, serta acceptance test untuk roster tidak lengkap, duplikasi, disconnect, stale version, race condition, dan retry idempoten.
+- Provider autentikasi permanen, sumber membership tepercaya, model server authoritative, dan database transaksional masih belum dipilih. Tidak ada endpoint, database, deployment, atau integrasi Unity yang dibuat pada tahap ini.
+- File baru dibuat dengan commit `28fd406f0bc989d1e01ff6d72b869908d58d423d`, lalu diverifikasi melalui fetch ulang; blob SHA `9f558fe34e244d69ee55fff62326bcba04e684c7`.
+- Master Project diperbarui untuk mencatat kontrak dan statusnya. Tidak ada compile Unity atau tes perangkat pada pembaruan ini.
