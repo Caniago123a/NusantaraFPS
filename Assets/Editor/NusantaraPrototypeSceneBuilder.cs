@@ -71,7 +71,7 @@ public static class NusantaraPrototypeSceneBuilder
         };
         AssetDatabase.SaveAssets();
         Debug.Log("NusantaraFPS prototype scene created: " + path);
-        EditorUtility.DisplayDialog("NusantaraFPS", "Scene prototipe berhasil dibuat. Buka Assets/Scenes/Prototype_DesaNusantara.unity. HUD sentuh dibuat otomatis; skor TDM masih perlu dihubungkan ke event eliminasi dan diuji.", "OK");
+        EditorUtility.DisplayDialog("NusantaraFPS", "Scene prototipe berhasil dibuat. Buka Assets/Scenes/Prototype_DesaNusantara.unity. HUD sentuh dibuat otomatis; skor TDM dan bot latihan sudah dipasang; seluruh gameplay tetap perlu diuji.", "OK");
     }
 }
 #endif
