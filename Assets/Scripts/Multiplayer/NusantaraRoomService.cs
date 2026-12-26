@@ -30,6 +30,45 @@ public class NusantaraRoomService : MonoBehaviour
     public bool CurrentRoomIsPrivate => activeSession != null && activeSession.IsPrivate;
     public bool CurrentRoomHasPassword => activeSession != null && activeSession.HasPassword;
 
+    /// <summary>
+    /// Performs a local pre-start consistency check between the active Unity
+    /// session and a validated 5v5 roster snapshot. This does not prove the
+    /// caller is the host, lock the roster, or start/synchronize gameplay.
+    /// The authoritative host/server must repeat all checks before starting.
+    /// </summary>
+    public bool TryValidateCurrentRoomStart(
+        NusantaraRoomRosterSnapshot roster,
+        out string error)
+    {
+        error = string.Empty;
+
+        if (activeSession == null)
+        {
+            error = "Belum bergabung ke room.";
+            return false;
+        }
+
+        if (activeSession.MaxPlayers != RoomCapacity)
+        {
+            error = "Kapasitas room tidak sesuai format 5v5.";
+            return false;
+        }
+
+        if (activeSession.PlayerCount != RoomCapacity)
+        {
+            error = "Room harus berisi tepat 10 pemain yang terhubung.";
+            return false;
+        }
+
+        if (roster == null || roster.PlayerCount != activeSession.PlayerCount)
+        {
+            error = "Jumlah pemain pada roster tidak sesuai dengan jumlah pemain room.";
+            return false;
+        }
+
+        return NusantaraRoomStartReadiness.TryValidate(roster, out error);
+    }
+
     /// <summary>Initialize Unity Gaming Services and sign in anonymously if needed.</summary>
     public async Task InitializeAsync()
     {
