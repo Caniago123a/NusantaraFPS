@@ -14,18 +14,22 @@ public static class NusantaraMapSceneValidator
     public static void ValidateMapScenes()
     {
         string[] catalogGuids = AssetDatabase.FindAssets("t:MapCatalog");
+        MapCatalog catalog;
         if (catalogGuids.Length == 0)
         {
-            ReportFailure("MapCatalog asset tidak ditemukan. Buat/pasang asset MapCatalog terlebih dahulu.");
-            return;
+            // MapCatalog.cs supplies a default catalog when no serialized asset exists.
+            catalog = ScriptableObject.CreateInstance<MapCatalog>();
+            Debug.LogWarning("NusantaraFPS: asset MapCatalog belum dibuat. Validator memakai katalog bawaan dari MapCatalog.cs.");
         }
+        else
+        {
+            if (catalogGuids.Length > 1)
+                Debug.LogWarning("NusantaraFPS: ditemukan lebih dari satu asset MapCatalog; validator memakai asset pertama.");
 
-        if (catalogGuids.Length > 1)
-            Debug.LogWarning("NusantaraFPS: ditemukan lebih dari satu asset MapCatalog; validator memakai asset pertama.");
-
-        string catalogPath = AssetDatabase.GUIDToAssetPath(catalogGuids[0]);
-        MapCatalog catalog = AssetDatabase.LoadAssetAtPath<MapCatalog>(catalogPath);
-        if (catalog == null || catalog.maps == null)
+            string catalogPath = AssetDatabase.GUIDToAssetPath(catalogGuids[0]);
+            catalog = AssetDatabase.LoadAssetAtPath<MapCatalog>(catalogPath);
+        }
+        if (catalog == null || catalog.maps == null || catalog.maps.Length == 0)
         {
             ReportFailure("MapCatalog gagal dimuat atau daftar maps kosong.");
             return;
@@ -79,8 +83,13 @@ public static class NusantaraMapSceneValidator
                 validCount++;
         }
 
+        const int expectedCatalogCount = 18;
+        if (catalog.maps.Length != expectedCatalogCount)
+            Debug.LogWarning("NusantaraFPS Map Validator: jumlah entri katalog " + catalog.maps.Length +
+                ", sedangkan target desain adalah " + expectedCatalogCount + ".");
+
         string summary =
-            "Katalog diperiksa: " + catalog.maps.Length + "\n" +
+            "Katalog diperiksa: " + catalog.maps.Length + " (target desain: " + expectedCatalogCount + ")\n" +
             "Scene lengkap dan aktif di Build Settings: " + validCount + "\n" +
             "Scene belum ada: " + missingSceneCount + "\n" +
             "Belum aktif di Build Settings: " + missingBuildSettingCount + "\n" +
