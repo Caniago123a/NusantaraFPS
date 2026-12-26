@@ -16,6 +16,8 @@ public class TeamDeathmatchManager : MonoBehaviour
 
     public int BlueScore { get; private set; }
     public int RedScore { get; private set; }
+    public int GarudaScore => BlueScore;
+    public int RajawaliScore => RedScore;
     public int AparatScore => BlueScore;
     public int KelompokLawanScore => RedScore;
     public float TimeRemaining { get; private set; }
