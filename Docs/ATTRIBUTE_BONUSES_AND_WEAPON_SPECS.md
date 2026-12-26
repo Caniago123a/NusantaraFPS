@@ -1,11 +1,11 @@
 # Attribute Bonuses and Weapon Specifications
 
 ## Character equipment bonuses
-Equipped attributes may improve one supported character capability by up to 5 percent per attribute. Supported capability keys are maximum health, movement speed, sprint duration, reload speed, aim stability, recoil control, and weapon swap speed.
+Each individual equipped attribute item may improve its assigned capability by up to 5 percent. The 5 percent limit is per item, not a combined loadout cap. Bonuses from different equipped items that affect the same capability are added together without a shared 5 percent cap.
 
-Each item bonus is server-authored and must be between 0 and 5 percent. Bonuses that affect the same capability are capped at 5 percent combined across the entire loadout. This prevents equipping several items with the same bonus from multiplying the advantage.
+Example: three different equipped items that each provide +5% movement speed produce +15% movement speed in total. Each item's own bonus must still be between 0 and 5 percent.
 
-The bonus model is separate from cosmetic ownership and visual loadout data. A store purchase must never be allowed to submit or choose its own bonus values. The trusted catalog/server assigns and validates bonuses.
+Supported capability keys are maximum health, movement speed, sprint duration, reload speed, aim stability, recoil control, and weapon swap speed. The server-authored catalog assigns each item its bonus. A client or store purchase request must never be allowed to invent or modify bonus values.
 
 ## Weapon-specific specifications
 Every weapon has its own baseline specification:
@@ -16,13 +16,13 @@ Every weapon has its own baseline specification:
 - Effective range
 - Recoil rating
 
-The values must be authored from the game's approved weapon balance sheet for that specific weapon. No universal weapon stat values are invented in this model. A weapon skin does not change the weapon's baseline specification.
+Values must come from the approved balance sheet for that specific weapon. No universal weapon stat values are invented in this model. A weapon skin does not change the weapon's baseline specification.
 
-Weapon attachments or weapon-specific attributes may modify only compatible statistics, with a maximum 5 percent improvement per attribute and a 5 percent combined cap per statistic. Magazine capacity and other discrete values require explicit per-weapon rules; percentage math must not create fractional rounds.
+Weapon attachments or weapon-specific attribute items may modify only compatible statistics. The maximum improvement is 5 percent per individual attachment/item; bonuses from different equipped items stack and are not subject to a shared 5 percent cap. Magazine capacity and other discrete values require explicit per-weapon rules; percentage math must not create fractional rounds. A weapon cannot receive a bonus to a statistic it does not support.
 
 ## Balance and fairness
-- Bonuses must be visible in the item preview and loadout comparison.
-- Ranked/competitive modes may use normalized stats or disable attribute bonuses if playtesting shows a pay-to-win advantage.
+- Show each item's bonus and the resulting total in the item preview and loadout comparison.
+- Apply the same published rules consistently across modes. Competitive balancing can be adjusted later through explicit game rules and playtesting, not by silently changing the per-item cap.
 - Server validation is authoritative; client-side values are display-only.
 - Never trust client-submitted bonus values or modified weapon specifications.
 
