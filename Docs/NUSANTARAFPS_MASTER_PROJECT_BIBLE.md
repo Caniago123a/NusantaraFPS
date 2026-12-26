@@ -396,3 +396,11 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Gerak mendekati target masih menggunakan gerakan sederhana yang sudah ada; bot belum memiliki NavMesh/pathfinding untuk memutari rintangan kompleks. Konfigurasi layer/collider harus diuji di Unity karena mask yang salah dapat membuat serangan terhalang atau lolos secara tidak tepat.
 - Source blob terverifikasi: `853ada16bb9bf352741df827b43088ee15e7df77`; commit `0ba936e373ef31fef05eaf91c5ac266f25a8cde3`.
 - Belum ada compile Unity, Play Mode, uji rintangan, atau pengujian Android.
+
+
+## 30. Pengaturan interval pencarian target bot latihan (ditambahkan 2026-12-27)
+
+- `Assets/Scripts/Combat/EnemyChase.cs` kini memperbarui target lawan terdekat berdasarkan interval Inspector `targetRefreshInterval` (default 0,5 detik), bukan memindai seluruh objek setiap frame ketika tidak ada target. Refresh berkala juga memungkinkan bot mencari target baru setelah target sebelumnya mati dan memilih lawan yang lebih dekat.
+- Pencarian masih memakai `GameObject.FindGameObjectsWithTag("Player")`; ini hanya pengaman untuk prototipe kecil, bukan sistem target scalable untuk pertandingan online besar. Tag Player dan komponen tim/health harus tersedia pada root objek pemain.
+- Source blob final terverifikasi: `477cf8673bf34328e6b0c5ff54f041fbe2875605`; commit `0710a6daf9c3671e6097b2395141004fbc88bfd8`.
+- Belum ada compile Unity, profiling performa, Play Mode, atau tes Android.
