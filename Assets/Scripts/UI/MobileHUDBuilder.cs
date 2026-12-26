@@ -28,13 +28,20 @@ public class MobileHUDBuilder : MonoBehaviour
             typeof(CanvasScaler), typeof(GraphicRaycaster));
         Canvas canvas = canvasObject.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvasObject.AddComponent<MobileSafeArea>();
         CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
 
-        RectTransform joystickRect = CreatePanel(canvasObject.transform, "Movement Joystick",
+        RectTransform safeAreaRoot = new GameObject("Safe Area HUD", typeof(RectTransform)).GetComponent<RectTransform>();
+        safeAreaRoot.SetParent(canvasObject.transform, false);
+        safeAreaRoot.anchorMin = Vector2.zero;
+        safeAreaRoot.anchorMax = Vector2.one;
+        safeAreaRoot.offsetMin = Vector2.zero;
+        safeAreaRoot.offsetMax = Vector2.zero;
+        safeAreaRoot.gameObject.AddComponent<MobileSafeArea>();
+
+        RectTransform joystickRect = CreatePanel(safeAreaRoot, "Movement Joystick",
             new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(220f, 220f),
             new Vector2(150f, 145f), new Color(0.1f, 0.1f, 0.1f, 0.38f));
         Image joystickImage = joystickRect.GetComponent<Image>();
@@ -45,13 +52,13 @@ public class MobileHUDBuilder : MonoBehaviour
         joystick.Configure(joystickRect, handle);
         joystick.SetValueChangedListener(player.SetMoveInput);
 
-        RectTransform lookRect = CreatePanel(canvasObject.transform, "Look Touch Area",
+        RectTransform lookRect = CreatePanel(safeAreaRoot, "Look Touch Area",
             new Vector2(0.5f, 0f), new Vector2(1f, 1f), Vector2.zero,
             Vector2.zero, new Color(1f, 1f, 1f, 0.001f));
         MobileLookArea look = lookRect.gameObject.AddComponent<MobileLookArea>();
         look.Configure(player);
 
-        RectTransform jumpRect = CreatePanel(canvasObject.transform, "JUMP",
+        RectTransform jumpRect = CreatePanel(safeAreaRoot, "JUMP",
             new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(130f, 130f),
             new Vector2(-350f, 150f), new Color(0.12f, 0.42f, 0.72f, 0.88f));
         Button jumpButton = jumpRect.gameObject.AddComponent<Button>();
@@ -60,7 +67,7 @@ public class MobileHUDBuilder : MonoBehaviour
         CreateLabel(jumpRect, "LOMPAT", Vector2.zero, new Vector2(120f, 60f), TextAnchor.MiddleCenter);
         jumpRect.SetAsLastSibling();
 
-        RectTransform fireRect = CreatePanel(canvasObject.transform, "FIRE",
+        RectTransform fireRect = CreatePanel(safeAreaRoot, "FIRE",
             new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(160f, 160f),
             new Vector2(-150f, 150f), new Color(0.75f, 0.16f, 0.12f, 0.85f));
         Button fireButton = fireRect.gameObject.AddComponent<Button>();
@@ -69,7 +76,7 @@ public class MobileHUDBuilder : MonoBehaviour
         fireButton.targetGraphic = fireRect.GetComponent<Image>();
         fireButton.onClick.AddListener(fire.Fire);
         fireRect.SetAsLastSibling();
-        BuildMatchScoreboard(canvasObject.transform);
+        BuildMatchScoreboard(safeAreaRoot);
     }
 
     private void BuildMatchScoreboard(Transform canvasRoot)
