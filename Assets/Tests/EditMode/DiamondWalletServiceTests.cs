@@ -87,11 +87,72 @@ namespace NusantaraFPS.Economy.Tests
             Assert.AreSame(expected, actual);
         }
 
+        [Test]
+        public void LoadWalletAsync_RejectsNegativeBackendBalance()
+        {
+            var service = new DiamondWalletService(new FakeTransport
+            {
+                Wallet = new DiamondWalletSnapshot
+                {
+                    topUpBalance = -1,
+                    tournamentRewardBalance = 5
+                }
+            });
+
+            Assert.ThrowsAsync<InvalidOperationException>(
+                async () => await service.LoadWalletAsync(
+                    CancellationToken.None));
+        }
+
+        [Test]
+        public void LoadWalletAsync_RejectsOverflowingBackendBalance()
+        {
+            var service = new DiamondWalletService(new FakeTransport
+            {
+                Wallet = new DiamondWalletSnapshot
+                {
+                    topUpBalance = long.MaxValue,
+                    tournamentRewardBalance = 1
+                }
+            });
+
+            Assert.ThrowsAsync<InvalidOperationException>(
+                async () => await service.LoadWalletAsync(
+                    CancellationToken.None));
+        }
+
+        [Test]
+        public void TransferAsync_RejectsInvalidRequestBeforeCallingTransport()
+        {
+            var transport = new FakeTransport();
+            var service = new DiamondWalletService(transport);
+
+            Assert.ThrowsAsync<ArgumentException>(
+                async () => await service.TransferAsync(
+                    null, CancellationToken.None));
+
+            Assert.AreEqual(0, transport.TransferCalls);
+        }
+
+        [Test]
+        public void TransferAsync_RejectsNullBackendResponse()
+        {
+            var transport = new FakeTransport();
+            var service = new DiamondWalletService(transport);
+            var request = DiamondWalletService.CreateTransferRequest(
+                "player-002", DiamondBucket.TopUp, 1);
+
+            Assert.ThrowsAsync<InvalidOperationException>(
+                async () => await service.TransferAsync(
+                    request, CancellationToken.None));
+        }
+
         private sealed class FakeTransport : IDiamondWalletTransport
         {
             public DiamondWalletSnapshot Wallet;
             public DiamondTransferResult TransferResult;
             public DiamondTransferRequest LastTransferRequest;
+            public int TransferCalls;
 
             public Task<DiamondWalletSnapshot> GetWalletAsync(
                 CancellationToken cancellationToken)
@@ -103,6 +164,7 @@ namespace NusantaraFPS.Economy.Tests
                 DiamondTransferRequest request,
                 CancellationToken cancellationToken)
             {
+                TransferCalls++;
                 LastTransferRequest = request;
                 return Task.FromResult(TransferResult);
             }
