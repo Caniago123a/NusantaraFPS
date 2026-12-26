@@ -60,13 +60,38 @@ public class PlayerHealth : MonoBehaviour
             CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
     }
 
+    private Transform FindTeamSpawnPoint()
+    {
+        if (teamIdentity == null)
+            return null;
+
+        TeamSpawnPoint[] spawnPoints = FindObjectsOfType<TeamSpawnPoint>();
+        var eligible = new System.Collections.Generic.List<TeamSpawnPoint>();
+
+        for (int i = 0; i < spawnPoints.Length; i++)
+        {
+            TeamSpawnPoint spawn = spawnPoints[i];
+            if (spawn != null && spawn.Team == teamIdentity.Team)
+                eligible.Add(spawn);
+        }
+
+        if (eligible.Count == 0)
+            return null;
+
+        int index = Random.Range(0, eligible.Count);
+        return eligible[index].transform;
+    }
+
     private IEnumerator RespawnAfterDelay()
     {
         if (characterController != null) characterController.enabled = false;
 
         yield return new WaitForSeconds(respawnDelay);
 
-        Transform point = respawnPoint;
+        Transform point = FindTeamSpawnPoint();
+        if (point == null)
+            point = respawnPoint;
+
         transform.SetPositionAndRotation(
             point != null ? point.position : initialPosition,
             point != null ? point.rotation : initialRotation);
