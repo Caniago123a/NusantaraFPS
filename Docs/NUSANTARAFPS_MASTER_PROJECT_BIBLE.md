@@ -92,6 +92,7 @@ Ketiga alur merupakan perspektif naratif dalam satu konteks cerita fiktif/terola
 - `PlayerHealth.TakeDamage(amount, attacker)` kini menolak damage jika identitas tim penyerang dan korban sama, sehingga friendly fire diblokir pada jalur damage ini.
 - Rincian integrasi roster 5v5, penerapan `TeamIdentity`, spawn khusus tim, respawn, dan tes penerimaan dicatat di `Docs/TEAM_COMBAT_AND_SPAWN_INTEGRATION.md`. Assignment/roster helper dan perlindungan friendly fire tersedia, tetapi belum terhubung ke server atau alur spawn online.
 - `NusantaraTeamRosterApplier.cs` ditambahkan untuk memvalidasi sepuluh assignment, sepuluh objek pemain yang berbeda, dan komposisi 5 Garuda/5 Rajawali sebelum menerapkan `TeamIdentity`. Ini helper lokal; penerapannya tetap harus dipanggil oleh alur tepercaya dari host/server, belum ada sinkronisasi jaringan.
+- `NusantaraRoomStartReadiness.TryValidate` ditambahkan sebagai gerbang validasi lokal sebelum pertandingan: roster harus terkunci, tepat 10 pemain, komposisi 5/5, semua pemain memiliki assignment, dan seluruh status koneksi `Connected`. Helper ini tidak memulai match, tidak mengautentikasi koneksi, dan bukan pengganti validasi authoritative host/server.
 - Fondasi spawn lokal ditambahkan: `TeamSpawnPoint.cs`, pemilihan acak titik spawn sesuai `TeamIdentity` pada `PlayerHealth`, dan builder scene prototipe membuat lima marker Garuda serta lima marker Rajawali. Pemilihan kini menyaring collider di sekitar titik dan pemain lawan hidup dalam radius 8 meter; bila tidak ada titik aman, sistem kembali ke respawn point lama atau posisi awal. Pemeriksaan line-of-sight, anti-spawn-camping lanjutan, server authority, dan pengujian Unity masih belum selesai.
 
 ## 5. Progresi, pangkat, dan hadiah senjata
@@ -222,3 +223,11 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Belum diverifikasi melalui Unity Editor atau kompilasi C# karena lingkungan proyek belum dijalankan. Penggunaan pertama harus dilakukan saat proyek dibuka di Unity; periksa Console dan hasil dialog.
 
 - Perbaikan tambahan: `NusantaraPrototypeSceneBuilder.cs` sebelumnya mengganti seluruh daftar Build Settings dengan satu scene prototipe. Kini builder hanya menambahkan scene prototipe bila belum terdaftar, sehingga daftar scene lain tidak sengaja terhapus. Perubahan ini sudah dikirim melalui commit `c3dc5af35b705a729a27c6f974d83082dbd40e88`; belum diuji di Unity Editor.
+
+
+## 15. Validasi kesiapan mulai room 5v5 (ditambahkan 2026-12-27)
+
+- File: `Assets/Scripts/Multiplayer/NusantaraRoomStartReadiness.cs`.
+- Menolak roster null/tidak terkunci, jumlah bukan 10, komposisi bukan 5/5, assignment tim yang belum lengkap, serta pemain yang statusnya bukan `Connected` (termasuk Connecting, Reconnecting, Disconnected, Removed).
+- Ini hanya helper validasi lokal yang sudah diverifikasi ada di branch; belum dipanggil oleh `NusantaraRoomService`, belum memulai pertandingan, belum memiliki otoritas server, dan belum diuji/ dikompilasi di Unity.
+- Commit file: `3f8250c300450c11189866ce9907aaf344db09c0`; blob SHA terverifikasi: `0b3d006198ec05d7f25248aed4a3066171287f06`.
