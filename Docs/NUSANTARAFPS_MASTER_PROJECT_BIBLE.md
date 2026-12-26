@@ -404,3 +404,11 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Pencarian masih memakai `GameObject.FindGameObjectsWithTag("Player")`; ini hanya pengaman untuk prototipe kecil, bukan sistem target scalable untuk pertandingan online besar. Tag Player dan komponen tim/health harus tersedia pada root objek pemain.
 - Source blob final terverifikasi: `477cf8673bf34328e6b0c5ff54f041fbe2875605`; commit `0710a6daf9c3671e6097b2395141004fbc88bfd8`.
 - Belum ada compile Unity, profiling performa, Play Mode, atau tes Android.
+
+
+## 31. Gerak bot latihan dengan collision controller (ditambahkan 2026-12-27)
+
+- `Assets/Scripts/Match/PrototypeEnemySpawner.cs` kini menonaktifkan CapsuleCollider visual bawaan primitive dan menambahkan `CharacterController` pada bot. `EnemyChase` memakai `CharacterController.Move` jika komponen tersedia, sehingga respons collision Unity dapat membuat bot meluncur di sisi collider alih-alih mengubah transform menembus dinding.
+- Ini hanya gerak yang menghormati collision, bukan pathfinding. Bot masih dapat berhenti di depan dinding atau gagal mencari jalan memutari geometri kompleks. Grounding, step offset, layer collider, dan rasa gerak harus diuji di scene Unity.
+- Source blob terverifikasi: `608afdc0f88fef6c557bd3f1707d05313d58f9e0`; commit `58721306b082919312e0816c23d7c3c55dd56ef7`.
+- Belum ada compile Unity, Play Mode, uji rintangan/tangga, atau tes Android.
