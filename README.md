@@ -40,8 +40,8 @@ The repository now includes a first greybox environment builder and an Editor me
 2. Wait for scripts and packages to import.
 3. In the Unity menu, choose **NusantaraFPS > Build First Prototype Scene**.
 4. Open `Assets/Scenes/Prototype_DesaNusantara.unity` and press Play.
-5. The prototype creates a simple village layout from Unity primitives, a player, a camera, a directional light, a practice target, and a generated touch HUD (left movement joystick, right-side look area, and fire button).
-6. This is still a greybox prototype, not a finished game. The generated touch controls are wired in code but must be tested on a real touchscreen. Enemy AI placement, art, audio, TDM elimination-event wiring, scoreboard UI references, and Android performance still need integration and testing.
+5. The prototype creates a simple village layout from Unity primitives, a player, a camera, a directional light, a practice target, and a generated touch HUD (left movement joystick, right-side look area, fire button, and live TDM scoreboard).
+6. This is still a greybox prototype, not a finished game. The generated touch controls are wired in code but must be tested on a real touchscreen. Enemy AI placement, art, audio, TDM bot balance, respawn logic, audio, scoreboard layout, and Android performance still need integration and testing.
 
 The map data catalog contains all 18 planned map IDs. `MapSelectionManager` can load map scenes after those scenes are created and added to Build Settings. The five tournament environments remain fictional regional-inspired arenas and do not recreate disaster sites.
 
@@ -51,7 +51,7 @@ In Unity Hub, install Unity 6.3 LTS with Android Build Support, Android SDK & ND
 
 ## Important limitations
 
-The scripts are starter components. Mobile input events, scene references, colliders, UI raycast settings, team elimination events, scoreboard Text references, and gameplay balance must be wired and tested in the Unity Editor. Enemy movement is deliberately simple and does not use NavMesh pathfinding.
+The scripts are starter components. Mobile input events, scene references, colliders, UI raycast settings, bot behavior, respawn logic, scoreboard layout, UI raycast settings, and gameplay balance must be tested in the Unity Editor. Enemy movement is deliberately simple and does not use NavMesh pathfinding.
 
 
 ## Rancangan map Nusantara
