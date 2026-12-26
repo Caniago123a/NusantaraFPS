@@ -20,14 +20,15 @@ NusantaraFPS memakai dua saldo diamond yang dipisahkan berdasarkan sumber:
 
 ## 2. Top-up melalui Google Play
 
-- Harga paket termurah yang direncanakan: **Rp5.000**.
+- **Keputusan paket awal: Rp5.000 untuk 50 diamond.**
+- Paket ini adalah paket awal yang direncanakan; belum dibuat di Google Play Console dan belum tersedia untuk dibeli.
 - Pembelian Android direncanakan memakai Google Play Billing untuk produk diamond digital, sesuai kebijakan dan konfigurasi Google Play Console yang berlaku.
 - Produk pembelian harus berupa consumable product yang dapat dibeli ulang.
 - Backend harus memverifikasi token pembelian dengan aman sebelum mengkreditkan diamond.
 - Terapkan idempotensi agar satu token transaksi tidak dapat dikreditkan dua kali.
 - Tangani pending, canceled, refunded, revoked, dan chargeback sesuai mekanisme Google Play.
 - Jangan menyimpan service-account credential atau rahasia server di APK.
-- Jumlah diamond untuk paket Rp5.000 belum ditetapkan. Harga dan jumlah diamond harus konsisten di Play Console, backend katalog, dan UI.
+- Jumlah dan harga paket harus konsisten di Play Console, backend katalog, dan UI.
 - Pendapatan bersih owner bukan angka tetap. Hitung dari laporan transaksi aktual setelah biaya layanan, pajak yang berlaku, refund, dan penyesuaian lainnya. Jangan menjanjikan persentase bersih tertentu sebelum status program akun diketahui.
 
 ## 3. Kategori turnamen
@@ -91,7 +92,7 @@ Aturan:
 
 ## 6. Rancangan layar
 
-- Store: daftar paket top-up, harga lokal, jumlah diamond, tombol pembelian Google Play.
+- Store: daftar paket top-up, termasuk paket awal Rp5.000 untuk 50 diamond, harga lokal, dan tombol pembelian Google Play.
 - Wallet: saldo Top-Up dan saldo Hadiah Turnamen dipisahkan.
 - Transfer: hanya saldo Hadiah Turnamen yang dapat dipilih; tampilkan nama/ID penerima, jumlah, biaya jika ada (default tanpa biaya), dan konfirmasi.
 - Tournament: jadwal, aturan, status pendaftaran, biaya partisipasi yang transparan, hadiah diamond, bracket, hasil, dan masa sanggah.
@@ -109,4 +110,4 @@ Aturan:
 
 ## Status implementasi
 
-Dokumen desain ini saja yang ditambahkan pada tahap ini. Belum ada billing, QR payment, wallet, transfer, bracket, hadiah otomatis, atau backend ekonomi yang aktif. Seluruh alur harus melalui implementasi dan pengujian Unity/backend terlebih dahulu.
+Keputusan paket awal Rp5.000 = 50 diamond telah dicatat sebagai rancangan produk. Belum ada billing, QR payment, wallet, transfer, bracket, hadiah otomatis, atau backend ekonomi yang aktif. Seluruh alur harus melalui implementasi dan pengujian Unity/backend terlebih dahulu.
