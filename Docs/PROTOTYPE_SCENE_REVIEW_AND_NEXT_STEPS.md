@@ -66,3 +66,12 @@ Before using it in a team mode:
 - The prototype scene asset is not confirmed to exist in the repository.
 - No Unity compilation, editor execution, playtest, Android device test, profiling, or APK build has been performed as part of this source review.
 - Do not describe the prototype, all 18 maps, or online 5v5 as playable until those steps have actually been completed and verified.
+
+
+## Source refinement — repeatable greybox generation (2026-12-27)
+
+- `PrototypeVillageBuilder.Build()` now clears the geometry children owned by the builder before rebuilding, preventing repeated context-menu/build calls from stacking duplicate roads, houses, trees, and cover.
+- Tree and cover placement now use a local `System.Random` seeded from the configured seed. Building the village no longer resets or consumes Unity's global `UnityEngine.Random` sequence, reducing unintended effects on unrelated gameplay randomization.
+- Tree/cover counts have non-negative Inspector constraints.
+- Verified by fetching the updated source from the working branch (commit `2d2ae4289beb516074820c9398ead42db23516aa`, blob SHA `9131b552a01e9dfdd65ff937e351116ca9f2e9cf`).
+- This is source-level verification only. No Unity compile, Editor execution, scene save, playtest, or Android performance test has been run. The generated environment remains greybox placeholder geometry.
