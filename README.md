@@ -11,6 +11,8 @@ A starter foundation for a mobile-first-person-shooter project targeting Android
 - Raycast starter weapon and damageable target health
 - Player health and a basic enemy chase/attack behaviour
 - Team identity and a starter Team Deathmatch rules core (score limit, match timer, winner/draw event)
+- Damage-to-elimination scoring for opposing team members
+- Prototype spawner that creates four simple red-team bots for testing
 - Optional UGUI scoreboard component (`MatchHUD`) for score, timer, and match result
 - Mobile fire-button bridge
 
