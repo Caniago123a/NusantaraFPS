@@ -388,3 +388,11 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Spawner ini tetap hanya untuk greybox lokal, bukan spawner roster online dan bukan pembuat peserta manusia 5v5.
 - Source blob terverifikasi: `042c07dc55e06231d790bac71aefd73731200447`; commit `00f12bc4eeaaee2969199fd4ff7a41d4a72b4df2`.
 - Belum ada compile Unity, Play Mode, uji respawn bot, atau pengujian Android.
+
+
+## 29. Pemeriksaan garis pandang serangan bot latihan (ditambahkan 2026-12-27)
+
+- `Assets/Scripts/Combat/EnemyChase.cs` kini memerlukan jalur raycast yang tidak terhalang antara bot dan pemain sebelum bot memberikan damage jarak dekat. Trigger collider diabaikan dan `lineOfSightMask` dapat diatur.
+- Gerak mendekati target masih menggunakan gerakan sederhana yang sudah ada; bot belum memiliki NavMesh/pathfinding untuk memutari rintangan kompleks. Konfigurasi layer/collider harus diuji di Unity karena mask yang salah dapat membuat serangan terhalang atau lolos secara tidak tepat.
+- Source blob terverifikasi: `853ada16bb9bf352741df827b43088ee15e7df77`; commit `0ba936e373ef31fef05eaf91c5ac266f25a8cde3`.
+- Belum ada compile Unity, Play Mode, uji rintangan, atau pengujian Android.
