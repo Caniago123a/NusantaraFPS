@@ -94,3 +94,11 @@ The local `TeamDeathmatchManager` has a timer, score limit, and elimination scor
 - The button is placed to the left of FIRE in the lower-right HUD area; its label is non-raycast text so the button receives the tap.
 - Source change commit: `63edf9e261e7d9a364f4b179e8e452499117e33e`; blob SHA: `4ab684b162cb82f5bd952ea92a8158d5ec1f022d`.
 - Verified by fetching the changed source from the working branch. No Unity compile, Play Mode, touch test, safe-area test, or Android device test has been performed.
+
+
+## Android HUD safe-area source update (2026-12-27)
+
+- Added `Assets/Scripts/UI/MobileSafeArea.cs`, which reads `Screen.safeArea` and applies normalized anchors to a dedicated HUD container; it refreshes when safe area or screen dimensions change.
+- `MobileHUDBuilder.cs` now parents joystick, look area, jump, fire, and scoreboard under the safe-area container so the interactive HUD respects Android cutouts/insets as a group.
+- Source files are present on the working branch and have been fetched for verification. This is source-level verification only; no Unity compile, Editor run, aspect-ratio test, notch test, touch test, or Android device test has been performed.
+- Follow-up testing must confirm that the Canvas child safe-area anchors behave correctly on target Android devices and that the touch-look region still receives intended input.
