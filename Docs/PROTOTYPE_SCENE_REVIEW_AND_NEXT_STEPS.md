@@ -51,9 +51,10 @@ The ten team spawn markers are present in the scene-builder source. The local pr
 - Movement joystick.
 - Right-side touch-look area.
 - FIRE button.
+- JUMP button labeled LOMPAT, wired to `PlayerMobileController.RequestJump()`.
 - Match scoreboard when a `TeamDeathmatchManager` exists.
 
-The scoreboard source uses GARUDA and RAJAWALI labels. `PlayerMobileController` has a `RequestJump()` method, but the current HUD builder does not create a jump button or wire a jump control. A dedicated jump control and on-device layout/safe-area review remain outstanding.
+The jump button is positioned separately from FIRE in the lower-right HUD area. This is a source-level wiring change only: touch usability, overlap across aspect ratios, safe areas/notches, and actual jump behavior still require Unity and Android device testing.
 
 ## Match flow limits
 
@@ -85,3 +86,11 @@ The local `TeamDeathmatchManager` has a timer, score limit, and elimination scor
 - Tree/cover counts have non-negative Inspector constraints.
 - Source was verified by fetching the working-branch file (commit `2d2ae4289beb516074820c9398ead42db23516aa`, blob SHA `9131b552a01e9dfdd65ff937e351116ca9f2e9cf`).
 - Source-level verification only; no Unity compile or runtime test has been performed.
+
+
+## Mobile jump control source update (2026-12-27)
+
+- `MobileHUDBuilder.cs` now creates a JUMP/LOMPAT UI button and connects its click event to the existing `PlayerMobileController.RequestJump()` method.
+- The button is placed to the left of FIRE in the lower-right HUD area; its label is non-raycast text so the button receives the tap.
+- Source change commit: `63edf9e261e7d9a364f4b179e8e452499117e33e`; blob SHA: `4ab684b162cb82f5bd952ea92a8158d5ec1f022d`.
+- Verified by fetching the changed source from the working branch. No Unity compile, Play Mode, touch test, safe-area test, or Android device test has been performed.
