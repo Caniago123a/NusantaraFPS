@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -65,10 +66,23 @@ public static class NusantaraPrototypeSceneBuilder
 
         string path = folder + "/Prototype_DesaNusantara.unity";
         EditorSceneManager.SaveScene(scene, path);
-        EditorBuildSettings.scenes = new[]
+        // Preserve existing scenes in Build Settings; only append this prototype if absent.
+        List<EditorBuildSettingsScene> buildScenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        bool alreadyListed = false;
+        foreach (EditorBuildSettingsScene buildScene in buildScenes)
         {
-            new EditorBuildSettingsScene(path, true)
-        };
+            if (buildScene != null && buildScene.path == path)
+            {
+                alreadyListed = true;
+                break;
+            }
+        }
+
+        if (!alreadyListed)
+        {
+            buildScenes.Add(new EditorBuildSettingsScene(path, true));
+            EditorBuildSettings.scenes = buildScenes.ToArray();
+        }
         AssetDatabase.SaveAssets();
         Debug.Log("NusantaraFPS prototype scene created: " + path);
         EditorUtility.DisplayDialog("NusantaraFPS", "Scene prototipe berhasil dibuat. Buka Assets/Scenes/Prototype_DesaNusantara.unity. HUD sentuh dibuat otomatis; skor TDM dan bot latihan sudah dipasang; seluruh gameplay tetap perlu diuji.", "OK");
