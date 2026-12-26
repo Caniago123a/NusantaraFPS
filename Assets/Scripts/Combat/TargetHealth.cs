@@ -13,11 +13,16 @@ public class TargetHealth : MonoBehaviour
     public void TakeDamage(int amount, TeamIdentity attacker)
     {
         if (amount <= 0 || isDead) return;
+
+        TeamIdentity victim = GetComponentInParent<TeamIdentity>();
+        // Fail closed for known same-team identities; neutral practice targets remain damageable.
+        if (attacker != null && victim != null && attacker.Team == victim.Team)
+            return;
+
         currentHealth = Mathf.Max(0, currentHealth - amount);
         if (currentHealth > 0) return;
 
         isDead = true;
-        TeamIdentity victim = GetComponentInParent<TeamIdentity>();
         TeamDeathmatchManager manager = FindObjectOfType<TeamDeathmatchManager>();
         if (manager != null && attacker != null && victim != null)
             manager.RegisterElimination(attacker, victim);
