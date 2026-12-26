@@ -8,7 +8,7 @@
 - `EnemyChase` now selects living players with a known opposing team only.
 - `PlayerHealth.TakeDamage(amount, attacker)` now rejects damage when attacker and victim have the same known team.
 - `TeamSpawnPoint` marks a transform for Garuda or Rajawali.
-- `PlayerHealth` now chooses a random spawn marker matching its current `TeamIdentity` after the respawn delay; it falls back to the configured legacy respawn point, then its initial position.
+- `PlayerHealth` now chooses a random spawn marker matching its current `TeamIdentity` after the respawn delay. It filters out points blocked by nearby level colliders and points within 8 metres of a living opponent; if no safe team point is found, it falls back to the configured legacy respawn point, then its initial position.
 - The prototype scene builder now creates five spawn markers for each team at opposite ends of the greybox map.
 - `TeamDeathmatchManager` counts eliminations by Garuda/Rajawali identity and rejects same-team scoring.
 
@@ -17,7 +17,7 @@
 These components are not yet wired into one authoritative match flow. In particular:
 1. A trusted host/server must create the ten-player roster and publish the locked snapshot.
 2. The roster assignment must be applied to each spawned player's `TeamIdentity`; clients must not self-assign.
-3. The current local prototype creates five markers per team, but production scenes still need reviewed, safe spawn placement. The selector does not yet check nearby enemies, line of sight, geometry clearance, or spawn camping.
+3. The current local prototype creates five markers per team, but production scenes still need reviewed, safe spawn placement. The selector checks nearby colliders and living opposing combatants within 8 metres. It does not yet check line of sight, spawn camping beyond that radius, moving hazards, or network authority.
 4. Online respawn selection must run on the trusted server and replicate the result; the current selector is local prototype logic.
 5. Match start must wait until the authoritative roster is locked and all required player objects are ready.
 6. Online damage, elimination, respawn, score, and match-end state must be server-authoritative. The current MonoBehaviour prototype is local-only and is not a secure online implementation.
@@ -30,7 +30,7 @@ These components are not yet wired into one authoritative match flow. In particu
 - [ ] Every player receives the server-selected team identity.
 - [ ] Same-team damage does not reduce health or award score.
 - [ ] Opposing-team damage can eliminate and award exactly one score.
-- [ ] Respawn returns the player to a spawn belonging to their team (source logic added; Unity runtime verification pending).
+- [ ] Respawn returns the player to a safe spawn belonging to their team (source logic added; Unity runtime verification pending).
 - [ ] The HUD consistently displays GARUDA and RAJAWALI.
 - [ ] Scene runs without Console errors and is checked on Android.
 
