@@ -274,10 +274,23 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 ## 19. Rancangan database roster room 5v5 (ditambahkan 2026-12-27)
 
 - Dokumen baru: `Docs/ROOM_ROSTER_DATABASE_SCHEMA.md`.
-- Menetapkan model logis `rooms`, `room_participants`, `room_roster_locks`, `room_commands`, dan `matches), termasuk keunikan membership aktif, snapshot lock per versi, idempotency key, dan satu match maksimum per room.
+- Menetapkan model logis `rooms`, `room_participants`, `room_roster_locks`, `room_commands`, dan `matches`, termasuk keunikan membership aktif, snapshot lock per versi, idempotency key, dan satu match maksimum per room.
 - Menjelaskan transaksi join/leave/reconnect sebelum start, lock roster, dan start match dengan serialisasi, versi roster, pemeriksaan 10 akun unik, 5 GARUDA/5 RAJAWALI, serta verifikasi koneksi segar dari sumber sesi/transport tepercaya.
 - Reconnect sebelum start harus mengikat kembali akun yang sama ke membership yang sama, menaikkan versi roster, dan membatalkan lock lama. Kebijakan reconnect setelah STARTED dan host transfer belum diputuskan.
 - Contoh SQL PostgreSQL hanya ilustrasi; provider/database belum dipilih, SQL belum dijalankan, dan belum ada backend/deployment.
 - Dokumen API `Docs/AUTHORITATIVE_ROOM_ROSTER_API.md` ditautkan ke rancangan database tersebut.
 - Commit dokumen database: `1a4cc96cfc6a2e2dc74f63b0754aae7f2047a8e0`; blob SHA diverifikasi melalui fetch ulang: `9e956a203f3d832d21dd9cc65a4c24bac3187319`.
 - Pembaruan ini hanya dokumentasi di branch kerja; belum ada compile Unity, pengujian concurrency, deployment, atau tes Android.
+
+
+## 20. Kontrak siklus hidup akun, linking, dan recovery (ditambahkan 2026-12-27)
+
+- Dokumen baru: `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`.
+- Menetapkan internal `game_account_id` sebagai identitas stabil yang menjadi pemilik profil, progres campaign, entitlement, histori, dan wallet; provider subject, player tag, dan device ID bukan pengganti ID internal tersebut.
+- Linking harus memakai challenge acak, sekali pakai, singkat masa berlaku, dan terikat ke akun/sesi; backend memverifikasi credential provider dan menolak identity yang sudah terhubung ke akun lain tanpa pemindahan atau penggabungan otomatis.
+- Login perangkat baru harus menyelesaikan identity provider ke akun game yang sama; jangan membuat wallet kedua. Guest-only tetap berisiko hilang setelah data aplikasi dihapus atau reinstall sampai metode pemulihan benar-benar ditautkan dan diuji.
+- Recovery harus melalui review kepemilikan, audit, pembatasan operasi sensitif saat diperlukan, dan tidak boleh meminta password, OTP, refresh token, atau bearer token melalui dukungan.
+- Saldo TopUp dan TournamentReward, provenance transfer, progres 21 tingkat, serta hadiah trial 72 jam/permanen harus tetap melekat pada internal account yang sama.
+- Endpoint, provider, UI, token verification backend, email/SMS, dan tes reinstall/perangkat kedua belum dibuat. Ini spesifikasi desain saja.
+- Dokumen ini dibuat pada commit `6beacd75e4ab6f07cff00c749b4c1be08a96aa70`; blob SHA akan dicatat setelah fetch verifikasi.
+- Pembaruan dokumen akun, recovery flow, dan Master Project hanya dokumentasi di branch kerja; belum ada compile Unity, deployment backend, atau tes Android.
