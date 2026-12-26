@@ -7,11 +7,12 @@ using UnityEngine;
 public class EnemyChase : MonoBehaviour
 {
     [SerializeField] private Transform target;
-    [SerializeField] private float moveSpeed = 2.2f;
-    [SerializeField] private float attackRange = 1.6f;
-    [SerializeField] private float attackInterval = 1.2f;
-    [SerializeField] private int attackDamage = 10;
-    [SerializeField] private float turnSpeed = 8f;
+    [SerializeField, Min(0f)] private float moveSpeed = 2.2f;
+    [SerializeField, Min(0.1f)] private float attackRange = 1.6f;
+    [SerializeField, Min(0.1f)] private float attackInterval = 1.2f;
+    [SerializeField, Min(1)] private int attackDamage = 10;
+    [SerializeField, Min(0f)] private float turnSpeed = 8f;
+    [SerializeField] private LayerMask lineOfSightMask = ~0;
 
     private float nextAttackTime;
     private PlayerHealth playerHealth;
@@ -39,25 +40,41 @@ public class EnemyChase : MonoBehaviour
         offset.y = 0f;
         float distance = offset.magnitude;
 
+        if (offset.sqrMagnitude > 0.001f)
+        {
+            Quaternion desired = Quaternion.LookRotation(offset.normalized);
+            transform.rotation = Quaternion.Slerp(transform.rotation, desired, turnSpeed * Time.deltaTime);
+        }
+
         if (distance > attackRange)
         {
-            if (offset.sqrMagnitude > 0.001f)
-            {
-                Quaternion desired = Quaternion.LookRotation(offset.normalized);
-                transform.rotation = Quaternion.Slerp(transform.rotation, desired, turnSpeed * Time.deltaTime);
-            }
-
             Vector3 step = offset.normalized * moveSpeed * Time.deltaTime;
             if (characterController != null)
                 characterController.Move(step);
             else
                 transform.position += step;
         }
-        else if (Time.time >= nextAttackTime)
+        else if (Time.time >= nextAttackTime && HasLineOfSight())
         {
             nextAttackTime = Time.time + Mathf.Max(0.1f, attackInterval);
-            playerHealth.TakeDamage(attackDamage, teamIdentity);
+            playerHealth.TakeDamage(Mathf.Max(1, attackDamage), teamIdentity);
         }
+    }
+
+    private bool HasLineOfSight()
+    {
+        if (target == null) return false;
+        Vector3 origin = transform.position + Vector3.up * 0.8f;
+        Vector3 destination = target.position + Vector3.up * 0.8f;
+        Vector3 direction = destination - origin;
+        float distance = direction.magnitude;
+        if (distance <= 0.01f) return true;
+
+        if (!Physics.Raycast(origin, direction.normalized, out RaycastHit hit,
+            distance, lineOfSightMask, QueryTriggerInteraction.Ignore))
+            return true;
+
+        return hit.transform == target || hit.transform.IsChildOf(target);
     }
 
     private bool IsEnemyTarget()
