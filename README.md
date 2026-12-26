@@ -35,3 +35,12 @@ In Unity Hub, install Unity 6.3 LTS with Android Build Support, Android SDK & ND
 ## Important limitations
 
 The scripts are starter components. Mobile input events, scene references, colliders, UI raycast settings, and gameplay balance must be wired and tested in the Unity Editor. Enemy movement is deliberately simple and does not use NavMesh pathfinding.
+
+
+## Rancangan map Nusantara
+
+Rancangan konten 18 map telah dicatat di [Docs/MAP_DESIGN.md](Docs/MAP_DESIGN.md):
+- 13 map utama yang terinspirasi sejarah dan lanskap dari berbagai wilayah Indonesia.
+- 5 arena turnamen fiksi yang terinspirasi lanskap regional.
+
+Map Aceh menggunakan konsep **Kota Bersejarah Banda Aceh**, bukan masjid atau tempat ibadah. Tempat ibadah dan lokasi memorial tidak dijadikan arena baku tembak. Dokumen tersebut masih berupa rancangan; map 3D dan scene Unity belum dibuat atau diuji.
