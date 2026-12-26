@@ -146,3 +146,11 @@ The local `TeamDeathmatchManager` has a timer, score limit, and elimination scor
 - The scan still uses `GameObject.FindGameObjectsWithTag("Player")`; this is a small-prototype safeguard, not a scalable target registry for a large online match. The default tag and team components must exist on the player root.
 - Verified source blob after final correction: `477cf8673bf34328e6b0c5ff54f041fbe2875605`; commit `0710a6daf9c3671e6097b2395141004fbc88bfd8`.
 - No Unity compile, performance profile, Play Mode, or Android test has been performed.
+
+
+## Practice-bot collision-aware movement (2026-12-27)
+
+- `PrototypeEnemySpawner.cs` now disables the primitive capsule's collider and adds a `CharacterController` configured for the bot. `EnemyChase` already uses `CharacterController.Move` when that component exists, allowing Unity collision response to slide the bot along colliders rather than directly changing its transform through walls.
+- This is collision-aware movement, not route planning: bots can still stop at walls or fail to navigate around complex geometry. Grounding, step handling, collider layers, and movement feel require Unity scene tests.
+- Source blob verified after update: `608afdc0f88fef6c557bd3f1707d05313d58f9e0`; commit `58721306b082919312e0816c23d7c3c55dd56ef7`.
+- No Unity compile, Play Mode, obstacle/step test, or Android test has been performed.
