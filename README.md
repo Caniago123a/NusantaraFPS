@@ -11,14 +11,15 @@ A starter foundation for a mobile-first-person-shooter project targeting Android
 - Raycast starter weapon and damageable target health
 - Player health and a basic enemy chase/attack behaviour
 - Team identity and a starter Team Deathmatch rules core (score limit, match timer, winner/draw event)
-- Damage-to-elimination scoring for opposing team members
+- Damage-to-elimination scoring for opposing team members, including bot eliminations
+- Basic player respawn after elimination and automatic red-bot respawning
 - Prototype spawner that creates four simple red-team bots for testing
 - Optional UGUI scoreboard component (`MatchHUD`) for score, timer, and match result
 - Mobile fire-button bridge
 
 ## Current project status
 
-This is a code and configuration scaffold, **not yet a complete playable or tested game**. The repository still needs a Unity scene, prefabs, UI layout, models, animations, audio, enemy setup, elimination-event wiring for team scoring, and Android build settings. No APK has been built or device-tested.
+This is a code and configuration scaffold, **not yet a complete playable or tested game**. The repository still needs a Unity scene, prefabs, UI layout, models, animations, audio, enemy setup, multiplayer networking, and Android build settings. No APK has been built or device-tested.
 
 ## First scene setup in Unity 6.3 LTS
 
@@ -41,7 +42,7 @@ The repository now includes a first greybox environment builder and an Editor me
 3. In the Unity menu, choose **NusantaraFPS > Build First Prototype Scene**.
 4. Open `Assets/Scenes/Prototype_DesaNusantara.unity` and press Play.
 5. The prototype creates a simple village layout from Unity primitives, a player, a camera, a directional light, a practice target, and a generated touch HUD (left movement joystick, right-side look area, fire button, and live TDM scoreboard).
-6. This is still a greybox prototype, not a finished game. The generated touch controls are wired in code but must be tested on a real touchscreen. Enemy AI placement, art, audio, TDM bot balance, respawn logic, audio, scoreboard layout, and Android performance still need integration and testing.
+6. This is still a greybox prototype, not a finished game. The generated touch controls are wired in code but must be tested on a real touchscreen. Enemy AI placement, art, audio, TDM bot balance, respawn timing, audio, scoreboard layout, and Android performance still need integration and testing.
 
 The map data catalog contains all 18 planned map IDs. `MapSelectionManager` can load map scenes after those scenes are created and added to Build Settings. The five tournament environments remain fictional regional-inspired arenas and do not recreate disaster sites.
 
@@ -61,3 +62,12 @@ Rancangan konten 18 map telah dicatat di [Docs/MAP_DESIGN.md](Docs/MAP_DESIGN.md
 - 5 arena turnamen fiksi yang terinspirasi lanskap regional.
 
 Map Aceh menggunakan konsep **Kota Bersejarah Banda Aceh**, bukan masjid atau tempat ibadah. Tempat ibadah dan lokasi memorial tidak dijadikan arena baku tembak. Dokumen tersebut masih berupa rancangan; map 3D dan scene Unity belum dibuat atau diuji.
+
+
+## Respawn prototype
+
+The prototype now restores the player after a short delay at the original spawn position (or an assigned respawn point), and the red-team spawner replaces eliminated bots while the match is active. Bot eliminations against the player also add a point to the red team. These are starter rules only: spawn protection, multiple spawn locations, anti-spawn-camping, and full match lifecycle handling remain future work.
+
+## Online multiplayer roadmap
+
+The current project is **not online multiplayer yet**. Global play requires a networking solution, authoritative match server/host, matchmaking, player accounts or platform identity, latency handling, and server-side anti-cheat measures. This should be added only after the offline Android prototype is stable and tested.
