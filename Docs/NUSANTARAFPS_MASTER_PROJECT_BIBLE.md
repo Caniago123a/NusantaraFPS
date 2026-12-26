@@ -369,3 +369,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - PlayerWeapon.Fire() saat ini mencari TargetHealth saja. Jangan menyatakan tembakan pemain terhadap bot/pemain sudah tersedia hanya dari script ini. Jalur combat antar-pemain/bot harus ditinjau dan diuji sebagai pekerjaan tersendiri.
 - Source diperiksa melalui fetch ulang dari branch kerja. Tidak ada kompilasi Unity, eksekusi builder, Play Mode, tes combat, atau pengujian perangkat Android.
 - Prioritas vertikal slice diperjelas: verifikasi builder/greybox dan kontrol, lalu implementasi serta pengujian jalur combat bot/pemain yang konsisten dengan tim GARUDA/RAJAWALI sebelum menyatakan prototipe TDM siap dimainkan.
+
+
+## 27. Perutean hit senjata dan friendly-fire target (ditambahkan 2026-12-27)
+
+- `Assets/Scripts/Combat/PlayerWeapon.cs` kini memeriksa `PlayerHealth` pada collider/parent terlebih dahulu, mengabaikan hit ke `PlayerHealth` milik penembak sendiri, lalu meneruskan damage beserta `TeamIdentity` penembak. Jika bukan target pemain, senjata tetap mencari `TargetHealth` untuk target latihan.
+- `Assets/Scripts/Combat/TargetHealth.cs` kini menolak damage jika identitas penembak dan target tersedia dan berada di tim yang sama. Target latihan netral tanpa `TeamIdentity` tetap dapat menerima damage. Target dengan identitas tim dapat mendaftarkan eliminasi ke manager TDM lokal.
+- Source blob `PlayerWeapon.cs`: `1591783517328956500c0fbdb98136ead98ca387`; commit `a14422419f0e896dc4340f063c2c9dda68d53043`.
+- Source blob `TargetHealth.cs`: `c6b611cd87a810423e8691ddc6af0b836237f59c`; commit `696e426fbd3799632e898174b34be87f8964f3bb`.
+- Perubahan ini menutup celah routing raycast pada objek yang memiliki `PlayerHealth` dan menjaga target latihan netral. Ini belum membuktikan prefab bot memiliki komponen yang sesuai, collider/layer benar, animasi, sinkronisasi jaringan, atau skor authoritative.
+- Source sudah di-fetch ulang setelah perubahan. Belum ada compile Unity, Play Mode, uji tembak, atau pengujian Android.
