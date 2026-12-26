@@ -71,8 +71,12 @@ public class PlayerHealth : MonoBehaviour
         for (int i = 0; i < spawnPoints.Length; i++)
         {
             TeamSpawnPoint spawn = spawnPoints[i];
-            if (spawn != null && spawn.Team == teamIdentity.Team)
+            if (spawn != null &&
+                spawn.Team == teamIdentity.Team &&
+                IsSpawnSafe(spawn.transform))
+            {
                 eligible.Add(spawn);
+            }
         }
 
         if (eligible.Count == 0)
@@ -80,6 +84,36 @@ public class PlayerHealth : MonoBehaviour
 
         int index = Random.Range(0, eligible.Count);
         return eligible[index].transform;
+    }
+
+    private bool IsSpawnSafe(Transform point)
+    {
+        // Keep the player capsule clear of nearby level geometry.
+        Vector3 clearanceCenter = point.position + Vector3.up * 0.9f;
+        if (Physics.CheckSphere(clearanceCenter, 0.4f, Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore))
+            return false;
+
+        // Avoid placing a player close to a living opponent.
+        TeamIdentity[] combatants = FindObjectsOfType<TeamIdentity>();
+        const float minimumEnemyDistance = 8f;
+        float minimumDistanceSquared = minimumEnemyDistance * minimumEnemyDistance;
+
+        for (int i = 0; i < combatants.Length; i++)
+        {
+            TeamIdentity other = combatants[i];
+            if (other == null || other == teamIdentity || other.Team == teamIdentity.Team)
+                continue;
+
+            PlayerHealth otherHealth = other.GetComponent<PlayerHealth>();
+            if (otherHealth != null && otherHealth.IsDead)
+                continue;
+
+            if ((other.transform.position - point.position).sqrMagnitude < minimumDistanceSquared)
+                return false;
+        }
+
+        return true;
     }
 
     private IEnumerator RespawnAfterDelay()
