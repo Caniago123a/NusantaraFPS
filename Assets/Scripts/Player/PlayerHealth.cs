@@ -37,6 +37,10 @@ public class PlayerHealth : MonoBehaviour
     {
         if (amount <= 0 || IsDead) return;
 
+        // Friendly fire is disabled for combatants with known team identities.
+        if (attacker != null && teamIdentity != null && attacker.Team == teamIdentity.Team)
+            return;
+
         CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
         if (CurrentHealth > 0) return;
 
