@@ -100,9 +100,10 @@ namespace NusantaraFPS.Player
 
                 for (int j = 0; j < i; j++)
                 {
-                    if (string.Equals(bonuses[j].sourceItemId, current.sourceItemId, StringComparison.Ordinal))
+                    if (string.Equals(bonuses[j].sourceItemId, current.sourceItemId, StringComparison.Ordinal) &&
+                        bonuses[j].stat == current.stat)
                     {
-                        errorCode = "attribute_source_item_duplicate";
+                        errorCode = "attribute_item_stat_duplicate";
                         return false;
                     }
                 }
