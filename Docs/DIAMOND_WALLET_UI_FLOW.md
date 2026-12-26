@@ -40,7 +40,7 @@ The client must not calculate or persist authoritative balances. If wallet data 
 - TopUp and TournamentReward remain distinct ledger buckets.
 - Both buckets may be transferable, according to the product rule confirmed by the project owner.
 - A transfer preserves the original bucket provenance. TopUp diamonds remain TopUp after transfer; TournamentReward diamonds remain TournamentReward after transfer.
-- The server chooses and reports the debit breakdown. The client must not be trusted to choose or alter the source bucket.
+- The player selects the source bucket (TopUp or TournamentReward) before confirmation. The client sends that selection as a request, but the server independently validates it, checks the matching bucket balance, and reports the final debit breakdown. The client must never be trusted to edit balances or bypass server validation.
 - A transfer is a movement between player accounts, not a cash-out or conversion.
 
 ## Confirmation and abuse prevention
