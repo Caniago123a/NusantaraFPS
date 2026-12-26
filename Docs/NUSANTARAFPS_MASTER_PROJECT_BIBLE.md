@@ -239,3 +239,21 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - File: `Assets/Scripts/Multiplayer/NusantaraRoomService.cs`.
 - Metode `TryValidateCurrentRoomStart` menolak bila tidak ada sesi aktif, kapasitas sesi bukan 10, jumlah pemain sesi bukan 10, jumlah peserta snapshot berbeda dari sesi, atau snapshot gagal validasi kesiapan 5v5.
 - Ini pemeriksaan lokal berbasis data sesi yang tersedia pada klien. Belum ada pembuktian host authority, sinkronisasi roster server, operasi lock roster, atau pemanggilan start match. Belum dikompilasi/dijalankan di Unity.
+
+
+## 17. Kontrak otoritas host dan penguncian roster 5v5 (ditambahkan 2026-12-27)
+
+- Packages/manifest.json mengonfirmasi dependency com.unity.services.multiplayer versi 2.6.0. Ini hanya versi paket; bukan bukti host authority atau API penguncian roster sudah terintegrasi.
+- NusantaraRoomService.TryValidateCurrentRoomStart adalah pemeriksaan lokal (preflight) antara sesi Unity aktif dan snapshot roster. Jangan menyimpulkan status host dari pembuat room, kode join, atau objek roster di klien.
+- Identitas tim publik harus konsisten: GARUDA (Biru) dan RAJAWALI (Merah), masing-masing tepat lima pemain. Perspektif campaign TNI/Polri/Pemberontak tetap terpisah dari tim kompetitif.
+- Sebelum tombol mulai pertandingan dibuat, tentukan model otoritas tepercaya. Otoritas tersebut wajib memverifikasi identitas akun, keanggotaan room dan status koneksi dari sumber tepercaya, menetapkan tim, menerbitkan snapshot dengan versi monotonik, mengunci versi tersebut secara atomik, menolak snapshot usang/akun duplikat/pemain terputus, serta menghasilkan keputusan mulai pertandingan yang idempoten.
+- Jika pemain keluar atau terputus sebelum pertandingan dimulai, kesiapan harus dibatalkan dan memerlukan snapshot baru yang valid. Klien tidak boleh mengubah atau mengunci roster sendiri.
+- Tidak ada adapter host/server authoritative, operasi roster-lock, pemetaan akun-peserta, atau operasi start-match authoritative yang sudah diverifikasi. Jangan membuat StartMatchAsync palsu yang hanya mengubah status lokal.
+- Kontrak rinci: Docs/ROOM_ACCOUNT_IDENTITY_INTEGRATION.md, bagian Host and match-start authority contract. Dokumen tersebut diperbarui agar menggunakan nama tim resmi GARUDA/RAJAWALI.
+- Perubahan dokumentasi diverifikasi melalui fetch ulang di branch kerja. Tidak ada kompilasi Unity, deployment server, atau tes Android pada pembaruan ini.
+
+## Riwayat perubahan tambahan
+
+| Tanggal | Catatan |
+|---|---|
+| 2026-12-27 | Docs/ROOM_ACCOUNT_IDENTITY_INTEGRATION.md diperbarui dengan kontrak host/otoritas dan roster lock 5v5, termasuk versi roster, invalidasi saat disconnect, dan identitas GARUDA/RAJAWALI. Commit verifikasi: 011e0ed6874f3d5759e16f0e1c2884dcc297ef8d. Master Project diperbarui untuk mencatat batas implementasi dan persyaratan berikutnya. |
