@@ -50,6 +50,15 @@ public class MobileHUDBuilder : MonoBehaviour
         MobileLookArea look = lookRect.gameObject.AddComponent<MobileLookArea>();
         look.Configure(player);
 
+        RectTransform jumpRect = CreatePanel(canvasObject.transform, "JUMP",
+            new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(130f, 130f),
+            new Vector2(-350f, 150f), new Color(0.12f, 0.42f, 0.72f, 0.88f));
+        Button jumpButton = jumpRect.gameObject.AddComponent<Button>();
+        jumpButton.targetGraphic = jumpRect.GetComponent<Image>();
+        jumpButton.onClick.AddListener(player.RequestJump);
+        CreateLabel(jumpRect, "LOMPAT", Vector2.zero, new Vector2(120f, 60f), TextAnchor.MiddleCenter);
+        jumpRect.SetAsLastSibling();
+
         RectTransform fireRect = CreatePanel(canvasObject.transform, "FIRE",
             new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(160f, 160f),
             new Vector2(-150f, 150f), new Color(0.75f, 0.16f, 0.12f, 0.85f));
