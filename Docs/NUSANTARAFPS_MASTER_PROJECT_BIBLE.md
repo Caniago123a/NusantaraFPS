@@ -379,3 +379,12 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Source blob `TargetHealth.cs`: `c6b611cd87a810423e8691ddc6af0b836237f59c`; commit `696e426fbd3799632e898174b34be87f8964f3bb`.
 - Perubahan ini menutup celah routing raycast pada objek yang memiliki `PlayerHealth` dan menjaga target latihan netral. Ini belum membuktikan prefab bot memiliki komponen yang sesuai, collider/layer benar, animasi, sinkronisasi jaringan, atau skor authoritative.
 - Source sudah di-fetch ulang setelah perubahan. Belum ada compile Unity, Play Mode, uji tembak, atau pengujian Android.
+
+
+## 28. Pengaman jumlah bot latihan lokal (ditambahkan 2026-12-27)
+
+- `Assets/Scripts/Match/PrototypeEnemySpawner.cs` kini menghitung bot latihan melalui komponen `EnemyChase` dan `TeamIdentity` RAJAWALI, bukan menghitung semua identitas RAJAWALI di scene. Ini menghindari pemain manusia RAJAWALI kelak keliru dihitung sebagai bot bila helper prototipe dipakai tanpa sengaja.
+- Jumlah bot dan radius spawn diberi batas runtime minimum; objek capsule diberi nama RAJAWALI Practice Bot.
+- Spawner ini tetap hanya untuk greybox lokal, bukan spawner roster online dan bukan pembuat peserta manusia 5v5.
+- Source blob terverifikasi: `042c07dc55e06231d790bac71aefd73731200447`; commit `00f12bc4eeaaee2969199fd4ff7a41d4a72b4df2`.
+- Belum ada compile Unity, Play Mode, uji respawn bot, atau pengujian Android.
