@@ -28,6 +28,19 @@ This is a code and configuration scaffold, **not yet a complete playable or test
 8. Add a fire Button and connect its OnClick event to MobileFireButton.Fire. Assign the PlayerWeapon.
 9. Create an enemy object with a collider and EnemyChase. Assign or find the Player at runtime; the Player must have the Player tag and PlayerHealth.
 
+## Prototype scene generation
+
+The repository now includes a first greybox environment builder and an Editor menu tool:
+
+1. Open the project in Unity 6.3 LTS.
+2. Wait for scripts and packages to import.
+3. In the Unity menu, choose **NusantaraFPS > Build First Prototype Scene**.
+4. Open `Assets/Scenes/Prototype_DesaNusantara.unity` and press Play.
+5. The prototype creates a simple village layout from Unity primitives, a player, a camera, a directional light, and a practice target.
+6. This is a desktop/editor greybox test only. Touch controls, HUD, enemy AI placement, art, audio, and Android performance still need integration and testing.
+
+The map data catalog contains all 18 planned map IDs. `MapSelectionManager` can load map scenes after those scenes are created and added to Build Settings. The five tournament environments remain fictional regional-inspired arenas and do not recreate disaster sites.
+
 ## Android preparation
 
 In Unity Hub, install Unity 6.3 LTS with Android Build Support, Android SDK & NDK Tools, and OpenJDK. In Unity, switch the build platform to Android and configure the package identifier, orientation, minimum API level, and quality settings before testing on a device.
