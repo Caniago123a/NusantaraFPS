@@ -18,6 +18,7 @@ public static class NusantaraPrototypeSceneBuilder
         GameObject world = new GameObject("Prototype Village World");
         world.AddComponent<PrototypeVillageBuilder>();
         new GameObject("Match Manager").AddComponent<TeamDeathmatchManager>();
+        new GameObject("Enemy Spawner").AddComponent<PrototypeEnemySpawner>();
 
         GameObject player = new GameObject("Player");
         player.tag = "Player";
