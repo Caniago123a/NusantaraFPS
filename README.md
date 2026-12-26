@@ -2,29 +2,36 @@
 
 A starter foundation for a mobile-first-person-shooter project targeting Android with **Unity 6.3 LTS**.
 
-## Current foundation
+## Implemented starter systems
 
-- Unity project metadata and package manifest
-- Git ignore rules for generated Unity files
-- Basic CharacterController movement with mobile UI input hooks
-- Camera look input hook
-- Raycast starter weapon
-- Simple damageable target health
-- UI fire-button bridge
+- Unity project metadata, package manifest, and generated-file ignore rules
+- CharacterController-based player movement, jump, and camera look input
+- Drag joystick component for mobile movement UI
+- Touch-drag look area for camera control
+- Raycast starter weapon and damageable target health
+- Player health and a basic enemy chase/attack behaviour
+- Mobile fire-button bridge
 
-## Important status
+## Current project status
 
-This repository is a **starter scaffold**, not a finished or tested Unity game. It does not yet contain scenes, prefabs, models, animations, audio, touch joystick UI, enemy AI, menus, or Android build configuration. Open it in Unity 6.3 LTS, allow Unity to resolve packages, then create and wire the scene objects before building.
+This is a code and configuration scaffold, **not yet a complete playable or tested game**. The repository still needs a Unity scene, prefabs, UI layout, models, animations, audio, enemy setup, and Android build settings. No APK has been built or device-tested.
 
-## Suggested first scene setup
+## First scene setup in Unity 6.3 LTS
 
-1. Create a scene named Main.
-2. Add a Player object with CharacterController and PlayerMobileController.
-3. Add a camera as a child of Player and assign it to cameraPivot.
-4. Add a target object with a Collider and TargetHealth.
-5. Add PlayerWeapon to the Player and assign the camera.
-6. Add a Canvas with movement/look controls and a fire Button. Connect the UI events to the public methods on the player and weapon components.
+1. Create a scene named Main and save it under Assets/Scenes.
+2. Create a Player object. Add a CharacterController, PlayerMobileController, PlayerHealth, and PlayerWeapon. Tag it Player.
+3. Add a Camera as a child of Player, position it at eye height, and assign it to PlayerMobileController.cameraPivot and PlayerWeapon.aimCamera.
+4. Create a floor with a collider so the player can stand on it.
+5. Create a target cube with a collider and TargetHealth to test shooting.
+6. Create a Canvas and EventSystem. Add a joystick background Image with a handle Image and MobileJoystick. Connect its On Value Changed event to PlayerMobileController.SetMoveInput.
+7. Add a transparent UI Image on the right side of the screen with MobileLookArea and assign the Player. Make sure it does not cover the fire button.
+8. Add a fire Button and connect its OnClick event to MobileFireButton.Fire. Assign the PlayerWeapon.
+9. Create an enemy object with a collider and EnemyChase. Assign or find the Player at runtime; the Player must have the Player tag and PlayerHealth.
 
 ## Android preparation
 
-In Unity Hub, install Unity 6.3 LTS with Android Build Support, Android SDK & NDK Tools, and OpenJDK. In Unity, switch the build platform to Android and configure the package identifier and orientation before testing on a device.
+In Unity Hub, install Unity 6.3 LTS with Android Build Support, Android SDK & NDK Tools, and OpenJDK. In Unity, switch the build platform to Android and configure the package identifier, orientation, minimum API level, and quality settings before testing on a device.
+
+## Important limitations
+
+The scripts are starter components. Mobile input events, scene references, colliders, UI raycast settings, and gameplay balance must be wired and tested in the Unity Editor. Enemy movement is deliberately simple and does not use NavMesh pathfinding.
