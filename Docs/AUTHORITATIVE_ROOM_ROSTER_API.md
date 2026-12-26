@@ -149,3 +149,9 @@ Jangan memasukkan secret, membuat akun berbayar, mengaktifkan billing, atau memp
 ## Status verifikasi
 
 Dokumen kontrak ini dapat diverifikasi sebagai file di branch GitHub. Belum ada endpoint aktif, database, server deployment, integrasi Unity, compile, atau pengujian perangkat.
+
+## Lampiran: rancangan database dan transaksi
+
+Skema logis dan contoh SQL ilustratif PostgreSQL (belum dieksekusi) berada di `Docs/ROOM_ROSTER_DATABASE_SCHEMA.md`. Dokumen tersebut merinci tabel rooms, participants, roster locks, idempotent commands, matches; constraint membership aktif; transaksi join/leave/reconnect; prosedur lock/start; dan acceptance test concurrency.
+
+Database/provider belum dipilih. Status koneksi harus diverifikasi ulang melalui sumber sesi/transport tepercaya pada lock dan start, bukan dipercaya dari kolom database atau request klien. Kebijakan pembagian tim berbasis rating dan host transfer tetap belum diputuskan. Tidak ada backend atau database yang dibuat/deploy pada tahap ini.
