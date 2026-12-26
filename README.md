@@ -50,3 +50,7 @@ In Unity Hub, install Unity 6.3 LTS with Android Build Support, Android SDK & ND
 The online target is **5v5 global Quick Match plus Create Room / Join Room**. The first room service code is in `Assets/Scripts/Multiplayer/NusantaraRoomService.cs`; it provides service initialization, anonymous sign-in, session creation with Relay, public/private room selection, optional password, join code joining, and leave. The room capacity is 10.
 
 **Online multiplayer is not implemented end-to-end or tested yet.** This service does not create the UI, synchronize FPS movement/weapons, implement team balancing, Matchmaker Quick Match, or provide an authoritative dedicated server. Unity Editor package resolution, service configuration, and Android network testing are still required. No APK has been built or device-tested.
+
+## Tournament and diamond economy design
+
+The current product rules for tournament entry concepts, diamond buckets (Top-Up vs Tournament Reward), Google Play Billing planning, player-to-player reward-diamond transfers, security ledger requirements, and policy/compliance gates are documented in `Docs/TOURNAMENT_AND_DIAMOND_ECONOMY.md`. These are design notes only: payments, wallet, transfers, brackets, and automated prizes are not implemented or enabled.
