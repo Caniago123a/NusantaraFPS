@@ -358,3 +358,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 | Tanggal | Catatan |
 |---|---|
 | 2026-12-27 | Safe-area HUD: `MobileSafeArea.cs` ditambahkan dan `MobileHUDBuilder.cs` mengelompokkan kontrol di dalam container safe area. Source-level verification saja; Unity dan Android belum diuji. |
+
+
+## 26. Audit silang scene builder dan jalur combat (ditambahkan 2026-12-27)
+
+- Audit ulang sumber NusantaraPrototypeSceneBuilder.cs, PrototypeVillageBuilder.cs, PlayerHealth.cs, EnemyChase.cs, PlayerWeapon.cs, TargetHealth.cs, TeamIdentity.cs, MobileJoystick.cs, dan MobileLookArea.cs.
+- Scene builder menghubungkan kamera ke movement controller dan weapon, serta mengisi referensi player/weapon pada HUD melalui SerializedObject. Builder menyimpan satu scene prototipe dan menambahkan scene ke Build Settings tanpa mengganti daftar scene yang sudah ada.
+- PrototypeVillageBuilder.Start() membuat geometri primitive saat runtime. Ini greybox/blockout, bukan map final atau bukti scene sudah dibangun dan diuji.
+- Target latihan memakai TargetHealth tanpa TeamIdentity; target dummy tersebut bukan pemain/tim lawan dan tidak dapat membuktikan skor eliminasi tim.
+- PlayerWeapon.Fire() saat ini mencari TargetHealth saja. Jangan menyatakan tembakan pemain terhadap bot/pemain sudah tersedia hanya dari script ini. Jalur combat antar-pemain/bot harus ditinjau dan diuji sebagai pekerjaan tersendiri.
+- Source diperiksa melalui fetch ulang dari branch kerja. Tidak ada kompilasi Unity, eksekusi builder, Play Mode, tes combat, atau pengujian perangkat Android.
+- Prioritas vertikal slice diperjelas: verifikasi builder/greybox dan kontrol, lalu implementasi serta pengujian jalur combat bot/pemain yang konsisten dengan tim GARUDA/RAJAWALI sebelum menyatakan prototipe TDM siap dimainkan.
