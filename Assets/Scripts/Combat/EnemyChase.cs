@@ -16,10 +16,12 @@ public class EnemyChase : MonoBehaviour
     private float nextAttackTime;
     private PlayerHealth playerHealth;
     private CharacterController characterController;
+    private TeamIdentity teamIdentity;
 
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
+        teamIdentity = GetComponent<TeamIdentity>();
         FindTarget();
     }
 
@@ -48,7 +50,7 @@ public class EnemyChase : MonoBehaviour
         else if (Time.time >= nextAttackTime)
         {
             nextAttackTime = Time.time + Mathf.Max(0.1f, attackInterval);
-            playerHealth.TakeDamage(attackDamage);
+            playerHealth.TakeDamage(attackDamage, teamIdentity);
         }
     }
 
