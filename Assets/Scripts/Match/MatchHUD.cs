@@ -47,7 +47,7 @@ public class MatchHUD : MonoBehaviour
     private void ShowResult(GameTeam winner)
     {
         if (resultText == null) return;
-        resultText.text = (int)winner < 0 ? "DRAW" : winner.ToString().ToUpper() + " TEAM WINS";
+        resultText.text = (int)winner < 0 ? "SERI" : winner.ToString().ToUpper() + " MENANG";
     }
 
     private void OnDestroy()
