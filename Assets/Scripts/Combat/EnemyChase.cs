@@ -27,7 +27,13 @@ public class EnemyChase : MonoBehaviour
 
     private void Update()
     {
-        if (target == null || playerHealth == null) { FindTarget(); return; }
+        if (target == null || playerHealth == null || playerHealth.IsDead || teamIdentity == null || !IsEnemyTarget())
+        {
+            target = null;
+            playerHealth = null;
+            FindTarget();
+            return;
+        }
 
         Vector3 offset = target.position - transform.position;
         offset.y = 0f;
