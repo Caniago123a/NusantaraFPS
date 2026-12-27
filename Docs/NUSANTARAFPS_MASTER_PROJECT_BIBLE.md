@@ -1082,3 +1082,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Gate 1.8 tetap menguasai statistik kompetitif/leaderboard; Gate 4.0 achievement tidak dapat mengubah XP/rank.
 - Nilai XP, threshold 21 tier, syarat commendation, reset/season, demotion, reward pool dan kompensasi duplikat tetap belum diputuskan.
 - Gate 4.2 dokumentasi/kontrak saja. Belum ada backend XP, API, UI, career history service, Unity compile, Android build atau test.
+
+
+## 90. Gate 4.3 — Player Career Timeline, Match History, Season Records & Performance Overview (27 Desember 2026)
+
+- Dokumen: `Docs/PLAYER_CAREER_TIMELINE_MATCH_HISTORY_SEASON_RECORDS_PERFORMANCE_OVERVIEW_GATE_4_3.md`.
+- Career Timeline hanya menggabungkan read model dari domain pemilik; tidak menjadi sumber baru untuk hasil match, XP, tournament, achievement atau wallet.
+- Competitive match history hanya memuat participant records dari Match Authority yang sudah finalized. Practice, bot, incomplete, voided dan hasil client tidak masuk statistik kompetitif.
+- Match history, career lifetime, season snapshots dan progression history dipisahkan. Season snapshot harus immutable/versioned; rollover tidak menghapus career history.
+- Performance overview hanya boleh memakai metrik yang sudah disetujui Gate 1.8 dan bersumber dari finalized trusted records. Tidak menambahkan MMR, rating, grade, percentile atau formula baru.
+- Public summary mengikuti Gate 3.4 privacy dan Gate 2.1 block rules; detail private, roster, chat/voice, anti-cheat dan session tidak boleh bocor.
+- Calendar season, retention, metrik publik, visibility dan pagination policy masih terbuka; tidak ada nilai yang dikarang.
+- Gate 4.3 dokumentasi/kontrak saja. Belum ada API, database projection, UI, backend, deployment, Unity compile atau Android validation.
