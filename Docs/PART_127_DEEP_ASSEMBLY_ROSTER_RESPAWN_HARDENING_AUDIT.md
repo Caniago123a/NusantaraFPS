@@ -25,7 +25,7 @@ Changes:
 - Updated reflection-based tests to use the explicit assembly names.
 
 Expected dependency graph:
-`Player -> Combat -> Contracts`; `Match -> Combat + Contracts + Unity.ugui`; `Tests -> Player + Match + Combat + Contracts + Economy`.
+`Player -> Combat -> Contracts`; `Match -> Combat + Contracts + Unity.ugui`; `Tests -> Player + Match + Combat + Multiplayer.Contracts + Contracts + Economy`.
 No reverse Combat-to-Player or Combat-to-Match dependency is intended.
 
 This is a source-level architecture correction only. Unity package resolution, assembly compilation, type loading and test discovery remain unverified.
@@ -76,6 +76,7 @@ This remains local prototype logic. Physics behavior, retry behavior and match-e
 - [ ] Allow package resolution/import to finish without errors.
 - [ ] Confirm the three asmdef JSON files are accepted by Unity.
 - [ ] Confirm `Unity.ugui` resolves from package `com.unity.ugui 2.0.0`.
+- [ ] Confirm Player test assembly references `NusantaraFPS.Multiplayer.Contracts` for the roster readiness tests.
 - [ ] Confirm no assembly cycle or missing assembly reference.
 - [ ] Confirm no duplicate type/namespace or compiler error.
 - [ ] Inspect Console for missing-script, missing-GUID and serialization warnings.
