@@ -173,3 +173,8 @@ Do not choose a vendor, promise free hosting, invent a budget or enable deployme
 ## Addendum — Operational observability and recovery Gate 2.8
 
 Deployment readiness must include actionable metrics/logs/traces, tested alert delivery, incident runbooks, responder ownership and safe rollback/recovery. Backups and restore drills must verify durable economy and identity invariants; match simulation restart must not fabricate a result. SLOs, alert thresholds, retention, RPO/RTO, provider and operating cost remain open pending benchmarks and approval. See `Docs/SERVER_OBSERVABILITY_SRE_INCIDENT_RESPONSE_CAPACITY_DISASTER_RECOVERY_GATE_2_8.md`. No monitoring, backup or recovery capability is implemented by this addendum.
+
+
+## Addendum — CI/CD and release artifact certification Gate 5.13
+
+A release dossier must bind source revision, immutable Android/server artifact digests, toolchain, dependencies/SBOM, environment/configuration, migration versions, test evidence, approvals and rollback artifact. Pipeline gates require reproducible build, source/security scans, automated suites, staging evidence and human production approval. Missing evidence means HOLD; no CI/CD provider or deployment is implemented by this addendum.
