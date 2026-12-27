@@ -2070,3 +2070,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Source was read back from GitHub after the change. Static text checks were performed for event subscription/unsubscription, live count publication and leave-state handling; these are not compiler or runtime tests.
 - No Unity compile, EditMode tests, multiplayer session, Relay connection, Android build or device test was executed. No live service was accessed.
 - Next gate: inspect exact player collection and member identity APIs for package 2.6.0, then build a trusted mapping from SDK session member IDs to canonical account IDs without using display names as identity. Preserve host/server authority checks and do not infer match roster readiness from player count alone.
+
+
+## 74. WP-MP — NGO/session player mapping and trusted membership snapshot (2026-12-27)
+
+- Enabled `WithPlayerMapping()` on both room creation and room join options. This uses the Multiplayer Services 2.6.0 integration that maps Netcode for GameObjects client IDs to Unity session player IDs; it is not a mapping to Nusantara's canonical account database.
+- Added `TryGetConnectedSessionPlayerIds` to expose a validated copy of the current SDK `ISession.Players` IDs. It rejects empty/duplicate IDs and checks that the snapshot count matches the SDK's `PlayerCount`.
+- Explicit identity boundary: Unity session player IDs establish authenticated session membership only. They must not be silently treated as Nusantara canonical `AccountId` values. A trusted account-service mapping remains required before constructing `NusantaraSessionMemberIdentity` and authorizing account-scoped roster/team decisions.
+- Subscribed/unsubscribed to `PlayerPropertiesChanged` so visible roster-related player metadata can trigger a refresh notification.
+- UI now rehydrates room code/player count when re-enabled after the room service already has a session, and keeps the leave button synchronized when the session is removed or cleared.
+- Official basis: Unity Multiplayer Services 2.6.0 release notes document `WithPlayerMapping`, `ISession.TryGetPlayerId`, and `IReadOnlyPlayer.TryGetClientId`; Unity session docs expose `ISession.Players` and `IReadOnlyPlayer.Id`. Player mapping reserves one player-property slot, so future player metadata design must account for that capacity.
+- Source files were read back from GitHub after changes. No Unity compile, EditMode test, NGO client connection, Relay allocation, multiplayer session, Android build or device test was run. This is source-level implementation only.
+- Next implementation gate: integrate authenticated Nusantara account identity with Unity Authentication using a verified account-linking/backend contract. Do not use display names, client-submitted Account IDs, or an anonymous session ID as proof of ownership. Once trusted mapping exists, adapt the existing room identity-binding contract and host-authoritative 5v5 roster flow.
