@@ -254,3 +254,8 @@ Dedicated Match Server remains authoritative for simulation, connection lifecycl
 ## Addendum — Tournament match execution boundary Gate 5.2
 
 Tournament Authority schedules and binds an event match to a locked roster, arena and ruleset. Dedicated Match Server executes authoritative simulation under Gate 2.6; Match Authority validates authenticated server event stream and finalizes the result. A lobby, client scoreboard or callback cannot act as match/result authority. Gate 5.2 does not implement server allocation or combat runtime.
+
+
+## Addendum — Spectator read-only isolation Gate 5.3
+
+Spectator feeds and observer cameras must remain isolated from dedicated server player input and match-control channels. They consume only approved filtered projections and cannot inspect or modify authoritative simulation state. Spectator load/outage must not affect match tick, combat, result finalization or server capacity reserved for active matches. No live feed implementation is claimed.
