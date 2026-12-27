@@ -2492,3 +2492,16 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Google Play policy requires Play Billing for in-app digital goods/virtual currency in Play-distributed apps unless a documented exception applies; virtual currency must be used within the app/game title for which it was purchased. Transferability must receive policy/legal review before release; no compliance approval is claimed.
 - No product IDs, package name, diamond quantities, prices, bonus, backend endpoint, service account, RTDN topic, refund/clawback policy, or legal interpretation was invented. No C# runtime code changed.
 - Status: **SECURITY CONTRACT AND TEST SPECIFICATION ADA DI BRANCH**. Billing Library integration, Google Developer API verification, RTDN subscriber, Play Console configuration, staging tests, Unity compilation, Android build, and production deployment remain **BELUM DILAKUKAN**.
+
+## 27. Tournament award finalization, recipient integrity & settlement reconciliation (Section 117, 2026-12-27)
+
+- Added `Docs/TOURNAMENT_AWARD_FINALIZATION_RECIPIENT_RECONCILIATION_AUDIT_SECTION_117.md` and `Docs/TOURNAMENT_AWARD_SETTLEMENT_ACCEPTANCE_MATRIX_SECTION_117.md`.
+- Updated `Docs/TOURNAMENT_REWARD_VERIFICATION_DISTRIBUTION_GATE_1_5.md` with immutable finalization/award manifest, recipient mapping, team split publication, wallet receipt, timeout retry, reconciliation, dispute and notification boundaries.
+- Award manifest references the published prize policy, locked roster, trusted Match Authority finalization IDs, placement/MVP evidence and completed dispute/appeal dispositions. Corrections create linked revisions; original evidence is never overwritten.
+- Recipients resolve only from the locked roster and trusted Identity mapping. Client/captain/admin/public Player ID/display name/notification/screenshot/account relink cannot redirect an award. Team award split must be published before registration; undefined split blocks settlement.
+- Wallet alone atomically credits canonical `tournament_reward`; Tournament marks SETTLED only after verifying durable Wallet receipt. Timeout is unknown/pending and retries reuse exact award ID/payload.
+- Reconciliation detects missing, extra, duplicate, mismatched and orphan award/ledger/receipt records without silently editing balances or ledger history. Disputes hold affected unsettled awards; corrections use linked approved compensating entries.
+- Notifications follow confirmed settlement and never create/prove a reward. Already transferred/spent prize recovery remains subject to a separately approved policy; no silent innocent-recipient clawback.
+- Economy invariants unchanged: **TopUp and TournamentReward remain transferable** with provenance preserved; ordinary matches award no diamonds.
+- No amount, team split, dispute duration, endpoint, schema, database, cryptographic format, service provider, legal interpretation or recovery policy was invented. No runtime code changed.
+- Status: **AUDIT AND ACCEPTANCE DOCUMENTATION ADA DI BRANCH**. Tournament/wallet backend, database, admin console, automated settlement, staging tests, Unity compilation, Android build and live award delivery remain **BELUM DILAKUKAN**.
