@@ -1168,3 +1168,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Penalty, remake, void, loss dan rating consequence hanya mengikuti Match Authority finalized outcome serta policy versioned; report tunggal bukan bukti dan permanent sanction perlu moderation review/appeal.
 - Match invalid tidak boleh menghasilkan MMR, leaderboard, XP, achievement, tournament atau reward update. Tidak ada silent bot substitution pada Ranked 5v5.
 - Gate 4.9 dokumentasi/kontrak saja; belum ada AFK detector, reconnect service, penalty engine, enforcement runtime, deployment atau Unity/Android validation.
+
+
+## 94. Ranked-to-Tournament Qualification, Tournament Seeding & Championship Integration — Gate 5.0 (27 Desember 2026)
+
+- Dokumen: `Docs/RANKED_TOURNAMENT_QUALIFICATION_SEEDING_CHAMPIONSHIP_INTEGRATION_GATE_5_0.md`.
+- Ranked qualification hanya membaca immutable finalized season snapshot dan policy revision yang diumumkan sebelum qualification window; live leaderboard yang berubah-ubah bukan dasar final.
+- Individual qualification dan team qualification dipisahkan. Party/friendship tidak otomatis menjadi tournament team atau memberi hak registrasi; public player ID/username bukan credential.
+- Tournament Authority memegang registration, roster lock, seeding, bracket, disputes, finalization dan awards. Seed/bracket harus versioned, deterministic atau auditable draw; perubahan membuat revision dan audit.
+- Hasil tournament hanya dari Match Authority finalized trusted result; screenshot/client scoreboard bukan result authority. Incomplete, invalid, disputed atau server-crash match tidak otomatis menghasilkan winner.
+- Gate 1.5 tetap mengatur tournament prize. Ranked reward Gate 4.7 adalah source/program berbeda; jangan memakai tournament_reward/top_up sebagai pengganti RankedSeasonReward. Semua TopUp dan tournament reward diamonds tetap transferable dengan provenance.
+- Gate 5.0 dokumentasi/kontrak saja; belum ada qualification API, registration service, seeding engine, bracket backend, admin console, deployment, Unity/Android test atau championship live.
