@@ -1210,3 +1210,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Recording, VOD, voice capture, transcription, spectator chat dan broadcast provider nonaktif sampai persetujuan kebijakan, privasi, consent, hak cipta dan biaya.
 - Viewer/broadcast failure tidak boleh memengaruhi dedicated match server atau bracket. Fail closed jika akses/privasi tidak pasti.
 - Gate 5.3 dokumentasi saja; tidak ada spectator feed, camera, scoreboard runtime, streaming atau validasi Unity/Android.
+
+
+## 98. Tournament Administration, Organizer Dashboard, Referee Tools, Dispute Review & Event Operations — Gate 5.4 (27 Desember 2026)
+
+- Dokumen: `Docs/TOURNAMENT_ADMIN_ORGANIZER_DASHBOARD_REFEREE_DISPUTE_EVENT_OPERATIONS_GATE_5_4.md`.
+- Dashboard adalah orchestration/read model, bukan authority. Tournament Authority owns event/bracket/roster/schedule/dispute transitions; Match Authority finalizes trusted result; Wallet/Inventory/Progression/Moderation/Identity retain their own authorities.
+- Candidate staff roles: Event Owner, Organizer, Referee, Dispute Reviewer, Read-only Auditor, Support Agent, Platform Security/Operations. All roles server-resolved, event/action scoped, revocable and audited; no shared admin accounts.
+- Referee evidence/recommendation cannot overwrite Match Authority results. Disputes require case, provenance, independent review, reasoned decision and appeal policy. High-risk operations require revision checks, audit and dual approval where designated.
+- Admin/support cannot directly edit diamond balances, grant inventory/XP, impersonate player consent, change account ownership, fabricate winners or bypass locked roster workflow.
+- Tournament rewards remain Gate 1.5/Wallet authority; all TopUp and tournament reward diamonds remain transferable with provenance audit. No new reward source or paid tournament operation created.
+- Gate 5.4 documentation only; no admin console, RBAC backend, dispute service, evidence store, audit runtime or Unity/Android validation.
