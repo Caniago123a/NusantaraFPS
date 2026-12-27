@@ -1542,3 +1542,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Existing aliases in `GameTeam` remain numerically compatible and resolve to Garuda/Rajawali.
 - Security boundary remains unchanged: public local setters and the applier do NOT authenticate users, establish server authority, or prevent a modified client from changing its local state. Only a trusted authoritative match service may decide and publish assignments.
 - No Unity compilation, Play Mode, EditMode execution, Android build, or live multiplayer test was performed.
+
+
+## 37. WP-B follow-up — canonical player ID normalization for team assignment (2026-12-27)
+
+- `NusantaraTeamAssignment.TryCreateBalancedTeams` now trims each player ID before uniqueness checks, sorting, and assignment dictionary creation.
+- IDs that differ only by leading/trailing whitespace are rejected as duplicates after normalization; blank/whitespace-only IDs remain invalid.
+- Added two EditMode test methods for canonical trimmed assignment keys and duplicate-after-trim rejection. The contract test source now contains 15 test methods.
+- This closes an identifier canonicalization gap in the local assignment helper. It does not establish account authentication, bind IDs to authenticated Unity session members, or create server authority.
+- Unity import/compile, EditMode discovery/execution, Android build, and online multiplayer remain NOT RUN.
