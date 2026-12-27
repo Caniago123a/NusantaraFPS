@@ -158,3 +158,8 @@ No numbers, formulas, slot counts or ranked advantages are invented by Gate 1.7.
 - [ ] Automated tests, Unity compile, Play Mode and Android device tests — not run.
 
 **Gate 1.7 is an integration/security contract only. No attribute bonus is activated in live competitive gameplay.**
+
+
+## Addendum — Server-authoritative equipment snapshot Gate 2.6
+
+At match admission, the server must load an immutable, server-validated equipment/loadout snapshot. Client cosmetic/inventory state cannot grant weapon entitlement or combat stats. AttributeEquipment bonuses remain disabled in competitive simulation until Gate 1.7 formula, balance, authoritative runtime and fairness approval are complete. Respawn, reconnect, weapon swap and scene reload must not double-apply bonuses. See `Docs/DEDICATED_MATCH_SERVER_NETWORK_COMBAT_AUTHORITY_GATE_2_6.md`. No equipment runtime is activated by this addendum.
