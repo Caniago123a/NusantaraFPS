@@ -900,3 +900,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Private room terpisah dari Quick Match; room code bukan otorisasi tunggal. Join/setting/start harus divalidasi Room Authority dan Match Authority.
 - MMR, balancing, region/latency, party split, queue timeout, room capacity/code, hosting provider dan bot-fill tetap keputusan terbuka.
 - Gate 2.5 desain saja. Queue backend, room service, authoritative hosting, UI, tests, deployment dan Unity/Android validation belum dibuat/dijalankan.
+
+
+## 73. Dedicated Match Server, Network Architecture & Real-Time Combat Authority — Gate 2.6 (27 Desember 2026)
+
+- Dokumen baru `Docs/DEDICATED_MATCH_SERVER_NETWORK_COMBAT_AUTHORITY_GATE_2_6.md`.
+- Server dedicated authoritative menjadi sumber kebenaran untuk simulasi, movement, collision, weapon state, ammo/reload, hit, damage, death, respawn, score dan match clock. Client hanya mengirim intent/input; prediction/interpolation hanya teknik presentasi.
+- Matchmaking (Gate 2.5) mengalokasikan kandidat; Match Authority (Gate 0.8) mengunci roster dan finalisasi; Dedicated Match Server menjalankan simulasi real-time. Relay atau peer/listen-host saja bukan dedicated authoritative simulation.
+- Input sequence, server time, bounded simulation, server-side hit validation, replication, reconnect dan event ledger harus aman dari replay/tampering.
+- Hasil hanya dipercaya setelah server-authenticated event stream divalidasi Match Authority. XP, leaderboard, achievement dan tournament tidak menerima hasil client.
+- Equipment snapshot harus tervalidasi server. AttributeEquipment tetap nonaktif untuk competitive stats sampai Gate 1.7 formula, balance, runtime dan fairness disetujui.
+- Hosting provider, tick rate, weapon/damage values, lag compensation, latency targets, reconnect grace, cost dan server topology masih keputusan terbuka.
+- Gate 2.6 desain arsitektur/keamanan saja. Dedicated server build, provider, real-time transport, combat runtime, deployment, load tests, Unity/Android validation belum dibuat/dijalankan.
