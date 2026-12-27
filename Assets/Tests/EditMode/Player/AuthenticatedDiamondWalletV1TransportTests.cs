@@ -85,7 +85,7 @@ namespace NusantaraFPS.Player.Tests
                 requestId = "request_123456",
                 recipientAccountId = "account_123456",
                 amount = 5,
-                sourceBucket = DiamondWalletV1Bucket.TopUp
+                sourceBucket = DiamondBucket.TopUp
             };
 
             await transport.TransferAsync(transfer, CancellationToken.None);
