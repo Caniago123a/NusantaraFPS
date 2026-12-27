@@ -198,3 +198,8 @@ Achievement milestone boleh membaca accepted finalized participant records dan c
 ## Addendum — Progression rank and career-history boundary Gate 4.2
 
 Profile boleh menampilkan ringkasan tier/progression yang diizinkan Gate 3.4, memakai read model Progression Authority. Rank progression 21 tier bukan MMR, rating atau leaderboard placement. Gate 1.8 tetap satu-satunya sumber agregasi statistik kompetitif dan leaderboard dari finalized trusted Match Authority records. Career history progression tidak boleh menulis balik K/D/A, win/loss, rating, MMR atau standings. Lihat `Docs/PLAYER_LEVEL_XP_PROGRESSION_RANK_DISPLAY_CAREER_HISTORY_GATE_4_2.md`. Tidak ada profile/leaderboard runtime change.
+
+
+## Addendum — Career timeline, match history and season archive Gate 4.3
+
+Gate 4.3 menggunakan Gate 1.8 sebagai satu-satunya sumber trusted career/season competitive aggregates. Hanya finalized participant records dari Match Authority yang eligible. Career timeline merujuk source events, tidak menulis balik statistik. Lifetime career dan immutable season snapshots dipisahkan; disputed/unfinalized/voided results tidak dihitung sebagai final. Performance overview tidak boleh menambahkan MMR/rating/grade atau metrik yang belum disetujui. Public response tetap mengikuti Gate 3.4 privacy dan Gate 2.1 block rules. Lihat `Docs/PLAYER_CAREER_TIMELINE_MATCH_HISTORY_SEASON_RECORDS_PERFORMANCE_OVERVIEW_GATE_4_3.md`. Tidak ada API, database, UI atau runtime baru.
