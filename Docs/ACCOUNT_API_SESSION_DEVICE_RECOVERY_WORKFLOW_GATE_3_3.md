@@ -191,3 +191,8 @@ Provider dan metode login final, format game access/refresh credential, session 
 Gate dapat ditutup setelah provider/verifier dipilih; endpoint contract diimplementasikan server-side; session/device/recovery workflows lulus security, replay, race dan abuse tests; dua perangkat berhasil login ke account yang sama; revoke/recovery konsisten; secret redaction teruji; privacy/legal policy disetujui; dan Unity Android client terintegrasi serta diuji pada perangkat.
 
 **Status akhir Gate 3.3:** kontrak API dan workflow. Tidak ada endpoint, backend, provider, UI login/recovery, secure storage integration, deployment, Unity compilation, atau Android test yang diklaim selesai.
+
+
+## Addendum — Player profile and privacy Gate 3.4
+
+Gate 3.4 menetapkan profile read/write sebagai proyeksi server-owned yang dipisahkan dari internal account identity. Public ID dan username tidak pernah menjadi credential atau owner key. Public profile menggunakan allowlist; privacy settings dan block state wajib ditegakkan server-side. Avatar bebas-upload tetap nonaktif sebelum moderasi, storage, privacy dan biaya disetujui. Statistics hanya dibaca dari trusted Match Authority aggregates. Lihat `Docs/PLAYER_PROFILE_PUBLIC_ID_USERNAME_AVATAR_PRIVACY_GATE_3_4.md`. Tidak ada profile API, database, UI atau deployment yang diklaim aktif.
