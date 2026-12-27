@@ -43,12 +43,15 @@ public class PlayerHealth : MonoBehaviour
         if (attacker != null && teamIdentity != null && attacker.Team == teamIdentity.Team)
             return;
 
+        if (matchManager != null && attacker != null && teamIdentity != null)
+            matchManager.RegisterPlayerDamage(attacker, teamIdentity);
+
         CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
         if (CurrentHealth > 0) return;
 
         IsDead = true;
         if (matchManager != null && attacker != null && teamIdentity != null)
-            matchManager.RegisterElimination(attacker, teamIdentity);
+            matchManager.RegisterPlayerElimination(attacker, teamIdentity);
 
         onDeath?.Invoke();
         if (respawnRoutine == null)
