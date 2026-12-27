@@ -182,3 +182,8 @@ Gate 2.1 Social Authority tetap canonical owner friendship, friend request, pres
 ## Addendum — Social Hub UI boundary Gate 3.6
 
 Social Hub hanya mempresentasikan Friends/Requests/Presence dari Social Authority. UI tidak menulis friendship, presence atau block state secara lokal. Semua friend mutations revalidate current relationship/privacy/block/restriction and session; stale cache direkonsiliasi lintas perangkat. Presence hanya ditampilkan sesuai visibility dan freshness policy. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada UI/service live.
+
+
+## Addendum — Block management and safety center Gate 3.7
+
+Gate 3.7 menambahkan rancangan UI block list milik akun sendiri dan pelaporan kontekstual. Social Authority tetap pemilik block/unblock; semua domain revalidate block terbaru. Unblock tidak revive friendship/request/invitation yang dicabut. Block tidak diam-diam mengubah roster match aktif. Report case dan sanction tidak boleh mengungkap identitas pelapor atau alasan block. Lihat `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`. Tidak ada UI/service live.
