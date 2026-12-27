@@ -82,16 +82,29 @@ Contoh respons berhasil:
 }
 ```
 
-Contoh kode kegagalan stabil:
-- `request_id_reused_with_different_payload`
-- `recipient_not_found`
-- `recipient_unavailable`
-- `self_transfer_not_allowed`
-- `insufficient_balance`
-- `transfer_limit_exceeded`
-- `transfer_cooldown_active`
-- `account_restricted`
-- `transfer_temporarily_unavailable`
+Kode kegagalan stabil dan pemetaan HTTP:
+
+| HTTP | `errorCode` | Makna |
+|---|---|---|
+| 400 | `malformed_request` | Body tidak valid, field wajib salah/hilang, atau tipe data tidak sesuai. |
+| 400 | `idempotency_key_mismatch` | Header `Idempotency-Key` tidak sama persis dengan `requestId` body. |
+| 401 | `unauthorized` | Kredensial tidak ada, tidak valid, kedaluwarsa, atau tidak dipercaya. |
+| 409 | `request_id_reused_with_different_payload` | Request ID yang sama dipakai ulang dengan payload berbeda untuk akun pengirim yang sama. |
+| 422 | `recipient_not_found` | Account ID penerima tidak ditemukan. |
+| 422 | `recipient_unavailable` | Penerima tidak dapat menerima transfer. |
+| 422 | `self_transfer_not_allowed` | Pengirim dan penerima adalah akun yang sama. |
+| 422 | `insufficient_balance` | Saldo bucket sumber tidak mencukupi. |
+| 422 | `transfer_limit_exceeded` | Batas transfer yang berlaku terlampaui. |
+| 422 | `transfer_cooldown_active` | Masa cooldown transfer masih aktif. |
+| 422 | `account_restricted` | Akun dibatasi dari aktivitas transfer. |
+| 429 | `rate_limited` | Batas laju permintaan terlampaui. |
+| 503 | `transfer_temporarily_unavailable` | Layanan transfer sementara tidak tersedia; retry hanya dengan request ID dan payload identik. |
+
+Setiap respons error memakai object `{ "errorCode": "..." }`; `message` opsional dan maksimal 256 karakter. `message` hanya untuk tampilan aman, bukan identifier mesin. Jangan mengirim detail internal, stack trace, token, atau data akun sensitif.
+
+Untuk `GET /v1/wallet`, error yang relevan adalah 401 `unauthorized`, 429 `rate_limited`, dan 503 `transfer_temporarily_unavailable`. Kode 400/409/422 khusus operasi transfer tidak digunakan untuk GET.
+
+HTTP 409 pada v1 dikhususkan untuk pemakaian ulang request ID dengan payload berbeda. Konflik penyimpanan internal yang tidak dapat dipetakan ke aturan bisnis tidak boleh diberi kode baru secara spontan; tangani sebagai kegagalan sementara yang aman dan catat secara internal. Replay request identik yang sudah sukses harus mengembalikan hasil sukses asli (HTTP 200), bukan 409.
 
 ## Kontrak wire v1 (rancangan)
 
@@ -104,7 +117,7 @@ Contoh kode kegagalan stabil:
 - `Idempotency-Key` wajib sama persis dengan `requestId` pada body dan dipakai kembali bersama payload identik saat retry.
 - `GET /v1/wallet` mengembalikan `accountId` yang diturunkan server dan saldo dua bucket.
 - `POST /v1/wallet/transfers` pada HTTP 200 hanya mengembalikan hasil sukses: `accepted: true`, `transactionId`, dan `senderWallet`. Snapshot wallet penerima tidak dikirim ke pengirim untuk menjaga privasi saldo penerima.
-- Kegagalan dikembalikan sebagai HTTP non-2xx dengan object `{ "errorCode": "..." }`. HTTP 400 untuk request malformed/header mismatch; 401 autentikasi; 409 konflik idempotency/state; 422 penolakan aturan bisnis; 429 rate limit; 503 gangguan sementara.
+- Kegagalan dikembalikan sebagai HTTP non-2xx dengan object `{ "errorCode": "..." }` sesuai tabel kode dan status HTTP di atas. HTTP 409 hanya untuk request ID yang digunakan ulang dengan payload berbeda; replay request identik yang telah berhasil mengembalikan hasil sukses asli.
 - Respons sukses yang hilang karena timeout tidak berarti transfer gagal. Klien harus mengulang request dengan Idempotency-Key dan payload yang sama, bukan membuat request ID baru.
 
 ## Batas integrasi Unity dan autentikasi
