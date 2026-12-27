@@ -1156,3 +1156,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Lifetime XP, 21 progression tiers, wallet, inventory, achievements, career history dan reward receipts tidak boleh dihapus saat season rollover.
 - Gate 4.7 mengatur reward; ranked diamond reward tetap diblokir sampai Wallet source khusus disetujui. Aturan transfer diamond TopUp dan tournament prize tetap berlaku.
 - Gate 4.8 dokumentasi/kontrak saja; belum ada scheduler, Season Authority, rating reset engine, archive service, deployment atau Unity/Android validation.
+
+
+## 96. Gate 4.9 — Ranked Match Integrity, Disconnect Penalties, Reconnect Protection, AFK Detection & Competitive Fair Play (27 Desember 2026)
+
+- Dokumen: `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`.
+- Match Authority dan Dedicated Match Server memegang roster, koneksi yang teramati, simulasi, hasil dan validitas match; client tidak dapat menentukan winner, loss, AFK atau penalty.
+- Disconnect adalah observasi, bukan bukti niat. Network loss, device sleep, app termination, session expiry dan server failure harus dibedakan dari deliberate leave dengan bukti yang memadai.
+- Reconnect wajib mengautentikasi account yang sama, match/roster slot yang sama, memakai credential scoped dan replay-safe, lalu memulihkan state dari server authoritative.
+- AFK detector adalah risk signal; tidak boleh menganggap no-kill, low-score, defensive play, camping atau kalah sebagai AFK. Threshold/timer/penalty belum ditentukan.
+- Penalty, remake, void, loss dan rating consequence hanya mengikuti Match Authority finalized outcome serta policy versioned; report tunggal bukan bukti dan permanent sanction perlu moderation review/appeal.
+- Match invalid tidak boleh menghasilkan MMR, leaderboard, XP, achievement, tournament atau reward update. Tidak ada silent bot substitution pada Ranked 5v5.
+- Gate 4.9 dokumentasi/kontrak saja; belum ada AFK detector, reconnect service, penalty engine, enforcement runtime, deployment atau Unity/Android validation.
