@@ -1344,3 +1344,16 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Monetisasi, paid entry, prize payout, paid Tournament Pass, ads dan sponsorship tidak diaktifkan oleh Gate ini; Gate 5.8 legal/platform/payment approval tetap prasyarat.
 - Semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit. Tidak ada sumber diamond baru atau pembatasan transfer berdasarkan sumber.
 - Status: dokumen launch governance saja; tidak ada beta, cohort, feature flag service, feedback API, analytics dashboard, production launch atau rollout yang diklaim.
+
+
+## Gate 5.15 — Tournament Post-Launch Operations, Live Event Monitoring, Community Growth & Continuous Improvement
+
+- Dokumen: `Docs/TOURNAMENT_POST_LAUNCH_OPERATIONS_LIVE_EVENT_MONITORING_COMMUNITY_GROWTH_CONTINUOUS_IMPROVEMENT_GATE_5_15.md`.
+- Menetapkan lifecycle operasional pra-event, live event watch, penutupan/settlement, dan post-event closeout. Kesiapan harus berbasis bukti; dependency kritis yang belum terpenuhi berarti HOLD.
+- Operations adalah lapisan koordinasi, bukan otoritas pengganti. Match Authority tetap menentukan hasil, Tournament Authority mengelola event/bracket, Wallet satu-satunya ledger diamond, dan Moderation Authority menangani sanksi/appeal.
+- Monitoring memakai sinyal agregat yang meminimalkan data pribadi; telemetry klien, laporan komunitas dan unggahan sosial bukan bukti hasil atau pelanggaran.
+- Incident pause/recovery harus menjaga match aktif bila aman, bracket/history, idempotency dan ledger. Ketidakpastian integritas menahan advancement/settlement, bukan menebak pemenang.
+- Community growth harus transparan, aman, tidak pay-to-win, tanpa promosi menyesatkan atau pengeluaran/provider berbayar tanpa persetujuan dan batas biaya.
+- Feedback ditriage, direproduksi di environment uji, dirutekan ke domain owner dan dirilis melalui Gate 5.13/5.14. Feedback tidak memberi reward atau mengubah hasil/sanksi.
+- Semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit. Tidak ada sumber diamond baru, pembayaran hadiah, paid entry, iklan atau monetisasi baru.
+- Status: dokumen operating model saja; tidak ada live event, dashboard, on-call, community program, API operasional atau production rollout yang diklaim.
