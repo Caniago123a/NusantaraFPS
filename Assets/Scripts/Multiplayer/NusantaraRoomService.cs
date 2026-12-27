@@ -23,6 +23,91 @@ public class NusantaraRoomService : MonoBehaviour
     public event Action<string> RoomCodeReady;
     public event Action<int, int> PlayerCountChanged;
 
+    private void AttachSessionEvents(ISession session)
+    {
+        if (session == null)
+            return;
+
+        session.Changed += OnSessionChanged;
+        session.PlayerJoined += OnSessionPlayerChanged;
+        session.PlayerHasLeft += OnSessionPlayerLeft;
+        session.RemovedFromSession += OnSessionRemovedFromLocalPlayer;
+        session.Deleted += OnSessionDeleted;
+        session.StateChanged += OnSessionStateChanged;
+    }
+
+    private void DetachSessionEvents(ISession session)
+    {
+        if (session == null)
+            return;
+
+        session.Changed -= OnSessionChanged;
+        session.PlayerJoined -= OnSessionPlayerChanged;
+        session.PlayerHasLeft -= OnSessionPlayerLeft;
+        session.RemovedFromSession -= OnSessionRemovedFromLocalPlayer;
+        session.Deleted -= OnSessionDeleted;
+        session.StateChanged -= OnSessionStateChanged;
+    }
+
+    private void OnSessionChanged()
+    {
+        PublishCurrentPlayerCount();
+    }
+
+    private void OnSessionPlayerChanged(string playerId)
+    {
+        PublishCurrentPlayerCount();
+    }
+
+    private void OnSessionPlayerLeft(string playerId)
+    {
+        PublishCurrentPlayerCount();
+    }
+
+    private void OnSessionRemovedFromLocalPlayer()
+    {
+        ClearActiveSession(activeSession);
+        SetStatus("Kamu sudah tidak menjadi anggota room.");
+    }
+
+    private void OnSessionDeleted()
+    {
+        ClearActiveSession(activeSession);
+        SetStatus("Room sudah ditutup oleh host atau layanan.");
+    }
+
+    private void OnSessionStateChanged(SessionState state)
+    {
+        if (state == SessionState.Disconnected || state == SessionState.Deleted)
+        {
+            ClearActiveSession(activeSession);
+            SetStatus(state == SessionState.Deleted
+                ? "Room sudah tidak tersedia."
+                : "Koneksi ke room terputus.");
+        }
+        else
+        {
+            PublishCurrentPlayerCount();
+        }
+    }
+
+    private void PublishCurrentPlayerCount()
+    {
+        if (activeSession != null)
+            PlayerCountChanged?.Invoke(activeSession.PlayerCount, activeSession.MaxPlayers);
+    }
+
+    private void ClearActiveSession(ISession session)
+    {
+        if (session == null || !ReferenceEquals(activeSession, session))
+            return;
+
+        DetachSessionEvents(session);
+        activeSession = null;
+        PlayerCountChanged?.Invoke(0, RoomCapacity);
+        RoomCodeReady?.Invoke(string.Empty);
+    }
+
     public bool IsInRoom => activeSession != null;
     public string CurrentRoomCode => activeSession != null ? activeSession.Code : string.Empty;
     public int CurrentPlayerCount => activeSession != null ? activeSession.PlayerCount : 0;
@@ -123,13 +208,14 @@ public class NusantaraRoomService : MonoBehaviour
             }.WithRelayNetwork();
 
             activeSession = await MultiplayerService.Instance.CreateSessionAsync(options);
+            AttachSessionEvents(activeSession);
             SetStatus("Room berhasil dibuat. Bagikan kode kepada teman.");
             RoomCodeReady?.Invoke(activeSession.Code);
             PlayerCountChanged?.Invoke(activeSession.PlayerCount, activeSession.MaxPlayers);
         }
         catch (Exception exception)
         {
-            activeSession = null;
+            ClearActiveSession(activeSession);
             SetStatus("Gagal membuat room: " + exception.Message);
             Debug.LogException(exception);
             throw;
@@ -157,13 +243,14 @@ public class NusantaraRoomService : MonoBehaviour
 
             string normalizedCode = joinCode.Trim().Replace(" ", string.Empty).ToUpperInvariant();
             activeSession = await MultiplayerService.Instance.JoinSessionByCodeAsync(normalizedCode, options);
+            AttachSessionEvents(activeSession);
             SetStatus("Berhasil bergabung ke room.");
             RoomCodeReady?.Invoke(activeSession.Code);
             PlayerCountChanged?.Invoke(activeSession.PlayerCount, activeSession.MaxPlayers);
         }
         catch (Exception exception)
         {
-            activeSession = null;
+            ClearActiveSession(activeSession);
             SetStatus("Gagal bergabung. Periksa kode, password, kapasitas room, dan koneksi internet.");
             Debug.LogException(exception);
             throw;
@@ -181,19 +268,26 @@ public class NusantaraRoomService : MonoBehaviour
         try
         {
             await sessionToLeave.LeaveAsync();
-
-            // Clear the local reference only after the SDK confirms the leave.
-            // If LeaveAsync fails, retain the session so the player can retry
-            // and the UI does not falsely report that they left the room.
-            if (ReferenceEquals(activeSession, sessionToLeave))
-                activeSession = null;
-
+            ClearActiveSession(sessionToLeave);
             SetStatus("Kamu sudah keluar dari room.");
-            PlayerCountChanged?.Invoke(0, RoomCapacity);
         }
         catch (Exception exception)
         {
-            SetStatus("Gagal keluar dari room. Kamu masih tercatat di room; coba keluar lagi. " + exception.Message);
+            // Multiplayer Services SDK 2.6 can disconnect/remove the local
+            // session even when LeaveAsync throws after a partial failure.
+            // Inspect the authoritative local lifecycle state before deciding
+            // whether the player can retry with this session reference.
+            if (sessionToLeave.State == SessionState.Disconnected ||
+                sessionToLeave.State == SessionState.Deleted)
+            {
+                ClearActiveSession(sessionToLeave);
+                SetStatus("Sesi room sudah terputus meskipun proses keluar mengembalikan error.");
+            }
+            else
+            {
+                SetStatus("Gagal keluar dari room. Sesi masih aktif; coba lagi. " + exception.Message);
+            }
+
             Debug.LogException(exception);
             throw;
         }
