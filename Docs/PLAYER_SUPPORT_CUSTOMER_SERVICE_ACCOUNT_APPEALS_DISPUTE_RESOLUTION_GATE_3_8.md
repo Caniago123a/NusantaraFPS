@@ -212,3 +212,8 @@ Support may receive and route sponsorship, registration, prize disclosure or pay
 ## Addendum — Onboarding support and account-safety education Gate 5.11
 
 Tutorial directs participants to official support for account compromise, registration, check-in, match dispute and reward delivery issues. It must warn users never to share password, OTP, refresh token, payment token or recovery secret. Public Player ID, screenshots and Tournament Pass are not proof of account ownership. Support staff cannot impersonate participant consent or alter identity ownership, roster, match result, sanction, wallet or rewards. No new support SLA or recovery proof is introduced.
+
+
+## Addendum — Beta support readiness Gate 5.14
+
+Any closed beta or limited launch requires a named support owner, escalation path, issue categories, account-safety guidance, moderation coverage and incident communications before invitations are sent. Support agents may route and investigate cases but cannot impersonate participant consent, alter locked roster/results, edit wallet balances, grant items/XP or override sanctions. No staffing level or response SLA is invented.
