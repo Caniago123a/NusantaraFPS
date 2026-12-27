@@ -2184,3 +2184,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added EditMode source tests for authentication-before-token ordering, failed-bootstrap short-circuit, empty-token handling, and null dependencies.
 - Composition rule: use the same `BootstrappedPlayerAccessTokenProvider` instance for profile and wallet authenticated transports to ensure both use the same shared player lifecycle.
 - Source-level work only. Unity package resolution, C# compilation, EditMode execution, actual profile/wallet HTTP transports, backend verifier, Android build, and device/network tests remain unverified.
+
+## 85. WP-B — Read-only account security status client service
+
+- Added `IPlayerAccountSecurityTransport` and `PlayerAccountSecurityService` under `Assets/Scripts/Player`. This is a read-only authenticated client seam for retrieving the current player's account-link status.
+- The transport contract explicitly forbids client-supplied account/player IDs; the backend must resolve the account from the verified player session.
+- Service results distinguish success, missing configuration, empty response, unauthorized session, explicit service outage, and timeout. A missing/failed response is never silently represented as an unlinked guest account.
+- Added EditMode source tests covering guest and linked status, provider display preservation, missing transport, empty response, unauthorized response, service outage/timeout, and cancellation.
+- Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`. No backend endpoint, JSON schema, provider linking flow, unlink/recovery mutation, or wallet authorization was invented or implemented.
+- Verification boundary: files committed to GitHub branch only. Unity compilation, EditMode execution, concrete HTTPS transport, backend deployment, and Android runtime remain unverified.
