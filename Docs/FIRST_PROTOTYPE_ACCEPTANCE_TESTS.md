@@ -431,3 +431,20 @@ Gate 0.9 adalah desain saja. Tournament backend, bracket engine, pembayaran, awa
 - [ ] Backend/database/API/HTTP transport/Google Play Billing/store/award endpoint belum diimplementasikan; sandbox tests belum dijalankan; Unity/Android build belum diverifikasi.
 
 Gate 1.0 adalah audit dan blueprint dokumentasi saja, bukan wallet atau ekonomi live.
+
+
+### X. Database schema & ledger canonicalization Gate 1.1 (DESIGN ONLY — NOT RUN)
+
+- [ ] Migration 001 tetap tidak berubah; migration 002 bersifat additive dan belum dieksekusi.
+- [ ] Canonical mapping eksplisit: DB `top_up` = API/C# `TopUp/Purchased`; DB `tournament_reward` = `TournamentReward/TournamentPrize`.
+- [ ] Transaction envelope mengikat actor, operation, idempotency key, dan canonical payload hash.
+- [ ] Ledger entries append-only; balance merupakan projection yang dapat direkonsiliasi.
+- [ ] Schema mencakup verified purchase registry, tournament award inbox, store order, dan transactional outbox.
+- [ ] TopUp hanya dari receipt provider terverifikasi; tournament credit hanya dari award final terautentikasi.
+- [ ] Transfer kedua bucket mempertahankan bucket yang sama pada debit dan kredit.
+- [ ] Store debit/grant inventory harus atomic atau memiliki recovery protocol yang teruji.
+- [ ] Refund/chargeback menggunakan compensating posting, bukan menghapus/mengubah history.
+- [ ] Migration syntax/apply, constraints, concurrency, replay, reconciliation, backup/restore, dan privilege tests belum dijalankan.
+- [ ] Backend procedures/API, payment integration, store/tournament service, Unity compile, dan Android tests belum dilakukan.
+
+Gate 1.1 adalah schema proposal dan kontrak; tidak ada wallet database live.
