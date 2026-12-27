@@ -379,3 +379,20 @@ Gate 0.6 is policy/acceptance design only. No login/link/recovery UI, endpoint, 
 - [ ] Tokens/secrets are absent from logs, analytics, crash reports, and room metadata.
 
 Gate 0.7 is design-only. No session backend, global logout, device UI, credential storage, or reconnect authority is implemented or tested.
+
+
+### U. Match integrity & anti-cheat security Gate 0.8 (DESIGN ONLY)
+
+- [ ] Match starts only with ten unique authenticated accounts and exactly five GARUDA plus five RAJAWALI from a server-locked roster version.
+- [ ] Client cannot assign teams, lock roster, declare authoritative position, damage, health, ammo, cooldown, kill, death, assist, score, winner, timer, XP, or reward.
+- [ ] Server validates movement, weapon ownership/configuration, fire/reload cadence, hit plausibility, line-of-sight/lag compensation, health, elimination, respawn, and score.
+- [ ] Duplicate/replayed/stale match events and lifecycle transitions are rejected or idempotently reconciled.
+- [ ] K/D/A, career stats, match history, XP, leaderboard, and tournament standings derive only from finalized trusted events.
+- [ ] Cancelled/disputed/unresolved matches do not issue competitive awards before approved resolution.
+- [ ] Practice bots, neutral targets, and local greybox results never affect ranked records or progression.
+- [ ] Detection signals are reviewable; one heuristic/report alone does not cause irreversible permanent sanction.
+- [ ] Tournament prize credit requires unique finalized tournament award; ordinary matches award zero diamonds.
+- [ ] Match authority cannot mutate wallets; both Purchased/TopUp and TournamentPrize diamond buckets remain separately auditable and transferable.
+- [ ] Outage or lost authoritative state cannot fabricate a winner or prize; evidence and tokens are handled with privacy controls.
+
+Gate 0.8 is design-only. No authoritative server, anti-cheat runtime, tournament settlement, online 5v5, or security/load tests are implemented or verified.
