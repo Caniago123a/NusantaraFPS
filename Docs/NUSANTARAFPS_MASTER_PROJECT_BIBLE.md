@@ -2284,3 +2284,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Existing Section 90/92 composition is intentionally not rewired: no approved backend exchange/session API, secure storage, refresh/revocation implementation, or staging environment exists. Never convert a UGS provider token into a Nusantara game-session credential.
 - No backend, endpoint, token issuer, secure storage, HTTP transport, scene wiring, or production authentication was added. Unity compilation and EditMode tests were not run.
 - Economy invariant unchanged: TopUp and TournamentReward diamonds remain transferable with source provenance; ordinary matches award no diamonds.
+
+
+## 95. WP-B — Account wire DTO and status mapping readiness
+
+- Audited `PlayerProfile`, `PlayerProfileSummary`, `PlayerAccountLinkState`, the Gate 3.4 profile/privacy contract, and the account lifecycle security-state design.
+- Confirmed `PlayerProfile.playerId` remains semantically ambiguous: it must not be assumed to mean public Player ID, username, internal `game_account_id`, or provider subject. The eventual API contract must explicitly separate public ID, username, display name, and private canonical owner identity.
+- Recorded that the existing ASCII 3–16 `PlayerDisplayNameValidator` is legacy display-name feedback only; it is not an approved username policy. Gate 3.4 still leaves canonical username normalization, uniqueness scope, Unicode/confusable handling, reserved names, and rename policy open.
+- Recorded that `PlayerProfileSummary` checks domain consistency but is not a wire-schema validator or authority for competitive statistics. Future wire DTOs must be separate, allowlisted, and mapped only from trusted Match/Tournament projections.
+- Recorded that the UI `PlayerAccountLinkStatus` enum differs from Gate 0.6 server security states. No numeric cast or unknown-to-guest fallback is allowed; an explicit exhaustive mapper requires an approved server vocabulary.
+- Added `Docs/ACCOUNT_WIRE_DTO_STATUS_MAPPING_SECTION_95.md` with the required versioned OpenAPI decisions, DTO/validator implementation requirements, negative-test matrix, and acceptance checklist.
+- No speculative DTO, JSON property, server status string, serializer dependency, endpoint, HTTP transport, or API call was added. The implementation remains gated on approved OpenAPI/schema and game-session contract.
+- Unity compilation, EditMode tests, backend/OpenAPI validation, staging, Android build, and device tests were not run. TopUp and TournamentReward diamonds remain transferable with provenance; ordinary matches grant no diamonds.
