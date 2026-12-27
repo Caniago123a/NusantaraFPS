@@ -304,3 +304,20 @@ Gate 0.2 remains design-only until a sandbox POC is executed with synthetic acco
 - [ ] No provider project, database, backend deployment, payment, or real player migration is performed without explicit approval.
 
 Gate 0.3 is documentation/repository preparation only. The sandbox and Gate 0.2 POC have not been created or executed.
+
+
+### Q. Backend identity technical verification Gate 0.4 (DOCUMENTATION VERIFIED — POC NOT RUN)
+
+- [ ] Backend validates UGS Authentication ID token signature using official JWKS and an approved JWT library; it does not merely decode the token.
+- [ ] Backend validates allowed algorithm, exp, nbf, expected issuer, expected Unity project_id, and correct environment.
+- [ ] JWKS is cached and rotated safely; key-not-found triggers a controlled refresh, not unbounded fetches.
+- [ ] Provider subject is derived only from verified token claims; client-supplied player/account IDs are ignored.
+- [ ] Tokens and Authorization headers are never written to logs.
+- [ ] UGS anonymous account recovery limitation is communicated; linking and cross-device recovery are not assumed.
+- [ ] PlayFab AuthenticateSessionTicket, if evaluated, is called only by trusted backend using server-held Title Secret Key.
+- [ ] PlayFab UserInfo/PII response is minimized and not retained unnecessarily.
+- [ ] PlayFab Evaluation Mode 1,000 lifetime account limit and MPS exclusion are respected; no billing/MPS enabled without approval.
+- [ ] Unity 6.3 resolved package versions and API compatibility are confirmed before SDK/API implementation.
+- [ ] Synthetic valid/expired/tampered/wrong-issuer/wrong-project/wrong-environment/concurrency/retry tests are executed and recorded.
+
+Gate 0.4 documentation review is complete. No verifier, provider project, sandbox, deployment, or runtime test has been performed.
