@@ -40,3 +40,11 @@ These components are not yet wired into one authoritative match flow. In particu
 ## Status
 
 This document describes integration requirements. Existing source helpers, friendly-fire safeguards, team spawn markers, and local team-specific respawn selection have been committed. The local roster-to-player application helper, local room-start readiness gate, session-count preflight check, and basic spawn safety filters are now present. Host/server wiring, line-of-sight and advanced spawn-camping checks, Unity tests, authoritative online combat, and Android verification are not complete.
+
+
+## Match-end combat shutdown guard (2026-12-27)
+
+- Practice `EnemyChase` stops updating when the local TDM manager is stopped or finished.
+- `PlayerWeapon.Fire()` blocks firing for a dead owner and after the local match ends.
+- `PlayerHealth` prevents its delayed local respawn from occurring after match completion. The dead player's controller remains disabled; end-screen and lobby transition are not yet implemented.
+- These are client/prototype safeguards only, not server-authoritative online match enforcement. Unity compilation, Play Mode, and Android validation remain pending.
