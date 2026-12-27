@@ -266,3 +266,23 @@ These are design requirements only; no provider selected, test run, or backend d
 - [ ] Relay/session setup tidak dianggap sebagai replikasi movement, firing, damage, health, respawn, score, atau match result.
 
 Audit source Gate 0.1 selesai untuk file yang dicantumkan dalam `Docs/UGS_ANONYMOUS_IDENTITY_AUDIT_GATE_0_1.md`. Checklist di atas belum dijalankan; belum ada provider permanen, token verification backend, account linking/recovery, deployment, Unity compile, atau Android test.
+
+
+### O. Identity adapter & backend POC Gate 0.2 (DESIGN — NOT RUN)
+
+- [ ] POC uses sandbox-only synthetic accounts; no real player identity, payment, or wallet is migrated.
+- [ ] Provider verification uses the official documented server-side mechanism for the selected environment.
+- [ ] Missing, expired, revoked, wrong-issuer/audience, wrong-provider, or wrong-environment credentials are rejected as applicable.
+- [ ] Backend derives provider subject only from verified credential context; request-supplied player/account IDs cannot impersonate a user.
+- [ ] Provider + issuer + subject has a unique active mapping to one internal game account.
+- [ ] Concurrent first sign-ins for the same identity cannot create duplicate internal accounts.
+- [ ] A linked identity cannot be claimed by another internal account or merged automatically.
+- [ ] Repeated authenticated identity reads return the same sandbox account mapping.
+- [ ] Provider outage and timeout fail safely without creating duplicate accounts or changing wallet state.
+- [ ] Sandbox and production credentials, databases, and identity namespaces are isolated.
+- [ ] No privileged provider/database secret is embedded in the Android client or committed to the repository.
+- [ ] Unity 6.3/Android compatibility, account recovery, region, billing prerequisites, quotas, and overage are documented with evidence.
+- [ ] Candidate comparison covers PlayFab and UGS + relational backend; no winner is declared without executed evidence.
+- [ ] Owner approval is obtained before provider selection, production account migration, paid service activation, or real player data processing.
+
+Gate 0.2 remains design-only until a sandbox POC is executed with synthetic accounts. No provider, SDK, backend, database, or account migration is approved by this checklist.
