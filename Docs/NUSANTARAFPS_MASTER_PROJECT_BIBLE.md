@@ -2155,3 +2155,13 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Repository manifest currently does not declare `com.unity.services.authentication`; no package lock is present. Exact Unity 6.3-compatible Authentication package version and resolved API are unverified. Therefore no provider-specific C# adapter was added, and no guessed package dependency was committed.
 - Official references reviewed: https://docs.unity.com/en-us/services-web-apis/client-auth ; https://docs.unity.com/en-us/authentication/session-management ; https://docs.unity.com/en-us/authentication/get-started
 - This is a documentation/interface-contract verification only. No Unity SDK compilation, EditMode tests, backend verifier, JWKS fetch implementation, live authentication, Android build, or staging test was run.
+
+## 82. WP-B — Unity Authentication SDK token adapter
+
+- Official Unity package release matrix for Editor 6000.3 lists `com.unity.services.authentication@3.9.1` as released for Unity 6.3. The repository manifest now declares version 3.9.1 and the Player assembly references `Unity.Services.Authentication`.
+- Added `UnityAuthenticationAccessTokenProvider`, implementing `IPlayerAccessTokenProvider` with `AuthenticationService.Instance.IsAuthorized` and `AuthenticationService.Instance.AccessToken`. It returns no token when the SDK says the player is not authorized, checks cancellation, and never reads/exposes the long-lived session token.
+- Added deterministic provider tests for authorized token retrieval, unauthorized state, empty token, cancellation, and null dependencies.
+- This adapter only reads the already-authenticated SDK state. It does not initialize Unity Services, sign in, link an identity, or provide account recovery. Those remain the responsibility of the app authentication bootstrap and account-linking workflow.
+- Official documentation: Unity package release matrix for 6000.3; Unity Authentication Session Management; Unity Client Authentication and ID Token/JWKS validation guidance.
+- Commits recorded for manifest, assembly definition, adapter, tests, and wallet integration plan.
+- **Verification boundary:** GitHub source read/write only. Unity Package Manager resolution, generated packages-lock.json, C# compilation, EditMode test execution, Android build/device test, backend token verifier, live API endpoint, and online wallet are NOT verified or deployed.
