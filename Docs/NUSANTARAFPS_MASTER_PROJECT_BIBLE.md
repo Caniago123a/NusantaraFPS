@@ -943,3 +943,7 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Tidak boleh ada confiscation, permanent ban, tournament disqualification atau sanksi berat otomatis dari satu laporan/model score tanpa review dan jalur banding.
 - Threshold anti-cheat/fraud, transfer limit/cooldown/fee, sanction duration, provider, retention dan staffing belum diputuskan; tidak boleh mengarang angka atau kebijakan.
 - Gate 2.9 desain saja. Anti-cheat runtime, fraud detector, account protection, moderation console, automated sanctions dan security tests belum dibuat/dijalankan.
+
+## 77. Gate 3.0 — Account Lifecycle
+
+Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, guest upgrade, login provider, account linking, recovery lintas perangkat, session rotation/revocation, dan privasi akun. Provider, metode recovery/MFA, masa sesi, kebijakan unlink/retensi, serta aturan dukungan tetap terbuka. Wallet, inventaris, progresi dan riwayat tetap melekat pada account ID server; pergantian perangkat tidak boleh menggandakan aset. Kedua bucket diamond tetap transferable dan provenance tetap dicatat. Lihat `Docs/ACCOUNT_LIFECYCLE_PLAYER_IDENTITY_RECOVERY_CROSS_DEVICE_GATE_3_0.md`. Ini rancangan; tidak ada login permanen, recovery backend, atau validasi Android yang diklaim selesai.
