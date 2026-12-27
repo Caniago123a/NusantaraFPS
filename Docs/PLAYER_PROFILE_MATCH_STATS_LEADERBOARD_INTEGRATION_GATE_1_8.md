@@ -203,3 +203,8 @@ Profile boleh menampilkan ringkasan tier/progression yang diizinkan Gate 3.4, me
 ## Addendum — Career timeline, match history and season archive Gate 4.3
 
 Gate 4.3 menggunakan Gate 1.8 sebagai satu-satunya sumber trusted career/season competitive aggregates. Hanya finalized participant records dari Match Authority yang eligible. Career timeline merujuk source events, tidak menulis balik statistik. Lifetime career dan immutable season snapshots dipisahkan; disputed/unfinalized/voided results tidak dihitung sebagai final. Performance overview tidak boleh menambahkan MMR/rating/grade atau metrik yang belum disetujui. Public response tetap mengikuti Gate 3.4 privacy dan Gate 2.1 block rules. Lihat `Docs/PLAYER_CAREER_TIMELINE_MATCH_HISTORY_SEASON_RECORDS_PERFORMANCE_OVERVIEW_GATE_4_3.md`. Tidak ada API, database, UI atau runtime baru.
+
+
+## Addendum — Global, regional and season leaderboard boundary Gate 4.4
+
+Gate 4.4 memakai finalized trusted Match Authority participant records sebagai satu-satunya input kompetitif. Leaderboard Authority dan Season Authority hanya memproyeksikan data berdasarkan ranking policy versioned yang harus disetujui; Gate 1.8 tidak mengarang rating formula atau tie-break. Global, regional, season, career summary dan tournament standings memiliki scope terpisah. Progression 21 tier/XP bukan MMR atau leaderboard rank. Public rows mengikuti Gate 3.4 privacy dan Social Authority policy. Lihat `Docs/PLAYER_LEADERBOARD_GLOBAL_REGIONAL_COMPETITIVE_SEASONS_GATE_4_4.md`. Tidak ada leaderboard runtime/API baru.
