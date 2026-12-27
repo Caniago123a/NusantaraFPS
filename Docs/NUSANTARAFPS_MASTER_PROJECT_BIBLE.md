@@ -730,3 +730,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - TopUp dan TournamentReward tetap dua bucket terpisah dan keduanya transferable dengan bucket asal yang sama pada debit/kredit.
 - TopUp outage tidak menghasilkan saldo spendable sementara; award turnamen harus final dan dispute selesai; store debit/grant harus atomic atau punya saga/recovery yang terdokumentasi.
 - Tidak ada prosedur SQL, backend API, provider adapter, worker, database deployment, atau tes yang dibuat/dijalankan pada Gate 1.2. Semua acceptance concurrency/failure-injection masih NOT RUN.
+
+
+## 60. Wallet API & Identity Integration Design — Gate 1.3 (27 Desember 2026)
+
+- Dokumen baru `Docs/WALLET_API_IDENTITY_INTEGRATION_GATE_1_3.md`.
+- Menetapkan endpoint konseptual `GET /v1/me`, `GET /v1/wallet`, riwayat transaksi terpaginasikan, transfer, dan status transfer.
+- Wallet owner selalu diturunkan server dari sesi terverifikasi dan pemetaan provider subject ke internal game account. Client tidak boleh menentukan sender/account ID.
+- Token diverifikasi signature, issuer, audience, expiry, project/environment dan status sesi sesuai profil provider resmi yang dipilih; provider belum final dan profil wajib diverifikasi ulang sebelum implementasi.
+- Tidak ada endpoint publik untuk mint/credit TopUp atau TournamentReward. TopUp harus diverifikasi Google Play server-side; reward harus berasal dari tournament authority yang terautentikasi dan final.
+- Unity nantinya menghubungkan `IPlayerAccessTokenProvider` dan `IDiamondWalletTransport`; keduanya masih abstraksi, belum ada adapter token atau HTTP transport.
+- Kedua bucket diamond tetap dapat ditransfer dan provenance dipertahankan. History/cursor dan status transfer dibatasi ke akun yang berhak.
+- Gate 1.3 dokumentasi saja: tidak ada backend API, verifier, provider adapter, database live, Unity compile, atau tes integrasi.
