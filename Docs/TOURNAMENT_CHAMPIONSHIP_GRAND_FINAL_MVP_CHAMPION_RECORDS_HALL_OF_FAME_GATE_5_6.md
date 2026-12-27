@@ -166,3 +166,8 @@ Documentation and authority contract only. No tournament championship backend, b
 ## Addendum — Tournament season and annual recognition Gate 5.7
 
 Hall of Fame may consume only finalized Tournament Season/Series snapshots and approved annual award decisions. Event champion records remain event-scoped and immutable; series champion is a separate derived result. Corrections append superseding revisions and never silently rewrite event history. No season/award runtime is implemented.
+
+
+## Addendum — Championship prize funding and disclosure Gate 5.8
+
+Champion/runner-up/MVP announcements must distinguish official placement from prize payment status. A prize is not advertised as guaranteed until funding and payout obligations are verified under approved policy. Ceremony/Hall of Fame cannot imply a payout has settled; Finance settlement evidence remains separate from Tournament result authority.
