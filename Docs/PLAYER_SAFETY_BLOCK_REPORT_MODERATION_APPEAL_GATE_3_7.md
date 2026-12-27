@@ -196,3 +196,8 @@ Gate closes only after product/legal policies are approved, services and least-p
 ## Addendum — Support escalation and appeal boundary Gate 3.8
 
 Support Center dapat membantu aksesibilitas, navigasi dan status appeal yang diizinkan, tetapi tidak menggantikan Appeal Authority, tidak mengungkap reporter/evidence/reviewer, dan tidak menghapus sanction. Appeal lifecycle, review, decision dan audit tetap dimiliki Moderation/Appeal Authority. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada support/appeal runtime yang dibuat.
+
+
+## Addendum — Ranked integrity reports, review and appeals Gate 4.9
+
+Player reports about AFK, abandonment, reconnect and match validity are signals routed to Match/Security/Moderation Authority. Reports alone do not prove misconduct. Evidence minimization, controlled access, audit, proportional decisions and appeal must apply; Support/Moderation cannot directly rewrite match result or rating. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada review/appeal runtime.
