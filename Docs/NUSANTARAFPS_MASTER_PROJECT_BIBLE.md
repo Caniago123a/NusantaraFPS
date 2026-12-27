@@ -2227,3 +2227,14 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md` with the fault-isolation contract.
 - No identity state is inferred from transport failure. No endpoint, response schema, retry strategy, or backend behavior was invented.
 - Verification boundary: GitHub source write/read-back only. Unity compilation, EditMode test execution, backend/API integration, Android build/device tests, and production runtime remain unverified.
+
+
+## 90. WP-B — Shared authenticated account overview composition
+
+- Added `PlayerAccountOverviewComposition.Create` as the single composition point for profile and account-security reads.
+- Injects the same `IPlayerAccessTokenProvider` instance into both authenticated transport decorators. Each request independently obtains a current short-lived token; this layer does not cache credentials.
+- Requires all three dependencies (token provider, profile request transport, account-security request transport) and rejects missing dependencies immediately.
+- Added EditMode source tests confirming both reads use the shared provider and that each missing dependency is rejected.
+- Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`.
+- This is composition only. No concrete HTTP transport, endpoint, JSON schema, provider-linking action, or backend deployment was introduced.
+- Verification boundary: GitHub source write/read-back only. Unity compilation, package resolution, EditMode execution, Android build/device testing, and backend/API integration remain unverified.
