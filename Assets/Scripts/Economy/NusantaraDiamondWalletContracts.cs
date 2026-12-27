@@ -25,8 +25,8 @@ namespace NusantaraFPS.Economy
     }
 
     /// <summary>
-    /// Server-provided wallet snapshot. Purchased diamonds and tournament
-    /// prize diamonds remain separate so transfer rules can be enforced.
+    /// Server-provided wallet snapshot. Purchased and tournament-prize balances
+    /// remain separate for provenance and audit; both are transferable.
     /// This DTO is not a wallet service or proof of a trusted response.
     /// </summary>
     [Serializable]
@@ -78,7 +78,7 @@ namespace NusantaraFPS.Economy
 
     /// <summary>
     /// Read-only ledger entry returned by the trusted wallet service.
-    /// Tournament transfers are restricted to the tournament-prize bucket.
+    /// Transfer entries preserve the original diamond bucket for provenance.
     /// </summary>
     [Serializable]
     public sealed class NusantaraDiamondTransaction
@@ -138,8 +138,7 @@ namespace NusantaraFPS.Economy
 
             if (source == NusantaraDiamondTransactionSource.TournamentTransfer)
             {
-                if (bucket != NusantaraDiamondBucket.TournamentPrize ||
-                    string.IsNullOrWhiteSpace(counterpartyPlayerId) ||
+                if (string.IsNullOrWhiteSpace(counterpartyPlayerId) ||
                     counterpartyPlayerId.Length > 80)
                 {
                     errorCode = "diamond_tournament_transfer_invalid";
