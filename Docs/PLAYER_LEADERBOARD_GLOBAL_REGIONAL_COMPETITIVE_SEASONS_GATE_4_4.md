@@ -193,3 +193,8 @@ Ranked division merupakan display band opsional dari policy Gate 4.5/4.6, sedang
 ## Addendum — Immutable leaderboard snapshot as season reward source Gate 4.7
 
 Season reward hanya boleh dihitung dari immutable finalized snapshot yang melewati review/dispute policy. Provisional/current leaderboard tidak eligible. Post-finalization correction menghasilkan superseding snapshot/correction event, bukan silent rewrite; Reward Orchestrator dan owner authorities harus idempotently reconcile. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada season settlement runtime.
+
+
+## Addendum — Season final standings and historical archive Gate 4.8
+
+Leaderboard Authority menerbitkan final immutable snapshot setelah trusted result/dispute review selesai. Provisional standings bukan arsip final; koreksi harus membuat superseding revision dengan audit trail. Lifetime career dan season records tetap terpisah. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada archive runtime.
