@@ -172,3 +172,8 @@ No numeric rewards, thresholds, schedule, mission count or diamond credit policy
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests — not run.
 
 **Gate 1.9 is an achievement/mission/reward integrity contract only. No live mission system, reward service or production deployment is claimed.**
+
+
+## Addendum — Notification delivery boundary Gate 2.0
+
+Mission/achievement progress and claim receipts may emit notification events only after the Mission/owning reward authority commits the corresponding state. A notification or push click is presentation only: it cannot complete a mission, claim a reward, mint XP, credit diamonds or create item ownership. Mission/achievement diamond credit remains blocked under the current Wallet source contract. Inbox/outbox and delivery retries must not repeat the reward-domain transaction. See `Docs/PLAYER_NOTIFICATION_INBOX_REWARD_DELIVERY_GATE_2_0.md`. No notification worker or live delivery is implemented.
