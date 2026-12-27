@@ -48,8 +48,9 @@ public class PrototypeEnemySpawner : MonoBehaviour
         foreach (EnemyChase bot in bots)
         {
             if (bot == null) continue;
+            PrototypeBotMarker marker = bot.GetComponent<PrototypeBotMarker>();
             TeamIdentity identity = bot.GetComponent<TeamIdentity>();
-            if (identity != null && identity.Team == GameTeam.Rajawali)
+            if (marker != null && identity != null && identity.Team == GameTeam.Rajawali)
                 count++;
         }
         return count;
@@ -86,6 +87,9 @@ public class PrototypeEnemySpawner : MonoBehaviour
         TeamIdentity identity = enemy.AddComponent<TeamIdentity>();
         identity.SetTeam(GameTeam.Rajawali);
 
+        // The explicit marker prevents a human Rajawali participant that also
+        // has EnemyChase from being counted/replaced as a practice bot.
+        enemy.AddComponent<PrototypeBotMarker>();
         enemy.AddComponent<TargetHealth>();
         enemy.AddComponent<EnemyChase>();
     }
