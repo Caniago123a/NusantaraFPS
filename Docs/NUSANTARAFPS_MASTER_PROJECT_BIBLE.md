@@ -837,3 +837,16 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Mission/achievement diamond reward tetap diblokir karena source MissionReward belum disetujui. Diamond TopUp dan tournament reward tetap transferable dengan provenance; match biasa tidak memberi diamond.
 - Kategori notifikasi, provider push, retention, quiet hours, consent, dan kebijakan mandatory/optional masih keputusan terbuka.
 - Gate 2.0 adalah kontrak desain saja. Database/API, worker, provider adapter, UI inbox, push configuration, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
+
+
+## 68. Friends, Social Presence, Block & Report Integration — Gate 2.1 (27 Desember 2026)
+
+- Dokumen baru `Docs/FRIENDS_SOCIAL_PRESENCE_BLOCK_REPORT_GATE_2_1.md`.
+- Semua operasi sosial memerlukan sesi terverifikasi dan account resolution server; public player ID hanya lookup/display key, bukan bukti otorisasi.
+- Friend request dan friendship memakai canonical relationship, state transition transactional, revision check dan deduplication. Limit, cooldown, maximum friends dan discoverability masih keputusan produk.
+- Presence berasal dari session/heartbeat dan expiry server; client/device clock tidak berwenang. Visibility states/default belum diputuskan.
+- Party/room invitation harus server-authorized, recipient-scoped, expired/replay-safe dan revalidate block, privacy, room capacity serta match/tournament eligibility saat accept.
+- Block precedence mengalahkan friendship/invitation; request/invite pending harus invalidated. Unblock tidak otomatis memulihkan friendship atau undangan lama. Efek detail pada chat/voice/history/tournament masih perlu keputusan produk.
+- Player report adalah sinyal moderasi, bukan bukti otomatis atau auto-ban. Evidence server-side dibatasi akses, laporan deduplicated, review role-scoped, audit dan appeal policy wajib.
+- Gate 2.0 notification hanya menyampaikan status sosial yang diizinkan; notifikasi tidak memberi reward atau membuka data privat.
+- Gate 2.1 desain saja. Social API/database, presence service, moderation console, UI, abuse controls, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
