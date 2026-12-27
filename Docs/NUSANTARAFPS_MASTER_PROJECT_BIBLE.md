@@ -1431,3 +1431,9 @@ The refactor is committed to the project branch, but has not been verified by Un
 A post-refactor source inspection rechecked the Economy store contract, Player loadout/resolver/cosmetic files, the relocated Contracts types, and the Economy test sources. The intended dependency graph is one-way: Player → Economy → Contracts, and Player → Contracts; Contracts has no assembly references. Economy's remaining `using NusantaraFPS.Player` is a namespace import for types now owned by Contracts, not a need for a Player assembly reference. No additional asmdef changes were made.
 
 The Git tree has no tracked scenes or prefabs and does not include `.meta` files for the relocated scripts, so Unity serialized references/GUID import behavior remain unverified. Static review is not Unity compilation or test evidence. Unity package resolution, compilation, EditMode execution, scene generation, Play Mode and Android validation remain pending.
+
+## 24. WP-B package/test readiness note
+
+Static package review: Unity Editor target is 6000.3.0f1; Multiplayer Services 2.6.0 is listed by Unity as released for 6000.3. Test Framework is pinned as 1.4.5 in `Packages/manifest.json`, but is a Unity 6.3 core package distributed with the Editor; the resolved version is unknown because `Packages/packages-lock.json` is not tracked. Do not alter this version based on guesswork; resolve packages in the actual target Editor first.
+
+Both test assemblies are Editor-only and constrained by `UNITY_INCLUDE_TESTS`, with `TestAssemblies` enabled. Sampled tests are NUnit-based and do not use UnityEngine directly. This does not establish that Unity discovers or passes them. The tracked repository has no package lock, CI workflow, scenes, or prefabs. Package resolution, compilation, EditMode execution, prototype scene generation, Play Mode, and Android device/build validation remain pending. No build/test success is claimed.
