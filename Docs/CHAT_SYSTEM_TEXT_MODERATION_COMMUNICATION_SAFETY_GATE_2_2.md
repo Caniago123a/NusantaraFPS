@@ -157,3 +157,8 @@ Search result atau friendship tidak otomatis memberikan hak join/send/read/subsc
 ## Addendum — Social Hub communication entry boundary Gate 3.6
 
 Social Hub boleh menyediakan navigation entry ke chat/voice hanya bila user memiliki channel authorization yang sah. Friendship, profile card, invitation card atau notification bukan bukti membership. Chat/Voice Authority tetap memeriksa verified session, channel membership, block, moderation dan lifecycle saat join/send/read/subscribe. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada chat/voice UI integration yang dibuat.
+
+
+## Addendum — Report evidence and communication enforcement Gate 3.7
+
+Communication reports may reference trusted server-side message/event identifiers where policy and retention permit; client-provided screenshots/text are not authoritative evidence. Chat content/evidence is restricted to authorized review, minimized, audited and never placed in push payload. Communication restrictions are applied by owning authority and surfaced safely; a report alone does not prove violation. Lihat `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`. Tidak ada moderation/chat runtime yang diimplementasikan.
