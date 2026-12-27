@@ -176,3 +176,8 @@ Achievement Authority tetap pemilik milestone definition dan title/badge/trophy 
 ## Addendum — Achievement and trophy continuity across seasons Gate 4.8
 
 Career achievements, earned titles, badges dan trophies tidak dihapus oleh season rollover atau rank decay. Season-specific achievements boleh ditautkan ke immutable season ID/catalog revision; corrections mengikuti Achievement Authority dan audit. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada achievement/archive runtime change.
+
+
+## Addendum — Tournament champion titles and trophy records Gate 5.6
+
+Official championship titles/trophies require finalized Tournament Authority event placement and owning-domain entitlement grant. They are presentation-only, not AttributeEquipment or combat effects. Historical records use stable event-time identity and versioned correction; no unapproved prestige formula or public claim is inferred.
