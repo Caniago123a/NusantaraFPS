@@ -338,6 +338,20 @@ public class NusantaraMultiplayerContractTests
     }
 
     [Test]
+    public void IdentityBinding_RejectsCaseInsensitiveDictionaryWithNonCanonicalAccountKey()
+    {
+        CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
+        var caseInsensitiveAssignments = new Dictionary<string, GameTeam>(StringComparer.OrdinalIgnoreCase);
+        foreach (var pair in assignments)
+            caseInsensitiveAssignments.Add(
+                pair.Key == "account-g-0" ? "ACCOUNT-G-0" : pair.Key,
+                pair.Value);
+
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, caseInsensitiveAssignments, spawned, out _));
+    }
+
+    [Test]
     public void IdentityBinding_NormalizesSpawnedAccountIdsButRejectsBlankIds()
     {
         CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
