@@ -1958,3 +1958,16 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Defined concurrent duplicate, worker-crash, privacy, security and acceptance-test requirements. TopUp and TournamentReward remain transferable with provenance preserved; ordinary matches grant no diamonds.
 - Only this report and Bible entry were added. No API markdown/OpenAPI, code, schema/migration, endpoint, test, fixture, UI or backend changed. No concurrency/API/OpenAPI tests, Unity compile/EditMode test, Android build, deployment or live transfer performed.
 - Reconciliation endpoint is a proposal only; wallet transfer remains non-operational. Next gate: obtain owner-approved retention/recovery values and decide v1 additive route vs v2 before modifying the API contract or implementation.
+
+
+## 66. WP-B — wallet backend database atomicity and ledger integrity design (2026-12-27)
+
+- Report: `Docs/WP_B_WALLET_DATABASE_ATOMICITY_LEDGER_INTEGRITY_DESIGN_2026-12-27.md`.
+- Re-fetched migration 001, migration 002, Section 55 SQL audit, Section 65 idempotency/reconciliation contract, API docs and Bible.
+- Reaffirmed migration 002 (`economy_transactions`, `economy_wallet_balances`, `economy_ledger_entries`, `economy_outbox`) as the intended single canonical economy write architecture, subject to review. Migration 001 remains legacy reference/prototype; never run two independent authoritative wallet engines or dual-write them. Deployment state of both migrations remains unknown.
+- Ledger history is authoritative; wallet balances are projections. All owner/actor identifiers must ultimately be stable Nusantara Account IDs; Unity Player ID is only a verified authentication principal.
+- Specified one atomic transaction boundary covering sender-scoped idempotency, account/policy checks, deterministic wallet row locks, checked arithmetic, transaction envelope, exactly two equal same-bucket debit/credit postings, balance projections/revisions, posted status and outbox event. Any failure rolls back all writes; success is returned only after commit.
+- Defined cross-row ledger invariants, concurrency/deadlock/overflow handling, append-only history, transactional outbox deduplication, projection reconciliation and controlled repair. Existing DDL's local CHECK/unique/FK constraints do not alone enforce balanced multi-row transfers or canonical account ownership; a reviewed procedure/service plus deferred validation or equivalent is required.
+- Retention values remain unapproved. No idempotency tombstone expiry may make an old request ID reusable. TopUp and TournamentReward remain transferable with source bucket unchanged; ordinary matches grant no diamonds.
+- Added this design report and Bible entry only. No SQL migration/schema/trigger/procedure/index/role, backend service, API/OpenAPI, C# code, tests, fixtures or UI changed. No PostgreSQL validation/execution, database/concurrency test, backend deployment, Unity compile/EditMode test, Android build or live transfer performed.
+- Migration 002 remains design-only; migration 001 remains legacy reference. Next gate: establish migration deployment state and canonical Account registry, then design a tested additive SQL enforcement migration and transaction procedure before any database execution.
