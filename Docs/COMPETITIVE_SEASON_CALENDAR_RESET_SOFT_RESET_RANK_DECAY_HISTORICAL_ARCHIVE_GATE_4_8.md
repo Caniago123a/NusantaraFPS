@@ -204,3 +204,8 @@ Season length/calendar, start/end time, timezone presentation, regional calendar
 - [ ] Unity compile, Play Mode, Android build/device and online season lifecycle validation — not run.
 
 **Gate 4.8 is documentation and integration contract only. No live season calendar, reset, rank decay, archive service, leaderboard runtime or ranked deployment is claimed.**
+
+
+## Addendum — Season close and ranked match integrity Gate 4.9
+
+Season closing/finalization must reconcile disconnect, reconnect, server crash, invalid event stream and disputed match outcomes under Gate 4.9 before the immutable final snapshot is committed. Invalid/unfinalized matches cannot affect final standings or Gate 4.7 rewards. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada season integrity runtime.
