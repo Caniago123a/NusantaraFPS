@@ -93,8 +93,7 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      bearerFormat: JWT
-  responses:
+        responses:
     Unauthorized:
       description: Missing, invalid, expired or untrusted access token.
       content:
@@ -218,3 +217,6 @@ components:
         message:
           type: string
           maxLength: 256
+
+# Section 115: The bearer credential is the Nusantara game-session credential;
+# its concrete format is intentionally unspecified. Provider credentials are exchange-only.
