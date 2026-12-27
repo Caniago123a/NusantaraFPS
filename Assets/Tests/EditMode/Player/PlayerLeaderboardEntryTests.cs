@@ -56,11 +56,18 @@ namespace NusantaraFPS.Player.Tests
             Assert.AreEqual("leaderboard_display_name_invalid", error);
         }
 
-        [Test]
-        public void NegativeRating_IsRejected()
+        [TestCase("ratingPoints")]
+        [TestCase("matchesPlayed")]
+        [TestCase("wins")]
+        public void NegativeLeaderboardStatistics_AreRejected(string field)
         {
             var entry = CreateValidEntry();
-            entry.ratingPoints = -1;
+            switch (field)
+            {
+                case "ratingPoints": entry.ratingPoints = -1; break;
+                case "matchesPlayed": entry.matchesPlayed = -1; break;
+                case "wins": entry.wins = -1; break;
+            }
 
             Assert.IsFalse(entry.TryValidate(out var error));
             Assert.AreEqual("leaderboard_statistics_invalid", error);
