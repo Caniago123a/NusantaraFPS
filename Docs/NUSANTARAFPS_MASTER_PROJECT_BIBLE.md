@@ -2560,3 +2560,17 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Ordinary matches award no diamonds. No match-history, leaderboard, rank or XP event may create wallet credit.
 - Tie/draw, cancellation/disconnect/abandonment, completion conditions, score/time/tie-break rules, rank/XP formulas, season policy, history retention/privacy/correction windows, schema/endpoints and infrastructure remain unresolved; no values or policies were invented.
 - Status: **AUDIT AND ACCEPTANCE MATRIX ADA DI BRANCH**. No Match Authority backend, persistent result/history store, leaderboard/rank/XP consumer, database/queue, Unity compilation/tests, staging recovery/concurrency tests, Android build or live 5v5 verification is claimed.
+
+
+## 32. Match history API, privacy & pagination security (Section 122, 2026-12-27)
+
+- Added `Docs/MATCH_HISTORY_API_PRIVACY_PAGINATION_SECURITY_AUDIT_SECTION_122.md` and `Docs/MATCH_HISTORY_API_PRIVACY_PAGINATION_ACCEPTANCE_MATRIX_SECTION_122.md`.
+- Reviewed `Docs/PLAYER_PROFILE_API.md`: it currently defines authenticated self-profile summary and season leaderboard pagination, but **does not define a match-history endpoint** or authorize public/party/team access to private history.
+- Updated `Docs/PLAYER_PROFILE_API.md` with Section 122 requirements without inventing a route, DTO, query parameter, visibility default or deployed feature.
+- Any future private history read must authenticate with a Nusantara-issued game-session credential and derive owner from trusted session/Identity mapping. Provider proof is exchange-only; client-supplied account IDs, Player IDs and display names do not prove ownership.
+- History records must derive from Section 121 immutable finalized results. Client result/score/winner/duration/stat claims cannot create or alter history. History ingestion must be idempotent and reconciled to trusted finalization evidence.
+- Public/party/team visibility requires separate approval and explicit allowlisted data. Private fields, internal account IDs, provider subjects, credentials, email, device/IP data, wallet and support notes remain excluded from public DTOs/logs.
+- Any future history cursor must be opaque, integrity-protected and bound to authenticated owner/context, query, page limit, filters, ordering and snapshot/version where applicable. Every page reauthenticates; server enforces bounded pages and documented consistency, expiry and safe error behavior.
+- Account switch/logout/revocation isolates prior-account cache and rejects stale responses/old cursors. History reads do not mutate wallet; ordinary matches award no diamonds.
+- Visibility policy, endpoint/schema, cursor format/lifetime, ordering/tie-break, consistency model, retention/deletion, numeric limits and backend remain unresolved.
+- Status: **AUDIT AND API CONTRACT REQUIREMENTS ADA DI BRANCH**. No match-history endpoint, public-history feature, backend, cursor implementation, Unity compilation/tests, staging security tests, Android build or live history service is claimed.
