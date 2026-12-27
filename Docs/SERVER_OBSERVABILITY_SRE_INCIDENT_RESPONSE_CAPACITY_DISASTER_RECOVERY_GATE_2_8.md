@@ -185,3 +185,7 @@ Do not invent numeric targets, recovery guarantees, provider, staffing coverage 
 - [ ] Production operations, provider, region and budget approved — not done.
 
 **Gate 2.8 is an operational reliability and disaster-recovery design contract only. No monitoring, paging, backup, failover, recovery drill, production service or operational readiness is claimed.**
+
+## Addendum — Security event and player protection integration Gate 2.9
+
+Security alerts and incidents must use Gate 2.8 telemetry, ownership, escalation and evidence-preservation controls. Client reports/statistics remain untrusted signals; preserve only necessary server-authoritative evidence with access audit and retention controls. Wallet anomalies are contained and reconciled only by Wallet Authority; invalid match streams remain held by Match Authority. False-positive anti-cheat spikes require rule/model rollback review and affected-player appeal handling. See `Docs/SECURITY_OPERATIONS_ANTI_CHEAT_FRAUD_DETECTION_PLAYER_PROTECTION_GATE_2_9.md`. No security monitoring or incident workflow is implemented by this addendum.
