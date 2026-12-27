@@ -364,6 +364,100 @@ public class NusantaraMultiplayerContractTests
             roster, members, assignments, spawned, out _));
     }
 
+
+    [Test]
+    public void TrustedIdentityResolution_AcceptsExactSessionToAccountMapping()
+    {
+        var sessionIds = new[] { "unity-player-a", "unity-player-b" };
+        var mapping = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            { "unity-player-a", "account-a" },
+            { "unity-player-b", "account-b" }
+        };
+
+        Assert.IsTrue(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            sessionIds, mapping, out var members, out var error), error);
+        Assert.AreEqual(2, members.Count);
+        Assert.AreEqual("account-a", members[0].AccountId);
+        Assert.AreEqual("unity-player-a", members[0].ParticipantId);
+    }
+
+    [Test]
+    public void TrustedIdentityResolution_RejectsMissingOrExtraMapping()
+    {
+        var sessionIds = new[] { "unity-a", "unity-b" };
+        var missing = new Dictionary<string, string>
+        {
+            { "unity-a", "account-a" }
+        };
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            sessionIds, missing, out _, out _));
+
+        var extra = new Dictionary<string, string>
+        {
+            { "unity-a", "account-a" },
+            { "unity-b", "account-b" },
+            { "unity-c", "account-c" }
+        };
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            sessionIds, extra, out _, out _));
+    }
+
+    [Test]
+    public void TrustedIdentityResolution_RejectsDuplicateAccountsAndSessionIds()
+    {
+        var duplicateAccounts = new Dictionary<string, string>
+        {
+            { "unity-a", "same-account" },
+            { "unity-b", "same-account" }
+        };
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            new[] { "unity-a", "unity-b" }, duplicateAccounts, out _, out _));
+
+        var mapping = new Dictionary<string, string>
+        {
+            { "unity-a", "account-a" }
+        };
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            new[] { "unity-a", "unity-a" }, mapping, out _, out _));
+    }
+
+    [Test]
+    public void TrustedIdentityResolution_RejectsBlankAndNonCanonicalIdentifiers()
+    {
+        var blankAccount = new Dictionary<string, string>
+        {
+            { "unity-a", " " }
+        };
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            new[] { "unity-a" }, blankAccount, out _, out _));
+
+        var paddedAccount = new Dictionary<string, string>
+        {
+            { "unity-a", " account-a " }
+        };
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            new[] { "unity-a" }, paddedAccount, out _, out _));
+
+        var paddedPlayer = new Dictionary<string, string>
+        {
+            { "unity-a", "account-a" }
+        };
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            new[] { " unity-a " }, paddedPlayer, out _, out _));
+    }
+
+    [Test]
+    public void TrustedIdentityResolution_RejectsNullOrEmptySnapshots()
+    {
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            null, new Dictionary<string, string>(), out _, out _));
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            new string[0], new Dictionary<string, string>(), out _, out _));
+        Assert.IsFalse(NusantaraTrustedAccountIdentityResolution.TryCreateSessionMembers(
+            new[] { "unity-a" }, null, out _, out _));
+    }
+
     private static int CountTeam(Dictionary<string, GameTeam> assignments, GameTeam team)
     {
         int count = 0;
