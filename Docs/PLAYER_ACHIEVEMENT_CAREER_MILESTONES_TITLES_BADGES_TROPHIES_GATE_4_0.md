@@ -161,3 +161,8 @@ Gate 4.1 menggunakan Gate 4.0 achievement entitlements sebagai sumber sah untuk 
 ## Addendum — Progression display and tier-up event boundary Gate 4.2
 
 Achievement Authority boleh membaca accepted progression events untuk milestone yang disetujui, tetapi tidak menetapkan XP, membuka tier, mengubah rank atau memberi reward langsung. Tier-up event hanya dipublikasikan setelah Progression Authority commit, melalui event/outbox idempotent; notification dan profile showcase tetap presentation-only. Lihat `Docs/PLAYER_LEVEL_XP_PROGRESSION_RANK_DISPLAY_CAREER_HISTORY_GATE_4_2.md`. Tidak ada achievement/progression runtime change.
+
+
+## Addendum — Achievement events in player career timeline Gate 4.3
+
+Career timeline boleh menampilkan achievement milestone hanya dari unlock records yang committed oleh Achievement Authority, dengan visibility sesuai Gate 3.4. Timeline tidak membuka achievement, memberi XP/item/diamond, atau membuktikan tournament settlement. Hidden achievements dan trophy data tidak boleh bocor lewat public history, pagination, cache atau metadata. Lihat `Docs/PLAYER_CAREER_TIMELINE_MATCH_HISTORY_SEASON_RECORDS_PERFORMANCE_OVERVIEW_GATE_4_3.md`. Tidak ada achievement/timeline runtime change.
