@@ -286,3 +286,21 @@ Audit source Gate 0.1 selesai untuk file yang dicantumkan dalam `Docs/UGS_ANONYM
 - [ ] Owner approval is obtained before provider selection, production account migration, paid service activation, or real player data processing.
 
 Gate 0.2 remains design-only until a sandbox POC is executed with synthetic accounts. No provider, SDK, backend, database, or account migration is approved by this checklist.
+
+
+### P. Backend identity sandbox preparation Gate 0.3 (PREPARATION ONLY)
+
+- [ ] Sandbox and production provider projects, databases, credentials, endpoint URLs, and identity namespaces are isolated.
+- [ ] Only synthetic identities are used; no production player accounts or database copies enter sandbox.
+- [ ] No secret, token, password, service-role key, signing key, or connection string is committed or embedded in client assets.
+- [ ] Secret storage uses host-side secret management with least privilege and per-environment rotation.
+- [ ] .env.example contains placeholders only; local .env and credential files are ignored.
+- [ ] Backend mapping derives provider identity from server-verified credential, never request-supplied account IDs.
+- [ ] Unique active provider/issuer/subject mapping prevents duplicate or conflicting internal accounts.
+- [ ] Concurrent first sign-in, invalid credentials, provider/environment mismatch, outage, and conflict tests are prepared.
+- [ ] Logs are redacted and do not include authorization headers, tokens, passwords, OTPs, or unnecessary PII.
+- [ ] Resolved Unity package versions are confirmed from lockfile before selecting SDK APIs.
+- [ ] Region, latency, billing prerequisites, free quotas, overage, pause/suspend, backup, and export path are documented before sandbox creation.
+- [ ] No provider project, database, backend deployment, payment, or real player migration is performed without explicit approval.
+
+Gate 0.3 is documentation/repository preparation only. The sandbox and Gate 0.2 POC have not been created or executed.
