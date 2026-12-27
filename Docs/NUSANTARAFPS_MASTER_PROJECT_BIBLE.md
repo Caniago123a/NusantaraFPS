@@ -768,3 +768,18 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Kedua bucket diamond tetap transferable dengan provenance dipertahankan. Match biasa tidak memberi diamond.
 - Nominal podium/MVP, masa sanggah, format bukti/signature, dan recovery policy belum ditetapkan.
 - Gate 1.5 desain saja: tournament service, award endpoint, signer, database constraints, outbox/inbox worker, tests, Unity/Android integration belum dibuat/dijalankan.
+
+
+## 63. Store Purchase & Inventory Fulfillment — Gate 1.6 (27 Desember 2026)
+
+- Dokumen baru `Docs/STORE_PURCHASE_INVENTORY_FULFILLMENT_GATE_1_6.md`.
+- Store/catalog service adalah sumber kebenaran harga, revision, ketersediaan, tipe item, kategori, dan efek atribut. Client hanya mengirim purchase intent dengan item ID dan idempotency key.
+- Purchase memerlukan autentikasi server; account, harga, saldo, bucket, ownership, dan bonus tidak dipercaya dari client.
+- Debit diamond, order, permanent ownership grant, balance projection, status posted, dan outbox harus atomic atau memakai workflow recoverable yang tidak menampilkan ownership sebelum grant terkonfirmasi.
+- Retry dengan key/payload sama mengembalikan receipt asli; key sama dengan payload berbeda ditolak. Concurrent purchase tidak boleh double debit/grant atau overspend.
+- Inventory tetap memisahkan cosmetic asset IDs, permanent store item IDs, dan weapon entitlements (trial/permanent).
+- Item store non-transferable sesuai aturan saat ini.
+- Kedua bucket diamond tetap transferable. Prioritas spending antara `top_up` dan `tournament_reward` belum diputuskan; pembelian tidak boleh diam-diam memilih bucket sebelum aturan disetujui.
+- Batas atribut tetap maksimum 5% per atribut per item; bonus antar-item kompatibel dapat stack tanpa cap gabungan 5%. Formula, rounding, baseline, total cap, dan slot conflicts belum disetujui; attribute equipment belum boleh memengaruhi gameplay kompetitif sebelum server formula disahkan.
+- Refund/revocation, item sudah dipakai, serta recovery policy belum diputuskan.
+- Gate 1.6 desain saja: catalog/purchase API, database ownership, transaction engine, outbox worker, reconciliation, store UI, live purchase, tests, Unity/Android validation belum dibuat/dijalankan.
