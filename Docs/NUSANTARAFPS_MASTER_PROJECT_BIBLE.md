@@ -1496,3 +1496,13 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Quick Match runtime, authoritative room API/database, server-owned lock/start, dedicated authoritative combat, reconnect handling, live roster feed and replicated movement/combat remain unimplemented or unverified.
 - Next safe sequence: add pure roster/session contract tests; implement trusted identity and room authority; add live roster/readiness UI; select/verify network gameplay stack; then authoritative server combat and only afterward Quick Match allocation. Keep all Unity compile/service/device claims pending actual test evidence.
 - Status: source audit complete; Unity compile, multiplayer tests, live session tests, two-device tests, dedicated server and online 5v5 NOT RUN.
+
+
+## 32. WP-B follow-up — multiplayer testability and assembly boundary (2026-12-27)
+
+- Audit document: `Docs/WP_B_MULTIPLAYER_TESTABILITY_ASSEMBLY_BOUNDARY_AUDIT_2026-12-27.md`.
+- Confirmed the repository has Contracts, Economy and Player production asmdefs and Economy/Player EditMode test asmdefs, but no dedicated Multiplayer asmdef.
+- Multiplayer source under `Assets/Scripts/Multiplayer/` currently belongs to Unity's predefined assembly because no asmdef exists there. A new conventional test asmdef cannot directly reference predefined `Assembly-CSharp`.
+- Multiplayer contracts depend on `GameTeam` from Combat; the roster applier additionally depends on `TeamIdentity : MonoBehaviour` from Combat. Adding a Multiplayer asmdef in isolation would therefore risk invalid assembly dependency direction.
+- Decision: do not add a speculative Multiplayer test asmdef or claim tests exist. First establish the production assembly boundary, preserve enum numeric values/legacy aliases, then add executable EditMode tests for roster validation, locked 5/5 readiness, deterministic assignment and safe roster application.
+- Unity compile, test discovery and test execution remain NOT RUN.
