@@ -956,3 +956,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Menetapkan uniqueness mapping `(provider_key, provider_subject)`, guest upgrade conflict-safe, session rotation/revocation, secret separation, environment isolation dan test plan.
 - Provider, verifier mechanism, token/session lifetime, limits, recovery factors dan biaya belum diputuskan.
 - Gate 3.1 blueprint saja. Tidak ada provider final, verifier, API, session service, deployment, Unity login UI atau integration test yang diklaim selesai.
+
+## 79. Gate 3.2 — Account Database Schema, Identity Mapping, Session Persistence & Migration Blueprint (27 Desember 2026)
+
+- Dokumen baru: `Docs/ACCOUNT_DATABASE_SCHEMA_IDENTITY_MAPPING_SESSION_PERSISTENCE_MIGRATION_GATE_3_2.md`.
+- Menetapkan rancangan konseptual `game_accounts`, `provider_identities`, `game_sessions`, `session_credentials`, linking challenge, recovery request, security event dan status history.
+- `game_account_id` UUID internal stabil menjadi owner canonical lintas perangkat; provider subject bukan primary key domain dan public player ID bukan credential.
+- Identity mapping unik/atomik; linking conflict tidak auto-merge; refresh credential disimpan sebagai hash dan rotation harus atomic/replay-safe.
+- Semua wallet, store, inventory, progression, profile, statistics dan tournament history harus dipetakan ke internal account ID. Draft migration 002 masih memakai legacy `player_id TEXT`; diperlukan additive migration dan rekonsiliasi sebelum FK UUID dipasang. Migration 002 tidak diubah/dijalankan.
+- Kedua bucket diamond tetap transferable; provenance disimpan untuk audit.
+- Migrasi harus additive, idempotent, terukur, menjaga ledger/receipt/history, serta memiliki backup, restore dan rollback.
+- Database/provider, session policy, recovery factors, retensi, legal basis dan rate limits belum diputuskan.
+- Gate 3.2 blueprint saja: tidak ada migration dijalankan, database/backend dibuat, data dimigrasikan, deployment atau Unity/Android test.
