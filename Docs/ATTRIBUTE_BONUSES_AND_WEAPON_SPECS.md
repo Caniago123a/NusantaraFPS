@@ -47,3 +47,12 @@ The existing attribute bonus and loadout code resolves catalog-authored percenta
 Technical collection limits in current DTOs (500 equipped IDs, 64 aggregate bonus records, 8 effects per item and 1,000 catalog entries) are not product slot rules; align approved maxima and reject oversized requests early.
 
 No Unity compile, Play Mode, runtime controller integration or Android tests are claimed.
+
+
+## Match-locked authoritative combat boundary — Section 119
+
+- Attribute/loadout DTO validation is not server authority. Match Authority must re-check canonical account ownership, catalog revision, entitlement state and slot compatibility before locking the match snapshot.
+- Weapon baseline stats, ammo, reload, fire cadence, hit evaluation, damage and combat outcomes are server-owned. Client raycasts, serialized damage/fire-rate values, hit markers and local health changes are prototype/presentation only.
+- The locked snapshot is immutable for the active match, including reconnect and respawn. Apply approved stat calculations once; never cumulatively reapply bonuses.
+- Preserve 5% per attribute per individual item and existing compatibility rules. Cosmetics contribute zero gameplay effect. Formula direction, rounding, bounds and discrete-stat handling require explicit approval before runtime integration.
+- See Section 119 audit and acceptance matrix. No runtime calculator, server, replication or network test is implemented by this documentation.
