@@ -197,3 +197,8 @@ Support may route reconnect failures, alleged false AFK/abandonment and disputed
 ## Addendum — Tournament registration and roster dispute boundary Gate 5.1
 
 Support may route registration, captain, invitation, roster, check-in and substitution disputes. Support agents cannot impersonate participant consent, alter locked roster, change qualification/bracket/result or grant awards. Tournament Authority owns decisions and audit; Identity/Social/Guild authorities own their source records. See `Docs/TOURNAMENT_REGISTRATION_TEAM_GUILD_ROSTER_CAPTAIN_AUTHORITY_CHECKIN_GATE_5_1.md`.
+
+
+## Addendum — Support and tournament administration separation Gate 5.4
+
+Support may route a tournament registration, captain, roster, schedule, match dispute or award-delivery case and display authorized status. Support agents cannot impersonate consent, change locked roster, decide winner, override Match Authority, change bracket or edit wallet/inventory. All domain mutations remain with owning authorities and published workflows.
