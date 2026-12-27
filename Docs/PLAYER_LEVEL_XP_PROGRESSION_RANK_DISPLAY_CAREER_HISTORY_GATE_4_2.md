@@ -159,3 +159,8 @@ Progression history dari Gate 4.2 dapat ditampilkan sebagai satu kategori timeli
 ## Addendum — Progression tier versus competitive leaderboard Gate 4.4
 
 Katalog 21 tier dan XP Progression Authority tetap terpisah dari competitive rating/MMR/global/regional/season placement. Tier-up, commendation, campaign completion dan progression reward tidak menjadi leaderboard score tanpa keputusan produk terpisah. Competitive board hanya menggunakan eligible finalized trusted match records dari Gate 1.8. Season rollover tidak otomatis mereset progression career. Lihat `Docs/PLAYER_LEADERBOARD_GLOBAL_REGIONAL_COMPETITIVE_SEASONS_GATE_4_4.md`. Tidak ada progression/leaderboard runtime change.
+
+
+## Addendum — XP progression remains independent of MMR Gate 4.5
+
+Progression Authority tetap satu-satunya pemilik XP dan katalog 21 tier. MMR/skill rating Gate 4.5 tidak menaikkan/menurunkan tier, tidak memberi XP dan tidak mengubah career progression. Season reset/carryover untuk rating tidak otomatis mereset XP atau progression history. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada progression runtime change.
