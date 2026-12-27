@@ -201,3 +201,13 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - These mappings are presentation safety behavior only. The server remains authoritative for account identity and protected operations.
 - Added source tests for unexpected security faults, unexpected profile faults, and unauthorized exceptions during combined loading.
 - Verification boundary: source committed and read-back only. Unity compilation and EditMode execution have not been performed; no backend endpoint or live service is implied.
+
+
+## 14. Shared account overview composition (Section 90)
+
+- `PlayerAccountOverviewComposition.Create` is the single composition point for the read-only profile + account-security overview.
+- The same `IPlayerAccessTokenProvider` instance is injected into both authenticated transport decorators. Each read obtains its own current short-lived token; tokens are not cached by this composition layer.
+- The composition requires non-null token provider, profile request transport, and account-security request transport. Missing dependencies fail immediately with an argument error rather than creating a partially configured account screen.
+- Concrete request transports remain supplied by a future approved backend integration. This composition layer does not define URL, HTTP method, serialization format, retries, or server identity rules.
+- Added source tests for both requests using the shared token provider and for each missing dependency.
+- Verification boundary: GitHub source read-back only. Unity compilation and EditMode execution remain unverified; no live API or backend is connected.
