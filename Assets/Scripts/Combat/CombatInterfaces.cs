@@ -28,6 +28,7 @@ public interface ICombatMatchState
     bool IsFinished { get; }
     void RegisterPlayerDamage(TeamIdentity attacker, TeamIdentity victim);
     void RegisterPlayerElimination(TeamIdentity attacker, TeamIdentity victim);
+    void RegisterPlayerRespawned(TeamIdentity player);
 }
 
 /// <summary>
