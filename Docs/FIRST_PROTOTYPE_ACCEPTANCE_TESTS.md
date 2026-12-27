@@ -721,3 +721,24 @@ Gate 2.3 adalah kontrak desain voice; tidak ada layanan voice live yang diklaim.
 - [ ] Unity compile, Play Mode, Android party UI, reconnect and multi-device 5v5 handoff tests run before release.
 
 Gate 2.4 adalah kontrak desain party/squad; belum ada party service atau matchmaking handoff live.
+
+
+### AL. Matchmaking Queue, Quick Match & Private Room Gate 2.5 (DESIGN ONLY — NOT RUN)
+
+- [ ] Queue admission requires verified session and server-resolved party membership/revision.
+- [ ] Client cannot spoof ticket owner, roster, playlist eligibility, skill, region, state or result.
+- [ ] Idempotent request creates one ticket; duplicate/conflicting active tickets rejected.
+- [ ] Queue cancellation/allocation races reconcile without ghost tickets or duplicate matches.
+- [ ] Reconnect retrieves account-bound ticket; account switch cannot reuse it.
+- [ ] Party membership freeze/cancel reconciles with queue and allocation state.
+- [ ] Standard 5v5 never silently inserts bots; Match Authority locks exactly 10 unique players, 5 per faction.
+- [ ] Stale sessions, duplicate players, invalid party revision or failed hosting allocation abort safely.
+- [ ] Private-room join validates room state, capacity, privacy, block, sanctions and authenticated membership.
+- [ ] Room code is rate-limited/revocable and never sufficient without authorization.
+- [ ] Room owner cannot bypass Match Authority or trusted-result policy.
+- [ ] Room close revokes credentials and stale chat/voice access.
+- [ ] Notification tap does not auto-queue, auto-join or grant credentials.
+- [ ] Queue/room abuse, replay, concurrency, outage and reconciliation tests run before release.
+- [ ] Unity compile, Play Mode, Android UI, reconnect/network and 10-player online 5v5 tests run before release.
+
+Gate 2.5 adalah kontrak desain matchmaking/private room; layanan live belum tersedia atau terverifikasi.
