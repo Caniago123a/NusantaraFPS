@@ -17,6 +17,9 @@ public class NusantaraRoomService : MonoBehaviour
     private const string SessionType = "nusantarafps-room";
 
     private ISession activeSession;
+    // Service-level guard: UI button guards alone cannot protect callers that
+    // invoke create/join/leave through another path while an async request waits.
+    private bool isRoomOperationInProgress;
 
     public event Action<string> StatusChanged;
     public event Action<string> RoomCodeReady;
@@ -218,8 +221,8 @@ public class NusantaraRoomService : MonoBehaviour
     /// </summary>
     public async Task CreateRoomAsync(string roomName, bool isPrivate, string password)
     {
-        EnsureNoActiveRoom();
         ValidatePassword(password);
+        BeginRoomOperation(requireNoActiveRoom: true);
 
         try
         {
@@ -247,17 +250,21 @@ public class NusantaraRoomService : MonoBehaviour
             Debug.LogException(exception);
             throw;
         }
+        finally
+        {
+            EndRoomOperation();
+        }
     }
 
     /// <summary>Join an existing room using its code and optional password.</summary>
     public async Task JoinRoomAsync(string joinCode, string password)
     {
-        EnsureNoActiveRoom();
         ValidatePassword(password);
 
         if (string.IsNullOrWhiteSpace(joinCode))
             throw new ArgumentException("Kode room wajib diisi.", nameof(joinCode));
 
+        BeginRoomOperation(requireNoActiveRoom: true);
         try
         {
             await InitializeAsync();
@@ -282,14 +289,22 @@ public class NusantaraRoomService : MonoBehaviour
             Debug.LogException(exception);
             throw;
         }
+        finally
+        {
+            EndRoomOperation();
+        }
     }
 
     /// <summary>Leave the current room and release the local session membership.</summary>
     public async Task LeaveRoomAsync()
     {
+        if (isRoomOperationInProgress)
+            throw new InvalidOperationException("Operasi room lain masih berlangsung.");
+
         if (activeSession == null)
             return;
 
+        BeginRoomOperation(requireNoActiveRoom: false);
         ISession sessionToLeave = activeSession;
 
         try
@@ -318,6 +333,26 @@ public class NusantaraRoomService : MonoBehaviour
             Debug.LogException(exception);
             throw;
         }
+        finally
+        {
+            EndRoomOperation();
+        }
+    }
+
+    private void BeginRoomOperation(bool requireNoActiveRoom)
+    {
+        if (isRoomOperationInProgress)
+            throw new InvalidOperationException("Operasi room lain masih berlangsung.");
+
+        if (requireNoActiveRoom)
+            EnsureNoActiveRoom();
+
+        isRoomOperationInProgress = true;
+    }
+
+    private void EndRoomOperation()
+    {
+        isRoomOperationInProgress = false;
     }
 
     private static void ValidatePassword(string password)
