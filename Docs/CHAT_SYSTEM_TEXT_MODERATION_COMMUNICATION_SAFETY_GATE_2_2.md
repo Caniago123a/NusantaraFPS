@@ -162,3 +162,8 @@ Social Hub boleh menyediakan navigation entry ke chat/voice hanya bila user memi
 ## Addendum — Report evidence and communication enforcement Gate 3.7
 
 Communication reports may reference trusted server-side message/event identifiers where policy and retention permit; client-provided screenshots/text are not authoritative evidence. Chat content/evidence is restricted to authorized review, minimized, audited and never placed in push payload. Communication restrictions are applied by owning authority and surfaced safely; a report alone does not prove violation. Lihat `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`. Tidak ada moderation/chat runtime yang diimplementasikan.
+
+
+## Addendum — Tournament team communication authorization Gate 5.10
+
+Tournament team announcements may link to chat channels but do not create channel membership. Gate 2.2 must independently verify authenticated principal, event-scoped channel membership, current locked roster revision, block/privacy and moderation state on each send/read/subscribe. Friendship, party, guild, captain status or notification receipt does not grant channel access. Official event notices remain owned by Tournament Authority and delivered by Gate 2.0; user chat cannot impersonate official notice or change roster, match, result or reward. No chat integration is implemented.
