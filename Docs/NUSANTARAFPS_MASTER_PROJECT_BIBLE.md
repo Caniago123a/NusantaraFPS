@@ -1805,3 +1805,21 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - No SQL DDL/migration, backend service, database, trigger, stored procedure, RLS, serializer, C# source, Unity build, or Android build was changed or tested.
 - Section 55 is an audit and implementation plan only. No live database catalog or migration history was available; no production migration is authorized.
 - Next gate: align Gate 1.2/Gate 1.3 terminology with the approved v1 AccountId contract and record the canonical transaction-model decision before provider-specific migration implementation.
+
+
+## 56. WP-B follow-up — Gate 1.2 / Gate 1.3 canonical AccountId v1 alignment (2026-12-27)
+
+- Alignment report: `Docs/WP_B_WALLET_ACCOUNTID_V1_GATE_ALIGNMENT_2026-12-27.md`.
+- Recorded one intended future transaction architecture: migration 002's `economy_transactions`, `economy_wallet_balances`, `economy_ledger_entries`, and `economy_outbox`. Migration 001's `wallet_transfers/wallet_balances/wallet_ledger` is a legacy reference/prototype draft and must not be activated as a second authoritative writer. Actual deployment state remains unknown.
+- Canonical wallet and ledger owner is stable Nusantara Account ID. Persistence terminology is `account_id`, `actor_account_id`, `sender_account_id`, and `recipient_account_id`. Unity Authentication Player ID is only a verified authentication subject resolved through trusted server-side mapping.
+- Updated Gate 1.2 to use canonical AccountId persistence and idempotency terminology; deterministic row-lock ordering is by `account_id`, and idempotency scope is `(actor_account_id, operation, idempotency_key)`.
+- Updated Gate 1.3 to explicitly supersede its older incompatible draft wire shape. API v1 wallet fields are `accountId`, `topUpBalance`, `tournamentRewardBalance`, and `revision`.
+- API v1 transfer request fields are `requestId`, `recipientAccountId`, `sourceBucket`, and `amount`; `Idempotency-Key` must exactly equal `requestId`.
+- Wire bucket values are exact case-sensitive strings `TopUp` and `TournamentReward`; numeric enum values and legacy `bucket` aliases are not accepted.
+- `recipientAccountId` is a stable Nusantara Account ID resolved through the approved server-side public-account lookup flow. Client does not supply sender identity.
+- Successful transfer returns sender wallet only and never discloses recipient wallet balance. Proposed transfer-status endpoint remains outside current approved OpenAPI surface pending a reviewed API change.
+- Preserved product rules: both TopUp and TournamentReward diamonds transferable, source bucket preserved on debit/credit, and ordinary matches award no diamonds.
+- Updated Gate 1.2 and Gate 1.3 are design contracts only. No SQL migration, database, API server, token verifier, serializer, C# DTO, Unity runtime, or Android client was changed or tested.
+- No OpenAPI validation, PostgreSQL test, Unity compile, NUnit, Play Mode, Android build, or online 5v5 test was performed. Wallet transfer and live economy are not active.
+- Section 56 resolves documentation terminology conflicts and records the intended future architecture; it does not authorize live transactions.
+- Next gate: inspect the remaining C# wallet DTO and serializer references, then prepare a coordinated, versioned client DTO migration plan without changing runtime fields until serializer and compatibility requirements are established.
