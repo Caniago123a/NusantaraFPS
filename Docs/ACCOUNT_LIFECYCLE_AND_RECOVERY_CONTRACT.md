@@ -169,3 +169,10 @@ The detailed state machine, one-time linking challenge, device-change login, unl
 Important release rule: do not enable real-money TopUp, player-to-player diamond transfers, paid tournament entry, valuable prize claims, or identity rebind/unlink until server-side token verification, linking/recovery, authorization, abuse controls, and end-to-end tests have passed. Both Purchased/TopUp and TournamentPrize diamond buckets remain separately auditable and transferable under the approved Master Project rule; account recovery must not move or reclassify balances.
 
 This remains design-only. No provider-specific linking adapter, UI, endpoint, database, support operation, or runtime test exists.
+
+## 10. Client read-only account security status seam
+
+- `IPlayerAccountSecurityTransport` exposes only the current authenticated account's account-link status. It must derive account ownership from the verified server session and must not accept a client-supplied account/player ID.
+- `PlayerAccountSecurityService` maps valid guest/linked display snapshots, unauthorized responses, empty responses, explicit service-unavailable failures, and timeouts into distinct outcomes.
+- An unavailable/empty/unauthorized response is never converted into `GuestUnlinked`. This prevents the UI from falsely telling a player their account is unsecured when the server did not provide an authoritative answer.
+- The seam is read-only. It does not implement provider linking, unlinking, recovery, or wallet authorization. No endpoint path or wire JSON shape is invented; a concrete transport must wait for the selected backend API contract.
