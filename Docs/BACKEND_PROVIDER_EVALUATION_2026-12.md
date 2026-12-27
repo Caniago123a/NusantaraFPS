@@ -86,3 +86,12 @@ No vendor is selected. Shortlist:
 **Research completed; provider selection intentionally remains OPEN.** Next: write a provider-neutral proof-of-concept plan and audit the existing UGS anonymous sign-in/session implementation. Do not implement provider-specific login or wallet transports until the owner approves the shortlist and the identity migration path is understood.
 
 This is research only. No provider was selected or connected; no billing, backend, server, compile, latency test, or deployment was performed.
+
+
+## Gate 0.4 technical verification addendum (27 December 2026)
+
+- Unity Authentication ID tokens are documented JWTs. Unity publishes a JWKS endpoint and instructs backend verifiers to validate the signature and claims including exp, nbf, issuer, and project_id. Official reference: https://docs.unity.com/en-us/services-web-apis/client-auth
+- PlayFab Server AuthenticateSessionTicket validates a client session ticket but requires the Title Secret Key in X-SecretKey and can return PII. Official reference: https://learn.microsoft.com/en-us/rest/api/playfab/server/authentication/authenticate-session-ticket
+- PlayFab Evaluation Mode is limited to 1,000 lifetime unique accounts and excludes Multiplayer Servers; enabling usage-based billing is required for MPS. Official reference: https://learn.microsoft.com/en-us/xbox/playfab/pricing/development-mode
+- UGS anonymous accounts cannot be recovered after losing the session token unless linked to a recoverable identity. Official reference: https://docs.unity.com/en-us/authentication/use-anon-sign-in
+- Provisional first POC candidate: retain UGS Auth + relational backend to minimize identity disruption. This is not final selection and no POC has run.
