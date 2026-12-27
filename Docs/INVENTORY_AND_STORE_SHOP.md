@@ -135,3 +135,18 @@ These source changes have not been compiled or tested in Unity. Backend schema m
 - Do not globally rename unrelated profile/progression `playerId` fields. Do not delete either wallet DTO family until all source, serialized-asset, documentation, and external-consumer references are classified.
 - API v1 bucket strings are exactly `TopUp` and `TournamentReward`; legacy `Purchased` / `TournamentPrize` require an explicit versioned mapping and are not aliases.
 - Both TopUp and TournamentReward diamonds remain transferable with provenance preserved. Ordinary matches award no diamonds.
+
+
+## Section 118 — Inventory ownership and item theft-resistance boundary
+
+See `Docs/INVENTORY_OWNERSHIP_ITEM_ENTITLEMENT_SECURITY_AUDIT_SECTION_118.md` and `Docs/INVENTORY_ITEM_ENTITLEMENT_ACCEPTANCE_MATRIX_SECTION_118.md`.
+
+- Stable Nusantara Account ID is the canonical owner of permanent store items, cosmetic entitlements, weapon entitlements and loadouts. Protected reads/mutations derive the owner from the verified Nusantara game session and trusted Identity mapping; never trust client-supplied account/owner IDs.
+- Keep permanent store item IDs, cosmetic asset IDs and weapon entitlements separate. Trial weapons remain timed entitlements and never become permanent through equip, reconnect, local cache or device clock manipulation. Expiry uses trusted server time.
+- Client DTO/loadout validation is defense-in-depth only. Backend must re-check ownership, catalog revision, availability, item type/category, slot compatibility, trial expiry and server-authored effects.
+- Purchase debit and permanent ownership grant are atomic and idempotent. Client price, balance, ownership flags and attribute values are not authoritative. TopUp-vs-TournamentReward spending priority remains undecided.
+- Match Authority locks an immutable trusted equipment/loadout snapshot for the match; reconnect/respawn cannot change it or stack bonuses repeatedly.
+- Cosmetics, including weapon skins, emotes and banners, remain visual-only. AttributeEquipment stays within the existing maximum 5% per attribute on each individual item and approved compatibility rules.
+- Store items/skins/weapons/equipment are **not transferable** under the current product rule. No gifting/trading/marketplace is introduced. This is separate from diamonds: both TopUp and TournamentReward diamonds remain transferable with provenance preserved.
+- Admin/support cannot directly edit ownership or balance; corrections require approved, audited compensating events. Private inventory is owner-only.
+- Documentation/security audit only; no backend, database schema, endpoint, item-transfer feature, Unity build or live test was implemented.
