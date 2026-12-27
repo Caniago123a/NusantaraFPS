@@ -208,3 +208,8 @@ Identity module exchanges provider proof for an application game session only af
 ## Addendum — Account database, identity persistence and migration Gate 3.2
 
 Identity persistence memakai stable server-generated `game_account_id` sebagai owner key untuk seluruh domain. Provider identity mapping harus unique/transactional; sessions dan refresh credentials dipisah dari provider token, credential disimpan hashed, dan rotation/reuse detection atomic. Linking/recovery challenge sekali pakai dan audit event append-only tanpa secret. Legacy economy schema migration 002 masih memakai `player_id TEXT`; lakukan additive mapping/backfill/reconciliation sebelum FK internal UUID, tanpa mengubah ledger history. Migration harus idempotent, backup/restore-tested dan reversible melalui routing/cutover plan. Lihat `Docs/ACCOUNT_DATABASE_SCHEMA_IDENTITY_MAPPING_SESSION_PERSISTENCE_MIGRATION_GATE_3_2.md`. Tidak ada database, migration, backend runtime atau deployment yang diklaim aktif.
+
+
+## Addendum — Identity API and session/device/recovery workflows Gate 3.3
+
+Identity API menyediakan kontrak provider exchange, refresh rotation, logout/revoke, session listing, linking/guest upgrade dan recovery. Principal berasal dari verified game session; account ID dari client tidak dipercaya. Per-device authorization harus mencegah akses lintas akun, refresh/revoke/challenge atomic dan idempotent, recovery enumeration-safe, dan audit tidak menyimpan credential. Domain Wallet/Store/Progression/Match/Tournament tetap memiliki otoritas masing-masing. Lihat `Docs/ACCOUNT_API_SESSION_DEVICE_RECOVERY_WORKFLOW_GATE_3_3.md`. Tidak ada API/backend runtime atau deployment.
