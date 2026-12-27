@@ -133,3 +133,8 @@ If authoritative server event integrity, roster binding or result finalization i
 ## Addendum — Grand Final bracket finalization Gate 5.6
 
 Championship readiness requires all predecessor matches finalized against the current bracket revision, valid event roster revisions and approved ruleset. The final match result must be finalized by Match Authority and unresolved dispute/integrity holds resolved before Tournament Authority atomically commits final placement. Corrections create new revisions; no inferred placement from an incomplete bracket.
+
+
+## Addendum — Multi-event schedule and bracket separation Gate 5.7
+
+Season calendar coordinates event schedule references but does not own or bypass event bracket, match lobby, roster lock, check-in or Match Authority result. Event schedule changes remain Tournament Authority-controlled and versioned; calendar display is not authorization to join or change a match.
