@@ -120,3 +120,8 @@ Spectator eligibility, live-vs-delayed policy, delay length, team/coach/staff ro
 ## 12. Implementation status
 
 Documentation and architecture contract only. No spectator service, live feed, observer camera, scoreboard runtime, stream relay, broadcast integration, recording/replay, moderation tooling, backend, deployment, Unity UI, Android test or live tournament broadcast has been implemented or verified.
+
+
+## Addendum — Tournament staff and spectator administration Gate 5.4
+
+Organizer/referee dashboard may display and administer spectator policy only through Tournament Authority. Staff observer access is distinct from public spectator access, event-scoped, time-limited and audited. Staff privileges do not grant access to raw hidden anti-cheat telemetry, private player data or unrestricted live tactical feeds. Recording/VOD policy remains separately approved. No admin UI is implemented.
