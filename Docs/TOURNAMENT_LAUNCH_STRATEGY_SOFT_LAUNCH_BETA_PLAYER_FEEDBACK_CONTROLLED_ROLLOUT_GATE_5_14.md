@@ -236,3 +236,8 @@ Documentation and launch governance only. No beta program, cohort invitation, fe
 - Gate 5.9–5.10: participant portal and official communications.
 - Gate 5.11–5.12: onboarding, accessibility and low-bandwidth mobile UX.
 - Gate 5.13: QA, release certification and production readiness.
+
+
+## Addendum — Post-launch operations Gate 5.15
+
+Gate 5.14 rollout approval does not itself provide a live operations team or service. Any future stage must assign event operations, SRE, support and moderation ownership; use authoritative service state; define safe pause/recovery; and complete post-event review. No live event or operations coverage is currently claimed.
