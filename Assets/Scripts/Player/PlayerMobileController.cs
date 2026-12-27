@@ -53,6 +53,10 @@ public class PlayerMobileController : MonoBehaviour
     }
 
     public void SetMoveInput(Vector2 input) => moveInput = Vector2.ClampMagnitude(input, 1f);
-    public void SetLookInput(Vector2 delta) => lookInput = delta;
+
+    // Preserve multiple touch-drag events received between rendered frames.
+    public void SetLookInput(Vector2 delta) =>
+        lookInput = Vector2.ClampMagnitude(lookInput + delta, 250f);
+
     public void RequestJump() => jumpRequested = true;
 }
