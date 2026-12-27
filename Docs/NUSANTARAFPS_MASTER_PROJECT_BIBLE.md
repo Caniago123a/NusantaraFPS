@@ -1014,3 +1014,13 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Invitation Center memakai state canonical Party Authority/Inbox; notification/push bukan otorisasi dan tidak menerima/join otomatis. Accept invitation tidak otomatis memberi akses chat/voice/queue/match.
 - UI wajib punya loading/empty/error/offline/unauthorized/rate-limit/stale states, cross-device reconciliation, privacy-safe telemetry dan mobile accessibility.
 - Gate 3.6 kontrak UX/integrasi saja. Belum ada Unity UI scene/prefab, endpoint, backend, notification runtime, deployment atau Unity/Android validation.
+
+
+## 84. Gate 3.7 — Player Safety, Blocking, Reporting, Moderation & Appeals (27 Desember 2026)
+
+- Dokumen baru: `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`.
+- Block list dan efek interaksi tetap dimiliki Social Authority; unblock tidak memulihkan friendship/request/invitation yang dicabut dan tidak mengubah roster match aktif secara diam-diam.
+- Report adalah sinyal untuk triage, bukan bukti bersalah. Tidak ada permanent sanction otomatis hanya berdasarkan jumlah laporan.
+- Evidence harus memiliki provenance, minimisasi data, access control, retention/legal policy dan audit. Voice recording/transcription tetap off by default sesuai Gate 2.3.
+- Moderation lifecycle, role separation, least privilege, safe notifications, proportional enforcement dan appeal review dirancang; angka ambang/durasi/SLA tidak ditetapkan tanpa keputusan produk/legal.
+- Gate 3.7 kontrak policy/UX/service saja. Belum ada block/report UI, moderation console/backend, evidence store, sanctions runtime, appeal service, deployment atau Unity/Android validation.
