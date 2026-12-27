@@ -13,23 +13,34 @@ public class PrototypeEnemySpawner : MonoBehaviour
 
     private TeamDeathmatchManager matchManager;
     private float nextRespawnCheck;
+    private bool hasSpawnedInitialWave;
 
     private void Start()
     {
         matchManager = FindObjectOfType<TeamDeathmatchManager>();
-        int desiredCount = Mathf.Max(1, enemyCount);
-        for (int i = 0; i < desiredCount; i++)
-            SpawnEnemy(GetSpawnPosition(i, desiredCount));
-        nextRespawnCheck = Time.time + Mathf.Max(0f, respawnDelay);
     }
 
     private void Update()
     {
-        if (matchManager != null && matchManager.IsFinished) return;
+        // If a match manager exists, wait for its explicit running state. This
+        // avoids spawning bots before BeginMatch or after the match has ended.
+        if (matchManager != null && (!matchManager.IsRunning || matchManager.IsFinished))
+            return;
+
+        int desiredCount = Mathf.Max(1, enemyCount);
+        if (!hasSpawnedInitialWave)
+        {
+            for (int i = 0; i < desiredCount; i++)
+                SpawnEnemy(GetSpawnPosition(i, desiredCount));
+
+            hasSpawnedInitialWave = true;
+            nextRespawnCheck = Time.time + Mathf.Max(0.5f, respawnDelay);
+            return;
+        }
+
         if (Time.time < nextRespawnCheck) return;
 
         nextRespawnCheck = Time.time + Mathf.Max(0.5f, respawnDelay);
-        int desiredCount = Mathf.Max(1, enemyCount);
         int aliveRedBots = CountAlivePracticeBots();
 
         while (aliveRedBots < desiredCount)
