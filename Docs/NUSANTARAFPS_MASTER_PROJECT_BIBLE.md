@@ -1199,3 +1199,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Lobby admission requires authenticated short-lived match/roster/revision-scoped authorization. Party, friendship or room code is not admission. Notifications cannot check in, ready, join or mutate bracket.
 - Standard 5v5 starts only with 10 unique humans, five GARUDA and five RAJAWALI. No silent bot fill. Incomplete, disputed, crashed or invalid matches cannot advance automatically.
 - Bracket advancement is atomic, idempotent and bound to exact revision; corrections preserve history. Gate 5.2 documentation only; no bracket/scheduler/lobby/server allocation runtime or Unity/Android validation.
+
+
+## 97. Tournament Spectator, Live Viewing, Observer Camera, Scoreboard & Broadcast — Gate 5.3 (27 Desember 2026)
+
+- Dokumen: `Docs/TOURNAMENT_SPECTATOR_LIVE_VIEWING_OBSERVER_CAMERA_SCOREBOARD_BROADCAST_GATE_5_3.md`.
+- Spectator access hanya aktif bila kebijakan event mengizinkan; akses authenticated, scoped, short-lived, revocable, read-only dan diaudit. Friendship, party, guild, captain atau room code bukan otorisasi menonton.
+- Spectator data plane terpisah dari input/control channel pemain. Public live feed wajib mengikuti delay atau proteksi anti-collusion yang disetujui; durasi tidak ditentukan di gate ini.
+- Observer camera tidak boleh membuka hidden state/fog-of-war atau memberi tactical advantage. Scoreboard hanya memakai proyeksi data server yang diizinkan; hasil final hanya dari Match Authority.
+- Recording, VOD, voice capture, transcription, spectator chat dan broadcast provider nonaktif sampai persetujuan kebijakan, privasi, consent, hak cipta dan biaya.
+- Viewer/broadcast failure tidak boleh memengaruhi dedicated match server atau bracket. Fail closed jika akses/privasi tidak pasti.
+- Gate 5.3 dokumentasi saja; tidak ada spectator feed, camera, scoreboard runtime, streaming atau validasi Unity/Android.
