@@ -1281,3 +1281,16 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Gate 5.8 tetap mengendalikan fee, sponsor, iklan dan transparansi; tidak ada paid pass, biaya masuk, iklan atau pembayaran yang diaktifkan oleh Gate 5.9. Google Play Billing tidak diasumsikan cocok untuk entry fee atau payout.
 - Diamond tetap mengikuti Wallet Authority/Gate 1.5; tidak ada sumber diamond baru. Semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit.
 - Status: dokumentasi dan kontrak integrasi saja. Tidak ada portal, dashboard, pass UI, backend registrasi/check-in, API, payment/ad integration, Unity/Android build atau live tournament yang diklaim.
+
+
+## Gate 5.10 — Tournament Event Communication, Announcements, Participant Notifications & Team Coordination
+
+- Dokumen: `Docs/TOURNAMENT_EVENT_COMMUNICATION_ANNOUNCEMENTS_PARTICIPANT_NOTIFICATIONS_TEAM_COORDINATION_GATE_5_10.md`.
+- Komunikasi turnamen adalah lapisan informasi/orchestration; bukan otoritas registration, consent, check-in, roster, lobby, match result, sanction, award, payment atau payout.
+- Official event feed berasal dari Tournament/Tournament Season Authority; setiap notice memiliki sumber, revisi, timestamp server, audience dan deep link aman. Koreksi membuat superseding notice, bukan menghapus histori.
+- Inbox mengikuti Gate 2.0 durable inbox/outbox; push best-effort, minimal, privat, dapat gagal/terlambat dan tidak menjadi sumber kebenaran.
+- Read/open/acknowledge tidak berarti menyetujui aturan, check-in, menerima undangan, masuk lobby, mengajukan sengketa atau mengklaim hadiah.
+- Team notices harus terikat event roster revision. Party, guild atau friendship tidak otomatis memberi akses chat tim turnamen. Gate 2.2/2.3 tetap mengatur chat/voice dan authorization masing-masing.
+- Deep link hanya navigasi; server wajib autentikasi ulang dan memeriksa audience, event, roster, policy revision serta eligibility. Link tidak otomatis melakukan aksi privileged.
+- Tidak boleh mengirim diamond, XP, item, atau mengubah roster/bracket/result melalui notifikasi. Semua reward tetap di domain pemiliknya.
+- Status: dokumentasi saja; tidak ada announcement service, push provider, inbox UI, team chat, API, Unity/Android build, deployment atau komunikasi turnamen live.
