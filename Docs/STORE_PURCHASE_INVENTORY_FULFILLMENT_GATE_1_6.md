@@ -205,3 +205,8 @@ Support dapat membuka reconciliation case untuk missing item/order mismatch, tet
 ## Addendum — Profile cosmetic presentation boundary Gate 4.1
 
 Store/Inventory Authority tetap satu-satunya sumber store cosmetic ownership. Profile Presentation hanya dapat equip item setelah server memverifikasi confirmed fulfillment, current ownership, catalog state dan slot compatibility. Pending payment, screenshot, client cache atau local asset ID tidak memberikan ownership. Refund/revocation mengikuti owning authority audited correction flow; profile layer tidak dapat grant/revoke item. Existing store items remain non-transferable. Lihat `Docs/PLAYER_PROFILE_CUSTOMIZATION_AVATAR_NAMEPLATE_FRAMES_SHOWCASE_GATE_4_1.md`. Tidak ada store/profile runtime integration.
+
+
+## Addendum — Ranked reward item fulfillment Gate 4.7
+
+Inventory Authority tetap satu-satunya pemilik item catalog, permanent ownership dan item grant/revoke. Ranked Season Reward Orchestrator hanya mengirim idempotent intent; Inventory memeriksa catalog revision, availability dan ownership serta mengembalikan durable receipt. Item yang retired/unavailable memerlukan fallback policy eksplisit; tidak boleh silent substitution. AttributeEquipment tidak boleh memberi competitive stat advantage melalui reward ini sebelum Gate 1.7 disetujui/diimplementasikan. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada inventory reward runtime.
