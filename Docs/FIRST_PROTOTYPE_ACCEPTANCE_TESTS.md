@@ -895,3 +895,24 @@ Gate 3.2 adalah blueprint; belum ada schema migration yang dieksekusi, database/
 - [ ] Seluruh tes masih NOT RUN sampai benar-benar dijalankan.
 
 Gate 3.3 adalah kontrak API/workflow; belum ada endpoint/backend/UI/deployment atau Unity/Android validation.
+
+
+## AU. Player profile, public ID, username, avatar & privacy Gate 3.4 — DESIGN ONLY / NOT RUN
+
+- [ ] Public ID opaque/unik/tidak berurutan dan tidak dapat dipakai autentikasi atau otorisasi.
+- [ ] Client tidak dapat memilih `game_account_id` atau mengubah profil pemain lain.
+- [ ] Username normalization konsisten; Unicode/case/confusable dan collision diuji.
+- [ ] Concurrent username reservation tidak menghasilkan duplikasi.
+- [ ] Reserved/prohibited/impersonating names ditolak atau direview sesuai policy.
+- [ ] Public profile hanya mengembalikan allowlisted fields; private identity/contact/recovery/payment/moderation data tidak bocor.
+- [ ] Availability/search tidak menjadi account enumeration atau scraping oracle.
+- [ ] Privacy settings konsisten pada profile, discovery, presence, friends dan history.
+- [ ] Block mengalahkan discovery/invitation/chat/voice; unblock tidak menghidupkan kembali relasi yang dicabut.
+- [ ] Avatar hanya menerima catalog asset ID sah; arbitrary URL/upload ditolak sampai pipeline disetujui.
+- [ ] Profile/privacy revision menginvalidasi cache dan konsisten lintas perangkat.
+- [ ] Statistik hanya berasal dari finalized trusted Match Authority aggregates.
+- [ ] Rate limit, replay, idempotency, concurrency, audit dan moderation/appeal diuji.
+- [ ] Data export/deletion/retention/privacy/legal policy disetujui.
+- [ ] Semua tes tetap NOT RUN sampai benar-benar dijalankan.
+
+Gate 3.4 adalah kontrak desain; belum ada API/database/UI/avatar pipeline/deployment atau Unity/Android validation.
