@@ -163,3 +163,7 @@ Chat access must consume Gate 2.1 canonical block/privacy state and authenticate
 ## Addendum — Party invitation lifecycle Gate 2.4
 
 Party invitations consume Gate 2.1 canonical friendship, block, privacy and report/sanction state. Invitations are recipient-scoped, expiring, single-use and revalidated at acceptance; unblock does not revive revoked invitations. Party membership is distinct from friendship and Match Authority roster. Party actions must not disclose reporter identity, block reason or private presence. See `Docs/PARTY_SQUAD_TEAM_INVITATION_LIFECYCLE_GATE_2_4.md`. No party or invitation service is implemented by this addendum.
+
+## Addendum — Report evidence, moderation safeguards and appeals Gate 2.9
+
+Reports remain allegations, not proof or automatic bans. Moderation must use server-resolved evidence references, reason codes, reviewer identity, policy version, audit trail and proportional actions. Reporter identity and private evidence must be protected; report brigading and duplicate submissions require rate-limit/context handling without suppressing legitimate reports. Permanent/high-impact sanctions require human review and an appeal path independent of the original automated signal. Blocking continues to override social interactions/invitations; unblock does not revive revoked invitations. See `Docs/SECURITY_OPERATIONS_ANTI_CHEAT_FRAUD_DETECTION_PLAYER_PROTECTION_GATE_2_9.md`. No moderation console or live report service is implemented.
