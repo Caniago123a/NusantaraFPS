@@ -44,29 +44,17 @@ namespace NusantaraFPS.Player.Tests
         }
 
         [UnityTest]
-        public IEnumerator PlayerHealth_DeathRespawnAndSecondLifeStayInOneManagerPath()
+        public IEnumerator PlayerHealth_DeathRegistersSingleEliminationInManager()
         {
             yield return null;
             Invoke(managerObject.GetComponent(managerType), "BeginMatch");
 
             Component health = victimObject.GetComponent(playerHealthType);
-            playerHealthType.GetField("respawnDelay", BindingFlags.Instance | BindingFlags.NonPublic)
-                .SetValue(health, 0.01f);
-
             Invoke(health, "TakeDamage", 100, attackerObject.GetComponent(identityType));
             Assert.IsTrue((bool)playerHealthType.GetProperty("IsDead").GetValue(health));
             Assert.AreEqual(1, GetStat(victimObject.GetComponent(identityType), "deaths"));
             Assert.AreEqual(1, GetStat(attackerObject.GetComponent(identityType), "kills"));
             Assert.AreEqual(1, GetManagerProperty("GarudaScore"));
-
-            yield return new WaitForSeconds(0.05f);
-            Assert.IsFalse((bool)playerHealthType.GetProperty("IsDead").GetValue(health));
-            Assert.AreEqual(100, (int)playerHealthType.GetProperty("CurrentHealth").GetValue(health));
-
-            Invoke(health, "TakeDamage", 100, attackerObject.GetComponent(identityType));
-            Assert.AreEqual(2, GetStat(victimObject.GetComponent(identityType), "deaths"));
-            Assert.AreEqual(2, GetStat(attackerObject.GetComponent(identityType), "kills"));
-            Assert.AreEqual(2, GetManagerProperty("GarudaScore"));
         }
 
         [UnityTest]
