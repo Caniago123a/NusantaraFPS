@@ -122,3 +122,8 @@ Gate 5.2 takes the locked roster snapshot and event ruleset from Gate 5.1. Tourn
 ## Addendum — Roster and captain administration Gate 5.4
 
 Organizer tools may review registration, consent, roster revision, check-in and substitution requests but cannot impersonate participant acceptance or silently modify a locked roster. Any permitted post-lock change must use the Gate 5.1 event-scoped, published, audited substitution workflow. Captain role is not a platform admin role.
+
+
+## Addendum — Series membership and event roster continuity Gate 5.7
+
+Series eligibility is separate from guild, party, friendship or captain status. Team/individual series mode and roster continuity rules must be explicitly published. Event participant acceptance and locked roster remain Gate 5.1 Tournament Authority responsibilities; series membership cannot impersonate consent or modify locked rosters.
