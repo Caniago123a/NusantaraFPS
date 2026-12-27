@@ -1574,3 +1574,14 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Security boundary: the validator only checks consistency of supplied values. The future caller must source session membership from a verified trusted Unity session/backend adapter. No client-provided values become trusted merely by passing this validator.
 - The existing room service and roster applier have NOT yet been wired to this contract. No authentication, host authorization, authoritative backend, or online gameplay was implemented.
 - Source changes and documentation are recorded in `Docs/WP_B_PURE_ROOM_IDENTITY_BINDING_CONTRACT_2026-12-27.md`. Unity import/compile, NUnit discovery/execution, runtime integration, Android build, and two-device multiplayer tests remain NOT RUN.
+
+
+## 40. WP-B follow-up — identity-binding edge-case review (2026-12-27)
+
+- Audit document: `Docs/WP_B_IDENTITY_BINDING_EDGE_CASE_REVIEW_2026-12-27.md`.
+- Extended `NusantaraMultiplayerContractTests.cs` with three test methods: reject null/duplicate trusted session identities (AccountId and ParticipantId), reject non-canonical padded assignment keys, and verify spawned AccountId trimming while rejecting blank IDs.
+- Re-fetched the updated test source and counted 23 `[Test]` attributes. This is source coverage only, not a test-pass claim.
+- Static review confirms the binding contract requires exact AccountId-to-ParticipantId pairs, canonical account-keyed assignments, and an exact spawned-player AccountId set. Spawned IDs are normalized by trimming; assignment dictionary keys remain strict canonical keys.
+- `Dictionary.TryAdd` compatibility with the target Unity 6.3 API profile is expected but remains unverified until Editor import/compile.
+- Integration gap remains: `NusantaraRoomService` does not yet provide a verified trusted AccountId/ParticipantId membership adapter, and `NusantaraTeamRosterApplier` is not wired to the binding contract. Do not treat client-supplied membership as trusted.
+- Unity import/compile, NUnit discovery/execution, runtime session integration, Android build/device testing, backend deployment, and online 5v5 remain NOT RUN / NOT IMPLEMENTED.
