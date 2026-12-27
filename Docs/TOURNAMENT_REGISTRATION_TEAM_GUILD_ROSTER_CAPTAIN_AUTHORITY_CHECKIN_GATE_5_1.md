@@ -117,3 +117,8 @@ This gate is documentation and integration contract only. No registration API, g
 ## Addendum — Bracket, schedule and match flow Gate 5.2
 
 Gate 5.2 takes the locked roster snapshot and event ruleset from Gate 5.1. Tournament Authority owns bracket, schedule, arena, lobby, readiness and advancement. Match Authority alone supplies trusted finalized result. No bracket progression can be triggered by captain, client or lobby host. See `Docs/TOURNAMENT_BRACKET_MATCH_SCHEDULING_ARENA_ASSIGNMENT_LOBBY_MATCH_FLOW_GATE_5_2.md`.
+
+
+## Addendum — Roster and captain administration Gate 5.4
+
+Organizer tools may review registration, consent, roster revision, check-in and substitution requests but cannot impersonate participant acceptance or silently modify a locked roster. Any permitted post-lock change must use the Gate 5.1 event-scoped, published, audited substitution workflow. Captain role is not a platform admin role.
