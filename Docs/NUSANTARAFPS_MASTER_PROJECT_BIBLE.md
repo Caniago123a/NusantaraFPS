@@ -642,3 +642,12 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - UGS anonymous identity tetap tidak portable/pulih jika session token hilang sebelum account ditautkan ke metode recovery.
 - Audit tree masih tidak menemukan Packages/packages-lock.json. Versi resolved dependency dan kompatibilitas SDK belum terbukti.
 - Gate 0.4 hanya verifikasi dokumentasi. Belum ada verifier, sandbox, provider, backend, database, deployment, synthetic account test, Unity compile, atau Android test.
+
+
+## 52. UGS ID Token Verifier Contract — Gate 0.5 (27 Desember 2026)
+
+- Dokumen baru Docs/UGS_ID_TOKEN_VERIFIER_CONTRACT_GATE_0_5.md menetapkan batas kepercayaan client/server, verifikasi signature JWT dengan JWKS resmi Unity, cache dan rotasi key, fail-closed saat JWKS tidak tersedia, validasi claims, mapping account transaksional, error categories, abuse controls, dan test matrix.
+- Nilai algorithm allowlist, cache TTL, clock skew, serta claim audience tidak ditebak; semuanya harus diverifikasi kembali terhadap token profile resmi dan library terpilih sebelum coding.
+- Backend harus menurunkan provider subject dari token yang sudah terverifikasi. Client tidak boleh memilih game_account_id. Identity verifier tidak diberi kewenangan mengubah diamond, wallet, XP, inventory, atau hadiah turnamen.
+- Gate 0.5 adalah security contract/design only. Tidak ada verifier, endpoint, sandbox, backend deployment, provider selection final, atau automated tests.
+- Implementasi tetap menunggu verifikasi token profile terkini, Unity 6.3 resolved package/API, pilihan runtime/database/hosting, dan tinjauan biaya.
