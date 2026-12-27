@@ -33,6 +33,8 @@ public interface ICombatMatchState
 
 /// <summary>
 /// Unity component lookup helpers for interface-based combat boundaries.
+/// Match-state discovery fails closed when multiple active candidates exist;
+/// choosing an arbitrary manager could route combat statistics to the wrong match.
 /// </summary>
 public static class CombatInterfaceLookup
 {
@@ -53,12 +55,19 @@ public static class CombatInterfaceLookup
     public static T FindFirst<T>() where T : class
     {
         MonoBehaviour[] behaviours = Object.FindObjectsOfType<MonoBehaviour>();
+        T candidate = null;
+
         for (int i = 0; i < behaviours.Length; i++)
         {
-            if (behaviours[i] is T match)
-                return match;
+            if (!(behaviours[i] is T match))
+                continue;
+
+            if (candidate != null)
+                return null;
+
+            candidate = match;
         }
 
-        return null;
+        return candidate;
     }
 }
