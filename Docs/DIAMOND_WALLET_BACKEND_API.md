@@ -257,3 +257,14 @@ This section strengthens the existing v1 draft without changing the approved eco
 - Diamond provenance is immutable across transfer: TopUp stays TopUp and TournamentReward stays TournamentReward. Both remain transferable. Ordinary matches still award no diamonds.
 
 This is a contract/security audit only. It does not create endpoints, schema migrations, database constraints, backend code, transfer limits, or a payment provider. Existing C# DTO/service seams remain unverified runtime code until compiled and exercised against a real staging adapter.
+
+
+## Section 116 — Google Play TopUp verification boundary
+
+See `Docs/GOOGLE_PLAY_TOPUP_VERIFICATION_SECURITY_SECTION_116.md` and `Docs/GOOGLE_PLAY_TOPUP_SECURITY_TEST_PLAN_SECTION_116.md`.
+
+A TopUp credit may be posted only after the backend verifies the Google Play purchase token with the Google Play Developer API, confirms `PURCHASED` state and expected product/package/account attribution, checks token uniqueness and eligibility, and maps the verified product ID to a server-controlled diamond quantity. Client callbacks, screenshots, Order IDs alone, local flags, and client-supplied prices/diamond quantities are never authoritative.
+
+The purchase record and TopUp ledger credit must be atomic/idempotent. Pending purchases grant zero diamonds. Consume/acknowledgment follows the current Google Play lifecycle after the durable entitlement decision, with recoverable retry handling. RTDN messages are deduplicated and reconciled against Google's API before any wallet lifecycle change.
+
+Refund/revocation after transferable TopUp diamonds have moved remains unresolved pending approved policy. No silent clawback from innocent recipients, no seizure of unrelated TournamentReward bucket, and no historical ledger rewrite. Both buckets remain transferable; provenance remains immutable.
