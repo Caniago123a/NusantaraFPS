@@ -526,3 +526,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Acceptance checklist dan kontrak loadout diselaraskan agar tidak mengklaim aturan slot yang belum disetujui.
 - File kode dan dua dokumen berhasil diperbarui di branch kerja. Ini belum membuktikan konfigurasi slot server tersedia atau integrasi runtime berjalan.
 - Belum ada kompilasi Unity, automated test run, Play Mode, deployment backend, APK, atau uji perangkat Android.
+
+
+## 41. Validasi kontrak permintaan dan hasil pembelian Store Shop (ditambahkan 2026-12-27)
+
+- `Assets/Scripts/Economy/NusantaraStoreContracts.cs` memperkuat DTO pembelian: request hanya membawa request ID dan item ID; tidak menerima account ID, harga, saldo, ownership, atau bonus dari client.
+- `NusantaraStorePurchaseRequest.TryValidate` memeriksa format dan panjang identifier.
+- `NusantaraStorePurchaseResult.TryValidate` memeriksa bentuk respons: hasil sukses memerlukan transaction ID, saldo nonnegatif, tanpa error, dan snapshot inventori yang valid; hasil ditolak memerlukan error code.
+- Dokumentasi Store Shop dan acceptance checklist diperbarui untuk membedakan validasi bentuk data dari otoritas transaksi. Idempotency, autentikasi, pemeriksaan saldo, ownership, dan debit/grant atomik tetap wajib dilakukan backend.
+- Perubahan tersimpan di branch kerja. Ini bukan implementasi wallet, backend purchase endpoint, Google Play Billing, atau bukti transaksi nyata.
+- Belum ada kompilasi Unity, automated test run, Play Mode, backend deployment, APK, atau uji Android.
