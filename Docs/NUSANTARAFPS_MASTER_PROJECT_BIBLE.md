@@ -1143,3 +1143,16 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Aturan global yang sudah berlaku tidak berubah: semua diamond TopUp dan hadiah turnamen tetap dapat ditransfer antarpemain dengan provenance audit. Prioritas belanja bucket masih belum diputuskan.
 - No reward amount, item quantity, claim deadline, fallback atau clawback policy invented.
 - Gate 4.7 dokumentasi/kontrak saja; belum ada catalog, settlement worker, reward grant runtime, Wallet source, deployment atau Unity/Android validation.
+
+
+## 95. Gate 4.8 — Competitive Season Calendar, Season Reset, Soft Reset, Rank Decay & Historical Season Archive (27 Desember 2026)
+
+- Dokumen: `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`.
+- Season Authority mengelola kalender, lifecycle, transisi dan immutable final snapshot; client clock tidak menentukan batas season.
+- Lifecycle mencakup DRAFT, ANNOUNCED, ACTIVE, CLOSING, REVIEW_PENDING, FINALIZED, REWARD_SETTLEMENT, ARCHIVED dan CANCELLED.
+- Match yang sudah dialokasikan tetap terikat season/ruleset revision; close, grace, outage dan late-result policy masih perlu keputusan resmi.
+- Final snapshot bersifat immutable; koreksi membuat superseding revision dan audit, bukan silent rewrite.
+- Soft reset/carryover/placement formula belum diputuskan. Rank decay tidak aktif dan tidak diasumsikan.
+- Lifetime XP, 21 progression tiers, wallet, inventory, achievements, career history dan reward receipts tidak boleh dihapus saat season rollover.
+- Gate 4.7 mengatur reward; ranked diamond reward tetap diblokir sampai Wallet source khusus disetujui. Aturan transfer diamond TopUp dan tournament prize tetap berlaku.
+- Gate 4.8 dokumentasi/kontrak saja; belum ada scheduler, Season Authority, rating reset engine, archive service, deployment atau Unity/Android validation.
