@@ -359,3 +359,23 @@ Gate 0.5 defines requirements only. No verifier code, endpoint, sandbox, deploym
 - [ ] Synthetic end-to-end tests, privacy/security review, and actual support operation are complete before release.
 
 Gate 0.6 is policy/acceptance design only. No login/link/recovery UI, endpoint, database, support workflow, or runtime test has been implemented.
+
+
+### T. Player session lifecycle security Gate 0.7 (DESIGN ONLY)
+
+- [ ] Provider credentials are verified server-side; client-supplied account IDs, player tags, room codes, and device IDs cannot authorize access.
+- [ ] Session states CREATED, ACTIVE, RENEWAL_PENDING, EXPIRED, REVOKED, RISK_RESTRICTED, and CLOSED transition only through server-authoritative versioned updates.
+- [ ] Expired/revoked credentials cannot call protected APIs; client clock changes cannot extend validity.
+- [ ] Renewal races and stale responses cannot overwrite a newer session version.
+- [ ] Logout-this-device and logout-all revoke the intended session scope; retries are idempotent and cannot reactivate sessions.
+- [ ] Offline logout is shown as pending until server confirmation; UI never falsely claims global logout.
+- [ ] Account recovery/rebind revokes sessions according to policy without deleting profile, wallet, inventory, rank, history, or entitlements.
+- [ ] New-device login resolves the same internal game_account_id; provider outage does not silently create a replacement guest account.
+- [ ] Reconnect restores only the same authenticated account and existing match participant; duplicate roster/combatant entries are rejected.
+- [ ] Reconnect does not duplicate K/D/A, tournament entry, rewards, or wallet records.
+- [ ] Room code/password alone cannot authenticate a player or authorize wallet access.
+- [ ] Session lifecycle never mints, burns, transfers, or reclassifies diamonds and never grants XP/items.
+- [ ] Purchased/TopUp and TournamentPrize buckets remain separately auditable and both transferable under the approved rule.
+- [ ] Tokens/secrets are absent from logs, analytics, crash reports, and room metadata.
+
+Gate 0.7 is design-only. No session backend, global logout, device UI, credential storage, or reconnect authority is implemented or tested.
