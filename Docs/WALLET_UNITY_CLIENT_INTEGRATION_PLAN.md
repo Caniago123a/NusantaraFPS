@@ -1,16 +1,25 @@
 # Unity wallet client integration plan
 
-**Status:** integration plan only. The game currently has a wallet transport interface, but no HTTP transport, production URL, token provider, or live wallet service.
+**Status:** authenticated client orchestration seam added; no concrete HTTP transport, production URL, selected provider adapter, backend, or live wallet service exists.
 
 ## Intended dependency direction
 
-Unity UI / wallet service
-→ `IDiamondWalletTransport`
-→ HTTPS API transport
+Unity UI / `DiamondWalletV1Service`
+→ `AuthenticatedDiamondWalletV1Transport`
+→ `IDiamondWalletV1RequestTransport`
+→ concrete HTTPS API transport
 → trusted wallet backend
 → PostgreSQL transaction and append-only ledger
 
 The Android client must never connect directly to PostgreSQL.
+
+## Implemented source-level boundary
+
+- `IPlayerAccessTokenProvider` supplies the active short-lived session credential through an existing provider-neutral interface.
+- `AuthenticatedDiamondWalletV1Transport` obtains a token for each wallet read/transfer, rejects missing credentials before dispatch, preserves the exact transfer request object, and passes cancellation through.
+- `IDiamondWalletV1RequestTransport` is the lower-level authenticated request seam. A future implementation must use HTTPS and must not accept caller-supplied sender identity.
+- EditMode test source covers token forwarding, missing-token rejection, invalid transfer short-circuit, exact request preservation, and cancellation before token acquisition.
+- These are orchestration contracts and fakes only; there is still no HTTP implementation, provider SDK adapter, API URL, backend, or live wallet operation. Tests and Unity compilation have NOT been run.
 
 ## Required client-side responsibilities
 
@@ -33,7 +42,7 @@ The Android client must never connect directly to PostgreSQL.
 
 ## Why the adapter is intentionally not implemented yet
 
-A guessed token field or unverified JWT check could make account impersonation possible. A placeholder URL cannot deliver requests. The adapter should be written against the actual selected authentication SDK and deployed API contract, then compiled and tested in Unity 6.3 LTS.
+A guessed token field or unverified JWT check could make account impersonation possible. A placeholder URL cannot deliver requests. The provider-specific `IPlayerAccessTokenProvider` and concrete HTTP request transport must be written against the actual selected authentication SDK and deployed API contract, then compiled and tested in Unity 6.3 LTS.
 
 ## Phone-only workflow
 
