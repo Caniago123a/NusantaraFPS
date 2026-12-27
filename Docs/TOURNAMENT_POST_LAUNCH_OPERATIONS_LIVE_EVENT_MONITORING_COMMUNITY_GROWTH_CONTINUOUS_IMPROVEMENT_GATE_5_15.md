@@ -215,3 +215,8 @@ Documentation and operating model only. No live event, monitoring dashboard, on-
 - Gate 5.8: monetization and financial controls.
 - Gate 5.9–5.12: participant experience, communications, onboarding and mobile UX.
 - Gate 5.13–5.14: QA certification and controlled launch/rollout.
+
+
+## Addendum — Business continuity and governance Gate 5.16
+
+Gate 5.15 live operations must be supported by approved continuity ownership, secure maintainer succession, provider dependency inventory, cost register and pause/handover runbooks before production commitments. Operations remains coordination-only and cannot bypass domain authorities. No live continuity process or staffing is claimed.
