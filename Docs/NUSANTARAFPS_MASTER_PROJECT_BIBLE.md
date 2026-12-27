@@ -2308,3 +2308,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added `Docs/CROSS_MODULE_API_AUTH_IDENTITY_EXPOSURE_AUDIT_SECTION_96.md` with cross-service invariants and an OpenAPI reconciliation checklist.
 - Did not edit Wallet OpenAPI or add speculative field renames because recipient identifier and shared error semantics require cross-module approval. No endpoint, backend, issuer, transport, serializer, database migration, or deployment was added.
 - Unity, EditMode, OpenAPI validation, backend, staging, and Android tests remain unrun. TopUp and TournamentReward diamonds remain transferable with provenance; ordinary matches award no diamonds.
+
+
+## 97. WP-B — Wallet API v2 identity-safe contract reconciliation
+
+- Reconciled Wallet identity against Gate 3.3 session authority, Gate 3.4 public/private identity separation, Gate 3.5 discovery, Gate 2.1 block policy, and the existing Wallet v1 Section 63 error mapping.
+- Preserved v1 field meanings as historical draft compatibility (`accountId`, `recipientAccountId`); do not silently rename or reinterpret those v1 fields.
+- Added `Docs/DIAMOND_WALLET_OPENAPI_V2_DRAFT.yaml` as a separate incompatible v2 draft. V2 removes owner identifiers from wallet snapshots and transfer responses and accepts `recipientPublicPlayerId` as a public lookup key only; the server must resolve it to canonical private `game_account_id` after privacy, discoverability, block and restriction checks.
+- V2 explicitly requires a Nusantara-issued game-session credential for protected Wallet operations. It does not assume JWT format; issuer, audience, expiry, refresh and revocation details remain gated on the approved session issuer contract. Unity provider credentials are not substitutes.
+- Preserved Wallet's existing `errorCode` vocabulary and HTTP mapping from Section 63. Cross-service consistency is semantic; optional correlation tracing belongs in HTTP headers, not a forced rename of Wallet's error body.
+- Added `Docs/WALLET_API_V2_IDENTITY_SAFE_RECONCILIATION_SECTION_97.md` with migration controls, privacy behavior, idempotency, acceptance tests and explicit non-claims.
+- No server endpoint, public-ID resolver, credential issuer/storage, database migration, HTTP transport, production API, or live transfer was implemented. OpenAPI validation, Unity/EditMode, backend, staging and Android tests remain NOT RUN.
+- Economy invariants unchanged: both TopUp and TournamentReward diamonds remain transferable with provenance; ordinary matches award no diamonds.
