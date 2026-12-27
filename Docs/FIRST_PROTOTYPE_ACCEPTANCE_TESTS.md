@@ -187,3 +187,27 @@ These are source-contract acceptance cases only. No automated tests, wallet back
 - [ ] Client does not show success or alter wallet state before a valid authenticated service response.
 
 These are DTO/source-contract cases only. No automated tests, backend transfer endpoint, database transaction, transfer UI, Unity compile, Play Mode, or Android test has been executed.
+
+
+### K. Diamond transfer backend transaction/security tests (DESIGN — NOT RUN)
+
+- [ ] Server derives sender internal account only from verified authentication context.
+- [ ] Request-supplied sender/account identifiers cannot change the authenticated sender.
+- [ ] Recipient public ID resolves server-side without exposing private account data.
+- [ ] Both Purchased and TournamentPrize provenance buckets can be transferred.
+- [ ] Selected-bucket insufficient balance rejects even when the other bucket has funds.
+- [ ] Same sender + request ID + same payload returns the original transaction result.
+- [ ] Same sender + request ID + different payload is rejected as an idempotency conflict.
+- [ ] Concurrent duplicate requests create exactly one debit/credit pair.
+- [ ] Concurrent transfers cannot overspend a bucket or create negative balances.
+- [ ] Sender debit and recipient credit commit atomically or both roll back.
+- [ ] Recipient receives the same provenance bucket that was debited from sender.
+- [ ] Paired ledger records share transfer group ID and reconcile exactly.
+- [ ] A simulated crash at every transaction boundary cannot leave a one-sided transfer.
+- [ ] Retry after client timeout does not mint or debit diamonds twice.
+- [ ] Wallet revisions and integer-overflow checks remain correct under concurrent credits.
+- [ ] Transfer corrections use audited compensating entries rather than editing ledger history.
+- [ ] Restricted accounts, rate limits, and risk controls are enforced server-side.
+- [ ] Logs contain no bearer tokens, credentials, or unnecessary personal data.
+
+These are backend integration/security test requirements only. No database, backend runtime, endpoint, automated test suite, or live transfer has been deployed or run.
