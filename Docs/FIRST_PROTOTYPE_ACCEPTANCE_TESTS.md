@@ -163,8 +163,8 @@ These are acceptance cases only. No automated test, backend transaction, wallet 
 - [ ] TopUp ledger entries are accepted only as Purchased-bucket credits.
 - [ ] Tournament prize ledger entries are accepted only as TournamentPrize-bucket credits.
 - [ ] Store purchase entries are accepted only as debits; bucket spending priority remains a backend/product decision.
-- [ ] Tournament transfer entries are accepted only in the TournamentPrize bucket and require a counterparty player ID.
-- [ ] TopUp/purchased diamonds cannot be represented as a tournament-transfer debit.
+- [ ] Tournament transfer entries are accepted from either Purchased or TournamentPrize bucket and require a counterparty player ID.
+- [ ] Purchased diamonds and TournamentPrize diamonds can both be represented in transfer debit/credit entries while retaining their original provenance.
 - [ ] Non-UTC timestamps, malformed transaction IDs, nonpositive amounts, invalid enums, and unexpected counterparty IDs are rejected.
 - [ ] Duplicate transaction IDs in one history snapshot are rejected.
 - [ ] Backend transfer processing atomically debits sender and credits recipient, and an idempotent retry cannot duplicate either side (backend integration test required).
