@@ -14,6 +14,12 @@ namespace NusantaraFPS.Player
     /// </summary>
     public sealed class PlayerAuthenticationBootstrap
     {
+        private static readonly PlayerAuthenticationBootstrap shared =
+            new PlayerAuthenticationBootstrap();
+
+        /// <summary>Single shared bootstrap instance for all game systems.</summary>
+        public static PlayerAuthenticationBootstrap Shared => shared;
+
         private readonly Func<Task> initializeServices;
         private readonly Func<bool> isAuthorized;
         private readonly Func<Task> signIn;
