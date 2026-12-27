@@ -167,3 +167,8 @@ Party invitations consume Gate 2.1 canonical friendship, block, privacy and repo
 ## Addendum — Report evidence, moderation safeguards and appeals Gate 2.9
 
 Reports remain allegations, not proof or automatic bans. Moderation must use server-resolved evidence references, reason codes, reviewer identity, policy version, audit trail and proportional actions. Reporter identity and private evidence must be protected; report brigading and duplicate submissions require rate-limit/context handling without suppressing legitimate reports. Permanent/high-impact sanctions require human review and an appeal path independent of the original automated signal. Blocking continues to override social interactions/invitations; unblock does not revive revoked invitations. See `Docs/SECURITY_OPERATIONS_ANTI_CHEAT_FRAUD_DETECTION_PLAYER_PROTECTION_GATE_2_9.md`. No moderation console or live report service is implemented.
+
+
+## Addendum — Player profile and privacy module Gate 3.4
+
+Profile module menyimpan display/profile preferences yang server-owned dan memisahkan public projection dari private account/security data. Username/public ID bukan authentication principal; profile write mengambil owner dari verified session. Profile statistics hanya membaca finalized Match Authority aggregates. Privacy/block decisions harus konsisten dengan Social/Moderation modules. Avatar upload membutuhkan moderation/storage/privacy approval. Lihat `Docs/PLAYER_PROFILE_PUBLIC_ID_USERNAME_AVATAR_PRIVACY_GATE_3_4.md`. Tidak ada service, schema atau deployment yang diimplementasikan.
