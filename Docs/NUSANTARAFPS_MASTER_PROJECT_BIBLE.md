@@ -1692,3 +1692,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Defined migration gates: full branch-specific C# and serializer/UI/backend reference inventory; legacy payload provenance and compatibility decision; explicit wire version; atomic DTO/service/transport/UI/test/OpenAPI migration; new tests; Unity 6.3 compile and EditMode execution.
 - No runtime C# or test source changed. No serialized assets, scenes, prefabs, package manifest, database, backend, endpoint, payment integration, or production config changed. No Unity compile, NUnit run, serializer test, backend test/deployment, Android build, or online 5v5 test was performed.
 - Next gate: Section 49 completes the branch-specific reference inventory in deterministic batches and prepares an exact atomic source migration. If the full inventory cannot be completed, defer runtime renames rather than claiming safety.
+
+
+## 49. WP-B follow-up — branch-specific wallet C# reference inventory (2026-12-27)
+
+- Inventory report: `Docs/WP_B_WALLET_CSHARP_REFERENCE_INVENTORY_2026-12-27.md`.
+- Read the current feature branch recursive Git tree; GitHub returned `truncated=false`. The correct count is **75 tracked C# files**. This supersedes the earlier Section 47 estimate of 82 files.
+- Fetched and scanned all 75 tracked C# file contents in deterministic batches for wallet DTO names, legacy recipient/counterparty fields, and account/player identity field names.
+- Identified seven direct wallet DTO C# consumers: `DiamondWalletContracts.cs`, `DiamondWalletService.cs`, `IDiamondWalletTransport.cs`, `NusantaraDiamondTransferContracts.cs`, `NusantaraDiamondWalletContracts.cs`, `DiamondWalletContractsTests.cs`, and `DiamondWalletServiceTests.cs`.
+- Confirmed the active wallet service and transport are coupled to the general `DiamondWallet*` DTO family. The Nusantara-branded family is not wired into the inspected service/transport, but remains public source and needs an explicit deprecation/versioned-adapter decision after external and non-C# references are checked.
+- Other `playerId` fields exist in profile, progression, inventory, achievement, leaderboard, season, and entitlement contracts. These are not wallet DTO fields and must not be globally renamed. Their semantics require a separate identity-contract review.
+- Reaffirmed wallet identity vocabulary: `accountId`, `recipientAccountId`, `counterpartyAccountId`; sender is backend-derived from verified authentication. Both TopUp and TournamentReward remain transferable, with source provenance retained; ordinary matches grant no diamonds.
+- Explicitly corrected prior file-count estimate: Section 47 mentioned 82 C# files, while the current branch recursive tree is complete and enumerates 75. This correction is recorded in the report.
+- No C# source, tests, serialized assets, scenes, prefabs, package manifest, backend, database, or endpoint changed. No Unity compile, NUnit run, serializer compatibility test, backend deployment, Android build, or online 5v5 test was performed.
+- Inventory is complete for the 75 tracked C# files in this observed branch tree; external consumers, untracked local files, and non-C# serialized payloads remain outside this scan.
+- Next gate: Section 50 inspects exact DTO serialization and API/OpenAPI compatibility, then prepares one atomic migration for confirmed direct consumers. Do not rename unrelated profile/progression `playerId` fields.
