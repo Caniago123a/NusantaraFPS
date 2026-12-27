@@ -625,3 +625,27 @@ Gate 1.9 is a design/security contract only; no live mission or reward service i
 - [ ] Unity compile, Play Mode, Android permission/device, backend integration dan provider sandbox tests belum dilakukan.
 
 Gate 2.0 adalah kontrak desain notifikasi/inbox/reward delivery; tidak ada push atau inbox live yang diklaim.
+
+
+### AH. Friends, Social Presence, Block & Report Gate 2.1 (DESIGN ONLY — NOT RUN)
+
+- [ ] Semua operasi sosial mengharuskan sesi terverifikasi; client tidak dapat mengganti actor/account ID.
+- [ ] Friend request/friendship canonical, deduplicated, revision-checked dan transactional; self/duplicate/ineligible requests ditolak.
+- [ ] Hanya intended recipient dapat accept/decline; stale/replayed transition ditolak.
+- [ ] Concurrent accept/remove/block menghasilkan satu state canonical yang valid.
+- [ ] Block dua arah mencegah friend requests/invites dan menginvalidasi undangan pending sesuai policy.
+- [ ] Unblock tidak memulihkan friendship atau menghidupkan kembali request/invite lama.
+- [ ] Presence diturunkan dari authenticated session/server heartbeat dan expiry; client boolean/device clock tidak dipercaya.
+- [ ] Presence visibility mengikuti privacy policy dan tidak membocorkan IP, device, location atau session ID.
+- [ ] Invite acceptance revalidates block, privacy, eligibility, room capacity dan match/tournament restrictions.
+- [ ] Expired/revoked/consumed/replayed invitation tidak dapat digunakan sebagai room credential.
+- [ ] Rate limits dan anti-spam melindungi request, invite, presence dan report endpoints.
+- [ ] Reports durable, scoped, deduplicated; jumlah laporan tidak otomatis memicu sanction.
+- [ ] Reporter identity dan internal evidence tidak dibuka kepada reported player/public profile.
+- [ ] Moderation action role-scoped, policy-versioned, reasoned, audited dan memiliki appeal workflow.
+- [ ] Gate 2.0 notification tidak dapat memberi reward atau membocorkan social graph privat.
+- [ ] Retention, deletion, export, legal hold dan incident response diuji.
+- [ ] Social API/database, presence service, moderation console, UI dan automated tests belum diimplementasikan.
+- [ ] Unity compile, Play Mode, Android device, reconnect, race, abuse dan online integration tests belum dilakukan.
+
+Gate 2.1 adalah kontrak desain sistem sosial; tidak ada layanan sosial live yang diklaim.
