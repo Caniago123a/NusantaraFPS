@@ -178,3 +178,8 @@ No rating formula, thresholds, season calendar, rank tier or privacy default is 
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests — not run.
 
 **Gate 1.8 is a profile/statistics/leaderboard integration contract only. No production statistics or leaderboard service is claimed.**
+
+
+## Addendum — Profile discovery and privacy boundary Gate 3.4
+
+Profile discovery harus mengonsumsi canonical privacy dan block state Gate 2.1. Public profile hanya mengembalikan allowlisted fields; block mengalahkan discovery dan interaksi tanpa mengungkap status block atau reporter. Username/public ID bukan credential. Lihat `Docs/PLAYER_PROFILE_PUBLIC_ID_USERNAME_AVATAR_PRIVACY_GATE_3_4.md`. Tidak ada discovery/profile runtime yang dibuat.
