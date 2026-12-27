@@ -168,3 +168,13 @@ Profile/career totals and season leaderboard rows are distinct server-owned read
 The authenticated `/v1/me/profile-summary` response remains scoped to the verified game session. Leaderboard entries remain public-safe season rows. Clients must not join these models using internal `game_account_id` or provider subject, overwrite one model with values from the other, or infer rank from career totals. Until a shared snapshot/version or dedicated aggregate response is explicitly designed and implemented, profile and leaderboard reads may refresh independently and the UI must not claim they are atomic.
 
 Any future aggregate consistency contract must define its snapshot/version semantics and backend acceptance tests before client wiring. No shared snapshot field, endpoint, aggregate DTO, freshness guarantee, or transport is implied by this draft.
+
+### Public profile access and display-name mutation security (Section 113)
+
+The current API draft defines an authenticated self-profile read and public-safe leaderboard rows; it does not authorize arbitrary account lookup or profile mutation. Until a separate public-profile access policy is approved, clients must not infer or construct an endpoint for reading another player's private profile.
+
+Any future public-profile feature must use a public-safe player reference, return an allowlisted set of fields, apply visibility/moderation/privacy rules, and never accept internal `game_account_id`, provider subject, email, or client-supplied ownership claims. Private account fields and support/moderation notes must remain unavailable to other players.
+
+Display-name changes must be a server-authorized operation bound to the authenticated game session. The backend must normalize and validate the proposed name, enforce uniqueness and moderation, apply abuse/rate controls, and return the canonical accepted value. A client-side `PlayerDisplayNameValidator` is only immediate UI feedback; it does not reserve a name, prove uniqueness, moderate content, or authorize a change. The backend must explicitly define normalization, case-folding, allowed Unicode/character policy, reserved names, rename limits/cooldowns, and conflict/error behavior before any mutation endpoint is designed.
+
+No rename endpoint, cooldown duration, public-profile endpoint, privacy visibility default, or server normalization algorithm is specified by this draft. The current client validator's ASCII letters/digits/underscore policy is a local implementation detail and must not silently become the final product-wide name policy without product approval.
