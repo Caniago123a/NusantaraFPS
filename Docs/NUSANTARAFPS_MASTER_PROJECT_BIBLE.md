@@ -2272,3 +2272,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added `Docs/ACCOUNT_OVERVIEW_API_SESSION_BOUNDARY_SECTION_93.md` with credential boundary, proposed read contracts, privacy allowlists, error handling, implementation sequence, acceptance checklist, and explicit non-claims.
 - No endpoint, backend, OpenAPI schema, HTTP transport, serializer, session storage, verifier, SQL migration, or scene wiring was added. No API/database call, Unity compile, EditMode test, Android build, or live account read was performed.
 - Next safe implementation is gated on approved game-session credential lifecycle, backend verifier/account mapping, and versioned OpenAPI response schemas. Do not connect the current UGS provider-token adapter directly to protected account APIs by guessing.
+
+
+## 94. WP-B — Typed Nusantara game-session credential boundary
+
+- Added `PlayerGameSessionCredential`, an explicit typed wrapper for a Nusantara-issued game-session secret. Its string representation is redacted; its Value remains secret material restricted to approved transports.
+- Added `IPlayerGameSessionCredentialProvider`, separate from `IPlayerAccessTokenProvider`, which continues to represent the Unity Authentication provider credential.
+- Added typed own-profile and own-account-security request transport interfaces that accept only the Nusantara game-session credential and no client-selected owner/player ID.
+- Added `PlayerGameSessionCredentialTests.cs` source tests for empty credential rejection, redacted ToString, typed provider return, and cancellation propagation.
+- Added `Docs/GAME_SESSION_CREDENTIAL_TYPED_CONTRACT_SECTION_94.md`.
+- Existing Section 90/92 composition is intentionally not rewired: no approved backend exchange/session API, secure storage, refresh/revocation implementation, or staging environment exists. Never convert a UGS provider token into a Nusantara game-session credential.
+- No backend, endpoint, token issuer, secure storage, HTTP transport, scene wiring, or production authentication was added. Unity compilation and EditMode tests were not run.
+- Economy invariant unchanged: TopUp and TournamentReward diamonds remain transferable with source provenance; ordinary matches award no diamonds.
