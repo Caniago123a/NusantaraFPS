@@ -118,3 +118,8 @@ This gate is documentation and integration contract only. No bracket engine, sch
 ## Addendum — Spectator and broadcast separation Gate 5.3
 
 Spectator is an optional read-only view, never a tournament match authority. Spectator authorization must bind event/match, policy revision and approved audience role. Broadcast/scoreboard cannot change match state, readiness, score, result or bracket. Public viewing must honor approved anti-collusion delay and privacy filtering. See Gate 5.3; no spectator service is implemented.
+
+
+## Addendum — Tournament operations and referee controls Gate 5.4
+
+Tournament admin dashboard is a read/orchestration surface. It cannot alter match simulation, result or bracket directly. Match holds, reschedule, remake, void, correction and advancement must be performed by owning authority under published policy, revision checks and audit. No live referee console is implemented.
