@@ -266,3 +266,12 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - UI `PlayerAccountLinkStatus` is not equivalent to Gate 0.6's server security state machine. A reviewed explicit mapper is required; unknown/malformed status must fail closed and never become guest-unlinked.
 - DTOs, strict deserialization, and status mapping must wait for versioned OpenAPI approval covering exact property names, nullability, identifier semantics, security status vocabulary, errors, versioning, and accepted game-session credential behavior.
 - Full audit and implementation gate: `Docs/ACCOUNT_WIRE_DTO_STATUS_MAPPING_SECTION_95.md`. No wire DTO, serializer, endpoint, or transport was implemented in Section 95; Unity/backend/staging/Android tests remain unrun.
+
+
+## 20. Cross-module API authentication and identity exposure audit (Section 96)
+
+- Wallet OpenAPI currently describes generic Bearer/JWT authentication but does not identify whether the token is a Unity Authentication provider credential or a Nusantara game-session credential. Under the current architecture, protected Wallet APIs use the approved Nusantara game-session credential; UGS provider credentials remain limited to the approved exchange boundary.
+- WalletSnapshot currently requires `accountId`, described as a stable Nusantara Account ID. Since canonical `game_account_id UUID` is an internal owner key, its client exposure must be justified or removed before release. A public-safe opaque reference, if needed, must be distinct and non-authoritative.
+- Wallet transfer `recipientAccountId` semantics must be reconciled with public Player ID/recipient lookup and private canonical owner identity. The client must not select sender identity.
+- Gate 3.3 proposes `code/message/correlation_id`, while Wallet OpenAPI currently uses `errorCode/message`. A shared versioned error convention is required before implementation.
+- Full audit: `Docs/CROSS_MODULE_API_AUTH_IDENTITY_EXPOSURE_AUDIT_SECTION_96.md`. Wallet OpenAPI was intentionally not edited pending cross-module decisions. No runtime API/backend integration is claimed.
