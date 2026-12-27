@@ -256,3 +256,13 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - No concrete provider, session exchange, secure storage, refresh/revocation, backend endpoint, or HTTP transport exists yet. Existing account composition is intentionally not wired to the new interfaces until those dependencies and schemas are approved.
 - Source test file: `Assets/Tests/EditMode/Player/PlayerGameSessionCredentialTests.cs`. Tests have not been executed in Unity.
 - Full design and limitations: `Docs/GAME_SESSION_CREDENTIAL_TYPED_CONTRACT_SECTION_94.md`.
+
+
+## 19. Wire DTO and account status mapping readiness (Section 95)
+
+- The legacy `PlayerProfile.playerId` field has no approved wire meaning. It must not be assumed to be `public_player_id`, username, internal `game_account_id`, or provider subject. Public ID, username, display name, and canonical private owner identity remain distinct.
+- The existing ASCII 3–16 `PlayerDisplayNameValidator` is only legacy client-side display-name feedback; it is not the canonical username policy. Gate 3.4's Unicode normalization, uniqueness scope, confusable/reserved-name rules, moderation, and rename policy remain open.
+- `PlayerProfileSummary.TryValidate` enforces domain consistency but does not define or validate a network schema and does not make the client authoritative for competitive statistics. Future wire DTOs must be separate and mapped only from approved allowlists and trusted Match/Tournament projections.
+- UI `PlayerAccountLinkStatus` is not equivalent to Gate 0.6's server security state machine. A reviewed explicit mapper is required; unknown/malformed status must fail closed and never become guest-unlinked.
+- DTOs, strict deserialization, and status mapping must wait for versioned OpenAPI approval covering exact property names, nullability, identifier semantics, security status vocabulary, errors, versioning, and accepted game-session credential behavior.
+- Full audit and implementation gate: `Docs/ACCOUNT_WIRE_DTO_STATUS_MAPPING_SECTION_95.md`. No wire DTO, serializer, endpoint, or transport was implemented in Section 95; Unity/backend/staging/Android tests remain unrun.
