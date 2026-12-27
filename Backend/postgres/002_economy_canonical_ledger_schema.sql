@@ -3,6 +3,9 @@
 -- Review against the selected PostgreSQL version and the live schema before use.
 -- Keep migration 001 immutable if it has ever been applied. This file is additive.
 -- All writes must be issued by a trusted backend transaction, never Android clients.
+-- IDENTITY NOTE: legacy column name player_id below must store the stable internal Nusantara Account ID,
+-- never the Unity Authentication Player ID. Rename to account_id only in a reviewed additive migration
+-- before deployment; do not edit an already-applied migration in place.
 
 -- Canonical internal vocabulary:
 -- top_up = Purchased / TopUp provenance
