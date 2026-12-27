@@ -1266,3 +1266,18 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Paid tournament menunggu legal/tax/platform/payment-provider/security/accounting dan owner approval. Gate 5.8 tidak menyatakan kesimpulan hukum.
 - Finance ledger terpisah dari player Diamond Wallet. Semua diamond TopUp dan tournament reward tetap transferable dengan provenance audit; tidak ada sumber diamond baru.
 - Dokumentasi saja; tidak ada sponsor/ad integration, paid entry, finance ledger, escrow, payout provider, deployment atau Unity/Android validation.
+
+
+## Gate 5.9 — Tournament Player Registration Portal, Team Dashboard, Tournament Pass & Participant Experience
+
+- Dokumen: `Docs/TOURNAMENT_PLAYER_REGISTRATION_PORTAL_TEAM_DASHBOARD_TOURNAMENT_PASS_PARTICIPANT_EXPERIENCE_GATE_5_9.md`.
+- Portal adalah pengalaman peserta Android-first dan read/orchestration layer; bukan otoritas identitas, roster, match, tournament, wallet, inventory, finance atau moderation.
+- Event directory hanya menampilkan event published/discoverable dan field publik yang disetujui. Rules acknowledgement terikat ke revisi yang tepat.
+- Registrasi memerlukan autentikasi dan validasi server; setiap peserta menerima slotnya sendiri. Captain tidak boleh menyetujui atas nama peserta lain.
+- Team dashboard membaca roster revision, invitation, consent, check-in, schedule dan match state dari Tournament Authority. Guild, party, friendship atau public profile tidak otomatis menjadi keanggotaan turnamen.
+- Tournament Pass adalah ringkasan status peserta, bukan battle pass berbayar atau bukti admission. Screenshot, QR, cache lokal dan pass ID tidak mengizinkan masuk lobby; admission tetap memerlukan authorization server yang singkat dan terikat account/event/match/roster revision.
+- Check-in memakai waktu server UTC dan aturan event. Standard 5v5 tetap sepuluh akun manusia unik, lima GARUDA dan lima RAJAWALI, tanpa bot substitution diam-diam.
+- Hasil hanya final setelah Match Authority memvalidasi trusted server stream dan Tournament Authority mengunci revisi hasil. Portal, notifikasi atau claim button tidak dapat membuat hadiah.
+- Gate 5.8 tetap mengendalikan fee, sponsor, iklan dan transparansi; tidak ada paid pass, biaya masuk, iklan atau pembayaran yang diaktifkan oleh Gate 5.9. Google Play Billing tidak diasumsikan cocok untuk entry fee atau payout.
+- Diamond tetap mengikuti Wallet Authority/Gate 1.5; tidak ada sumber diamond baru. Semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit.
+- Status: dokumentasi dan kontrak integrasi saja. Tidak ada portal, dashboard, pass UI, backend registrasi/check-in, API, payment/ad integration, Unity/Android build atau live tournament yang diklaim.
