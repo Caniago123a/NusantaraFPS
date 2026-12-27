@@ -180,3 +180,8 @@ Party service remains the authority for membership and membership revision. Matc
 ## Addendum — Friend discovery boundary Gate 3.5
 
 Friendship atau hasil pencarian pemain tidak memberi akses otomatis ke party. Party invitation tetap dibuat, diterima dan divalidasi oleh Party Authority dengan pemeriksaan block/privacy terbaru; target harus resolve ke account principal yang sah. Friend list bukan party roster dan public player ID bukan credential. Lihat `Docs/PLAYER_SEARCH_FRIEND_DISCOVERY_SOCIAL_PROFILE_INTEGRATION_GATE_3_5.md`. Tidak ada integrasi runtime yang dibuat.
+
+
+## Addendum — Invitation Center presentation Gate 3.6
+
+Invitation Center adalah presentation layer atas canonical Party Authority/Inbox state. Push notification atau stale card tidak menjadi authorization. Accept/Decline selalu revalidate recipient, inviter authority, expiry, block/privacy, capacity, sanction dan party lifecycle. Accept tidak otomatis join chat/voice, queue atau match. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada Invitation Center runtime yang dibuat.
