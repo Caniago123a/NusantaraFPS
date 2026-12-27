@@ -429,3 +429,12 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - `PlayerHealth` tidak melakukan respawn tertunda setelah pertandingan selesai. CharacterController pemain yang tereliminasi tetap nonaktif; layar hasil dan transisi kembali ke lobi masih perlu dibuat.
 - Ini hanya pengaman prototipe lokal, bukan otoritas server atau bukti sinkronisasi status pertandingan online. Belum ada compile Unity, pengujian Play Mode, maupun tes Android.
 - Source blob terverifikasi: `EnemyChase.cs` `088470deedfac162190cf351ac7166c2fb0b0f85`; `PlayerWeapon.cs` `9bafcc842f0fa3528e90b75d906307bc6e706197`; `PlayerHealth.cs` `4c2e90abef934630e5d431e546e0a4497f2c65bf`.
+
+
+## 12. First prototype acceptance-test plan (2026-12-27)
+
+- Added `Docs/FIRST_PROTOTYPE_ACCEPTANCE_TESTS.md` as the repeatable verification checklist for the first local greybox vertical slice.
+- It covers Unity import/compile, scene-builder output, Build Settings preservation, GARUDA/RAJAWALI HUD and mobile controls, local combat/match-end behavior, team spawn safety, and model-level 5v5 roster checks.
+- Current status remains **NOT RUN**. The checklist is a plan, not evidence of Unity compilation, Play Mode, Android testing, automated test execution, or an APK build.
+- The first prototype remains one local player plus practice bots; it is not a ten-human-player online match.
+- Next implementation milestone: perform the checklist in Unity 6.3 LTS, record actual failures, and fix the first blocking defect before expanding map production.
