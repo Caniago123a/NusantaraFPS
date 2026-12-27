@@ -42,6 +42,11 @@ The first prototype is one local player plus practice bots. It is not a ten-huma
 - [ ] Confirm weapons stop firing after match completion.
 - [ ] Confirm dead players do not respawn after match completion.
 
+
+- [ ] Confirm the result overlay is hidden during the match and appears only after the match ends.
+- [ ] Confirm GARUDA win, RAJAWALI win, and draw labels match the final score.
+- [ ] Confirm the final score is displayed correctly and the overlay blocks gameplay touches after match completion.
+
 ## D. Team spawn behavior
 
 - [ ] Confirm the prototype builder creates five GARUDA and five RAJAWALI spawn markers.
