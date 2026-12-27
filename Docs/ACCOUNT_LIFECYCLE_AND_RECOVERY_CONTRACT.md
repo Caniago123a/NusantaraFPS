@@ -245,3 +245,14 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - Wallet SQL owner-key reconciliation remains a separate additive migration design. Legacy TEXT player-ID values must be proven and mapped to the canonical UUID; no blind cast, destructive rename, or edit to applied migration is permitted.
 - Full source audit and acceptance checklist: `Docs/ACCOUNT_OVERVIEW_API_SESSION_BOUNDARY_SECTION_93.md`.
 - No backend, API, OpenAPI, transport, serializer, verifier, credential storage, or database migration was implemented. Unity, backend, EditMode, and Android integration tests remain unrun.
+
+
+## 18. Typed game-session credential boundary (Section 94)
+
+- `IPlayerAccessTokenProvider` remains the Unity Authentication provider access-token contract. It must not be treated as a Nusantara game-session credential.
+- Added `PlayerGameSessionCredential` and `IPlayerGameSessionCredentialProvider` as distinct typed contracts for the credential issued by the Nusantara backend after provider verification and account mapping.
+- Added typed protected own-profile and own-account-security request interfaces accepting `PlayerGameSessionCredential`, not an untyped provider token string. These interfaces accept no caller-supplied owner ID.
+- `PlayerGameSessionCredential.ToString()` is redacted. The actual Value remains sensitive and must never be logged, displayed, serialized to ordinary DTOs, or persisted in plaintext.
+- No concrete provider, session exchange, secure storage, refresh/revocation, backend endpoint, or HTTP transport exists yet. Existing account composition is intentionally not wired to the new interfaces until those dependencies and schemas are approved.
+- Source test file: `Assets/Tests/EditMode/Player/PlayerGameSessionCredentialTests.cs`. Tests have not been executed in Unity.
+- Full design and limitations: `Docs/GAME_SESSION_CREDENTIAL_TYPED_CONTRACT_SECTION_94.md`.
