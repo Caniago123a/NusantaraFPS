@@ -2362,3 +2362,14 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Batas Public Player ID 128 karakter merupakan keputusan draft baru yang perlu disepakati backend sebelum OpenAPI final. Tidak ada transport, endpoint aktif, backend, atau runtime wiring baru.
 - V1 dan model historis tetap terpisah. TopUp dan TournamentReward tetap transferable dengan provenance terpisah; match biasa tidak memberikan diamond.
 - Unity compilation, NUnit/EditMode execution, OpenAPI linting, serializer behavior, backend/staging, dan Android testing belum dijalankan atau diverifikasi.
+
+
+## 101. Wallet v2 JSON parser decision
+- Laporan: `Docs/WALLET_V2_JSON_PARSER_DECISION_SECTION_101.md`.
+- Pemeriksaan `Packages/manifest.json` tidak menemukan deklarasi langsung Newtonsoft.Json atau System.Text.Json; `Packages/packages-lock.json` tidak ditemukan pada jalur yang diperiksa, sehingga dependency graph transitive belum dapat dipastikan.
+- Kontrak Wallet v2 saat ini memiliki validasi DTO tetapi belum memiliki parser JSON jaringan. Pencarian repository untuk JsonUtility/Newtonsoft/System.Text.Json tidak menghasilkan kecocokan; hasil pencarian bukan bukti absolut bahwa seluruh repository bebas dari penggunaan tersebut.
+- Keputusan: jangan menambahkan dependency JSON spekulatif dan jangan menganggap JsonUtility memenuhi strict parsing untuk payload jaringan yang tidak tepercaya. Tunda adapter parser Wallet v2 sampai kompatibilitas Unity 6.3/Android, lisensi, dependency closure, dan perilaku strict benar-benar diverifikasi.
+- Acceptance parser wajib menolak unknown properties, duplicate keys, field wajib hilang/null, tipe salah, angka pecahan pada integer, overflow Int64, payload/depth berlebihan, dan memisahkan validasi response sukses/error. Input harus dibatasi sebelum parsing; tidak boleh ada polymorphic type activation dari input jaringan.
+- Setelah parser dipilih, implementasikan adapter terbatas dan EditMode tests; jalankan tes di Unity sebelum menyatakan lulus.
+- Invarian ekonomi tidak berubah: TopUp dan TournamentReward sama-sama dapat ditransfer dengan provenance dipertahankan; match biasa tidak memberi diamond. Identitas pengirim tetap ditentukan server dari sesi Nusantara terverifikasi.
+- Status Section 101: tinjauan repository dan keputusan dokumentasi selesai; parser runtime, package resolution, Unity compile/tests, Android build, backend, dan staging belum dijalankan atau diverifikasi.
