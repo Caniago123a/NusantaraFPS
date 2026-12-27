@@ -169,3 +169,7 @@ Do not choose a vendor, promise free hosting, invent a budget or enable deployme
 - [ ] Load, soak, security, rollback, backup/restore or Android tests run — not run.
 
 **Gate 2.7 is a deployment/build/cost-control design contract only. No build, CI pipeline, paid resource, provider selection, deployment or production readiness is claimed.**
+
+## Addendum — Operational observability and recovery Gate 2.8
+
+Deployment readiness must include actionable metrics/logs/traces, tested alert delivery, incident runbooks, responder ownership and safe rollback/recovery. Backups and restore drills must verify durable economy and identity invariants; match simulation restart must not fabricate a result. SLOs, alert thresholds, retention, RPO/RTO, provider and operating cost remain open pending benchmarks and approval. See `Docs/SERVER_OBSERVABILITY_SRE_INCIDENT_RESPONSE_CAPACITY_DISASTER_RECOVERY_GATE_2_8.md`. No monitoring, backup or recovery capability is implemented by this addendum.
