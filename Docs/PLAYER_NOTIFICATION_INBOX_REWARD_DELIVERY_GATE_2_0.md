@@ -187,3 +187,8 @@ Safety/report/appeal notifications hanya menyampaikan status aman kepada pemilik
 ## Addendum — Support ticket notification privacy Gate 3.8
 
 Ticket notifications hanya memberi status aman kepada pemilik ticket; tidak memuat purchase token, recovery secret, private evidence, internal note, fraud signal atau data pemain lain. Deep link harus reauthorize session dan ticket ownership. Notification tidak mengubah ticket, account, wallet, store, tournament atau moderation state. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada support notification runtime.
+
+
+## Addendum — Engagement notification boundary Gate 3.9
+
+Daily/weekly mission reminders and completion notices are informational only. Notification/push/deep link cannot create check-in, progress, assignment, claim, XP, item entitlement or diamond credit. Opening a deep link must reauthorize and fetch current server mission state. Payload remains minimal and respects notification preferences; no manipulative pressure, private match data or sensitive account details. Reward delivery remains with Progression/Store/Inventory/Wallet authorities. Lihat `Docs/PLAYER_RETENTION_DAILY_LOGIN_DAILY_WEEKLY_MISSIONS_ENGAGEMENT_GATE_3_9.md`. Tidak ada notification runtime integration.
