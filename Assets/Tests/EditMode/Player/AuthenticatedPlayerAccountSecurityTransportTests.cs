@@ -68,9 +68,10 @@ namespace NusantaraFPS.Player.Tests
         [Test]
         public void MissingDependencies_AreRejected()
         {
-            Assert.Throws<ArgumentNullException>(() =>
-                new AuthenticatedPlayerAccountSecurityTransport(null, null)
-                    .GetMyAccountLinkStateAsync(CancellationToken.None));
+            var transport = new AuthenticatedPlayerAccountSecurityTransport(null, null);
+
+            Assert.ThrowsAsync<InvalidOperationException>(
+                async () => await transport.GetMyAccountLinkStateAsync(CancellationToken.None));
         }
 
         [Test]
