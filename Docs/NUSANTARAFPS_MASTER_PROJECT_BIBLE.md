@@ -2202,3 +2202,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`.
 - This is client-side read-only orchestration, not a connected UI, provider linking, recovery endpoint, wallet authorization, or concrete HTTPS backend transport.
 - Verification boundary: GitHub source read-back only; Unity compilation, EditMode execution, backend/API integration, and Android build/device tests have not been run.
+
+## 87. WP-B — Authenticated account security request transport
+
+- Added `IPlayerAccountSecurityRequestTransport` as the lower-level read-only request seam.
+- Added `AuthenticatedPlayerAccountSecurityTransport`, which obtains the short-lived token from `IPlayerAccessTokenProvider`, rejects missing/blank tokens before sending, and forwards cancellation.
+- Added EditMode source tests for token forwarding, missing token rejection, missing dependencies, and cancellation before/after token acquisition.
+- Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`.
+- No URL, HTTP verb, wire DTO, retry policy, or backend endpoint was invented. The concrete HTTPS request implementation remains blocked until an approved backend API contract exists.
+- Verification boundary: source files committed to the GitHub branch; Unity compilation, EditMode execution, backend integration, and Android runtime have not been verified.
