@@ -2,6 +2,9 @@
 -- STATUS: DESIGN ONLY. Not deployed, not connected to Unity, and not security-reviewed.
 -- Apply once through a reviewed migration after choosing a hosting provider.
 -- Authentication must be verified by a trusted server before any wallet operation.
+-- IDENTITY NOTE: legacy column name player_id below must store the stable internal Nusantara Account ID,
+-- never the Unity Authentication Player ID. Rename to account_id only in a reviewed additive migration
+-- before deployment; do not edit an already-applied migration in place.
 -- Never expose database credentials or direct database access to the Android client.
 
 CREATE TYPE diamond_bucket AS ENUM ('top_up', 'tournament_reward');
