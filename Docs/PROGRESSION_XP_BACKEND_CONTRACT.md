@@ -178,3 +178,8 @@ See `Docs/ACHIEVEMENT_MISSION_REWARD_INTEGRITY_GATE_1_9.md`.
 - Current Wallet ledger does not define a MissionReward credit source. Mission/achievement diamond grants remain blocked; do not reuse TournamentPrize or mutate balances directly. TopUp and tournament reward diamonds remain transferable with provenance preserved.
 - Daily/weekly cycle schedule, objectives, reward amounts and claim policies remain product decisions.
 - Gate 1.9 is design only; no mission catalog, event consumer, claim API, reward adapter, UI, tests or deployment is implemented.
+
+
+## Addendum — Player Level, Rank Display & Career History Gate 4.2
+
+Lihat `Docs/PLAYER_LEVEL_XP_PROGRESSION_RANK_DISPLAY_CAREER_HISTORY_GATE_4_2.md`. Kontrak XP yang ada tetap mengikat: hanya finalized trusted match/campaign events yang boleh menjadi sumber XP; client, practice, bot dan incomplete match ditolak. Katalog tetap 21 tier, sequential, termasuk prasyarat tiga campaign dan aturan entitlement senjata yang sudah ada. Gate 4.2 tidak menetapkan angka XP atau threshold baru. Progression Authority menyajikan read model versioned; career history append-only dan correction melalui audited compensating event. Belum ada backend, ledger, API, UI atau test runtime.
