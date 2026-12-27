@@ -147,3 +147,16 @@ Before implementation or launch:
 ## Status
 
 This document defines a proposed API contract only. It does not create a server, database, endpoint, account system, or live leaderboard.
+
+### Pagination consistency and cursor security (Section 111)
+
+The backend pagination contract must additionally define and enforce all of the following before a live leaderboard is released:
+- Bind every issued cursor to the authenticated access context, requested season, effective page limit, sort/tie-break policy, and any supported filter. A cursor is not an authorization credential and must never bypass the game-session check.
+- Protect cursor integrity server-side; reject malformed, modified, expired, replay-incompatible, or query-mismatched cursors with a documented safe error. Do not disclose cursor internals in error messages or logs.
+- Define the consistency model when ratings or membership change between page requests. The backend must explicitly choose snapshot-consistent pagination or a documented best-effort model; it must not imply snapshot guarantees unless it implements them.
+- For a snapshot-consistent model, bind the cursor to the snapshot/version and keep ordering stable for the cursor lifetime. For a best-effort model, document that concurrent changes may move rows and define how clients should restart pagination.
+- Enforce no repeated public player reference across pages belonging to the same logical traversal when the selected consistency model promises that property. The server, not an isolated client page validator, owns this guarantee.
+- Define cursor lifetime, maximum traversal depth/rate, behavior after season closure, and the response/error used when a cursor expires or its snapshot is no longer available.
+- A client may detect duplicates across pages for display diagnostics, but must not silently rewrite ranks, deduplicate authoritative data, or infer a new cursor. Restart behavior must follow the published API contract.
+
+These are backend acceptance requirements, not a claim that the current client can verify cursor authenticity or global pagination consistency.
