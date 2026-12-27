@@ -2137,3 +2137,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Both TopUp and TournamentReward remain transferable; this change only tightens response validation and does not change economy rules.
 - Static GitHub read-back is required after these commits. Unity compilation and EditMode tests have NOT been run; no HTTP adapter, backend, staging endpoint, or live transfer exists.
 - Next gate remains selection of backend runtime/hosting and verification method, followed by an actual authenticated transport built against a deployed staging contract. Do not invent provider credentials, URLs, or test outcomes.
+## 80. WP-B — authenticated wallet v1 client orchestration seam (2026-12-27)
+
+- Added `IDiamondWalletV1RequestTransport` in the Economy assembly as the lower-level authenticated request boundary. It receives the short-lived access token explicitly and does not accept a sender/account ID.
+- Added `AuthenticatedDiamondWalletV1Transport` in the Player assembly. It obtains the active token through the existing `IPlayerAccessTokenProvider` for each wallet read/transfer, rejects missing credentials before dispatch, passes cancellation through, and forwards the exact validated transfer request object.
+- Added `AuthenticatedDiamondWalletV1TransportTests.cs` covering token forwarding, missing-token rejection, invalid request short-circuit, exact request preservation, and cancellation before token acquisition. Corrected the test to use the canonical `DiamondBucket` enum from the v1 DTO contract.
+- Updated `Docs/WALLET_UNITY_CLIENT_INTEGRATION_PLAN.md` to reflect the new dependency seam and clearly distinguish it from a concrete HTTP implementation.
+- This is client-side orchestration only. There is no provider-specific token implementation, concrete HTTPS request transport, endpoint/base URL, backend runtime, staging service, or production credential. Do not treat this as working wallet networking.
+- Tests are source only and have NOT been executed; Unity compilation, Android build, and device tests remain unverified.
+- Next gate: inspect and verify the actual Unity Authentication SDK token API and official server verification contract, then implement provider adapter and HTTPS transport only after a real backend runtime/endpoint is selected.
