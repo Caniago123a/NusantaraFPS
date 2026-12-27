@@ -1,0 +1,231 @@
+openapi: 3.1.0
+info:
+  title: NusantaraFPS Diamond Wallet API
+  version: 2.0.0-draft
+  description: |
+    Draft v2 contract only. No production server or endpoint exists.
+    V2 removes internal account identifiers from client wire payloads.
+    The authenticated server is authoritative for identity, balances and ledger.
+servers:
+  - url: https://wallet-api.example.invalid
+    description: Placeholder only; replace after backend deployment.
+security:
+  - nusantaraGameSession: []
+paths:
+  /v2/wallet:
+    get:
+      operationId: getMyWalletV2
+      summary: Get the authenticated player's wallet
+      description: |
+        Requires a Nusantara-issued game-session credential. Unity Authentication
+        provider credentials are accepted only at the approved identity exchange
+        boundary, not as substitutes for this protected API credential.
+        The server derives the canonical owner from the verified game session.
+        No account or player identifier is accepted in the request.
+      responses:
+        '200':
+          description: Server-authoritative wallet snapshot with no internal owner identifier.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletSnapshotV2'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/TemporarilyUnavailable'
+  /v2/wallet/transfers:
+    post:
+      operationId: createDiamondTransferV2
+      summary: Transfer diamonds to a public player identifier
+      description: |
+        The sender is derived from the verified Nusantara game session.
+        recipientPublicPlayerId is a public lookup key only, never an owner key
+        or credential. The server resolves it to the canonical internal account
+        after applying current profile discoverability, block, restriction,
+        transfer eligibility and anti-enumeration policies.
+        The server atomically debits and credits the same provenance bucket.
+        Identical completed retries replay the original success without a second
+        debit; a changed payload under the same sender-scoped request ID is rejected.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Must exactly equal body.requestId and remain unchanged on retry.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 128
+        - name: X-Correlation-ID
+          in: header
+          required: false
+          description: Optional tracing reference. Server validates or replaces it and never treats it as identity.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferRequestV2'
+      responses:
+        '200':
+          description: Transfer committed, or identical completed request replayed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResultV2'
+        '400':
+          description: Malformed request or idempotency key mismatch.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorV2'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: Same sender-scoped request ID reused with a different normalized payload. Identical replay is HTTP 200.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorV2'
+        '422':
+          description: Business-rule rejection. Public errors must not reveal private account or block state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorV2'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/TemporarilyUnavailable'
+components:
+  securitySchemes:
+    nusantaraGameSession:
+      type: http
+      scheme: bearer
+      bearerFormat: NusantaraGameSessionCredential
+      description: |
+        Nusantara-issued game-session credential only. Exact token encoding,
+        issuer, audience, expiry, refresh and revocation contract must be supplied
+        by the approved identity/session issuer. This scheme does not assert JWT.
+        Unity Authentication provider credentials are not accepted here.
+  responses:
+    Unauthorized:
+      description: Missing, invalid, expired, revoked or untrusted game-session credential.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorV2'
+    RateLimited:
+      description: Request rate limit exceeded. Business transfer limits use HTTP 422.
+      headers:
+        Retry-After:
+          description: Bounded retry delay supplied by server when known.
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorV2'
+    TemporarilyUnavailable:
+      description: Service temporarily unavailable. Retry a transfer only with identical request ID and payload.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorV2'
+  schemas:
+    DiamondBucket:
+      type: string
+      enum:
+        - TopUp
+        - TournamentReward
+    WalletSnapshotV2:
+      type: object
+      additionalProperties: false
+      required:
+        - topUpBalance
+        - tournamentRewardBalance
+        - revision
+      properties:
+        topUpBalance:
+          type: integer
+          format: int64
+          minimum: 0
+        tournamentRewardBalance:
+          type: integer
+          format: int64
+          minimum: 0
+        revision:
+          type: string
+          minLength: 1
+          description: Opaque server revision; not an owner identifier.
+    TransferRequestV2:
+      type: object
+      additionalProperties: false
+      required:
+        - requestId
+        - recipientPublicPlayerId
+        - sourceBucket
+        - amount
+      properties:
+        requestId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Client-generated idempotency key; preserve exactly on retry.
+        recipientPublicPlayerId:
+          type: string
+          minLength: 1
+          description: Public Player ID lookup key only. Never an account owner ID or authorization credential.
+        sourceBucket:
+          $ref: '#/components/schemas/DiamondBucket'
+        amount:
+          type: integer
+          format: int64
+          minimum: 1
+    TransferResultV2:
+      type: object
+      additionalProperties: false
+      required:
+        - accepted
+        - transactionId
+        - senderWallet
+      properties:
+        accepted:
+          type: boolean
+          const: true
+        transactionId:
+          type: string
+          minLength: 1
+        senderWallet:
+          $ref: '#/components/schemas/WalletSnapshotV2'
+    ErrorV2:
+      type: object
+      additionalProperties: false
+      required:
+        - errorCode
+      properties:
+        errorCode:
+          type: string
+          description: Stable machine-readable code; client rejects unknown v2 values.
+          enum:
+            - malformed_request
+            - idempotency_key_mismatch
+            - request_id_reused_with_different_payload
+            - recipient_not_found
+            - recipient_unavailable
+            - self_transfer_not_allowed
+            - insufficient_balance
+            - transfer_limit_exceeded
+            - transfer_cooldown_active
+            - account_restricted
+            - unauthorized
+            - rate_limited
+            - transfer_temporarily_unavailable
+        message:
+          type: string
+          maxLength: 256
+          description: Safe display-only text; never a machine identifier or private account disclosure.
