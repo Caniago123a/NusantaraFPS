@@ -153,3 +153,8 @@ Public history visibility; allowed public fields; season calendar/IDs and snapsh
 ## Addendum — Leaderboard snapshots and season publication Gate 4.4
 
 Gate 4.3 career/season read model dapat membaca leaderboard snapshot yang diterbitkan Leaderboard/Season Authority dengan board scope, policy version, snapshot revision dan freshness state. Career performance overview bukan ranking formula. Lifetime career tidak direset saat season rollover; finalized season snapshots immutable dan correction melalui revision. Public match/profile privacy tetap berlaku. Lihat `Docs/PLAYER_LEADERBOARD_GLOBAL_REGIONAL_COMPETITIVE_SEASONS_GATE_4_4.md`. Tidak ada season/leaderboard service runtime.
+
+
+## Addendum — Career timeline continuity across season rollover Gate 4.8
+
+Season rollover menambah season-scoped record baru dan tidak menghapus lifetime match history, finalized results, career XP atau progression tier. Historical season archive hanya membaca finalized authoritative snapshots dan privacy-filtered fields. Corrections menambah superseding event/revision, bukan menghapus jejak lama. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada archive UI/service runtime.
