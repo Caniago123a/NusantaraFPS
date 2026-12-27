@@ -172,3 +172,8 @@ Organizer/referee dashboard may show only permission-filtered case state and evi
 ## Addendum — Championship publication and staff boundaries Gate 5.6
 
 Organizer/referee dashboard may prepare or review championship publication but cannot declare champion, overwrite Match Authority result, select MVP outside approved event policy, grant rewards or silently edit Hall of Fame. Tournament Authority commits final placement/publication revisions; owning reward domains fulfill grants.
+
+
+## Addendum — Season-wide administration scope Gate 5.7
+
+Gate 5.4 event-scoped organizer/referee roles do not automatically grant season-wide authority. Season publication, calendar revisions, scoring policy changes and final series snapshot require separate Tournament Season Authority permissions, revision checks, audit and conflict-of-interest controls. No admin runtime is implemented.
