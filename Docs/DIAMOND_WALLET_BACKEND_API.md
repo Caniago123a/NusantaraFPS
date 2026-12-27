@@ -226,3 +226,14 @@ Kontrak wire v1 diselaraskan dengan OpenAPI:
 The new `Assets/Scripts/Economy/DiamondWalletV1Contracts.cs` defines separate v1 DTOs using `accountId` and `recipientAccountId`; it intentionally has no sender ID field and does not expose a recipient wallet snapshot in transfer results. Validation covers identifiers, balance overflow, positive amounts, and both transferable source buckets.
 
 This is a compatibility-safe contract layer only. The legacy `DiamondWalletContracts.cs`, service, and transport interface are not yet wired to these DTOs. No HTTP transport or live endpoint exists. Tests were added but not run. Do not mark wallet v1 runtime integration complete until the selected backend is available and the transport/serializer is compiled and tested against staging.
+
+
+## Client service boundary update
+
+The Unity repository now contains `IDiamondWalletV1Transport` and `DiamondWalletV1Service` as a typed transport/service seam. The service validates request and response shapes, returns valid business rejections as typed results, and passes the exact request object through so retries retain the same `requestId`.
+
+The v1 client result DTO has two valid shapes:
+- Success: `accepted: true`, valid `transactionId`, no `errorCode`, and a valid `senderWallet`.
+- Business rejection: `accepted: false`, a stable `errorCode`, no `transactionId`; optional sender snapshot only when supplied and valid.
+
+The concrete HTTP adapter must map documented non-2xx error bodies into the rejection DTO while retaining the HTTP status for retry/authentication decisions. This interface/service code is not a live transport and has not been compiled or tested in Unity.
