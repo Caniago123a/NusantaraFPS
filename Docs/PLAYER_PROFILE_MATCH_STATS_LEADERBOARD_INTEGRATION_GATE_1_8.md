@@ -188,3 +188,8 @@ Profile discovery harus mengonsumsi canonical privacy dan block state Gate 2.1. 
 ## Addendum — Engagement statistics source boundary Gate 3.9
 
 Mission engagement analytics must not become authoritative match statistics or leaderboard input. Only finalized trusted Match Authority results update competitive profile/statistics; daily check-in, mission claims and notification clicks do not modify K/D/A, rank, win/loss or leaderboard values. Lihat `Docs/PLAYER_RETENTION_DAILY_LOGIN_DAILY_WEEKLY_MISSIONS_ENGAGEMENT_GATE_3_9.md`. Tidak ada profile/leaderboard runtime change.
+
+
+## Addendum — Achievement career and season projection boundary Gate 4.0
+
+Achievement milestone boleh membaca accepted finalized participant records dan career/season projection, tetapi tidak boleh menulis balik atau menjadi sumber statistik kompetitif. K/D/A, win/loss/draw, rating, rank dan leaderboard tetap hanya dihitung dari Gate 1.8 trusted Match Authority records. Career achievements bertahan lintas season; season achievements terikat season ID/revision. Tournament/campaign achievements memakai final records dari domain masing-masing. Public achievement summary wajib mengikuti Gate 3.4 visibility/privacy dan Gate 2.1 block rules. Lihat `Docs/PLAYER_ACHIEVEMENT_CAREER_MILESTONES_TITLES_BADGES_TROPHIES_GATE_4_0.md`. Tidak ada profile/leaderboard runtime change.
