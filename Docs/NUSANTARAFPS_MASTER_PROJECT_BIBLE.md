@@ -991,3 +991,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Privacy settings untuk discovery, friend request, presence, profile dan history harus server-owned; default dan granularitas masih terbuka. Block Gate 2.1 tetap mengalahkan discovery/interaksi dan tidak membocorkan status block.
 - Statistik hanya dibaca dari Gate 1.8/Match Authority; faksi GARUDA/RAJAWALI tetap assignment match, bukan identitas permanen akun.
 - Gate 3.4 kontrak saja. Tidak ada API/database/username service/avatar pipeline/privacy UI/moderation console/deployment atau Unity/Android test.
+
+
+## 82. Gate 3.5 — Player Search, Friend Discovery & Social Profile Integration (27 Desember 2026)
+
+- Dokumen baru: `Docs/PLAYER_SEARCH_FRIEND_DISCOVERY_SOCIAL_PROFILE_INTEGRATION_GATE_3_5.md`.
+- Search/Discovery hanya menemukan profil yang boleh terlihat; tidak membuat friendship dan tidak memberi akses ke party, match, room, chat atau voice.
+- Identity menentukan principal dari sesi server-terverifikasi; public player ID/username bukan credential atau owner key.
+- Search exact ID/username dan prefix search hanya kandidat; mode final, discoverability default, pagination/cursor dan rate limits masih terbuka.
+- Social Authority Gate 2.1 tetap satu-satunya pemilik friendship, request lifecycle, presence, block dan report. Block/privacy diperiksa saat pencarian dan kembali saat mutasi; tidak membocorkan status block.
+- Friend requests wajib idempotent, replay-safe, concurrency-safe, dan tidak hidup kembali setelah dibatalkan/ditolak/kedaluwarsa/unblock.
+- Friend relation tidak memberi akses otomatis ke party/chat/voice/match. Presence dan statistik hanya ditampilkan sesuai privacy settings dan sumber otoritatif.
+- Gate 3.5 kontrak saja. Belum ada search index/API, social backend, database, UI, anti-scraping runtime, deployment atau Unity/Android test.
