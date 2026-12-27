@@ -29,12 +29,12 @@ Kedua bucket boleh ditransfer antarpemain di dalam game. Asal bucket wajib diper
 2. Pemain memilih bucket sumber (TopUp atau TournamentReward), penerima, dan jumlah.
 3. Klien menampilkan ringkasan konfirmasi: nama/ID penerima, bucket sumber, jumlah, dan peringatan transfer.
 4. Klien mengirim permintaan transfer dengan request ID unik. Jangan kirim saldo hasil hitungan klien.
-5. Server memverifikasi token autentikasi dan mengambil player ID dari token.
+5. Server memverifikasi token autentikasi, mengambil Unity Player ID dari klaim token yang tervalidasi, lalu memetakannya ke Nusantara Account ID. Jangan menggunakan Player ID sebagai kunci wallet.
 6. Server memeriksa idempotency key. Jika request sudah selesai, kembalikan hasil transaksi sebelumnya, jangan memproses ulang.
 7. Server memvalidasi penerima, aturan akun, batas, cooldown, dan saldo.
 8. Dalam satu transaksi database, server membuat ledger debit pengirim dan ledger kredit penerima pada bucket yang sama, serta mencatat transfer ID.
 9. Server commit dan mengembalikan saldo terbaru/revision kedua akun.
-10. Klien memperbarui tampilan hanya dari respons server.
+10. Klien memperbarui saldo pengirim hanya dari respons server. Penerima mengambil saldo terbarunya melalui GET /v1/wallet miliknya sendiri; jangan mengirim snapshot saldo penerima kepada pengirim.
 
 ## Endpoint konseptual
 
@@ -47,6 +47,7 @@ Autentikasi wajib. Mengembalikan saldo kedua bucket untuk akun yang sedang login
 Contoh respons:
 ```json
 {
+  "accountId": "server-derived-nusantara-account-id",
   "accountId": "server-derived-nusantara-account-id",
   "topUpBalance": 50,
   "tournamentRewardBalance": 120,
@@ -74,14 +75,10 @@ Contoh respons berhasil:
   "accepted": true,
   "transactionId": "server-generated-transfer-id",
   "senderWallet": {
+    "accountId": "server-derived-sender-account-id",
     "topUpBalance": 40,
     "tournamentRewardBalance": 120,
     "revision": "new-sender-revision"
-  },
-  "recipientWallet": {
-    "topUpBalance": 60,
-    "tournamentRewardBalance": 0,
-    "revision": "new-recipient-revision"
   }
 }
 ```
@@ -96,6 +93,20 @@ Contoh kode kegagalan stabil:
 - `transfer_cooldown_active`
 - `account_restricted`
 - `transfer_temporarily_unavailable`
+
+## Kontrak wire v1 (rancangan)
+
+- Base path versi: `/v1`. Perubahan yang tidak kompatibel harus memakai versi API baru, bukan mengubah arti field pada v1.
+- Encoding: JSON UTF-8 dengan media type `application/json`.
+- Nama properti JSON menggunakan camelCase dan peka huruf besar/kecil.
+- `sourceBucket` adalah string persis `TopUp` atau `TournamentReward`; jangan mengirim integer enum C#.
+- Nilai saldo dan `amount` adalah integer positif/non-negatif sesuai field, rentang int64; tidak boleh berupa pecahan atau string angka.
+- Field wajib yang hilang, null, atau bertipe salah ditolak. Properti tambahan yang tidak dikenal ditolak pada object request/response v1.
+- `Idempotency-Key` wajib sama persis dengan `requestId` pada body dan dipakai kembali bersama payload identik saat retry.
+- `GET /v1/wallet` mengembalikan `accountId` yang diturunkan server dan saldo dua bucket.
+- `POST /v1/wallet/transfers` pada HTTP 200 hanya mengembalikan hasil sukses: `accepted: true`, `transactionId`, dan `senderWallet`. Snapshot wallet penerima tidak dikirim ke pengirim untuk menjaga privasi saldo penerima.
+- Kegagalan dikembalikan sebagai HTTP non-2xx dengan object `{ "errorCode": "..." }`. HTTP 400 untuk request malformed/header mismatch; 401 autentikasi; 409 konflik idempotency/state; 422 penolakan aturan bisnis; 429 rate limit; 503 gangguan sementara.
+- Respons sukses yang hilang karena timeout tidak berarti transfer gagal. Klien harus mengulang request dengan Idempotency-Key dan payload yang sama, bukan membuat request ID baru.
 
 ## Batas integrasi Unity dan autentikasi
 
@@ -184,3 +195,15 @@ The canonical durable owner key for all wallet balances and ledger postings is t
 ### Client DTO migration gate
 The current `Assets/Scripts/Economy/DiamondWalletContracts.cs` still exposes legacy C# field names `playerId` and `recipientPlayerId`. They are not renamed in this documentation-only audit because all source references/serialization compatibility have not yet been exhaustively migrated and compiled. Before changing those public DTO fields, search every reference and update transport serialization, UI, tests, and API mapping together. Do not support both names as competing authoritative identities.
 
+
+
+## Section 51 — wire contract v1 alignment (2026-12-27)
+
+Kontrak wire v1 diselaraskan dengan OpenAPI:
+- Wallet snapshot selalu memiliki `accountId`, termasuk snapshot pengirim yang dikembalikan setelah transfer.
+- Transfer sukses mengembalikan snapshot pengirim saja. Saldo penerima tidak diekspos dalam respons pengirim; penerima membaca wallet sendiri melalui endpoint terautentikasi.
+- HTTP 200 hanya untuk transfer yang diterima atau replay idempotent sukses. Penolakan menggunakan HTTP non-2xx dengan envelope `errorCode`.
+- Bucket wire adalah string case-sensitive `TopUp` atau `TournamentReward`, bukan angka enum.
+- `Idempotency-Key` header wajib identik dengan `requestId` body.
+- `/v1` adalah versi URL; perubahan wire yang tidak kompatibel memerlukan versi baru.
+- Tidak ada perubahan C# runtime pada Section 51. DTO lama yang masih memiliki `recipientPlayerId` dan `recipientWallet` belum kompatibel dengan kontrak final ini dan harus dimigrasikan bersama transport/serializer pada tahap implementasi.
