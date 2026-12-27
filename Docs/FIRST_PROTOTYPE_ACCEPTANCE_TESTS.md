@@ -502,3 +502,22 @@ Gate 1.3 adalah kontrak API dan integrasi identitas; belum ada wallet API live.
 - [ ] Unity compile, Play Mode, Android build/device tests belum dilakukan.
 
 Gate 1.4 adalah rancangan integrasi Google Play; tidak ada pembelian TopUp live.
+
+
+### AB. Tournament Reward Verification & Distribution Gate 1.5 (DESIGN ONLY — NOT RUN)
+
+- [ ] Award hanya berasal dari Tournament service terautentikasi setelah FINALIZED dan masa sanggah selesai.
+- [ ] Roster lock, match finalization, ruleset version, placement dan MVP berasal dari sumber tepercaya; input klien tidak berwenang.
+- [ ] Award recipient berasal dari internal account mapping/registrasi tepercaya.
+- [ ] Wallet menolak service identity/proof tidak sah, payload tampering, stale policy, wrong bucket, dan replay.
+- [ ] Bucket award wajib `tournament_reward`; TopUp/Purchased tidak dapat dikreditkan oleh Tournament service.
+- [ ] Award inbox, transaction, ledger credit, balance projection, status dan outbox atomic/idempotent.
+- [ ] Receipt hanya setelah commit; timeout/retry memakai award ID dan idempotency key sama.
+- [ ] Dispute menahan award; koreksi/reversal memakai compensating entries dan audit tanpa menghapus history.
+- [ ] Hadiah yang sudah ditransfer/dibelanjakan menunggu recovery policy yang disetujui; tidak ada debit negatif diam-diam.
+- [ ] Reconciliation membandingkan award expected set dengan Wallet settlement receipts.
+- [ ] Nominal podium/MVP, masa sanggah, dan recovery policy belum disetujui.
+- [ ] Tournament service, Wallet award endpoint, signer, workers, tests dan live settlement belum dibuat/dijalankan.
+- [ ] Unity compile, Play Mode, Android build/device tests belum dilakukan.
+
+Gate 1.5 adalah rancangan verifikasi dan distribusi hadiah; tidak ada hadiah turnamen live.
