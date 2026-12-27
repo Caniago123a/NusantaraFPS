@@ -138,3 +138,8 @@ Championship readiness requires all predecessor matches finalized against the cu
 ## Addendum — Multi-event schedule and bracket separation Gate 5.7
 
 Season calendar coordinates event schedule references but does not own or bypass event bracket, match lobby, roster lock, check-in or Match Authority result. Event schedule changes remain Tournament Authority-controlled and versioned; calendar display is not authorization to join or change a match.
+
+
+## Addendum — Bracket, lobby and result E2E QA Gate 5.13
+
+E2E tests must validate event-scoped lobby authorization, current locked roster revision, exactly ten unique humans with five per faction, no silent bot substitution, trusted Match Authority finalization and atomic/idempotent bracket advancement. Duplicate, stale, replayed, disputed, incomplete and crashed-match scenarios must fail closed or enter authorized hold. No live bracket or match flow test has been run.
