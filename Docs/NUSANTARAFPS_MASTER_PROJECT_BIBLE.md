@@ -1551,3 +1551,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added two EditMode test methods for canonical trimmed assignment keys and duplicate-after-trim rejection. The contract test source now contains 15 test methods.
 - This closes an identifier canonicalization gap in the local assignment helper. It does not establish account authentication, bind IDs to authenticated Unity session members, or create server authority.
 - Unity import/compile, EditMode discovery/execution, Android build, and online multiplayer remain NOT RUN.
+
+
+## 38. WP-B follow-up — room-to-player identity binding audit (2026-12-27)
+
+- Audit document: `Docs/WP_B_ROOM_TO_PLAYER_IDENTITY_BINDING_AUDIT_2026-12-27.md`.
+- Re-inspected the room service pre-start check, immutable room roster, readiness validator, deterministic assignment helper, roster applier, and TeamIdentity.
+- Confirmed local checks cover roster shape, unique account/participant IDs, ten-player 5/5 assignment, all-connected readiness, non-null TeamIdentity mappings, and distinct spawned player objects.
+- Identified an integration gap: `TryValidateCurrentRoomStart` compares room and roster counts but does not compare the roster's actual account/participant membership set with authenticated members of the active Unity session.
+- The roster applier's string-keyed dictionaries do not formally identify whether keys are account IDs or session participant IDs, nor does the method bind those keys to the trusted room snapshot.
+- Decision: before connecting the applier to live session data, define a canonical authenticated account-ID key, retain session participant IDs separately, and require exact set equality among trusted session membership, locked roster, assignment map, and spawned player identities. Display names must never be used as identity keys.
+- This is an audit and design gate, not a security fix or deployed backend. No identity-binding implementation, host authorization, backend authority, or live membership verification was added.
+- Unity import/compile, NUnit discovery/execution, Play Mode, Android build, and live multiplayer tests remain NOT RUN.
