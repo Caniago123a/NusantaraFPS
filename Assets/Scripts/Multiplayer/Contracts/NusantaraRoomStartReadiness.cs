@@ -60,9 +60,9 @@ public static class NusantaraRoomStartReadiness
     }
 
     /// <summary>
-    /// Requires an exact set match between roster ParticipantId values and the
-    /// currently connected Unity session player IDs. ParticipantId must be
-    /// populated from the trusted session membership mapping, never client text.
+    /// Requires a fully start-ready locked 5v5 roster and an exact set match
+    /// between ParticipantId values and the currently connected session IDs.
+    /// ParticipantId must come from trusted session membership, never client text.
     /// </summary>
     public static bool TryValidateConnectedParticipants(
         NusantaraRoomRosterSnapshot roster,
@@ -71,11 +71,11 @@ public static class NusantaraRoomStartReadiness
     {
         error = string.Empty;
 
-        if (roster == null)
-        {
-            error = "Data roster room belum tersedia.";
+        // Keep this public entry point safe when called independently. Previously
+        // callers could compare IDs successfully for an unlocked or disconnected
+        // roster by bypassing TryValidate().
+        if (!TryValidate(roster, out error))
             return false;
-        }
 
         if (connectedParticipantIds == null)
         {
