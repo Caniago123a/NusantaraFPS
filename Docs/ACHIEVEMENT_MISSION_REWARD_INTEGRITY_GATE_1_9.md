@@ -187,3 +187,8 @@ Gate 3.9 memperluas mission contract ke daily check-in, daily missions dan weekl
 ## Addendum — Career achievement, title and trophy integrity Gate 4.0
 
 Gate 4.0 menetapkan achievement sebagai projection dari trusted events, bukan input client. Hanya Match Authority finalized result, Campaign Authority completion, Tournament Authority finalized records, Progression Authority transitions dan source domain yang secara eksplisit diizinkan dapat menambah progress. Catalog/version, event deduplication, unlock, claim dan reward fulfillment harus immutable/auditable dan idempotent. Career milestones tidak direset oleh season; season achievements terikat immutable season revision. Title/badge/trophy adalah cosmetic entitlement, bukan combat stat atau bukti settlement. XP/item tetap melalui owning authority. Achievement/mission diamond tetap blocked sampai Wallet source resmi disetujui dan diimplementasikan; jangan reuse TournamentPrize/TopUp. Lihat `Docs/PLAYER_ACHIEVEMENT_CAREER_MILESTONES_TITLES_BADGES_TROPHIES_GATE_4_0.md`. Tidak ada achievement runtime baru.
+
+
+## Addendum — Ranked milestone diamond reward remains blocked Gate 4.7
+
+Gate 1.9 mission/achievement diamond reward tetap blocked sampai Wallet menambahkan source resmi masing-masing. Gate 4.7 juga tidak boleh memakai TournamentPrize atau TopUp sebagai pengganti RankedSeasonReward. Setiap source baru memerlukan enum, bucket, ledger validation, provenance, transfer behavior, idempotency, correction dan audit approval. Aturan transfer untuk TopUp dan tournament prize yang sudah ada tetap tidak berubah. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`.
