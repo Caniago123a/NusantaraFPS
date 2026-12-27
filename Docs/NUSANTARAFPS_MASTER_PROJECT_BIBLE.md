@@ -566,3 +566,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Result memvalidasi bentuk respons: sukses wajib memiliki transaction ID dan snapshot wallet pengirim yang valid; penolakan wajib memiliki error code. Validasi DTO bukan autentikasi server dan bukan bukti transfer nyata.
 - Backend masih wajib memvalidasi penerima, kebijakan transfer ke diri sendiri, saldo bucket terpilih, limit/risk, idempotency, serta debit pengirim dan kredit penerima dalam satu transaksi atomik dengan provenance tetap tercatat.
 - Source dan dua dokumen acceptance/Store diperbarui pada branch kerja. Belum ada endpoint, database transaction, anti-fraud production, UI, automated test run, Unity compile, Play Mode, atau tes Android.
+
+
+## 45. Kontrak layanan backend transfer diamond (ditambahkan 2026-12-27)
+
+- Dokumen baru `Docs/DIAMOND_TRANSFER_BACKEND_SERVICE_CONTRACT.md` menetapkan rancangan provider-agnostic untuk layanan transfer tepercaya.
+- Sender wajib ditentukan dari sesi autentikasi terverifikasi dan dipetakan ke internal `game_account_id`; recipient public player ID di-resolve server-side. Client tidak boleh menentukan sender, saldo, biaya, atau hasil transaksi.
+- Idempotency disimpan bersama mutasi wallet. Kunci sama dan payload sama mengembalikan hasil lama; kunci sama dengan payload berbeda ditolak.
+- Transfer harus menjadi satu transaksi database atomik: debit bucket asal pengirim, kredit bucket provenance yang sama ke penerima, dua ledger entry berpasangan, update revision, dan penyimpanan hasil idempotency. Kegagalan pada langkah mana pun harus rollback seluruh perubahan.
+- Proteksi saldo negatif, overflow, concurrency, replay, deadlock, account restriction, rate limit, risk review, TLS, secret management, dan audit ditetapkan sebagai persyaratan backend.
+- Aturan self-transfer, limit harian/per transaksi, biaya, retensi ledger/idempotency, provider database/hosting, dan proses dispute masih terbuka; tidak ada angka atau kebijakan yang dikarang.
+- Acceptance checklist menambahkan skenario keamanan dan transaksi backend, tetapi seluruhnya berstatus desain/belum dijalankan.
+- Dokumen ini bukan backend aktif, database, endpoint, deployment, atau bukti transfer live. Unity compile, Play Mode, dan Android test juga belum dilakukan.
