@@ -200,3 +200,8 @@ Matchmaking Authority boleh menggunakan bounded skill estimate dari Rating Autho
 ## Addendum — Ranked queue admission and playlist binding Gate 4.6
 
 Queue ticket ranked harus mengikat authenticated principal, playlist ID/revision, party membership revision, idempotency key dan policy constraints. Eligibility diperiksa saat admission dan diulang sebelum allocation/roster lock. Standard 5v5 tepat 10 unique human accounts; no silent bot substitution. Casual/private queue tidak otomatis memengaruhi ranked rating. Timeout, disconnect, region/latency dan party policies tetap memerlukan keputusan eksplisit. Lihat `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`. Tidak ada ranked queue runtime.
+
+
+## Addendum — Ranked disconnect handling at queue/match boundary Gate 4.9
+
+Queue ticket and roster lock remain Matchmaking/Match Authority owned. Reconnect cannot mint a new ticket, change roster/faction or substitute bots in standard ranked 5v5. Matchmaking must honor Match Authority terminal state and reject stale match/season credentials. Disconnect/abandonment classification and any queue restriction follow Gate 4.9; no thresholds are assumed. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada enforcement runtime.
