@@ -65,6 +65,11 @@ public class NusantaraRoomUIController : MonoBehaviour
             roomService.StatusChanged += SetStatus;
             roomService.RoomCodeReady += UpdateRoomCode;
             roomService.PlayerCountChanged += UpdatePlayerCount;
+
+            // Rehydrate the visible room state when this UI is enabled after
+            // the service has already created or joined a session.
+            UpdateRoomCode(roomService.CurrentRoomCode);
+            UpdatePlayerCount(roomService.CurrentPlayerCount, roomService.CurrentRoomCapacity);
         }
     }
 
@@ -191,5 +196,8 @@ public class NusantaraRoomUIController : MonoBehaviour
     {
         if (playerCountText != null)
             playerCountText.text = "Pemain: " + current + "/" + maximum;
+
+        if (leaveRoomButton != null && !isBusy)
+            leaveRoomButton.interactable = roomService != null && roomService.IsInRoom;
     }
 }
