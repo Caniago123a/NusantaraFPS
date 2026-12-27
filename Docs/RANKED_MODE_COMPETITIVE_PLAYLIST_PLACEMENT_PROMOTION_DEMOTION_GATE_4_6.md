@@ -226,3 +226,8 @@ Gate 4.6 hanya menetapkan ranked lifecycle; hadiah season/milestone mengikuti Ga
 ## Addendum — Ranked season rollover Gate 4.8
 
 Ranked playlist hanya menerima ticket pada season ACTIVE dan policy revision yang berlaku. Closing menghentikan admission baru; match berjalan tetap terikat season ID/ruleset saat allocation/roster lock. Soft reset, carryover, placement dan rank decay tidak otomatis; seluruhnya menunggu policy Rating Authority. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada rollover/reset runtime.
+
+
+## Addendum — Ranked match abandonment and reconnect policy Gate 4.9
+
+Ranked eligibility and playlist rules must incorporate server-authoritative reconnect and match-validity state. A disconnect is not automatically abandonment; no loss, rating penalty or restriction without finalized Match Authority result and approved policy. Standard ranked match remains 10 unique human players, 5 per faction, without silent bot substitution. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada ranked enforcement runtime.
