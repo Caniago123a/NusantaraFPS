@@ -359,6 +359,13 @@ public class NusantaraRoomService : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        // Do not leave callbacks subscribed to a service component that is gone.
+        if (subscribedSession != null)
+            DetachSessionEvents(subscribedSession);
+    }
+
     private void BeginRoomOperation(bool requireNoActiveRoom)
     {
         if (isRoomOperationInProgress)
