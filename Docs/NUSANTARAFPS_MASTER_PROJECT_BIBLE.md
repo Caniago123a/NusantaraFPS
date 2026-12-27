@@ -1482,3 +1482,17 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Re-fetched the Contracts, Economy, Player and both EditMode test asmdefs. Their declared references and test constraints match the previously documented intended configuration. This remains static inspection, not a Unity compile/test result.
 - Decision: do not fabricate package lock, ProjectSettings, Build Settings, scenes, prefabs, GUIDs or Android artifacts from GitHub alone. Keep Unity-dependent acceptance blocked until Unity 6000.3.0f1 can import/compile the project.
 - Package resolution, Unity compilation, EditMode execution, scene generation, Play Mode, Android build/device tests, backend deployment and online 5v5 remain NOT RUN.
+
+
+## 31. WP-B follow-up — multiplayer room and 5v5 source audit (2026-12-27)
+
+- Audit document: `Docs/MULTIPLAYER_ROOM_AND_5V5_SOURCE_AUDIT_WP_B_2026-12-27.md`.
+- Re-fetched and reviewed the room session service, immutable roster snapshot, start-readiness validator, deterministic team assignment, roster applier, mobile room UI, package manifest and matchmaking/authoritative roster contracts.
+- Existing source supports a Unity Multiplayer Services session/Relay starter with 10-player capacity, public/private setting, optional 8–64 character password, join code, anonymous sign-in and leave. This is not synchronized FPS gameplay.
+- Local roster contracts enforce unique account/participant IDs, max 10, locked 5 GARUDA / 5 RAJAWALI, and all-connected readiness. The local pre-start check does not prove host authority, lock the live roster, or start gameplay.
+- The current room UI is a basic create/join/status/code/count/leave surface. It does not yet provide live authoritative roster, faction/ready UI or Quick Match queue. The inspected service emits count snapshots after create/join/leave; no live membership update subscription was found in the inspected source.
+- Team assignment is deterministic by ordinal account ID, not skill/MMR balanced. Do not invent a rating algorithm or fairness policy.
+- No multiplayer-specific EditMode test assembly/source was found in the inspected tree. The package manifest declares Multiplayer Services 2.6.0 but does not directly declare Netcode for GameObjects; network gameplay package resolution/integration must be verified in Unity.
+- Quick Match runtime, authoritative room API/database, server-owned lock/start, dedicated authoritative combat, reconnect handling, live roster feed and replicated movement/combat remain unimplemented or unverified.
+- Next safe sequence: add pure roster/session contract tests; implement trusted identity and room authority; add live roster/readiness UI; select/verify network gameplay stack; then authoritative server combat and only afterward Quick Match allocation. Keep all Unity compile/service/device claims pending actual test evidence.
+- Status: source audit complete; Unity compile, multiplayer tests, live session tests, two-device tests, dedicated server and online 5v5 NOT RUN.
