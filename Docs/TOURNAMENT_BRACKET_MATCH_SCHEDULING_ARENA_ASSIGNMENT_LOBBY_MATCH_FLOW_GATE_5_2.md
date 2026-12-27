@@ -123,3 +123,8 @@ Spectator is an optional read-only view, never a tournament match authority. Spe
 ## Addendum — Tournament operations and referee controls Gate 5.4
 
 Tournament admin dashboard is a read/orchestration surface. It cannot alter match simulation, result or bracket directly. Match holds, reschedule, remake, void, correction and advancement must be performed by owning authority under published policy, revision checks and audit. No live referee console is implemented.
+
+
+## Addendum — Match and bracket hold on integrity uncertainty Gate 5.5
+
+If authoritative server event integrity, roster binding or result finalization is uncertain, Tournament Authority holds the affected progression under published policy. No automatic winner, bracket advancement, XP, MMR, achievement or award is produced until Match Authority resolves the trusted result. Corrections create auditable bracket revisions. No enforcement runtime is implemented.
