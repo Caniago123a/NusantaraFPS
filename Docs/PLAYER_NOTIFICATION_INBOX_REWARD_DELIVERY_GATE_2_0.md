@@ -167,3 +167,8 @@ Friend requests, invitations, block/report state and presence changes may emit o
 ## Addendum — Voice invitation and notification privacy Gate 2.3
 
 Voice/party notifications may contain only minimal approved metadata. Never include audio, transcripts, provider credentials, private room tokens, sensitive moderation evidence or reporter identity in push payloads. Tapping a notification cannot auto-join a voice channel, grant microphone permission or bypass fresh session, block/privacy, room membership and server-issued credential checks. Voice recording/transcription is not authorized by notification delivery. See `Docs/VOICE_CHAT_AUDIO_SAFETY_PUSH_TO_TALK_GATE_2_3.md`. No voice notification integration is implemented by this addendum.
+
+
+## Addendum — Party invitation notification privacy Gate 2.4
+
+Party invite/status notifications may carry only minimal approved metadata. A notification cannot accept an invitation, add a member, join a queue/room or grant chat/voice access. The recipient must open the app and the server must revalidate authenticated account, inviter authority, invitation expiry, block/privacy, capacity, sanctions and current party lifecycle. Do not reveal block/report state or private room credentials in payloads. See `Docs/PARTY_SQUAD_TEAM_INVITATION_LIFECYCLE_GATE_2_4.md`. No party notification integration is implemented by this addendum.
