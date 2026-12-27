@@ -968,3 +968,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Migrasi harus additive, idempotent, terukur, menjaga ledger/receipt/history, serta memiliki backup, restore dan rollback.
 - Database/provider, session policy, recovery factors, retensi, legal basis dan rate limits belum diputuskan.
 - Gate 3.2 blueprint saja: tidak ada migration dijalankan, database/backend dibuat, data dimigrasikan, deployment atau Unity/Android test.
+
+## 80. Gate 3.3 — Account API Contract, Session & Device Management, Secure Recovery Workflow (27 Desember 2026)
+
+- Dokumen baru: `Docs/ACCOUNT_API_SESSION_DEVICE_RECOVERY_WORKFLOW_GATE_3_3.md`.
+- Mendefinisikan kontrak konseptual auth exchange, refresh, logout current/all, daftar sesi, revoke per perangkat, linking/guest upgrade, dan secure recovery.
+- Account principal selalu ditentukan server dari session; client tidak dapat memilih `game_account_id` atau mengubah owner aset.
+- Refresh rotation, revoke, challenge linking/recovery dan idempotency harus atomic, replay-safe dan diaudit.
+- Session/device list hanya menampilkan metadata minimum; tidak mengungkap credential atau fingerprint invasif.
+- Recovery tidak boleh mengungkap account existence atau mengandalkan public ID/screenshot; proses tidak mengubah wallet, inventory, progression atau history.
+- Provider, session lifetime/device limits, recovery factors, MFA, unlink, rate limits, retention dan SLA masih terbuka.
+- Gate 3.3 kontrak saja. Endpoint, backend, UI, provider, deployment dan Unity/Android test belum tersedia/terverifikasi.
