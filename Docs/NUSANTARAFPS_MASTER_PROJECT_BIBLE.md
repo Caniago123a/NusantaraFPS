@@ -2128,3 +2128,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Transport contract rule: a future HTTP adapter maps HTTP 200 success JSON and documented non-2xx `{errorCode}` responses into the typed result; it must reject unknown error codes, malformed JSON, unexpected properties, wrong content types, and mismatched Idempotency-Key. Authentication must come from the active session credential.
 - This is an interface/service seam only. No HTTP implementation, base URL, authentication provider, backend, staging endpoint, or live wallet operation exists. Tests were added but not run; Unity compile and Android build remain unverified.
 - Next gate: choose backend host/runtime and identity-token verification method; only then implement a concrete HTTPS adapter and test it against disposable staging accounts.
+## 79. WP-B — strict wallet v1 business rejection payload alignment (2026-12-27)
+
+- Tightened `DiamondTransferV1Result.TryValidate`: business rejection now accepts only the stable `errorCode` allowlist defined by the wallet v1 API contract.
+- Rejection payloads must not contain `transactionId` or `senderWallet`; this matches the API's non-2xx error envelope and prevents a rejection from smuggling an unrequested wallet snapshot.
+- Added EditMode test cases for documented rejection codes, unknown/empty rejection codes, and rejection payloads that incorrectly include a sender wallet snapshot.
+- Updated `Docs/DIAMOND_WALLET_BACKEND_API.md` to state the strict rejection response shape and client allowlist behavior.
+- Both TopUp and TournamentReward remain transferable; this change only tightens response validation and does not change economy rules.
+- Static GitHub read-back is required after these commits. Unity compilation and EditMode tests have NOT been run; no HTTP adapter, backend, staging endpoint, or live transfer exists.
+- Next gate remains selection of backend runtime/hosting and verification method, followed by an actual authenticated transport built against a deployed staging contract. Do not invent provider credentials, URLs, or test outcomes.
