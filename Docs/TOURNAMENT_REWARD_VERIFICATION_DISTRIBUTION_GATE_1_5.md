@@ -203,3 +203,8 @@ Registration, captain assignment, roster lock and check-in are not tournament pr
 ## Addendum — Tournament match completion before award settlement Gate 5.2
 
 Gate 5.2 schedule, lobby readiness and match completion are not prize authorization. Tournament Authority advances only after Match Authority trusted finalization and the tournament reaches the required FINALIZED lifecycle under Gate 1.5. Disputed, void, incomplete or invalid match cannot create award credit. Wallet remains sole ledger authority.
+
+
+## Addendum — Admin access cannot settle rewards Gate 5.4
+
+Tournament organizer, referee, support and admin dashboard cannot credit/debit Wallet or grant items/XP directly. Award eligibility and finalization follow Gate 1.5; Wallet remains sole diamond ledger authority. Corrections use audited compensating entries through the owning service. All TopUp and tournament reward diamonds remain transferable with provenance audit.
