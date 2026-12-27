@@ -855,3 +855,22 @@ Gate 2.9 adalah kontrak desain security/player protection; anti-cheat, fraud det
 - [ ] Semua tes memakai synthetic identity/sandbox; belum dijalankan.
 
 
+
+## AS. Account database schema, identity mapping & migration Gate 3.2 — DESIGN ONLY / NOT RUN
+
+- [ ] Satu internal UUID `game_account_id` dibuat server dan stabil lintas perangkat.
+- [ ] Provider mapping memiliki uniqueness database untuk pasangan provider key/subject.
+- [ ] Concurrent first-login tidak membuat akun/mapping ganda.
+- [ ] Linking conflict, challenge expired, nonce/state mismatch dan replay ditolak.
+- [ ] Session credential disimpan dalam bentuk hash; refresh rotation atomic dan reuse terdeteksi.
+- [ ] Revoke satu sesi dan seluruh sesi benar-benar berlaku di server.
+- [ ] Wallet, receipt, ledger, inventory, progression, profile, statistics dan tournament history memiliki mapping owner yang terverifikasi.
+- [ ] Legacy `player_id TEXT` tidak dianggap otomatis sama dengan UUID `game_account_id`.
+- [ ] Backfill additive/idempotent; orphan, duplicate dan ambiguous mapping masuk exception review.
+- [ ] Rekonsiliasi ledger, saldo setiap bucket, receipt, transfer, award dan reversal tidak berubah.
+- [ ] FK/unique constraints hanya dipasang setelah data bersih dan staging tests lulus.
+- [ ] Backup restore dan rollback diuji; secret/PII tidak bocor ke logs/traces.
+- [ ] Privacy, retention, recovery factors, database provider dan session policy disetujui.
+- [ ] Semua tes tetap NOT RUN sampai benar-benar dijalankan dan dicatat.
+
+Gate 3.2 adalah blueprint; belum ada schema migration yang dieksekusi, database/backend deployment, data migration atau Unity/Android validation.
