@@ -148,3 +148,8 @@ Public history visibility; allowed public fields; season calendar/IDs and snapsh
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests — not run.
 
 **Gate 4.3 is documentation and integration contract only. No live career timeline, match history UI, season archive or performance analytics runtime is claimed.**
+
+
+## Addendum — Leaderboard snapshots and season publication Gate 4.4
+
+Gate 4.3 career/season read model dapat membaca leaderboard snapshot yang diterbitkan Leaderboard/Season Authority dengan board scope, policy version, snapshot revision dan freshness state. Career performance overview bukan ranking formula. Lifetime career tidak direset saat season rollover; finalized season snapshots immutable dan correction melalui revision. Public match/profile privacy tetap berlaku. Lihat `Docs/PLAYER_LEADERBOARD_GLOBAL_REGIONAL_COMPETITIVE_SEASONS_GATE_4_4.md`. Tidak ada season/leaderboard service runtime.
