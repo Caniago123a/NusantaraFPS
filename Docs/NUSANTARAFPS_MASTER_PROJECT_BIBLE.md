@@ -2193,3 +2193,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added EditMode source tests covering guest and linked status, provider display preservation, missing transport, empty response, unauthorized response, service outage/timeout, and cancellation.
 - Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`. No backend endpoint, JSON schema, provider linking flow, unlink/recovery mutation, or wallet authorization was invented or implemented.
 - Verification boundary: files committed to GitHub branch only. Unity compilation, EditMode execution, concrete HTTPS transport, backend deployment, and Android runtime remain unverified.
+
+## 86. WP-B — Combined player account overview orchestration
+
+- Added `PlayerAccountOverviewService` to load the current player's validated profile summary and server-authoritative account-link status concurrently, then compose `PlayerAccountScreenSnapshot`.
+- Guest recovery prompt is shown only after an explicit successful `GuestUnlinked` response. Missing configuration, empty security response, unauthorized session, timeout, and service outage do not become a guest state.
+- Added EditMode source tests for guest and linked account snapshots, unavailable security service, unauthorized status, missing profile, missing dependencies, and cancellation.
+- Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`.
+- This is client-side read-only orchestration, not a connected UI, provider linking, recovery endpoint, wallet authorization, or concrete HTTPS backend transport.
+- Verification boundary: GitHub source read-back only; Unity compilation, EditMode execution, backend/API integration, and Android build/device tests have not been run.
