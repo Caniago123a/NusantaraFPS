@@ -244,3 +244,8 @@ Dedicated Match Server hanya memasok event combat kepada Match Authority melalui
 ## Addendum — Rating update requires finalized authoritative result Gate 4.5
 
 Dedicated Match Server hanya memasok authenticated simulation events; Match Authority memvalidasi dan memfinalisasi match result. Rating Authority tidak boleh membaca client scoreboard, telemetry atau local result sebagai sumber rating. Roster ranked 5v5 harus terkunci 10 akun unik manusia dengan faction assignment authoritative. Disconnect, crash, remake, draw, dispute dan void memerlukan policy eksplisit sebelum rating update. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada rating runtime.
+
+
+## Addendum — Ranked reconnect and integrity Gate 4.9
+
+Dedicated Match Server remains authoritative for simulation, connection lifecycle evidence and match event stream. Reconnect restores only server state for the same authenticated account and locked match/roster; client state is never accepted as truth. Disconnect is not proof of abandonment. Match validity and terminal result must be finalized exactly once before downstream rating/progression/reward. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada reconnect/AFK runtime.
