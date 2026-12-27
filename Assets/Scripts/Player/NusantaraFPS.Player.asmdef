@@ -1,7 +1,10 @@
 {
   "name": "NusantaraFPS.Player",
   "rootNamespace": "NusantaraFPS.Player",
-  "references": [],
+  "references": [
+    "NusantaraFPS.Contracts",
+    "NusantaraFPS.Economy"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
