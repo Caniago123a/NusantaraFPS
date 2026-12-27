@@ -152,3 +152,8 @@ Party chat membership must follow the canonical Party service state. Join, send,
 ## Addendum — Friend discovery and channel authorization Gate 3.5
 
 Search result atau friendship tidak otomatis memberikan hak join/send/read/subscribe ke chat channel. Chat authorization tetap berdasarkan verified session dan canonical channel membership; block/privacy dan moderation state diperiksa saat operasi. Voice mengikuti aturan Gate 2.3 secara terpisah. Lihat `Docs/PLAYER_SEARCH_FRIEND_DISCOVERY_SOCIAL_PROFILE_INTEGRATION_GATE_3_5.md`. Tidak ada chat/search runtime yang diimplementasikan.
+
+
+## Addendum — Social Hub communication entry boundary Gate 3.6
+
+Social Hub boleh menyediakan navigation entry ke chat/voice hanya bila user memiliki channel authorization yang sah. Friendship, profile card, invitation card atau notification bukan bukti membership. Chat/Voice Authority tetap memeriksa verified session, channel membership, block, moderation dan lifecycle saat join/send/read/subscribe. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada chat/voice UI integration yang dibuat.
