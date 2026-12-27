@@ -22,13 +22,13 @@ public class EnemyChase : MonoBehaviour
     private ICombatantHealth playerHealth;
     private CharacterController characterController;
     private TeamIdentity teamIdentity;
-    private TeamDeathmatchManager matchManager;
+    private ICombatMatchState matchManager;
 
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
         teamIdentity = GetComponent<TeamIdentity>();
-        matchManager = FindObjectOfType<TeamDeathmatchManager>();
+        matchManager = CombatInterfaceLookup.FindFirst<ICombatMatchState>();
         RefreshTarget();
     }
 
