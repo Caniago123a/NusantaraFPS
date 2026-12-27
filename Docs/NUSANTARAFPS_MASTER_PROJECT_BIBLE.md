@@ -708,3 +708,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Aturan produk tidak berubah: kedua bucket bisa ditransfer antarpemain dan provenance tetap dipertahankan; match biasa tidak memberi diamond.
 - Harga Rp5.000 = 50 diamond, entry fee turnamen, store pricing, spending priority, transfer limits, provider, dan hosting tetap keputusan terbuka; jangan dianggap aktif.
 - Status: blueprint dan audit repository saja. Backend/database deployment, migration apply, wallet API, HTTP transport, Google Play Billing, store transaction, tournament award endpoint, sandbox tests, Unity compile, dan Android tests belum dilakukan.
+
+
+## 58. Database Schema & Ledger Canonicalization — Gate 1.1 (27 Desember 2026)
+
+- Dokumen baru `Docs/DATABASE_SCHEMA_LEDGER_CANONICALIZATION_GATE_1_1.md`.
+- SQL draft additive baru `Backend/postgres/002_economy_canonical_ledger_schema.sql`; migration 001 sengaja tidak diubah.
+- Vocabulary DB canonical: `top_up` = legacy `TopUp/Purchased`; `tournament_reward` = legacy `TournamentReward/TournamentPrize`. Mapping wajib eksplisit di API boundary.
+- Schema draft mengusulkan transaction envelope/idempotency, balance projection, immutable ledger entries, verified purchase registry, tournament award inbox, store orders, dan transactional outbox.
+- Ledger operation matrix mencakup TopUp credit, tournament reward credit, transfer same-bucket debit/credit, store debit + inventory grant, refund/chargeback reversal, dan admin adjustment dengan otorisasi khusus.
+- Kedua bucket tetap transferable; provenance tidak berubah ketika transfer.
+- Migration 002 adalah DDL proposal dan belum dieksekusi, diuji sintaks, direview terhadap provider, atau di-deploy. Tidak ada backend/API/worker yang dibuat.
+- Keputusan seperti spending priority, limits/cooldowns, product IDs/harga, refund treatment, dan provider tetap terbuka.
