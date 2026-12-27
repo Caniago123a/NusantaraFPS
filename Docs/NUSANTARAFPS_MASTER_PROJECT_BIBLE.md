@@ -446,3 +446,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - `MobileHUDBuilder.cs` creates the overlay hidden by default and wires it to the scoreboard controller.
 - The controller also handles the case where it starts after the manager has already finished, deriving the winner from the final score.
 - Source changes were committed and fetched for verification. This is a local UI source update only; Unity compilation, scene execution, visual layout, touch blocking, match-end runtime behavior, and Android device testing remain NOT RUN.
+
+
+## 34. Statistik individu pertandingan lokal (ditambahkan 2026-12-27)
+
+- `TeamDeathmatchManager.cs` kini menyediakan data statistik sesi per `TeamIdentity`: kill, death, dan assist.
+- `PlayerHealth.TakeDamage` mengirim damage lawan yang valid untuk atribusi assist, lalu melaporkan eliminasi pemain ke manager. Friendly fire dan self-hit tetap ditolak sebelum pencatatan damage.
+- Kill diberikan kepada penyerang lawan yang menghasilkan eliminasi; death dicatat pada pemain yang tereliminasi. Assist diberikan kepada rekan satu tim penyerang lain yang juga memberi damage dalam jendela waktu default 10 detik. Penyerang terakhir tidak menerima assist untuk eliminasi yang sama.
+- Statistik direset pada `BeginMatch()` dan hanya berlaku selama sesi manager lokal. Ini belum merupakan riwayat akun, statistik permanen, anti-cheat, atau statistik online authoritative.
+- Target latihan netral `TargetHealth` tidak masuk ke statistik pemain. Pencatatan K/D/A terhubung khusus ke jalur `PlayerHealth`.
+- File checklist `Docs/FIRST_PROTOTYPE_ACCEPTANCE_TESTS.md` ditambah skenario kill/death/assist, friendly-fire, jendela assist, reset pertandingan, dan target latihan netral.
+- Source dan dokumen disimpan di branch kerja. Perubahan belum dikompilasi atau dijalankan di Unity; belum ada Play Mode, pengujian Android, uji multiplayer, maupun verifikasi statistik pada runtime.
+- Tahap berikutnya setelah validasi Unity: tampilkan K/D/A pada scoreboard/layar hasil lokal, lalu rancang penyimpanan riwayat akun dan sinkronisasi statistik hanya melalui backend tepercaya. Jangan memberi XP, koin, diamond, atau hadiah progresi berdasarkan statistik lokal yang belum tervalidasi server.
