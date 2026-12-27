@@ -139,3 +139,18 @@ These are source-contract acceptance cases only. No automated test runner or Uni
 - [ ] Resolver does not invent baseline values, final gameplay stats, rounding, or additive/multiplicative behavior.
 
 Resolver tests are not run. This is not proof that the backend or runtime gameplay uses the aggregate.
+
+
+### H. Store purchase contract checks (model-level; NOT RUN)
+
+- [ ] Purchase request accepts a valid request ID and catalog item ID.
+- [ ] Empty, overlong, or invalid-character request/item IDs are rejected.
+- [ ] Purchase request contains no client-supplied account ID, price, balance, ownership, or attribute bonus.
+- [ ] A successful response with missing transaction ID, negative balance, error code, missing inventory, or invalid inventory is rejected.
+- [ ] A rejected response without an error code is rejected.
+- [ ] A rejected response with a valid error code does not grant ownership in the client.
+- [ ] Retrying the same request ID is idempotent at the backend and does not charge twice (backend integration test required).
+- [ ] Concurrent purchase requests cannot spend the same diamond balance twice (atomic backend transaction test required).
+- [ ] Client never grants an item or reports success before a valid authenticated server confirmation.
+
+These are acceptance cases only. No automated test, backend transaction, wallet debit, Google Play Billing, or Unity runtime integration has been executed.
