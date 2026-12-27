@@ -1003,3 +1003,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Friend requests wajib idempotent, replay-safe, concurrency-safe, dan tidak hidup kembali setelah dibatalkan/ditolak/kedaluwarsa/unblock.
 - Friend relation tidak memberi akses otomatis ke party/chat/voice/match. Presence dan statistik hanya ditampilkan sesuai privacy settings dan sumber otoritatif.
 - Gate 3.5 kontrak saja. Belum ada search index/API, social backend, database, UI, anti-scraping runtime, deployment atau Unity/Android test.
+
+
+## 83. Gate 3.6 — Social Hub, Friends List, Player Search UI & Invitation Center (27 Desember 2026)
+
+- Dokumen baru: `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`.
+- Social Hub dirancang sebagai presentation/orchestration layer dengan panel Friends, Search Players, Requests, Party Invitations dan Inbox; bukan pemilik state sosial.
+- Friends List hanya menampilkan allowlisted profile dan presence yang diizinkan; last-seen/activity/map/party tidak diasumsikan terbuka.
+- Search dan friend request mengikuti Gate 3.4/3.5; mutasi tetap divalidasi Social Authority dan tidak boleh menghidupkan state lama setelah retry/unblock.
+- Invitation Center memakai state canonical Party Authority/Inbox; notification/push bukan otorisasi dan tidak menerima/join otomatis. Accept invitation tidak otomatis memberi akses chat/voice/queue/match.
+- UI wajib punya loading/empty/error/offline/unauthorized/rate-limit/stale states, cross-device reconciliation, privacy-safe telemetry dan mobile accessibility.
+- Gate 3.6 kontrak UX/integrasi saja. Belum ada Unity UI scene/prefab, endpoint, backend, notification runtime, deployment atau Unity/Android validation.
