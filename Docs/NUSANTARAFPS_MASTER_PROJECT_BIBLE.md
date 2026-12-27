@@ -2520,3 +2520,16 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Support/admin cannot directly edit ownership or wallet balance. Private inventory is owner-only; corrections require approved auditable compensating events.
 - No endpoint, database schema, item transfer feature, MFA/device policy, fraud threshold or new gameplay effect was invented. No C# runtime source changed.
 - Status: **AUDIT AND ACCEPTANCE DOCUMENTATION ADA DI BRANCH**. Backend/database implementation, service authentication, atomic transaction tests, Unity compilation, EditMode/PlayMode tests, Android build and live account/inventory tests remain **BELUM DILAKUKAN**.
+
+
+## 29. Match loadout, weapon synchronization & combat stat integrity (Section 119, 2026-12-27)
+
+- Added `Docs/MATCH_LOADOUT_WEAPON_SYNC_COMBAT_INTEGRITY_AUDIT_SECTION_119.md` and `Docs/MATCH_LOADOUT_COMBAT_INTEGRITY_ACCEPTANCE_MATRIX_SECTION_119.md`.
+- Inspected `PlayerWeapon.cs`, `TargetHealth.cs`, `TeamDeathmatchManager.cs`, `EnemyChase.cs`, attribute equipment and cosmetic loadout validators, and the attribute/weapon specification contract.
+- Confirmed the current combat path is local prototype behavior: client-side camera raycast and serialized damage/fire cadence, local health mutation/destruction, and local in-memory K/D/A/score/timer. These scripts are not an authoritative online server, trusted hit evaluation, or replicated combat state.
+- Required Match Authority to derive participant identity from trusted session/Identity mapping, validate owned/current entitlements and catalog revision, and freeze an immutable match-bound loadout/equipment/weapon snapshot. Reconnect, respawn, scene reload and account switching cannot mutate or cumulatively reapply it.
+- Weapon baseline specifications, ammo/reload/cadence, hit/damage evaluation, health, elimination, assists, K/D/A, score, timer and final result must be server-authoritative. Client hit claims, damage, weapon values, ammo, timestamps, stats and winner are never proof.
+- Character stats require one approved deterministic authoritative calculator. Preserve the maximum 5% per supported attribute on each individual item; compatible items may stack under approved formulas. Cosmetics remain exactly zero gameplay effect. Unapproved stat direction/formula/rounding/bounds and discrete magazine rules remain release gates.
+- Persistent history, leaderboard, rank, XP and tournament evidence consume trusted finalized match records only. Ordinary matches award no diamonds.
+- No network protocol/provider, authoritative server implementation, endpoints, schemas, cryptographic/token format, lag-compensation policy, anti-cheat threshold or weapon balance values were invented. No runtime code changed.
+- Status: **AUDIT AND ACCEPTANCE MATRIX ADA DI BRANCH**. The existing combat scripts remain local prototype code; no authoritative backend, weapon replication, stat calculator, multiplayer staging tests, Unity compilation, Android build or live 5v5 verification is claimed.
