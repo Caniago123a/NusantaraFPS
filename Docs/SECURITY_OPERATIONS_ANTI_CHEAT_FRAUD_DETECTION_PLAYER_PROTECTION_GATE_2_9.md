@@ -182,3 +182,7 @@ Do not invent thresholds, product limits, sanction periods, legal conclusions or
 - [ ] Live anti-cheat enforcement or fraud detection operational — not done.
 
 **Gate 2.9 is a security operations and player-protection design contract only. No anti-cheat engine, fraud detector, automated sanction, moderation service, account protection deployment or security test completion is claimed.**
+
+## Addendum — Account lifecycle and recovery security Gate 3.0
+
+Account takeover, credential stuffing, identity-link collision, recovery abuse, refresh-token reuse and account enumeration are explicit threat cases. Recovery and linking require server-verified proof, one-time scoped challenges, rate limits, audit and conflict-safe handling; public player ID/display name is never sufficient proof. Session revocation after recovery and privacy-safe security notifications are required. Staff must never request passwords, OTPs, full tokens or recovery codes. Gate 3.0 does not change diamond transfer rights or provenance. No live account recovery/security control is claimed.
