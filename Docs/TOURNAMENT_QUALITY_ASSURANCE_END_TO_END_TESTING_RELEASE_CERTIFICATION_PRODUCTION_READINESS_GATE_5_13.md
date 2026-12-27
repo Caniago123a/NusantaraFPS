@@ -255,3 +255,8 @@ Documentation and QA/release governance contract only. No automated test suite, 
 - Gate 5.1–5.5: registration, bracket, administration, integrity and disputes.
 - Gate 5.6–5.10: finals, seasons, monetization, participant portal and communication.
 - Gate 5.11–5.12: onboarding, accessibility, Android UX and low-bandwidth behavior.
+
+
+## Addendum — Controlled launch and rollout Gate 5.14
+
+Gate 5.13 certification evidence is a prerequisite but not an automatic launch approval. Each rollout stage requires exact candidate identity, test dossier, legal/platform/security/privacy review as applicable, operational/support/moderation readiness, budget approval, monitoring, stop criteria and rehearsed rollback. Internal alpha uses synthetic isolated data. Closed beta is opt-in and disclosed. Public/paid launch is prohibited while critical integrity, wallet, identity, privacy, recovery or legal blockers remain. No launch or beta is currently claimed.
