@@ -190,3 +190,8 @@ Documentation and integration contract only. No participant portal, tournament p
 - Gates 1.5/1.6/1.8 and 2.6: rewards, inventory, trusted records and match authority.
 - Gates 3.0–3.8: identity, profile, discovery, safety and support.
 
+
+
+## Addendum — Official event communications Gate 5.10
+
+Gate 5.9 portal may present official announcements and participant inbox references from Gate 5.10, but it does not own message delivery or event state. Notices must be versioned, audience-scoped and sourced from committed Tournament Authority transitions. Read/open/acknowledge cannot accept rules, perform check-in, authorize lobby admission or claim rewards. Push is best-effort; portal/inbox must reconcile current server revision. Team notices follow current event roster revision and Gate 2.2 channel authorization. No communication runtime or UI is implemented.
