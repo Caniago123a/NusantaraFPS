@@ -183,3 +183,10 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - The UI receives a guest recovery prompt only when the security service explicitly returns `GuestUnlinked`. Missing configuration, empty response, unauthorized session, timeout, or service outage never becomes a guest state.
 - Profile and security failures remain distinct: authentication-required, service-unavailable, or profile-unavailable. No local player ID is accepted as an identity selector.
 - This service only prepares presentation data. It does not perform identity linking, account recovery, wallet operations, or authorization decisions.
+
+## 12. Authenticated client request boundary
+
+- `IPlayerAccountSecurityRequestTransport` is the lower-level request seam and receives only the short-lived access token plus cancellation. Its concrete implementation must use HTTPS and must not accept an account/player ID from the client.
+- `AuthenticatedPlayerAccountSecurityTransport` obtains the current token from the shared token-provider abstraction, rejects missing/blank tokens before any request, and forwards cancellation.
+- The adapter does not define an endpoint, HTTP method, JSON schema, retry policy, or server response parser. Those remain blocked on an approved backend API contract.
+- The adapter does not cache account-link state or infer guest status from network errors. The higher-level service remains responsible for mapping transport outcomes.
