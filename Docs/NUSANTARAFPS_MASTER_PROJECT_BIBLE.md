@@ -1460,3 +1460,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - GitHub Contents API returned 404 for the four moved scripts' expected `.meta` paths under both the new Contracts folder and the old Player folder. This means no tracked metadata file was found at those queried paths; it does not establish the state of any local Unity-generated files.
 - Do not invent replacement GUIDs remotely. Unity import, serialized-reference inspection, missing-script/Console review, and any metadata remediation must happen in the actual Unity project with a backup.
 - Status remains source audit only. Package resolution, Unity compilation, EditMode tests, scene generation, Play Mode, Android build and device tests are NOT RUN.
+
+
+## 29. WP-B follow-up — local combat source audit (2026-12-27)
+
+- Audit document: `Docs/LOCAL_COMBAT_SOURCE_AUDIT_WP_B_FOLLOWUP.md`.
+- Re-fetched and reviewed the prototype scene builder, PlayerHealth, PlayerMobileController, PlayerWeapon, EnemyChase, TargetHealth, TeamIdentity, PrototypeEnemySpawner, TeamDeathmatchManager, and MobileHUDBuilder from the working branch.
+- The source contains a local practice loop: one GARUDA player, four RAJAWALI practice bots, touch movement/look/FIRE/LOMPAT HUD, raycast hit routing, local health/death/respawn, local TDM score/timer/KDA/assists, and a match-result overlay.
+- This is not ten connected human players or online 5v5. It has no verified authoritative host/server, replicated movement, server-owned damage/scoring/respawn, production matchmaking, or reconnect.
+- Source risks still requiring Unity/device checks: bot line-of-sight mask and collider arrangement; CharacterController obstacle behavior (no NavMesh pathfinding); spawn overlap/radius safety (no LOS/anti-camping/server authority); generated HUD touch ownership, safe area and scaling; and runtime behavior of death/respawn/match-end lifecycle.
+- The editor builder creates one local prototype scene and a neutral practice target. The neutral target is damageable but does not represent an enemy combatant or award team score. The generated scene and Build Settings entry are not confirmed until the Editor builder is actually run.
+- No code behavior is promoted to runtime-ready based on this audit. Package resolution, Unity compilation, EditMode tests, Editor scene generation, Play Mode, Android build/device testing, backend deployment and online multiplayer testing remain NOT RUN.
+- Next gate remains actual Unity 6.3 LTS import/compile and local prototype acceptance checks. Keep the owner's Android-only/low-budget constraint; do not imply a Unity build can be performed from GitHub alone.
