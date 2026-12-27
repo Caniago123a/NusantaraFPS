@@ -182,3 +182,8 @@ Social Hub Inbox hanya menampilkan notifikasi canonical dan unread state dari No
 ## Addendum — Moderation notification privacy Gate 3.7
 
 Safety/report/appeal notifications hanya menyampaikan status aman kepada pemilik case atau akun yang terdampak sesuai policy. Jangan pernah mengungkap reporter identity, evidence, moderator, block reason, detection method atau chat/voice content. Notification hanya informatif; tidak mengubah block, case, sanction atau appeal. Deep link wajib reauthorize. Lihat `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`. Tidak ada notification integration yang diimplementasikan.
+
+
+## Addendum — Support ticket notification privacy Gate 3.8
+
+Ticket notifications hanya memberi status aman kepada pemilik ticket; tidak memuat purchase token, recovery secret, private evidence, internal note, fraud signal atau data pemain lain. Deep link harus reauthorize session dan ticket ownership. Notification tidak mengubah ticket, account, wallet, store, tournament atau moderation state. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada support notification runtime.
