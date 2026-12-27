@@ -742,3 +742,22 @@ Gate 2.4 adalah kontrak desain party/squad; belum ada party service atau matchma
 - [ ] Unity compile, Play Mode, Android UI, reconnect/network and 10-player online 5v5 tests run before release.
 
 Gate 2.5 adalah kontrak desain matchmaking/private room; layanan live belum tersedia atau terverifikasi.
+
+
+### AM. Dedicated Match Server, Network Architecture & Real-Time Combat Authority Gate 2.6 (DESIGN ONLY — NOT RUN)
+
+- [ ] Client cannot authoritatively set transform, velocity, health, ammo, reload, hit, damage, death, respawn, score or result.
+- [ ] Input sequence replay/duplication/stale timestamps/malformed payloads rejected; queues and packet work bounded.
+- [ ] Server validates movement, collision, weapon entitlement, ammo, cooldown, line of sight, hit and damage.
+- [ ] Client prediction reconciles to server; remote interpolation and respawn/discontinuity resets work.
+- [ ] Lag compensation, if enabled, uses bounded server history and cannot bypass authoritative rules.
+- [ ] Respawn/reconnect cannot duplicate player entities or reset trusted state.
+- [ ] Match-scoped credentials and server identity reject forged, stale, expired and cross-match connections.
+- [ ] Replication prevents hidden-state leaks and meets profiled Android/network budgets.
+- [ ] Disconnect, jitter, packet loss, server crash and allocation failure never fabricate winners or rewards.
+- [ ] Immutable equipment snapshot is server-validated; competitive AttributeEquipment remains disabled until Gate 1.7 approval.
+- [ ] Event stream is authenticated, ordered, replay-safe and finalized only by Match Authority.
+- [ ] Security, exploit, load, soak, latency and recovery tests run before release.
+- [ ] Unity 6.3 dedicated/headless server build, Android client build and real multi-device 10-player 5v5 tests run before release.
+
+Gate 2.6 adalah kontrak arsitektur dedicated server; belum ada server atau combat authority live.
