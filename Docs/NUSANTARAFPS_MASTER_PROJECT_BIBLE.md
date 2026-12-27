@@ -1058,3 +1058,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - XP melalui Progression Authority; item melalui Store/Inventory Authority. Diamond dari achievement/misi tetap BLOCKED sampai Wallet memiliki source resmi dan kontrak ledger/transfer/provenance/correction yang disetujui. Jangan memakai TournamentPrize/TopUp sebagai workaround.
 - Aturan global diamond tidak berubah: semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit; spending priority tetap belum diputuskan.
 - Gate 4.0 dokumentasi/kontrak saja. Belum ada backend, achievement engine, catalog admin, UI, title equip, trophy collection, reward worker, deployment atau Unity/Android validation.
+
+
+## 88. Gate 4.1 — Player Profile Customization, Avatar Collection, Nameplates, Frames & Profile Showcase (27 Desember 2026)
+
+- Dokumen: `Docs/PLAYER_PROFILE_CUSTOMIZATION_AVATAR_NAMEPLATE_FRAMES_SHOWCASE_GATE_4_1.md`.
+- Kandidat tampilan kosmetik: avatar katalog, profile frame, nameplate, title, badge, trophy showcase dan banner (banner menunggu keputusan pipeline aset).
+- Inventory Authority memiliki store cosmetic ownership; Achievement Authority memiliki earned title/badge/trophy; Profile Authority mengatur presentation dan privacy. Profile Presentation hanya orkestrasi/read model, bukan sumber kepemilikan.
+- Equip/unequip wajib authenticated, server-validated, idempotent, revision-safe dan audited. Screenshot, local cache, arbitrary URL/file path dan client asset ID bukan bukti ownership.
+- Public/friend view mengikuti Gate 3.4 privacy dan Social Authority block rules. Private inventory, moderation, account/recovery/session/payment data tidak boleh bocor.
+- Semua kosmetik profil presentation-only: tidak mengubah combat stat, hitbox, visibility, matchmaking, MMR atau reward. AttributeEquipment competitive bonus tetap disabled sesuai Gate 1.7.
+- Gate 4.1 dokumentasi/kontrak saja. Belum ada catalog aset, asset pipeline/CDN, backend/API, profile UI, moderation scanner, deployment atau Unity/Android validation.
