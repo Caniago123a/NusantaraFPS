@@ -195,3 +195,8 @@ Matchmaking allocation must respect the dedicated-server fleet's authenticated r
 ## Addendum — Skill rating input and fair queue integration Gate 4.5
 
 Matchmaking Authority boleh menggunakan bounded skill estimate dari Rating Authority sebagai salah satu input candidate search, setelah rating policy disetujui. Queue ticket tetap server-owned, idempotent dan terikat party membership revision. Queue expansion tidak boleh melewati eligibility, roster, block/sanction, region/latency atau healthy capacity checks. Standard 5v5 tetap 10 unique human accounts, tanpa silent bot substitution; Match Authority yang mengunci roster dan faction. Rating formula, wait-time expansion, latency thresholds dan party policy belum dipilih. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada queue/rating runtime baru.
+
+
+## Addendum — Ranked queue admission and playlist binding Gate 4.6
+
+Queue ticket ranked harus mengikat authenticated principal, playlist ID/revision, party membership revision, idempotency key dan policy constraints. Eligibility diperiksa saat admission dan diulang sebelum allocation/roster lock. Standard 5v5 tepat 10 unique human accounts; no silent bot substitution. Casual/private queue tidak otomatis memengaruhi ranked rating. Timeout, disconnect, region/latency dan party policies tetap memerlukan keputusan eksplisit. Lihat `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`. Tidak ada ranked queue runtime.
