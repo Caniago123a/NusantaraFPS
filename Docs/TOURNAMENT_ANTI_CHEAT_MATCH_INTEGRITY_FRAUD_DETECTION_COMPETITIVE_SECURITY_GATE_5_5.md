@@ -188,3 +188,8 @@ Security cases and integrity holds affecting an event must be resolved or explic
 ## Addendum — Tournament integrity education Gate 5.11
 
 Player education may explain prohibited conduct, account sharing, unauthorized software, collusion, bug exploitation, fair-play reporting and dispute channels. It must not expose hidden anti-cheat signals, thresholds or evasion details. Tutorial completion, quiz answers or reports are not proof of innocence/guilt and do not trigger automatic sanctions. Moderation and appeal authority remain unchanged.
+
+
+## Addendum — Security and tournament integrity QA Gate 5.13
+
+QA must include adversarial tests for replay, forged client results, account sharing, roster/captain abuse, spectator leakage, unauthorized staff operations, false-positive review and appeal. Risk signals are not proof; no automatic permanent sanction may be inferred from one signal. Invalid/incomplete server event streams hold results and block bracket/reward progression. No anti-cheat runtime or security certification is claimed.
