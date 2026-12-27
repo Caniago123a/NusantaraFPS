@@ -1585,3 +1585,13 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - `Dictionary.TryAdd` compatibility with the target Unity 6.3 API profile is expected but remains unverified until Editor import/compile.
 - Integration gap remains: `NusantaraRoomService` does not yet provide a verified trusted AccountId/ParticipantId membership adapter, and `NusantaraTeamRosterApplier` is not wired to the binding contract. Do not treat client-supplied membership as trusted.
 - Unity import/compile, NUnit discovery/execution, runtime session integration, Android build/device testing, backend deployment, and online 5v5 remain NOT RUN / NOT IMPLEMENTED.
+
+
+## 41. WP-B follow-up — ordinal assignment identity-key enforcement (2026-12-27)
+
+- Audit document: `Docs/WP_B_ORDINAL_IDENTITY_KEY_ENFORCEMENT_2026-12-27.md`.
+- Hardened `NusantaraRoomIdentityBinding.TryValidate`: assignment dictionary keys are now independently checked using ordinal comparison and must exactly equal the locked roster AccountId set. Blank, padded, unexpected, or differently-cased keys are rejected even if a caller supplies a case-insensitive dictionary comparer.
+- Added a test method that supplies a case-insensitive assignment dictionary with a differently-cased key and expects rejection.
+- Re-fetched the committed test source and confirmed 24 `[Test]` attributes. This is source count only; no test pass is claimed.
+- The room service still lacks a verified trusted AccountId-to-ParticipantId adapter, and the roster applier is not yet wired to the identity-binding contract. This source-level hardening does not authenticate clients or establish host/server authority.
+- Unity import/compile, NUnit discovery/execution, runtime integration, backend deployment, Android build/device testing, and online 5v5 remain NOT RUN / NOT IMPLEMENTED.
