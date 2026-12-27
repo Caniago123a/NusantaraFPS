@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace NusantaraFPS.Player.Tests
 {
@@ -108,6 +109,58 @@ namespace NusantaraFPS.Player.Tests
 
             Assert.IsTrue((bool)managerType.GetProperty("IsFinished").GetValue(manager));
             Assert.IsFalse((bool)managerType.GetProperty("IsRunning").GetValue(manager));
+        }
+
+
+        [Test]
+        public void AssistCredit_RecentTeammateDamageCountsOnce()
+        {
+            Component assistant = CreateSameTeamPlayer();
+            Invoke("RegisterPlayerDamage", assistant, rajawali);
+            Eliminate(garuda, rajawali);
+            Eliminate(garuda, rajawali);
+
+            Assert.AreEqual(1, GetStat(assistant, "assists"));
+            Assert.AreEqual(1, GetStat(garuda, "kills"));
+            Assert.AreEqual(1, GetStat(rajawali, "deaths"));
+        }
+
+        [Test]
+        public void NullAttacker_RecordsDeathWithoutKillOrScore()
+        {
+            Eliminate(null, rajawali);
+
+            Assert.AreEqual(1, GetStat(rajawali, "deaths"));
+            Assert.AreEqual(0, GetStat(garuda, "kills"));
+            Assert.AreEqual(0, GetProperty("GarudaScore"));
+        }
+
+        [Test]
+        public void FinishedMatch_RejectsLaterElimination()
+        {
+            Invoke("FinishMatch");
+            Eliminate(garuda, rajawali);
+
+            Assert.AreEqual(0, GetStat(rajawali, "deaths"));
+            Assert.AreEqual(0, GetStat(garuda, "kills"));
+            Assert.AreEqual(0, GetProperty("GarudaScore"));
+        }
+
+        [Test]
+        public void TimerExpiry_EndsTiedMatchAsDraw()
+        {
+            int reportedWinner = int.MaxValue;
+            UnityEvent<GameTeam> ended =
+                (UnityEvent<GameTeam>)managerType.GetProperty("OnMatchEnded").GetValue(manager);
+            ended.AddListener(winner => reportedWinner = (int)winner);
+
+            managerType.GetField("<TimeRemaining>k__BackingField",
+                BindingFlags.Instance | BindingFlags.NonPublic).SetValue(manager, 0f);
+            Invoke("Update");
+
+            Assert.IsTrue((bool)managerType.GetProperty("IsFinished").GetValue(manager));
+            Assert.IsFalse((bool)managerType.GetProperty("IsRunning").GetValue(manager));
+            Assert.AreEqual(-1, reportedWinner, "A tied score at timer expiry must be reported as a draw.");
         }
 
         private Component CreateSameTeamPlayer()
