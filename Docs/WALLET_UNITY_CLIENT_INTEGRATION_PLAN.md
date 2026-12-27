@@ -57,3 +57,13 @@ The repository now declares `com.unity.services.authentication@3.9.1`, the relea
 A delegate-injection constructor supports deterministic EditMode tests without depending on a live Unity Authentication singleton. Tests cover authorized token return, unauthorized rejection, empty token, cancellation, and null dependencies.
 
 **Important:** package declaration and source commits are not proof Unity Package Manager resolved the dependency or that code compiles. Unity 6.3 must resolve packages and compile the project; the new tests must be run in EditMode. Backend token verification and HTTPS wallet transport remain separate unimplemented gates.
+
+## Shared player authentication bootstrap (Section 83)
+
+- Added `PlayerAuthenticationBootstrap` as the shared serialized initialization/sign-in boundary for Unity Services and Unity Authentication.
+- The bootstrap initializes Unity Services, checks `IsAuthorized` (not merely `IsSignedIn`), and calls `SignInAnonymouslyAsync` only when the current player is not authorized. Unity documents this method as restoring a cached player session when one exists; when none exists, it creates a new anonymous player.
+- The bootstrap does not clear session credentials, sign out users, or intentionally replace an identity. Anonymous accounts still need a linked platform identity/account recovery path to avoid loss on uninstall.
+- `NusantaraRoomService.InitializeAsync` now delegates to this shared bootstrap instead of maintaining a separate `isInitializing` loop. This is the first integration consumer; profile and wallet composition roots should use the same bootstrap before invoking their authenticated transports.
+- Added injected-dependency EditMode source tests for already-authorized state, sign-in path, failed authorization, cancellation, and null dependencies.
+- Added explicit `Unity.Services.Core` assembly reference to Player.
+- No Unity compile, Package Manager resolution, EditMode execution, backend token verification, or Android runtime test has been performed.
