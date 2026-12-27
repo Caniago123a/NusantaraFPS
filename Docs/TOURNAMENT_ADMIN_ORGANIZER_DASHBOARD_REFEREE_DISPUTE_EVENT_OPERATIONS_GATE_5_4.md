@@ -167,3 +167,8 @@ Documentation and authority contract only. No admin dashboard, referee console, 
 ## Addendum — Tournament anti-cheat case visibility and referee limits Gate 5.5
 
 Organizer/referee dashboard may show only permission-filtered case state and evidence references. Raw anti-cheat telemetry, secrets and private security signals remain restricted to authorized Security Operations. Referee recommendation cannot overwrite Match Authority result or impose platform sanction; Moderation Authority owns sanctions and appeals. No live enforcement tooling is implemented.
+
+
+## Addendum — Championship publication and staff boundaries Gate 5.6
+
+Organizer/referee dashboard may prepare or review championship publication but cannot declare champion, overwrite Match Authority result, select MVP outside approved event policy, grant rewards or silently edit Hall of Fame. Tournament Authority commits final placement/publication revisions; owning reward domains fulfill grants.
