@@ -211,3 +211,21 @@ These are DTO/source-contract cases only. No automated tests, backend transfer e
 - [ ] Logs contain no bearer tokens, credentials, or unnecessary personal data.
 
 These are backend integration/security test requirements only. No database, backend runtime, endpoint, automated test suite, or live transfer has been deployed or run.
+
+
+### L. Backend architecture release-gate checks (DESIGN — NOT RUN)
+
+- [ ] API resolves internal account only from a verified identity-provider token.
+- [ ] Public player IDs cannot authorize private profile, wallet, or account operations.
+- [ ] Wallet, Store, progression, tournament, match, and profile modules enforce their own mutation ownership.
+- [ ] Wallet ledger and idempotency record commit in the same transaction as wallet balance changes.
+- [ ] Transactional outbox delivery is idempotent and cannot repeat wallet mutations.
+- [ ] Google Play receipt verification is server-side; client purchase callbacks alone never credit diamonds.
+- [ ] Tournament prize credits require a finalized trusted award ID and are idempotent.
+- [ ] Match results originate only from trusted match authority and a locked 5v5 roster.
+- [ ] Local practice and client-submitted K/D/A cannot grant XP, diamonds, or competitive statistics.
+- [ ] Secrets, service credentials, and database credentials are absent from client builds and repository history.
+- [ ] Backup restore, ledger reconciliation, privacy retention, and account recovery are tested before production.
+- [ ] Provider, hosting, database, quotas, overage costs, and migration path are documented before Gate 1 implementation.
+
+These are architecture release gates only; no backend or production integration test has been run.
