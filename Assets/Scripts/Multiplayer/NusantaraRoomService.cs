@@ -208,7 +208,7 @@ public class NusantaraRoomService : MonoBehaviour
     /// </summary>
     public async Task InitializeAsync()
     {
-        await new PlayerAuthenticationBootstrap().EnsureSignedInAsync();
+        await PlayerAuthenticationBootstrap.Shared.EnsureSignedInAsync();
         SetStatus("Terhubung ke layanan multiplayer.");
     }
 
