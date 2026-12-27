@@ -173,3 +173,8 @@ Documentation and product/integration contract only. No onboarding UI, tutorial 
 - Gate 5.4–5.5: organizer/referee authority, disputes and integrity.
 - Gate 5.8–5.10: monetization transparency, participant portal and communication.
 - Gate 1.5/1.6/1.8 and 2.6: rewards, inventory, trusted stats and match authority.
+
+
+## Addendum — Mobile UX and accessibility Gate 5.12
+
+Tutorial must follow Android accessibility and low-bandwidth requirements: resumable text-first lessons, scalable text, screen-reader semantics, reduced motion, safe offline cache and clear stale-content indication. Cached lesson progress cannot replace server-authoritative event rules acknowledgement or participant consent. No UI implementation or device validation is implied.
