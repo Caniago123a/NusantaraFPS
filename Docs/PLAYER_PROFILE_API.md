@@ -191,3 +191,22 @@ Client account switching is an isolation concern, not an authorization mechanism
 Logout must follow the approved server revocation contract and then clear local credentials safely. Local credential deletion alone does not prove server-side revocation. Refresh rotation, expiry, replay/reuse response, session-family revocation, device limits, and step-up requirements remain server-owned and must be defined by the selected provider/backend contract. Never log provider proofs, game-session credentials, Authorization headers, linking/recovery challenges, or recovery proofs.
 
 These are security requirements only. No new endpoint, token format, lifetime, refresh grace period, MFA policy, recovery channel, device limit, or rate-limit value is defined by this draft.
+
+
+### Match history privacy and pagination security (Section 122)
+
+The current API draft still does **not** define a match-history endpoint or authorize public/party/team access to private match history. Do not invent a route, DTO, query parameter or visibility rule from the profile or leaderboard contracts.
+
+Before any match-history API is designed:
+- Private history reads must authenticate with a valid Nusantara-issued game-session credential. Provider proof remains exchange-only.
+- The backend derives the canonical owner from the verified session; client-supplied internal account IDs, public Player IDs and display names never prove ownership.
+- Private history is limited to trusted finalized match records and the participant association established by Match Authority. Client-supplied result, score, winner, duration or statistics cannot create or modify history.
+- Any public/party/team history feature requires a separately approved visibility policy and explicit allowlisted read model. A public-safe player reference does not grant access to private history.
+- Return only audience-approved fields. Never expose internal `game_account_id`, provider subject, provider/session credentials, email, device identifiers, IP address, wallet data or support-only notes. Logs must not contain credentials or private identity payloads.
+- Any future history cursor must be opaque, integrity-protected and bound server-side to the authenticated owner/access context, requested scope, effective page limit, filters, ordering and consistency snapshot/version where applicable. Every continuation request must independently authenticate and authorize the current session.
+- Server enforces a bounded page size and rejects malformed, altered, expired, wrong-owner or query-mismatched cursors with safe documented errors. The client preserves cursor bytes unchanged and never parses, fabricates or treats a cursor as authorization.
+- Approve deterministic ordering and explicitly choose snapshot-consistent or documented best-effort pagination. Define cursor lifetime, traversal/rate bounds, expiry and restart behavior before implementation. No numeric values or cursor format are implied.
+- Account switch/logout/revocation must isolate and clear prior-account private history pages; delayed responses or old cursors cannot populate or authorize a different account.
+- History ingestion and reads must reconcile against Section 121 immutable finalized results and remain idempotent. History reads never mutate wallet state; ordinary matches award no diamonds.
+
+These are future backend acceptance requirements. No match-history route, public-history feature, DTO/schema, cursor format, retention/deletion policy, visibility default or backend implementation is defined by this document.
