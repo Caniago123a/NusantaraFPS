@@ -160,3 +160,11 @@ The backend pagination contract must additionally define and enforce all of the 
 - A client may detect duplicates across pages for display diagnostics, but must not silently rewrite ranks, deduplicate authoritative data, or infer a new cursor. Restart behavior must follow the published API contract.
 
 These are backend acceptance requirements, not a claim that the current client can verify cursor authenticity or global pagination consistency.
+
+### Profile and leaderboard data-scope boundary (Section 112)
+
+Profile/career totals and season leaderboard rows are distinct server-owned read models. A profile's lifetime `matchesPlayed`, `wins`, and other career totals must not be substituted for season-scoped leaderboard values. Matching public-safe `playerId` values are display references only; they do not prove account ownership, identical snapshot time, freshness, or atomic consistency.
+
+The authenticated `/v1/me/profile-summary` response remains scoped to the verified game session. Leaderboard entries remain public-safe season rows. Clients must not join these models using internal `game_account_id` or provider subject, overwrite one model with values from the other, or infer rank from career totals. Until a shared snapshot/version or dedicated aggregate response is explicitly designed and implemented, profile and leaderboard reads may refresh independently and the UI must not claim they are atomic.
+
+Any future aggregate consistency contract must define its snapshot/version semantics and backend acceptance tests before client wiring. No shared snapshot field, endpoint, aggregate DTO, freshness guarantee, or transport is implied by this draft.
