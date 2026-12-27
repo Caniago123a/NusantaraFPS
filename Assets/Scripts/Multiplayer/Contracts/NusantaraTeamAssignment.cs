@@ -50,9 +50,13 @@ public static class NusantaraTeamAssignment
                 return false;
             }
 
+            // Normalize before uniqueness checks so whitespace cannot create
+            // two distinct keys for the same stable player identifier.
+            playerId = playerId.Trim();
+
             if (!uniqueIds.Add(playerId))
             {
-                error = "Daftar pemain mengandung ID duplikat.";
+                error = "Daftar pemain mengandung ID duplikat setelah normalisasi.";
                 assignments.Clear();
                 return false;
             }
