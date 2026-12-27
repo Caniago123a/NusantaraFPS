@@ -1630,3 +1630,16 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Clarified Multiplayer Services 2.6.0 WithPlayerMapping maps NGO client IDs to session player IDs only; it is not Nusantara Account ID mapping. Current manifest does not directly declare Netcode for GameObjects, so no NGO-specific option was enabled.
 - Runtime implementation remains gated on resolving package 2.6.0 in Unity 6.3 and verifying concrete player/event API signatures. No runtime source changed; no backend endpoint deployed, Unity compile, NUnit execution, live session test, Android build, or online 5v5 test was performed.
 - Next gate: verify exact SDK API in Unity, implement read-only membership adapter and pure reconciliation tests, then add trusted backend batch identity resolution.
+
+
+## 45. WP-B follow-up — backend batch identity resolution contract (2026-12-27)
+
+- Contract document: `Docs/WP_B_BACKEND_BATCH_IDENTITY_RESOLUTION_CONTRACT_2026-12-27.md`.
+- Defined the minimum secure backend contract for mapping Unity Authentication Player IDs to stable Nusantara Account IDs. Existing semantics remain ParticipantId = Unity Player ID and AccountId = Nusantara Account ID.
+- Critical trust-boundary decision: a player's Unity idToken proves only the token owner's identity. The public client endpoint is self-resolution only (`POST /v1/me/account)); it accepts a bearer idToken and derives Player ID from verified claims, never from a request-body identifier.
+- Defined a separate server-to-server batch endpoint (`POST /internal/v1/rooms/{roomId}/identity-resolution`) for a trusted room/match authority. An ordinary player token cannot authorize this endpoint. A client-submitted list of ten IDs is not a trusted membership snapshot.
+- Documented Unity idToken verification requirements: JWKS signature validation, expected signing algorithm/key ID, exp/nbf, issuer validation when present, configured project/environment scope, and deriving the principal from verified claims. Unity docs describe project_id and iss as optional claims; actual token shape for the configured project/environment must be confirmed before production.
+- Defined suggested persistence constraints, atomic/idempotent mapping creation, audit requirements for linking/recovery, rate limits, replay/stale-snapshot protection, fail-closed errors, and acceptance tests.
+- The exact server-side authority that obtains the current Unity session member list remains unresolved and must be verified against the chosen Multiplayer Services architecture. Client-side room membership alone cannot authorize a production batch resolution.
+- Documentation only: no backend source, SQL migration, hosting provider, database, endpoint, credentials, or secrets were created/configured. No Unity compile, NUnit/backend tests, deployment, live session, Android build, or online 5v5 test was performed.
+- Next gate: audit existing Backend/ wallet/account artifacts and align this contract without creating a duplicate account system; then select a low-cost hosting/runtime only after cost, secret management, and authority requirements are understood.
