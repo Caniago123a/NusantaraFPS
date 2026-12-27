@@ -231,6 +231,83 @@ public class NusantaraMultiplayerContractTests
         Assert.AreEqual(0, assignments.Count);
     }
 
+    private static void CreateIdentityBindingFixture(
+        out NusantaraRoomRosterSnapshot roster,
+        out List<NusantaraSessionMemberIdentity> sessionMembers,
+        out Dictionary<string, GameTeam> assignments,
+        out List<string> spawnedAccounts)
+    {
+        var participants = CreateLockedRoster();
+        Assert.IsTrue(NusantaraRoomRosterSnapshot.TryCreate(
+            "identity-room", 7, true, participants, out roster, out var error), error);
+
+        sessionMembers = new List<NusantaraSessionMemberIdentity>();
+        assignments = new Dictionary<string, GameTeam>(StringComparer.Ordinal);
+        spawnedAccounts = new List<string>();
+        foreach (var participant in roster.Participants)
+        {
+            sessionMembers.Add(new NusantaraSessionMemberIdentity(
+                participant.AccountId, participant.ParticipantId));
+            assignments.Add(participant.AccountId, participant.Team);
+            spawnedAccounts.Add(participant.AccountId);
+        }
+    }
+
+    [Test]
+    public void IdentityBinding_AcceptsExactTrustedSessionRosterAssignmentsAndSpawnedPlayers()
+    {
+        CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
+        Assert.IsTrue(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out var error), error);
+    }
+
+    [Test]
+    public void IdentityBinding_RejectsParticipantIdThatDoesNotMatchTrustedSessionMember()
+    {
+        CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
+        members[0] = new NusantaraSessionMemberIdentity("account-g-0", "different-session-participant");
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+    }
+
+    [Test]
+    public void IdentityBinding_RejectsMissingOrExtraAssignmentAccount()
+    {
+        CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
+        assignments.Remove("account-g-0");
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+
+        CreateIdentityBindingFixture(out roster, out members, out assignments, out spawned);
+        assignments.Remove("account-g-0");
+        assignments.Add("unlisted-account", GameTeam.Garuda);
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+    }
+
+    [Test]
+    public void IdentityBinding_RejectsAssignmentTeamThatDiffersFromLockedRoster()
+    {
+        CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
+        assignments["account-g-0"] = GameTeam.Rajawali;
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+    }
+
+    [Test]
+    public void IdentityBinding_RejectsSpawnedPlayerSetWithMissingOrDuplicateAccount()
+    {
+        CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
+        spawned[0] = "unlisted-account";
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+
+        CreateIdentityBindingFixture(out roster, out members, out assignments, out spawned);
+        spawned[0] = spawned[1];
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+    }
+
     private static int CountTeam(Dictionary<string, GameTeam> assignments, GameTeam team)
     {
         int count = 0;
