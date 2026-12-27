@@ -75,9 +75,10 @@ namespace NusantaraFPS.Player
                 match = item;
             }
 
-            if (match == null || match.category != expectedCategory)
+            if (match == null || match.category != expectedCategory ||
+                match.itemType != NusantaraStoreItemType.Cosmetic || !match.isAvailable)
             {
-                errorCode = "cosmetic_loadout_category_mismatch";
+                errorCode = "cosmetic_loadout_category_type_or_availability_mismatch";
                 return false;
             }
 
