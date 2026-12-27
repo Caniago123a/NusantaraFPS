@@ -173,3 +173,8 @@ Anti-cheat technology/provider, client integrity support, server telemetry schem
 ## 15. Implementation status
 
 Documentation and security contract only. No anti-cheat client/runtime, detection model, fraud scoring service, tournament case backend, enforcement automation, moderation integration, security operations dashboard, production alerting, deployment, Unity/Android test or live tournament enforcement has been implemented or verified.
+
+
+## Addendum — Championship/Hall of Fame Gate 5.6
+
+Security findings under Gate 5.5 may block publication until Tournament Authority resolves the affected integrity case under published policy. A risk signal alone does not establish a false champion or justify public accusation. Champion/MVP publication must reference finalized trusted records; no Hall of Fame mutation is authorized by Security Operations alone.
