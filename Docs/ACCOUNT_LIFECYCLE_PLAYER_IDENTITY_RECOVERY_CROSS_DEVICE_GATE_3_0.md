@@ -124,3 +124,7 @@ Provider login, metode pemulihan, metode step-up/MFA, masa sesi, batas perangkat
 Gate 3.0 adalah desain dan kontrak. Tidak ada provider identity baru, registrasi permanen, linking/recovery endpoint, session manager produksi, database migration, UI login, push security alert, deployment, test, Unity compilation, atau Android validation yang diklaim selesai.
 
 **Kriteria keluar Gate 3.0:** provider dan threat model disetujui; token verifier serta account mapping diuji; guest upgrade dan cross-device recovery lulus; linking conflict/replay diuji; session revoke/rotation berjalan; aset server tetap konsisten; privacy/legal review dan runbook dukungan disetujui.
+
+## Addendum — Provider token verification and game session Gate 3.1
+
+Gate 3.1 memisahkan provider credential, internal account mapping dan game session. Backend wajib memverifikasi token melalui mekanisme resmi provider dan menegakkan uniqueness `(provider_key, provider_subject)` secara atomik. Client tidak boleh memilih account ID atau menerbitkan sesi. Guest upgrade harus mempertahankan account ID/aset; konflik linking tidak boleh memicu merge otomatis. Refresh rotation, reuse detection, logout dan revocation wajib server-side. Provider, token format, verifier mechanism, lifetime, session limits dan biaya tetap terbuka. Lihat `Docs/AUTH_PROVIDER_TOKEN_VERIFICATION_SECURE_SESSION_GATE_3_1.md`. Tidak ada verifier/session runtime yang diklaim aktif.
