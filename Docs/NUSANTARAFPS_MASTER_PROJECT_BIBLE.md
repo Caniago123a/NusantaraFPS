@@ -1107,3 +1107,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Season snapshot harus versioned dan immutable; koreksi melalui revision/superseding publication, career lifetime tetap terpisah.
 - Anti-cheat signal adalah sinyal investigasi, bukan bukti otomatis untuk sanksi permanen.
 - Gate 4.4 dokumentasi/kontrak saja. Belum ada rating engine, leaderboard backend/API/UI, season service, deployment atau Unity/Android validation.
+
+
+## 92. Gate 4.5 — Competitive Matchmaking Rating (MMR), Skill Rating & Matchmaking Fairness (27 Desember 2026)
+
+- Dokumen: `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`.
+- Rating Authority terpisah dari Matchmaking, Match, Progression dan Leaderboard Authority.
+- MMR hanya diperbarui dari hasil competitive match yang finalized dan diverifikasi Match Authority; practice, bot, incomplete, void, replay dan client-submitted result dikecualikan.
+- Ranked 5v5 tetap tepat 10 akun unik manusia, 5 GARUDA dan 5 RAJAWALI; Match Authority mengunci roster.
+- MMR/skill estimate, leaderboard position, dan 21 tier XP adalah konsep berbeda. Tournament, casual, private room tidak otomatis memengaruhi MMR.
+- Formula, parameter, team-balance objective, party aggregation/splitting, placement, region/latency, disconnect, season carryover/reset dan public rating masih terbuka.
+- Risk signals bukan bukti otomatis untuk sanksi permanen atau confiscation rating.
+- Gate 4.5 dokumentasi/kontrak saja. Belum ada rating engine, matchmaking runtime, team balancer, ranked UI, deployment atau Unity/Android validation.
