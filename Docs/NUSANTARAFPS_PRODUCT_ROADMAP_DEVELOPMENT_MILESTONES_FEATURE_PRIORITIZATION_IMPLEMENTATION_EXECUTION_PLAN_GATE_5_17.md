@@ -276,3 +276,7 @@ The prototype scene builder creates only a single local practice scene and appen
 Only `ProjectSettings/ProjectVersion.txt` is tracked under ProjectSettings. No tracked EditorBuildSettings/ProjectSettings asset, custom Android manifest, Gradle template, keystore, APK or AAB was found. This is not proof Unity cannot generate defaults. Android Build Support, SDK/NDK/JDK, Player Settings, signing and build must be checked in Unity Editor. No secrets should be committed.
 
 Detailed evidence checklist is in `Docs/ANDROID_BUILD_SETTINGS_AND_PROTOTYPE_SCENE_PREFLIGHT_WP_B_GATE_5_17.md`. WP-B remains statically audited but not Unity-validated.
+
+## 17. WP-B combat prototype audit and source correction
+
+Static source review covered local bot spawn/AI, weapon raycast, target/player health, respawn, TDM score/KDA/assists, HUD, team identity and mobile input. The prototype is local-only and not an authoritative online match implementation. A source defect was corrected: team-identified practice bot damage now contributes to assist attribution, and bot eliminations use the same player elimination path as K/D/A and team scoring. Commit `f0bf360de637e325e04e108ea1e8f39c5bfa6f3c`. No Unity compilation or tests were run; treat this as an unverified source correction until Editor validation. Details are in the WP-B preflight document.
