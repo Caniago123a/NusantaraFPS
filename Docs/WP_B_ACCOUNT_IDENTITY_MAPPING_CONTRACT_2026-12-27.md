@@ -85,3 +85,14 @@ No Unity compile, NUnit execution, backend deployment, live session test, Androi
 
 ## Next step
 Inspect the resolved Multiplayer Services 2.6.0 package in Unity 6.3 and implement a minimal read-only session membership adapter only after the exact SDK API is confirmed. In parallel, plan the smallest secure backend endpoint for resolving the verified Unity Player ID to a Nusantara Account ID.
+
+
+## PostgreSQL schema draft alignment (Section 76)
+
+The design-only additive draft at `Backend/postgres/003_account_identity_mapping_schema.sql` defines:
+- `nusantara_accounts.account_id` as a stable UUID owned by the backend.
+- `unity_account_identities` as a project- and environment-scoped mapping from a verified Unity Player ID to that Account ID.
+- A partial unique constraint for active Unity principal ownership, plus retained revocation history.
+- An audit table for identity link/revoke/recovery review.
+
+This DDL is not deployed or executed. It does not authenticate requests or enforce API authorization by itself. Wallet draft migrations 001/002 still use legacy `player_id` names; their values are intended to be Nusantara Account IDs. A separate compatibility-reviewed additive migration is required before deployment to reconcile those fields with UUID `account_id`. Do not assume the new identity schema is already connected to wallet tables.
