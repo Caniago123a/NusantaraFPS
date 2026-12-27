@@ -209,3 +209,8 @@ Each launch stage requires reviewed dashboards, alert ownership, incident runboo
 ## Addendum — Tournament event SRE operations Gate 5.15
 
 Live event operations must use Gate 2.8 incident runbooks, service ownership, alert review, cost monitoring, backup/restore controls and evidence-based recovery. Integrity uncertainty holds bracket advancement/reward settlement. Pause/restart must be authorized by the owning domain and must not blindly retry wallet mutations or erase match/audit history. Numeric SLOs, alert thresholds and staffing remain open.
+
+
+## Addendum — Continuity, recovery and governance Gate 5.16
+
+Disaster recovery plans must include maintainer/account access recovery, provider exit, cost spike, data corruption, identity compromise, wallet reconciliation and orderly pause/shutdown. Recovery objectives and staffing remain open until measured and approved. No restore drill, failover or production continuity is claimed.
