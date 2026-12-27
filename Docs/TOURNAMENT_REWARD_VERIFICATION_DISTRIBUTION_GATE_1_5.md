@@ -198,3 +198,8 @@ Ranked qualification and seeding are admission/placement inputs only; they do no
 ## Addendum — Registration and check-in do not authorize awards Gate 5.1
 
 Registration, captain assignment, roster lock and check-in are not tournament prize eligibility or wallet credit. Tournament awards still require trusted Match Authority results, Tournament Authority FINALIZED lifecycle and Wallet atomic ledger settlement under Gate 1.5. No manual support/captain reward grant is allowed. See `Docs/TOURNAMENT_REGISTRATION_TEAM_GUILD_ROSTER_CAPTAIN_AUTHORITY_CHECKIN_GATE_5_1.md`.
+
+
+## Addendum — Tournament match completion before award settlement Gate 5.2
+
+Gate 5.2 schedule, lobby readiness and match completion are not prize authorization. Tournament Authority advances only after Match Authority trusted finalization and the tournament reaches the required FINALIZED lifecycle under Gate 1.5. Disputed, void, incomplete or invalid match cannot create award credit. Wallet remains sole ledger authority.
