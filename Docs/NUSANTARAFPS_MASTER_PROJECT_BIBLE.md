@@ -889,3 +889,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Match Authority tetap satu-satunya penentu 10 pemain unik dan 5v5 faction roster. Party split/keep-together policy belum diputuskan.
 - Capacity, leader succession, invite expiry, queue freeze/cancel, privacy defaults dan matchmaking policy masih keputusan terbuka; jangan mengarang angka atau algoritma.
 - Gate 2.4 desain saja. Party service/API, UI, matchmaking/room integration, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
+
+
+## 72. Matchmaking Queue, Quick Match & Private Room Integration — Gate 2.5 (27 Desember 2026)
+
+- Dokumen baru `Docs/MATCHMAKING_QUICK_MATCH_PRIVATE_ROOM_GATE_2_5.md`.
+- Matchmaking Authority mengelola admission, queue ticket, pencarian kandidat dan allocation; Party service tetap memiliki membership; Room Authority memiliki private room; Match Authority tetap mengunci roster pertandingan.
+- Queue ticket server-owned, idempotent, terikat akun, playlist dan party membership revision. Cancel adalah request yang harus direkonsiliasi dengan allocation; reconnect membaca ticket yang sama.
+- Standard online 5v5 memerlukan tepat 10 pemain unik dan 5 pemain per faksi melalui Match Authority. Tidak boleh mengisi bot secara diam-diam ke playlist 5v5 standar.
+- Private room terpisah dari Quick Match; room code bukan otorisasi tunggal. Join/setting/start harus divalidasi Room Authority dan Match Authority.
+- MMR, balancing, region/latency, party split, queue timeout, room capacity/code, hosting provider dan bot-fill tetap keputusan terbuka.
+- Gate 2.5 desain saja. Queue backend, room service, authoritative hosting, UI, tests, deployment dan Unity/Android validation belum dibuat/dijalankan.
