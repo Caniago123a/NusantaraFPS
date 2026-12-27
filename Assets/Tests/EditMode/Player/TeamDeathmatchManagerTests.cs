@@ -20,8 +20,8 @@ namespace NusantaraFPS.Player.Tests
         [SetUp]
         public void SetUp()
         {
-            managerType = Type.GetType("TeamDeathmatchManager, Assembly-CSharp");
-            identityType = Type.GetType("TeamIdentity, Assembly-CSharp");
+            managerType = Type.GetType("TeamDeathmatchManager, NusantaraFPS.Match");
+            identityType = Type.GetType("TeamIdentity, NusantaraFPS.Combat");
             Assert.IsNotNull(managerType, "TeamDeathmatchManager type was not found.");
             Assert.IsNotNull(identityType, "TeamIdentity type was not found.");
 
