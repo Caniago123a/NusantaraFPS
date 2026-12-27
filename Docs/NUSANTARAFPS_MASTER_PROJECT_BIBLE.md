@@ -1451,3 +1451,12 @@ The local practice stack has a bot spawner/AI, center-screen raycast weapon, pla
 ## 27. WP-B respawn and combat lifecycle audit
 
 Static review checked friendly-fire rejection, death guards, respawn delay/team spawn safety/match-end suppression, practice-bot replacement, AI stop conditions and local match HUD event lifecycle. Corrected `PlayerHealth.RestoreHealth` so healing cannot put health outside the valid range when serialized max health is invalid, and dead players/non-positive heals are ignored. Commit `9328e37f376929ec46da6a911f0972ac1537d5f8`. No Unity compilation or runtime/device tests have been performed; online/server-authoritative behavior remains unimplemented.
+
+
+## 28. WP-B follow-up — Shared Contracts assembly and GUID stability audit (2026-12-27)
+
+- Audit document: `Docs/SHARED_CONTRACTS_ASSEMBLY_GUID_STABILITY_AUDIT_WP_B_FOLLOWUP.md`.
+- Re-fetched the three assembly definitions from the work branch. The declared graph is Player → Economy → Contracts, plus Player → Contracts; Contracts has no references. Player enables Unity Engine references; Economy and Contracts disable them. This is a static configuration observation, not a Unity compile result.
+- GitHub Contents API returned 404 for the four moved scripts' expected `.meta` paths under both the new Contracts folder and the old Player folder. This means no tracked metadata file was found at those queried paths; it does not establish the state of any local Unity-generated files.
+- Do not invent replacement GUIDs remotely. Unity import, serialized-reference inspection, missing-script/Console review, and any metadata remediation must happen in the actual Unity project with a backup.
+- Status remains source audit only. Package resolution, Unity compilation, EditMode tests, scene generation, Play Mode, Android build and device tests are NOT RUN.
