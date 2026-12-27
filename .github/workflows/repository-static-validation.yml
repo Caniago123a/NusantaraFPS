@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   static-validation:
-    name: JSON and Unity project metadata checks
+    name: Repository syntax and Nusantara source invariants
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -25,5 +25,5 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate repository JSON and Unity metadata
+      - name: Validate repository syntax and Nusantara source invariants
         run: python Tools/ci/validate_repository.py
