@@ -37,6 +37,9 @@ namespace NusantaraFPS.Economy.Tests
             snapshot.tournamentRewardBalance = 1;
             snapshot.revision = " ";
             Assert.IsFalse(snapshot.TryValidate(out _));
+
+            snapshot.revision = new string('r', 257);
+            Assert.IsFalse(snapshot.TryValidate(out _));
         }
 
         [TestCase(DiamondBucket.TopUp)]
@@ -58,6 +61,10 @@ namespace NusantaraFPS.Economy.Tests
             var request = ValidRequest();
             request.recipientPublicPlayerId = " ";
             Assert.IsFalse(request.TryValidate(out var error));
+            Assert.AreEqual("recipient_public_player_id_invalid", error);
+
+            request.recipientPublicPlayerId = new string('P', 129);
+            Assert.IsFalse(request.TryValidate(out error));
             Assert.AreEqual("recipient_public_player_id_invalid", error);
 
             request = ValidRequest();
@@ -91,6 +98,11 @@ namespace NusantaraFPS.Economy.Tests
             Assert.IsTrue(result.TryValidate(out var error));
             Assert.IsNull(error);
 
+            result.transactionId = new string('t', 257);
+            Assert.IsFalse(result.TryValidate(out error));
+            Assert.AreEqual("transfer_success_payload_invalid", error);
+
+            result.transactionId = "txn_001";
             result.senderWallet = null;
             Assert.IsFalse(result.TryValidate(out error));
             Assert.AreEqual("transfer_success_payload_invalid", error);
