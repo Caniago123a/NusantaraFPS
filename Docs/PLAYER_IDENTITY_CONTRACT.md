@@ -41,3 +41,10 @@ Do not enable purchased diamonds, player-to-player transfers, paid tournament en
 ## Status
 
 Design contract and interface only. No login UI, provider adapter, backend validation, account linking, or production authentication has been implemented or tested in Unity.
+
+
+## Gate 0.5 — UGS ID Token verifier security boundary
+
+The future verifier must validate UGS ID token signatures against Unity's official JWKS using a maintained JWT library; decoding alone is not authentication. It must validate issuer, time claims, project/environment, subject, and audience only as required by the current official Unity token profile. Unknown key refresh is bounded; if no trusted key is available, verification fails closed. Provider subject is derived only from verified claims and mapped transactionally to a server-generated internal game account. Tokens and Authorization headers must be redacted from all logs. The identity service has no wallet/economy mutation authority.
+
+This is a design contract only. No verifier, endpoint, backend, sandbox, or tests have been implemented or run. Recheck Unity's current token profile and Unity 6.3 resolved packages before implementation.
