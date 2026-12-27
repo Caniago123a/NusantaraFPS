@@ -1,7 +1,9 @@
 {
   "name": "NusantaraFPS.Economy",
   "rootNamespace": "NusantaraFPS.Economy",
-  "references": [],
+  "references": [
+    "NusantaraFPS.Contracts"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
