@@ -140,3 +140,8 @@ Gate 3.6 adalah rancangan UX dan kontrak integrasi. Belum ada Unity UI scene/pre
 Gate dapat ditutup setelah UX dan accessibility disetujui; API/domain services tersedia; seluruh tindakan terhubung ke authority server; privacy/block/session/cross-device reconciliation diuji; UI diuji pada perangkat Android target; dan acceptance tests lulus.
 
 **Status akhir Gate 3.6:** dokumentasi dan kontrak saja — tidak ada UI/runtime yang diklaim selesai.
+
+
+## Addendum — Safety Center integration Gate 3.7
+
+Social Hub dapat menautkan Blocked Players, Reporting Center, report receipt/status milik sendiri dan appeal entry bila eligible. Semua data berasal dari Social/Moderation authority; UI tidak menampilkan reporter identity, restricted evidence, moderator notes atau hidden detection signals. Report bukan keputusan bersalah; appeals mengikuti sanction/case authorization. Lihat `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`. Tidak ada UI integration yang diimplementasikan.
