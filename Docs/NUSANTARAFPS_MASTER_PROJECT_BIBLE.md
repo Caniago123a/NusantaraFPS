@@ -1131,3 +1131,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Standard 5v5 wajib 10 pemain manusia unik, 5 GARUDA dan 5 RAJAWALI; Match Authority mengunci roster, tanpa silent bot fill.
 - Disconnect, outage, reconnect, forfeit, remake, season reset/carryover dan reward butuh policy resmi.
 - Gate 4.6 dokumentasi/kontrak saja. Belum ada Ranked runtime, placement engine, promotion/demotion service, UI, deployment atau Unity/Android validation.
+
+
+## 94. Gate 4.7 — Ranked Season Rewards, Competitive Milestone Rewards & Reward Distribution Integrity (27 Desember 2026)
+
+- Dokumen: `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`.
+- Season reward hanya berasal dari immutable finalized season snapshot setelah review/dispute window yang disetujui; milestone hanya dari trusted finalized event.
+- Reward Orchestrator hanya mengoordinasikan intent dan receipt. Wallet, Inventory, Achievement dan Progression masing-masing tetap satu-satunya authority untuk fulfillment domain-nya.
+- Idempotency key, durable receipt, retry, partial fulfillment, correction dan reconciliation harus mencegah efek grant ganda.
+- Diamond reward Ranked tetap diblokir sampai Wallet menyetujui source khusus `RankedSeasonReward`, bucket mapping, ledger, provenance, transfer dan correction policy. Jangan reuse TopUp, TournamentPrize, MissionReward atau AchievementReward.
+- Aturan global yang sudah berlaku tidak berubah: semua diamond TopUp dan hadiah turnamen tetap dapat ditransfer antarpemain dengan provenance audit. Prioritas belanja bucket masih belum diputuskan.
+- No reward amount, item quantity, claim deadline, fallback atau clawback policy invented.
+- Gate 4.7 dokumentasi/kontrak saja; belum ada catalog, settlement worker, reward grant runtime, Wallet source, deployment atau Unity/Android validation.
