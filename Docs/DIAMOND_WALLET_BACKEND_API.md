@@ -117,7 +117,7 @@ HTTP 409 pada v1 dikhususkan untuk pemakaian ulang request ID dengan payload ber
 - `Idempotency-Key` wajib sama persis dengan `requestId` pada body dan dipakai kembali bersama payload identik saat retry.
 - `GET /v1/wallet` mengembalikan `accountId` yang diturunkan server dan saldo dua bucket.
 - `POST /v1/wallet/transfers` pada HTTP 200 hanya mengembalikan hasil sukses: `accepted: true`, `transactionId`, dan `senderWallet`. Snapshot wallet penerima tidak dikirim ke pengirim untuk menjaga privasi saldo penerima.
-- Kegagalan dikembalikan sebagai HTTP non-2xx dengan object `{ "errorCode": "..." }` sesuai tabel kode dan status HTTP di atas. HTTP 409 hanya untuk request ID yang digunakan ulang dengan payload berbeda; replay request identik yang telah berhasil mengembalikan hasil sukses asli.
+- Kegagalan dikembalikan sebagai HTTP non-2xx dengan object `{ "errorCode": "..." }` sesuai tabel kode dan status HTTP di atas. Respons penolakan hanya berisi `errorCode` (tanpa `transactionId` dan tanpa `senderWallet`); klien menolak kode yang tidak tercantum dalam allowlist v1. HTTP 409 hanya untuk request ID yang digunakan ulang dengan payload berbeda; replay request identik yang telah berhasil mengembalikan hasil sukses asli.
 - Respons sukses yang hilang karena timeout tidak berarti transfer gagal. Klien harus mengulang request dengan Idempotency-Key dan payload yang sama, bukan membuat request ID baru.
 
 ## Batas integrasi Unity dan autentikasi
