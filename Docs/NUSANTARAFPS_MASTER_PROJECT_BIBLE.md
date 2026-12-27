@@ -1472,3 +1472,13 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - The editor builder creates one local prototype scene and a neutral practice target. The neutral target is damageable but does not represent an enemy combatant or award team score. The generated scene and Build Settings entry are not confirmed until the Editor builder is actually run.
 - No code behavior is promoted to runtime-ready based on this audit. Package resolution, Unity compilation, EditMode tests, Editor scene generation, Play Mode, Android build/device testing, backend deployment and online multiplayer testing remain NOT RUN.
 - Next gate remains actual Unity 6.3 LTS import/compile and local prototype acceptance checks. Keep the owner's Android-only/low-budget constraint; do not imply a Unity build can be performed from GitHub alone.
+
+
+## 30. WP-B repository configuration inventory audit (2026-12-27)
+
+- Audit document: `Docs/WP_B_REPOSITORY_CONFIGURATION_INVENTORY_AUDIT_2026-12-27.md`.
+- Re-inspected the complete Git tree at commit `afe80df34304a6e543973d06804b4ad473a0d06a` (220 entries; not truncated). Unity target is `6000.3.0f1`; `Packages/manifest.json` exists but `packages-lock.json` does not.
+- Only `ProjectSettings/ProjectVersion.txt` is tracked under ProjectSettings. No tracked `.unity` scenes or `.prefab` assets exist; `Assets/Scenes` and `Assets/Prefabs` are absent. Only two `.meta` files are tracked, both unrelated UI metadata. `.github/workflows` is absent in this snapshot.
+- Re-fetched the Contracts, Economy, Player and both EditMode test asmdefs. Their declared references and test constraints match the previously documented intended configuration. This remains static inspection, not a Unity compile/test result.
+- Decision: do not fabricate package lock, ProjectSettings, Build Settings, scenes, prefabs, GUIDs or Android artifacts from GitHub alone. Keep Unity-dependent acceptance blocked until Unity 6000.3.0f1 can import/compile the project.
+- Package resolution, Unity compilation, EditMode execution, scene generation, Play Mode, Android build/device tests, backend deployment and online 5v5 remain NOT RUN.
