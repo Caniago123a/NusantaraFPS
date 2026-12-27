@@ -1069,3 +1069,16 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Public/friend view mengikuti Gate 3.4 privacy dan Social Authority block rules. Private inventory, moderation, account/recovery/session/payment data tidak boleh bocor.
 - Semua kosmetik profil presentation-only: tidak mengubah combat stat, hitbox, visibility, matchmaking, MMR atau reward. AttributeEquipment competitive bonus tetap disabled sesuai Gate 1.7.
 - Gate 4.1 dokumentasi/kontrak saja. Belum ada catalog aset, asset pipeline/CDN, backend/API, profile UI, moderation scanner, deployment atau Unity/Android validation.
+
+
+## 89. Gate 4.2 — Player Level, XP Progression UI, Rank Display & Career History (27 Desember 2026)
+
+- Dokumen: `Docs/PLAYER_LEVEL_XP_PROGRESSION_RANK_DISPLAY_CAREER_HISTORY_GATE_4_2.md`.
+- Menggunakan katalog `NusantaraProgressionCatalog` yang sudah ada: 21 tier berurutan (16 tier pangkat + 5 tier penghargaan); tidak menambah atau mengganti nama tier.
+- Istilah Player Level tidak otomatis menjadi jalur level numerik baru atau MMR. Jalur terpisah memerlukan keputusan produk dan kontrak tersendiri.
+- XP hanya berasal dari event terpercaya yang telah difinalisasi Match Authority atau layanan campaign tepercaya. Practice/bot, hasil client, match belum selesai dan replay tidak memberi XP kompetitif.
+- UI hanya membaca tier, XP, catalog/policy revision dan threshold yang disediakan server. Progress bar tidak boleh menebak threshold yang belum disetujui.
+- Career history bersifat append-only, idempotent dan dapat diaudit; koreksi memakai event kompensasi, bukan menghapus sejarah.
+- Gate 1.8 tetap menguasai statistik kompetitif/leaderboard; Gate 4.0 achievement tidak dapat mengubah XP/rank.
+- Nilai XP, threshold 21 tier, syarat commendation, reset/season, demotion, reward pool dan kompensasi duplikat tetap belum diputuskan.
+- Gate 4.2 dokumentasi/kontrak saja. Belum ada backend XP, API, UI, career history service, Unity compile, Android build atau test.
