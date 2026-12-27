@@ -70,13 +70,13 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '409':
-          description: Idempotency key reused with a different payload or conflicting transfer state.
+          description: The same requestId was reused with a different payload for the authenticated sender. An identical completed request is replayed as HTTP 200.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '422':
-          description: Business rule rejected the transfer, such as insufficient balance or invalid recipient.
+          description: Business rule rejected the transfer. The response errorCode identifies the specific rejection.
           content:
             application/json:
               schema:
@@ -102,7 +102,7 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
     RateLimited:
-      description: Request rate or transfer limit exceeded.
+      description: Request rate limit exceeded. Transfer business limits use HTTP 422 with transfer_limit_exceeded.
       headers:
         Retry-After:
           description: Seconds before the client may retry, when known.
