@@ -222,3 +222,7 @@ Do not invent tick rate, weapon values, damage, latency limits, hosting provider
 - [ ] Unity 6.3 server build, Android client build and 10-player online tests — not run.
 
 **Gate 2.6 is an authoritative dedicated-server architecture/security contract only. No dedicated server, live combat authority, hosting provider, production deployment or operational online 5v5 is claimed.**
+
+## Addendum — Build artifact and deployment lifecycle Gate 2.7
+
+Dedicated match server release must use a separately built, immutable server artifact identified by source commit, toolchain, protocol version and digest; Android client builds are separate. Deployment/orchestration may allocate, drain and retire instances but cannot change combat authority or match outcomes. A draining instance must stop new allocations and preserve active matches according to an approved policy. Failed allocation/server startup must reconcile tickets and match state; no winner/reward may be fabricated. Provider, server platform, CI, regions, capacity and cost remain open. See `Docs/SERVER_DEPLOYMENT_PIPELINE_BUILD_AUTOMATION_INFRASTRUCTURE_COST_CONTROL_GATE_2_7.md`. No server artifact or deployment is implemented by this addendum.
