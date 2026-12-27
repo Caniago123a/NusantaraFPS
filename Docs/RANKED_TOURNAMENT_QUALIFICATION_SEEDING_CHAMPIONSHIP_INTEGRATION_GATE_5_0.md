@@ -113,3 +113,8 @@ This gate is documentation and integration contract only. No qualification API, 
 ## Addendum — Registration, roster and check-in Gate 5.1
 
 Gate 5.1 follows Gate 5.0 qualification and seeding. Qualification does not create registration automatically. Tournament Authority validates participant consent, captain scope, roster revision, check-in and final roster lock before handing a lineup to Match Authority. See `Docs/TOURNAMENT_REGISTRATION_TEAM_GUILD_ROSTER_CAPTAIN_AUTHORITY_CHECKIN_GATE_5_1.md`. No runtime is implemented.
+
+
+## Addendum — Tournament bracket and match flow Gate 5.2
+
+Qualification/seed and registration/roster lock are prerequisites only. Gate 5.2 creates versioned match slots and schedule but does not change source season standings, MMR or qualification eligibility. Tournament Authority alone advances the bracket from trusted finalized match results. No runtime is implemented.
