@@ -2259,3 +2259,16 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added EditMode source tests for guest warning, linked provider display, fail-closed service outage messaging, authentication-required profile hiding, and null snapshot handling.
 - This is a view adapter only. No scene, prefab, Inspector references, composition root, HTTP transport, endpoint, provider linking, recovery operation, or backend deployment was added.
 - Verification boundary: source and docs committed/read back from GitHub. Unity compilation, EditMode execution, Inspector wiring, scene integration, backend/API integration, Android build/device testing, and production runtime remain unverified.
+
+
+## 93. WP-B — Account overview API and session credential boundary alignment
+
+- Audited Sections 90–92 against Gates 3.1, 3.2, 3.3 and 3.4 and the canonical account identity/wallet alignment decisions.
+- Recorded a critical credential-stage distinction: the current Unity Authentication provider credential is for the trusted provider-verification/exchange boundary; Gate 3.1 specifies a Nusantara game-session credential for subsequent protected APIs. Existing authenticated profile/security adapters currently accept an untyped string and do not distinguish these credential stages.
+- Recorded proposed read-only own-profile and own-security API semantics, both deriving the owner from the verified game session and accepting no client-selected account/player ID. These routes remain proposals, not deployed endpoints.
+- Identified DTO alignment gaps: `PlayerProfile.playerId` must be explicitly mapped to the approved public identifier and must never expose the internal `game_account_id` or provider subject; profile/career fields need Gate 3.4 and trusted Match/Tournament allowlists; account-security wire enums require an explicit mapping.
+- Reaffirmed the canonical owner as one server-issued `game_account_id UUID`. Existing wallet/economy SQL drafts still use legacy TEXT player-ID columns and require separately reviewed, evidence-based additive migration/reconciliation; no blind UUID casts or edits to applied migrations.
+- Preserved the economy rule: both TopUp and TournamentReward diamonds are transferable, with source provenance retained for audit; ordinary matches grant no diamonds.
+- Added `Docs/ACCOUNT_OVERVIEW_API_SESSION_BOUNDARY_SECTION_93.md` with credential boundary, proposed read contracts, privacy allowlists, error handling, implementation sequence, acceptance checklist, and explicit non-claims.
+- No endpoint, backend, OpenAPI schema, HTTP transport, serializer, session storage, verifier, SQL migration, or scene wiring was added. No API/database call, Unity compile, EditMode test, Android build, or live account read was performed.
+- Next safe implementation is gated on approved game-session credential lifecycle, backend verifier/account mapping, and versioned OpenAPI response schemas. Do not connect the current UGS provider-token adapter directly to protected account APIs by guessing.
