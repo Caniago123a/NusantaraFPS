@@ -2,6 +2,8 @@
 
 **Status: API and identity integration contract only.** These routes are conceptual. No HTTP server, identity adapter, wallet transport implementation, database endpoint, or runtime test is present.
 
+**Section 56 authority:** this document is aligned to the approved v1 wire contract in `Docs/DIAMOND_WALLET_BACKEND_API.md` and `Docs/DIAMOND_WALLET_OPENAPI.yaml`. This alignment supersedes the earlier Gate 1.3 draft's `playerId`, `recipientPlayerId`, `bucket`, and snake_case wallet response. Those legacy shapes are not alternative v1 aliases.
+
 ## 1. Objective and authority
 
 Connect the authenticated player session to wallet read, ledger history, transfer intent, and transaction-status retrieval without allowing the Android client to select the wallet owner.
@@ -10,7 +12,7 @@ Authority chain:
 1. Unity identity SDK obtains a short-lived provider token.
 2. Client transport attaches it using the provider's supported authorization mechanism over HTTPS.
 3. Backend identity middleware verifies signature, issuer, audience, expiry, required claims, environment/project and session status according to the selected provider's current official profile.
-4. Backend maps verified provider subject to one stable internal `game_account_id`.
+4. Backend maps verified provider subject to one stable internal `account_id`.
 5. Wallet API derives wallet owner exclusively from that internal account.
 6. Wallet transaction engine (Gate 1.2) performs all mutations.
 7. Client displays only authenticated server responses and never treats local values as authoritative.
@@ -21,7 +23,7 @@ No identity provider is finalized by this document. UGS ID token verification pr
 
 - Base path proposal: `/v1`; HTTPS only.
 - Require a valid short-lived bearer/session credential supported by the selected provider.
-- Never accept `senderPlayerId`, `gameAccountId`, wallet owner, balance, role, transaction status, price, fee, or ledger direction from client as authority.
+- Never accept `senderAccountId`, `gameAccountId`, wallet owner, balance, role, transaction status, price, fee, or ledger direction from client as authority.
 - Use server-derived identity in authorization and database queries.
 - Validate request schema/version, content type, bounded body size, identifiers and integer amount.
 - Use server UTC timestamps. Client timestamps are display hints only.
@@ -40,13 +42,13 @@ Returns the minimal server-resolved player identity needed by the client (public
 ### GET /v1/wallet
 
 Returns only the authenticated caller's wallet snapshot:
-- `playerId`: server public player ID;
-- `balances.top_up`: integer balance;
-- `balances.tournament_reward`: integer balance;
+- `accountId`: server-derived stable Nusantara Account ID;
+- `topUpBalance`: nonnegative integer (int64);
+- `tournamentRewardBalance`: nonnegative integer (int64);
 - `revision`: opaque monotonic revision or version;
 - `asOfUtc`: server timestamp.
 
-No player/account selector query parameter is allowed. Both buckets remain separately visible and both are transferable.
+No account selector query parameter is allowed. The response uses `accountId`, `topUpBalance`, `tournamentRewardBalance`, and `revision`, matching API v1. Both buckets remain separately visible and both are transferable.
 
 ### GET /v1/wallet/transactions?cursor=...
 
@@ -56,8 +58,8 @@ Returns the authenticated caller's own ledger activity with bounded page size, o
 
 Request contains only:
 - `requestId`: one stable idempotency key for this user intent;
-- `recipientPlayerId`: public recipient identifier;
-- `bucket`: `top_up` or `tournament_reward`;
+- `recipientAccountId`: public recipient identifier;
+- `sourceBucket`: `TopUp` or `TournamentReward`;
 - `amount`: positive integer.
 
 There is no sender ID. Server derives sender from verified session. Validate recipient eligibility, self-transfer policy (still undecided), amount, balance, risk restrictions, and approved limits. Both buckets are transferable; the chosen bucket must remain identical on debit and credit.
@@ -170,3 +172,13 @@ Do not invent these decisions or ship client constants before approval.
 - [ ] Unity compile, Play Mode, Android build/device tests run.
 
 **Gate 1.3 is an API/identity integration design contract, not a live service.**
+
+
+## 11. Section 56 canonical v1 alignment
+
+- Canonical wallet owner is stable Nusantara Account ID (`accountId` on the wire; `account_id` in persistence). Unity Authentication Player ID is only the verified authentication subject used by the trusted backend mapping.
+- Canonical transfer request fields are `requestId`, `recipientAccountId`, `sourceBucket`, and `amount`; the `Idempotency-Key` header must equal `requestId`.
+- Canonical bucket strings are exact case-sensitive `TopUp` and `TournamentReward`; no integer enum values or legacy `bucket` alias are accepted.
+- Wallet response fields are `accountId`, `topUpBalance`, `tournamentRewardBalance`, and `revision`. Successful transfer returns senderWallet only; never disclose recipient balance.
+- `GET /v1/wallet/transfers/{transactionId}` remains a proposed capability outside the current approved OpenAPI surface and requires a reviewed API change before implementation.
+- This document supersedes its earlier incompatible draft wire names. It does not claim any endpoint, token verifier, backend, serializer, or database is implemented.
