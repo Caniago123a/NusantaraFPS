@@ -167,3 +167,14 @@ Next product decisions required before numeric XP implementation:
 4. Approve the duplicate permanent-weapon compensation policy.
 
 Until those decisions and the authoritative backend exist, keep progression and rewards as design contracts only.
+
+## Addendum — Achievement, Mission & Reward Integrity Gate 1.9
+
+See `Docs/ACHIEVEMENT_MISSION_REWARD_INTEGRITY_GATE_1_9.md`.
+
+- Mission/achievement progress must derive only from authenticated trusted source events and finalized eligible activities. Client counters, local practice, bots, greybox/debug activity and local saves are not reward authority.
+- XP can only be granted by Progression authority under the existing approved-source policy. XP sources/amounts, tier thresholds and commendation conditions remain pending; Gate 1.9 invents no values.
+- Reward claims are server-derived, revision-checked, idempotent and auditable. Store ownership and weapon entitlements are fulfilled only by their respective authorities.
+- Current Wallet ledger does not define a MissionReward credit source. Mission/achievement diamond grants remain blocked; do not reuse TournamentPrize or mutate balances directly. TopUp and tournament reward diamonds remain transferable with provenance preserved.
+- Daily/weekly cycle schedule, objectives, reward amounts and claim policies remain product decisions.
+- Gate 1.9 is design only; no mission catalog, event consumer, claim API, reward adapter, UI, tests or deployment is implemented.
