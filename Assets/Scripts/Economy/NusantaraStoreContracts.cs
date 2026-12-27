@@ -175,13 +175,50 @@ namespace NusantaraFPS.Economy
         }
     }
 
+    /// <summary>
+    /// Client intent only. It deliberately contains no account ID, price,
+    /// balance, ownership, or bonus values; those are resolved by the server.
+    /// </summary>
     [Serializable]
     public sealed class NusantaraStorePurchaseRequest
     {
         public string requestId;
         public string itemId;
+
+        public bool TryValidate(out string errorCode)
+        {
+            errorCode = null;
+            if (!IsRequestIdentifier(requestId) || !IsRequestIdentifier(itemId))
+            {
+                errorCode = "store_purchase_request_invalid";
+                return false;
+            }
+
+            return true;
+        }
+
+        private static bool IsRequestIdentifier(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value) || value.Length > 80)
+                return false;
+
+            for (int i = 0; i < value.Length; i++)
+            {
+                char c = value[i];
+                if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+                      (c >= '0' && c <= '9') || c == '_' || c == '-'))
+                    return false;
+            }
+
+            return true;
+        }
     }
 
+    /// <summary>
+    /// Shape validation for a server response. This does not prove that a
+    /// purchase is genuine; callers must only consume it from an authenticated
+    /// trusted store service and must never optimistically grant an item.
+    /// </summary>
     [Serializable]
     public sealed class NusantaraStorePurchaseResult
     {
@@ -190,5 +227,36 @@ namespace NusantaraFPS.Economy
         public string errorCode;
         public long remainingDiamondBalance;
         public NusantaraPlayerInventorySnapshot updatedInventory;
+
+        public bool TryValidate(out string validationErrorCode)
+        {
+            validationErrorCode = null;
+            if (remainingDiamondBalance < 0)
+            {
+                validationErrorCode = "store_purchase_balance_invalid";
+                return false;
+            }
+
+            if (accepted)
+            {
+                if (string.IsNullOrWhiteSpace(transactionId) || transactionId.Length > 100 ||
+                    !string.IsNullOrWhiteSpace(errorCode) || updatedInventory == null ||
+                    !updatedInventory.TryValidate(out _))
+                {
+                    validationErrorCode = "store_purchase_success_payload_invalid";
+                    return false;
+                }
+
+                return true;
+            }
+
+            if (string.IsNullOrWhiteSpace(errorCode) || errorCode.Length > 100)
+            {
+                validationErrorCode = "store_purchase_rejection_payload_invalid";
+                return false;
+            }
+
+            return true;
+        }
     }
 }
