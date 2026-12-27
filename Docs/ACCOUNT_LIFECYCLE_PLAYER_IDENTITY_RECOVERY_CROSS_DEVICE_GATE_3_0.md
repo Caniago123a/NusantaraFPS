@@ -138,4 +138,7 @@ Gate 3.2 memperjelas penyimpanan `game_account_id` internal, provider mapping un
 ## Addendum — Account API, session/device controls and recovery Gate 3.3
 
 Gate 3.3 merinci login exchange, refresh, logout satu/semua sesi, pengelolaan perangkat, linking, guest upgrade dan recovery. Recovery tidak boleh mengandalkan public ID atau screenshot dan tidak boleh mengubah wallet/inventory/progression. Session revocation dan challenge sekali pakai wajib server-side, atomic dan diaudit. Lihat `Docs/ACCOUNT_API_SESSION_DEVICE_RECOVERY_WORKFLOW_GATE_3_3.md`. Belum ada login/recovery endpoint atau UI produksi.
-undefined
+
+## Addendum — Profile identity separation Gate 3.4
+
+Gate 3.4 memperjelas pemisahan internal `game_account_id`, public player ID, username dan display name. Public ID/username tidak boleh menjadi credential atau recovery proof. Profil publik memakai allowlist; provider subject, kontak, session/recovery dan payment data tetap privat. Privacy settings dan block state ditegakkan server-side; avatar upload bebas tetap nonaktif sampai pipeline moderasi dan privacy disetujui. Lihat `Docs/PLAYER_PROFILE_PUBLIC_ID_USERNAME_AVATAR_PRIVACY_GATE_3_4.md`. Belum ada profile API/UI/backend produksi.
