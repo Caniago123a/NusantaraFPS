@@ -720,3 +720,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Kedua bucket tetap transferable; provenance tidak berubah ketika transfer.
 - Migration 002 adalah DDL proposal dan belum dieksekusi, diuji sintaks, direview terhadap provider, atau di-deploy. Tidak ada backend/API/worker yang dibuat.
 - Keputusan seperti spending priority, limits/cooldowns, product IDs/harga, refund treatment, dan provider tetap terbuka.
+
+
+## 59. Wallet Backend Transaction Engine Design — Gate 1.2 (27 Desember 2026)
+
+- Dokumen baru `Docs/WALLET_BACKEND_TRANSACTION_ENGINE_GATE_1_2.md`.
+- Menetapkan atomic transfer algorithm, actor-scoped idempotency, canonical payload hash, deterministic row-lock order, overflow checks, full transaction rollback, bounded whole-transaction retry, outbox behavior, dan reconciliation.
+- Memisahkan authority: identity mengautentikasi, Billing memverifikasi purchase, Tournament memverifikasi award, Wallet satu-satunya yang mem-posting ledger.
+- TopUp dan TournamentReward tetap dua bucket terpisah dan keduanya transferable dengan bucket asal yang sama pada debit/kredit.
+- TopUp outage tidak menghasilkan saldo spendable sementara; award turnamen harus final dan dispute selesai; store debit/grant harus atomic atau punya saga/recovery yang terdokumentasi.
+- Tidak ada prosedur SQL, backend API, provider adapter, worker, database deployment, atau tes yang dibuat/dijalankan pada Gate 1.2. Semua acceptance concurrency/failure-injection masih NOT RUN.
