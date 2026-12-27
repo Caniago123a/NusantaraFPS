@@ -191,3 +191,8 @@ Rating model and parameters; ranked playlist definition; eligibility and placeme
 - [ ] Unity compile, Play Mode, Android build/device and real online 5v5 tests — not run.
 
 **Gate 4.5 is documentation and integration contract only. No live MMR, rating engine, ranked matchmaking or operational online 5v5 is claimed.**
+
+
+## Addendum — Ranked playlist and placement lifecycle Gate 4.6
+
+Gate 4.6 menggunakan Rating Authority Gate 4.5 untuk MMR, provisional state dan history. Ranked playlist menentukan policy context; placement adalah calibration state, bukan progression tier. Division/promotion/demotion hanya diturunkan server-side dari policy revision yang disetujui. Ranked queue tetap melalui Matchmaking Authority dan Match Authority lock roster 5v5. Casual/private/tournament tidak otomatis mengubah Ranked MMR. Placement count, formula, division threshold dan season recalibration belum ditetapkan. Lihat `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`. Tidak ada ranked runtime.
