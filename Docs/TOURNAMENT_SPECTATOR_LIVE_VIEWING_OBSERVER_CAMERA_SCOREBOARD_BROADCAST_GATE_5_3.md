@@ -125,3 +125,8 @@ Documentation and architecture contract only. No spectator service, live feed, o
 ## Addendum — Tournament staff and spectator administration Gate 5.4
 
 Organizer/referee dashboard may display and administer spectator policy only through Tournament Authority. Staff observer access is distinct from public spectator access, event-scoped, time-limited and audited. Staff privileges do not grant access to raw hidden anti-cheat telemetry, private player data or unrestricted live tactical feeds. Recording/VOD policy remains separately approved. No admin UI is implemented.
+
+
+## Addendum — Grand Final ceremony and spectator separation Gate 5.6
+
+Ceremony may consume finalized public event snapshots. It is not a match control plane and cannot change spectator permissions, live feed delay, recording or VOD policy. Broadcast and media remain governed by Gate 5.3 consent, privacy, anti-collusion and cost approvals. A post-finalization ceremony must remain possible if live viewing is unavailable.
