@@ -229,3 +229,21 @@ These are backend integration/security test requirements only. No database, back
 - [ ] Provider, hosting, database, quotas, overage costs, and migration path are documented before Gate 1 implementation.
 
 These are architecture release gates only; no backend or production integration test has been run.
+
+
+### M. Backend provider Gate 0 / proof-of-concept release checks (DESIGN — NOT RUN)
+
+- [ ] Provider selection remains blocked until owner approval and current price/region verification.
+- [ ] Existing UGS anonymous identities are preserved; no silent migration or wallet split.
+- [ ] PlayFab proof of concept verifies authenticated server calls with synthetic accounts only.
+- [ ] UGS + relational backend proof of concept verifies token validation and maps one identity to one internal game account.
+- [ ] Sandbox transfer proves atomic sender debit + recipient credit + paired ledger + idempotency under retries and concurrency.
+- [ ] No client build contains database service-role keys, provider secrets, signing keys, or privileged credentials.
+- [ ] Dedicated authoritative server build is tested for Indonesia latency; Relay/listen-host is not accepted as ranked authority.
+- [ ] Unity Economy new-project sign-up and Unity Multiplay Hosting are not assumed available.
+- [ ] Supabase pausing, backups, and paid-plan cost are recorded before relying on it.
+- [ ] Firebase Blaze billing-account requirement and overage exposure are recorded before deployment.
+- [ ] PlayFab development-mode account cap, MPS region, VM hours, and Asia egress are verified before production planning.
+- [ ] No real payment, real wallet balance, paid plan, or production account migration is used during proof of concept.
+
+These are design requirements only; no provider selected, test run, or backend deployment is claimed.
