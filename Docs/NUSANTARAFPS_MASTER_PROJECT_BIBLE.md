@@ -1425,3 +1425,9 @@ This is recorded as a source-level blocker, not as a compiler result. Before Uni
 The source-level Player/Economy dependency cycle has been refactored by adding `Assets/Scripts/Contracts/NusantaraFPS.Contracts.asmdef` and moving these types into the Contracts assembly without changing their namespaces: progression catalog, weapon entitlement, attribute bonus and player inventory snapshot. Economy references Contracts; Player references Economy and Contracts; Player EditMode tests reference Player, Economy and Contracts. Intended graph: Player → Economy → Contracts, plus Player → Contracts.
 
 The refactor is committed to the project branch, but has not been verified by Unity compilation or test execution. Package resolution, compilation, EditMode, scene generation, Play Mode and Android validation remain pending.
+
+## 23. WP-B post-refactor verification note
+
+A post-refactor source inspection rechecked the Economy store contract, Player loadout/resolver/cosmetic files, the relocated Contracts types, and the Economy test sources. The intended dependency graph is one-way: Player → Economy → Contracts, and Player → Contracts; Contracts has no assembly references. Economy's remaining `using NusantaraFPS.Player` is a namespace import for types now owned by Contracts, not a need for a Player assembly reference. No additional asmdef changes were made.
+
+The Git tree has no tracked scenes or prefabs and does not include `.meta` files for the relocated scripts, so Unity serialized references/GUID import behavior remain unverified. Static review is not Unity compilation or test evidence. Unity package resolution, compilation, EditMode execution, scene generation, Play Mode and Android validation remain pending.
