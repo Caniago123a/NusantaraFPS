@@ -177,3 +177,8 @@ Party invite/status notifications may carry only minimal approved metadata. A no
 ## Addendum — Social Hub inbox presentation Gate 3.6
 
 Social Hub Inbox hanya menampilkan notifikasi canonical dan unread state dari Notification/Inbox Authority. Badge lokal tidak menjadi source of truth; deep link membuka ulang app dan melakukan reauthorization. Notifikasi party tidak menerima invitation, menambahkan anggota, join queue/room, atau memberikan chat/voice access. Payload tetap minimal dan tidak berisi private room code, block/report state atau konten privat. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada Inbox UI integration yang diimplementasikan.
+
+
+## Addendum — Moderation notification privacy Gate 3.7
+
+Safety/report/appeal notifications hanya menyampaikan status aman kepada pemilik case atau akun yang terdampak sesuai policy. Jangan pernah mengungkap reporter identity, evidence, moderator, block reason, detection method atau chat/voice content. Notification hanya informatif; tidak mengubah block, case, sanction atau appeal. Deep link wajib reauthorize. Lihat `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`. Tidak ada notification integration yang diimplementasikan.
