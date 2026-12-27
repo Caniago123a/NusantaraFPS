@@ -159,9 +159,9 @@ public class TeamDeathmatchManager : MonoBehaviour
 
     public void RegisterElimination(TeamIdentity attacker, TeamIdentity victim)
     {
-        if (!IsRunning || IsFinished || attacker == null || victim == null ||
-            !eliminatedThisLife.Add(victim)) return;
-        AwardTeamScore(attacker, victim);
+        // Preserve the legacy entry point while keeping score and local K/D/A
+        // on one idempotent elimination path.
+        RegisterPlayerElimination(attacker, victim);
     }
 
     private void AwardTeamScore(TeamIdentity attacker, TeamIdentity victim)
