@@ -194,3 +194,8 @@ Security alerts and incidents must use Gate 2.8 telemetry, ownership, escalation
 ## Addendum — Spectator service reliability Gate 5.3
 
 Spectator projection, scoreboard and broadcast relay are isolated from match simulation and must degrade independently. Feed authorization, revocation, sequence/revision integrity, delay enforcement and stream-secret redaction are operational requirements. Viewer spikes or broadcast failure cannot affect match server or tournament progression. No monitoring, provider or SLO is selected.
+
+
+## Addendum — SRE, disaster recovery and production readiness QA Gate 5.13
+
+Before production authorization, run documented restore and rollback drills in isolation. Verify wallet ledger/idempotency, inventory ownership, progression, tournament snapshot/bracket revision and outbox reconciliation without duplicate rewards or advancement. Validate alert routing, incident ownership and safe suspension of new allocations/mutations. RPO/RTO and numeric SLOs remain unapproved until measured and budgeted. No restore drill or operational certification is claimed.
