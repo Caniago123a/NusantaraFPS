@@ -1532,3 +1532,13 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added edge-case source coverage for negative roster versions, blank room IDs, null roster input, null participants, roster over-capacity, defensive snapshot copying/read-only participant collection, null/unlocked readiness, and null/blank team-assignment IDs.
 - Existing coverage remains for duplicate IDs, locked 10-player 5/5 requirements, all-connected readiness, deterministic team assignment, and invalid player counts.
 - This improves intended test coverage only. Unity import/compile, EditMode discovery and NUnit execution remain NOT RUN; no test is claimed to pass.
+
+
+## 36. WP-B follow-up — TeamIdentity enum input guards (2026-12-27)
+
+- Audited `TeamIdentity`, `FactionType`, and `NusantaraTeamRosterApplier`.
+- `NusantaraTeamRosterApplier` validates ten assignments, ten identity entries, recognized team values, five players per team, present identity mappings, and distinct Unity player objects before applying any team changes.
+- Hardened `TeamIdentity.SetTeam` to reject values other than Garuda/Rajawali and `SetFaction` to reject undefined `FactionType` values. This prevents invalid enum values from being silently stored or mapped to Rajawali.
+- Existing aliases in `GameTeam` remain numerically compatible and resolve to Garuda/Rajawali.
+- Security boundary remains unchanged: public local setters and the applier do NOT authenticate users, establish server authority, or prevent a modified client from changing its local state. Only a trusted authoritative match service may decide and publish assignments.
+- No Unity compilation, Play Mode, EditMode execution, Android build, or live multiplayer test was performed.
