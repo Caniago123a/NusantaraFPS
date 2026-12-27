@@ -1094,3 +1094,16 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Public summary mengikuti Gate 3.4 privacy dan Gate 2.1 block rules; detail private, roster, chat/voice, anti-cheat dan session tidak boleh bocor.
 - Calendar season, retention, metrik publik, visibility dan pagination policy masih terbuka; tidak ada nilai yang dikarang.
 - Gate 4.3 dokumentasi/kontrak saja. Belum ada API, database projection, UI, backend, deployment, Unity compile atau Android validation.
+
+
+## 91. Gate 4.4 — Player Leaderboard, Global Ranking, Regional Ranking & Competitive Seasons (27 Desember 2026)
+
+- Dokumen: `Docs/PLAYER_LEADERBOARD_GLOBAL_REGIONAL_COMPETITIVE_SEASONS_GATE_4_4.md`.
+- Gate 1.8 tetap menjadi dasar trusted statistics; leaderboard hanya menghitung finalized verified participant records dari Match Authority.
+- Global, regional, season, career summary dan tournament leaderboard dipisahkan; tournament placement bukan otomatis global score.
+- Katalog progression 21 tier dan XP Gate 4.2 bukan MMR/rating/leaderboard placement. Pembelian, kosmetik, diamond dan popularitas sosial tidak memberi competitive rank.
+- Formula ranking, rating system, metric weights, tie-break, qualification, season calendar, region assignment, reset/carryover dan reward policy belum disetujui; tidak ada angka/rumus dikarang.
+- Regional board tidak boleh mengungkap lokasi presisi; region model, visibility dan opt-out menunggu keputusan.
+- Season snapshot harus versioned dan immutable; koreksi melalui revision/superseding publication, career lifetime tetap terpisah.
+- Anti-cheat signal adalah sinyal investigasi, bukan bukti otomatis untuk sanksi permanen.
+- Gate 4.4 dokumentasi/kontrak saja. Belum ada rating engine, leaderboard backend/API/UI, season service, deployment atau Unity/Android validation.
