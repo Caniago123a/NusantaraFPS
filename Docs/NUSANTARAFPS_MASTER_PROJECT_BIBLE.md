@@ -2628,3 +2628,17 @@ Tanggal: 2026-12-27. Part 125 melanjutkan Part 124 dengan mengunci lifecycle spa
 - Ditambahkan `Assets/Tests/EditMode/Player/PrototypeEnemySpawnerLifecycleTests.cs` dengan empat authored test cases: menunggu match aktif, gelombang awal satu kali, replacement setelah interval, dan berhenti setelah match selesai.
 - Tidak mengubah kontrak combat pemain, wallet/diamond, inventory, tournament, match result/history, leaderboard, rank, atau XP.
 - Status: **Part 125 source change dan test authoring selesai; Unity validation pending**. Unity compile, Test Runner, Play Mode, scene build, Android build/device, backend, dan online 5v5 belum diverifikasi.
+
+
+## 37. Part 126 — Room Async Operation Serialization
+
+Tanggal: 2026-12-27. Part 126 menutup risiko operasi asynchronous yang tumpang tindih pada client room service. Audit rinci: `Docs/PART_126_ROOM_ASYNC_OPERATION_SERIALIZATION_AUDIT.md`.
+
+- `NusantaraRoomService` sebelumnya hanya memeriksa `activeSession` sebelum operasi create/join menunggu task SDK. UI busy guard tidak melindungi pemanggil lain yang langsung memanggil service.
+- Ditambahkan guard lokal `isRoomOperationInProgress` dan helper `BeginRoomOperation`/`EndRoomOperation`.
+- Create, join, dan leave sekarang diserialisasi per instance service; guard dilepas melalui `finally` pada jalur sukses maupun exception.
+- Pemeriksaan no-active-room untuk create/join dilakukan sebelum operasi dimulai. Leave ditolak ketika operasi lain sedang berjalan dan tetap no-op jika memang tidak ada sesi aktif.
+- Perubahan ini hanya guard proses lokal. Bukan distributed lock, backend Room Authority, host authorization, roster lock, atau izin memulai match.
+- Aturan room kapasitas 10, target 5 GARUDA/5 RAJAWALI, password, join code, Unity Authentication bootstrap dan Relay tidak diubah.
+- Status: **Part 126 source change selesai; Unity/SDK dan two-device validation pending**. Unity compile, automated tests, live Unity Services, Android build/device dan online 5v5 belum diverifikasi.
+- Invarian ekonomi tidak berubah: TopUp dan TournamentReward diamonds tetap dapat ditransfer dengan provenance; match biasa tidak memberikan diamond.
