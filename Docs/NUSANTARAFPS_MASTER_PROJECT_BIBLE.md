@@ -2470,3 +2470,13 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Updated `Docs/PLAYER_PROFILE_API.md` with Section 114 security requirements. No endpoint, provider, token format/lifetime, MFA, recovery channel, device limit, refresh grace period, or rate-limit value was invented.
 - Status: **SECURITY AUDIT AND API/BIBLE DOCUMENTATION ADA DI BRANCH**. No auth runtime, secure-storage adapter, account-switch controller, provider verifier, backend, database migration, or UI was implemented. Unity compilation/tests, provider sandbox, backend security tests, deployment, Android build, and device verification remain **BELUM DILAKUKAN**.
 - Economy invariants unchanged: all TopUp and TournamentReward diamonds remain transferable with provenance retained for audit; ordinary matches do not grant diamonds.
+
+## 25. Wallet ownership, transfer integrity & diamond provenance security (Section 115, 2026-12-27)
+
+- Added `Docs/WALLET_OWNERSHIP_TRANSFER_INTEGRITY_PROVENANCE_AUDIT_SECTION_115.md`.
+- Updated `Docs/DIAMOND_WALLET_BACKEND_API.md` with session-derived sender ownership, recipient privacy, atomic paired debit/credit, sender-scoped idempotency, concurrency safety, append-only ledger, reconciliation, timeout-unknown behavior, and unresolved refund/chargeback handling.
+- Updated `Docs/WALLET_BACKEND_SECURITY_TEST_PLAN.md` with Section 115 staging acceptance tests. All remain **NOT RUN**.
+- Updated `Docs/DIAMOND_WALLET_OPENAPI.yaml` to avoid assuming JWT as the game-session credential format. Protected wallet calls require a Nusantara-issued game-session credential; provider proof remains exchange-only.
+- Confirmed immutable economy rules: **TopUp and TournamentReward diamonds are both transferable**; provenance remains attached to the same bucket across transfer; ordinary matches award no diamonds.
+- No endpoint, database engine/isolation level, schema migration, backend, payment provider, transfer limit/cooldown, fee, or refund/chargeback policy was invented. No C# runtime code changed.
+- Status: **AUDIT AND CONTRACT DOCUMENTATION ADA DI BRANCH**. Unity compilation/tests, HTTP transport, backend/database implementation, staging/concurrency/failure-injection tests, deployment, Android build, and live transfer remain **BELUM DILAKUKAN**.
