@@ -2459,3 +2459,14 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Final Unicode/normalization and case-folding policy, reserved names, rename limits/cooldowns, public visibility defaults, allowlisted fields, and conflict semantics remain unapproved. No rename/public-profile endpoint, cooldown value, or server algorithm was invented.
 - Status: **TEST SOURCE AND API/AUDIT DOCUMENTATION ADA DI BRANCH**; Unity compilation/test execution, moderation integration, backend/API deployment, Android build, and device verification remain **BELUM DILAKUKAN**. No profile mutation or public-profile runtime is claimed.
 - Economy invariants unchanged: TopUp and TournamentReward diamonds remain transferable with source provenance retained; ordinary matches do not grant diamonds.
+
+## 24. Account identity isolation, session lifecycle & account-takeover boundary (Section 114, 2026-12-27)
+
+- Added `Docs/ACCOUNT_IDENTITY_SESSION_ISOLATION_TAKEOVER_AUDIT_SECTION_114.md` after reviewing the Gate 3.1 provider-verification, Gate 3.2 identity/session persistence, Gate 3.3 account API/recovery workflows, and profile API contracts.
+- Reaffirmed the three-layer separation: provider credential/proof, server-owned internal `game_account_id` mapping, and Nusantara-issued game-session credential. Provider proof is exchange-only; protected APIs must not accept it as a fallback game session.
+- Documented account-switch isolation: cancel/supersede old account-scoped reads, reject stale responses from repainting the new account screen, and clear previous-account private presentation/cache state after confirmed switch/logout.
+- Server remains authoritative for session issue/refresh/revocation, lifecycle restrictions, owner derivation, identity mapping uniqueness, replay/reuse handling, and authorization. Local credential deletion alone is not proof of server revocation.
+- Linking/recovery conflicts must not auto-merge accounts or move wallet, inventory, progression, match history, or tournament history. Public IDs/usernames/display names are not credentials or ownership proof.
+- Updated `Docs/PLAYER_PROFILE_API.md` with Section 114 security requirements. No endpoint, provider, token format/lifetime, MFA, recovery channel, device limit, refresh grace period, or rate-limit value was invented.
+- Status: **SECURITY AUDIT AND API/BIBLE DOCUMENTATION ADA DI BRANCH**. No auth runtime, secure-storage adapter, account-switch controller, provider verifier, backend, database migration, or UI was implemented. Unity compilation/tests, provider sandbox, backend security tests, deployment, Android build, and device verification remain **BELUM DILAKUKAN**.
+- Economy invariants unchanged: all TopUp and TournamentReward diamonds remain transferable with provenance retained for audit; ordinary matches do not grant diamonds.
