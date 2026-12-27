@@ -2001,3 +2001,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Economy rules unchanged: TopUp and TournamentReward are both transferable with provenance preserved; ordinary matches award no diamonds.
 - Added Section 68 report and this Bible entry only. No live DB query, SQL migration/schema, backend/API/C# code, test, fixture, UI or Unity asset changed. No SQL snippet execution/validation, database test, backend deployment, Unity compile/EditMode test, Android build or live transfer was performed.
 - Wallet/account registry remain design-only. Next gate is an authorized operator-provided read-only environment inventory and accountable decision on Path A vs Path B; no executable migration should be authored before that evidence exists.
+
+
+## 69. WP-B — wallet migration readiness gate and safe cutover decision matrix (2026-12-27)
+
+- Report: `Docs/WP_B_WALLET_MIGRATION_READINESS_SAFE_CUTOVER_MATRIX_2026-12-27.md`.
+- Re-fetched Master Bible, Sections 65–68, both wallet SQL drafts and identity/ledger design records.
+- Reaffirmed migration 001 is a separate legacy `wallet_*` draft; migration 002 is the planned canonical economy model. Neither file proves actual deployment. Do not activate both or dual-write.
+- Both drafts still contain ambiguous TEXT owner columns (`player_id` / `actor_player_id`) and lack canonical account-registry foreign keys. Do not infer stored identity namespace from comments or value shape.
+- Defined evidence-based decision paths: clean bootstrap candidate; confirmed canonical migration-002 candidate; legacy-only hold; dual-schema incident hold; unknown-state no-go; ownership-conflict no-go. No path is selected without an authorized environment inventory and accountable database-owner approval.
+- Defined mandatory GO gates for migration provenance, canonical identity mapping, ledger/projection reconciliation, atomicity/idempotency, backup restore, least privilege, monitoring, staging failure/concurrency tests and application compatibility.
+- Defined cutover governance and rollback/forward-fix policy. After accepted ledger transactions, preserve financial history and prefer reviewed compensating/forward-fix entries; never rewind accepted writes by restoring an old backup without recovery reconciliation.
+- Current status is explicitly NO-GO for migration and wallet activation because live environment state, migration checksums, verified namespace, restore evidence and staging results are absent from this work context. This does not assert that no database exists; its state is unknown.
+- Economy rules unchanged: TopUp and TournamentReward are both transferable with provenance preserved; ordinary matches award no diamonds.
+- Added Section 69 report and this Bible entry only. No SQL/schema/database/backend/API/C# source/tests/fixtures/Unity assets changed or executed. No SQL validation, database test, backend deployment, Unity compile/EditMode test, Android build/device test or live transfer was performed.
+- Next gate: obtain an authorized redacted read-only evidence pack and signed Path A / Path B / hold decision. Do not author executable migration SQL until that evidence exists.
