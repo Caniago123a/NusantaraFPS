@@ -1707,3 +1707,20 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - No C# source, tests, serialized assets, scenes, prefabs, package manifest, backend, database, or endpoint changed. No Unity compile, NUnit run, serializer compatibility test, backend deployment, Android build, or online 5v5 test was performed.
 - Inventory is complete for the 75 tracked C# files in this observed branch tree; external consumers, untracked local files, and non-C# serialized payloads remain outside this scan.
 - Next gate: Section 50 inspects exact DTO serialization and API/OpenAPI compatibility, then prepares one atomic migration for confirmed direct consumers. Do not rename unrelated profile/progression `playerId` fields.
+
+
+## 50. WP-B follow-up — wallet DTO serialization and wire-compatibility audit (2026-12-27)
+
+- Audit report: `Docs/WP_B_WALLET_DTO_SERIALIZATION_WIRE_COMPATIBILITY_AUDIT_2026-12-27.md`.
+- Inspected the active general wallet DTOs, Nusantara-branded duplicate DTOs, wallet service, transport interface, both wallet EditMode test files, package manifest, wallet API markdown, and OpenAPI draft.
+- Confirmed wallet DTO classes use `[Serializable]` and public fields, but this annotation alone does not define the HTTP JSON serializer, naming policy, enum representation, null/missing behavior, or wire-version negotiation.
+- Confirmed `DiamondWalletService` delegates to `IDiamondWalletTransport`; the interface has no concrete HTTP implementation, JSON serialization, endpoint, authentication-header implementation, or wire-version negotiation.
+- Wallet EditMode tests use a fake transport and do not test JSON round-trips or OpenAPI compatibility. The manifest does not directly declare a JSON serializer package; this is not proof that no serializer is available elsewhere or transitively.
+- Confirmed the API markdown and OpenAPI are draft-only; OpenAPI still points to `wallet-api.example.invalid`. No production wallet endpoint is established.
+- Found documentation mismatches to resolve before implementation: OpenAPI requires `accountId` on each wallet snapshot, while nested sample snapshots in the markdown omit it; OpenAPI models only accepted transfer results, while C# and markdown also describe rejection/error results.
+- Decision: do not rename public C# DTO fields yet. Keep canonical wallet identity as Nusantara Account ID (`accountId`, `recipientAccountId`, `counterpartyAccountId`), with sender derived only from verified backend authentication. Never accept a client-supplied sender identity.
+- Preserve economy rules: both TopUp and TournamentReward diamonds are transferable, source bucket provenance must remain unchanged through debit/credit, and ordinary matches grant no diamonds.
+- Before runtime migration, choose and pin the transport serializer and wire version; define enum encoding, field naming, null/unknown-field handling, int64 handling, error mapping, and idempotency behavior. Select one canonical DTO family or retain the second only behind an explicit versioned adapter.
+- No C# source/tests, serializer, backend, endpoint, database, or payment integration changed or was created. No JSON round-trip, OpenAPI validation, Unity 6.3 compile, NUnit run, backend deployment, Android build, or online 5v5 test was performed.
+- Section 50 completes the focused wallet serialization/transport audit only. It does not complete wallet implementation; runtime renaming remains gated on an actual transport, serializer, versioned contract, and trusted backend.
+- Next gate: reconcile the API markdown and OpenAPI draft, decide stable string bucket values and response/error envelopes, then design a versioned transport contract before implementing the backend or client serializer.
