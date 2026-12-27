@@ -661,3 +661,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Operasi bernilai (TopUp, transfer diamond, paid tournament, prize claim, identity rebind, dan reward kompetitif) tetap terkunci sampai autentikasi, otorisasi backend, linking/recovery, dan kontrol abuse lulus pengujian.
 - Keputusan diamond tetap: bucket Purchased/TopUp dan TournamentPrize disimpan terpisah untuk audit, tetapi keduanya dapat ditransfer antarpemain. Proses recovery tidak mengubah saldo maupun provenance.
 - Gate 0.6 hanya security policy dan acceptance design. Belum ada UI, endpoint, database, support operation, backend, synthetic E2E test, Unity compile, atau Android test.
+
+
+## 54. Player Session Lifecycle Security — Gate 0.7 (27 Desember 2026)
+
+- Dokumen baru `Docs/PLAYER_SESSION_LIFECYCLE_SECURITY_GATE_0_7.md` menetapkan kontrak login, renewal, expiry, logout, revocation, kontrol multi-perangkat, reconnect room/match, logging, dan acceptance tests.
+- `game_account_id` tetap menjadi kunci pemilik data. Session ID, Unity Player ID, device record, room participant ID, dan player tag tidak boleh dipertukarkan.
+- Logout perangkat dan logout semua perangkat harus menjadi operasi server-authoritative, idempotent, dan tidak menghapus data akun.
+- Reconnect harus memulihkan peserta yang sama setelah autentikasi ulang; tidak boleh membuat roster, combatant, statistik, entry turnamen, atau wallet duplikat.
+- Session lifecycle tidak berwenang mengubah diamond, XP, inventory, entitlement, atau hasil pertandingan.
+- Aturan diamond tetap: Purchased/TopUp dan TournamentPrize dicatat terpisah, tetapi keduanya dapat ditransfer antarpemain.
+- Gate 0.7 masih kontrak desain. Belum ada session backend/store/API, global logout, device manager UI, secure credential storage, provider adapter, reconnect authority, atau tes Android.
