@@ -783,3 +783,16 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Batas atribut tetap maksimum 5% per atribut per item; bonus antar-item kompatibel dapat stack tanpa cap gabungan 5%. Formula, rounding, baseline, total cap, dan slot conflicts belum disetujui; attribute equipment belum boleh memengaruhi gameplay kompetitif sebelum server formula disahkan.
 - Refund/revocation, item sudah dipakai, serta recovery policy belum diputuskan.
 - Gate 1.6 desain saja: catalog/purchase API, database ownership, transaction engine, outbox worker, reconciliation, store UI, live purchase, tests, Unity/Android validation belum dibuat/dijalankan.
+
+
+## 64. Player Inventory, Loadout & Character Attribute Runtime Integration — Gate 1.7 (27 Desember 2026)
+
+- Dokumen baru `Docs/PLAYER_LOADOUT_ATTRIBUTE_RUNTIME_INTEGRATION_GATE_1_7.md`.
+- Audit sumber yang sudah ada: `NusantaraPlayerInventorySnapshot`, `NusantaraCosmeticLoadout`, `NusantaraAttributeEquipmentLoadout`, `NusantaraAttributeBonus`, `NusantaraAttributeLoadoutResolver`, dan `NusantaraStoreContracts`.
+- Source tersebut merupakan validasi/resolver sisi client. Belum menjadi backend authority, equip API, match snapshot replication, atau runtime stat application.
+- Backend harus mengikat identitas akun terautentikasi dengan inventory/catalog/loadout/balance revisions. Match authority mengunci equipment snapshot immutable pada awal match.
+- Equip/unequip adalah intent server-validated, revision-checked, idempotent. Client hanya memperbarui visual setelah konfirmasi.
+- Jika formula disetujui nanti, satu trusted runtime calculator menerapkan atribut sekali dan dipakai konsisten oleh health, movement, sprint, dan weapon systems.
+- Respawn/reconnect/scene reload/weapon swap tidak boleh menerapkan bonus berulang. Cosmetic dapat ditampilkan setelah ownership dikonfirmasi; AttributeEquipment tetap tidak aktif untuk stat kompetitif sampai formula, balance, runtime authority dan fairness policy disetujui.
+- Audit menemukan batas teknis berbeda: 500 equipped IDs, 64 aggregate bonus records, 8 bonus/item, 1.000 catalog entries. Itu bukan jumlah slot produk. Maksimum item/bonus perlu disetujui dan validasi awal diselaraskan.
+- Gate 1.7 desain/integration contract saja. Backend, runtime adapter, multiplayer replication, compile, Play Mode, dan Android tests belum dibuat/dijalankan.
