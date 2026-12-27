@@ -150,3 +150,12 @@ Status:
 - [ ] Unity compilation, Play Mode, Android tests — not run.
 
 This document is a design contract only. It is not proof of authentication, account recovery, backend security, or a working online service.
+## 10. Official Unity SDK/API terminology check (2026-12-27)
+
+- Unity Authentication's client SDK exposes the current signed-in player's token through `AuthenticationService.AccessToken`; Unity's Web API documentation calls the corresponding bearer JWT `idToken` in authentication responses. Treat the SDK property as the UGS-issued ID/access token used for authenticated Unity service/API calls.
+- Do not pass the long-lived `sessionToken` to Nusantara wallet/profile APIs. Do not pass a Google/Apple external-provider token as though it were a Unity Authentication token.
+- Unity's official validation guidance identifies the JWKS endpoint `https://player-auth.services.api.unity.com/.well-known/jwks.json`, RS256/RSA keys in its documented example, and claims `exp` and `nbf`; `sub`, `project_id`, `jti`, and `iss` are described as optional in the current Web API page. The verifier must validate the exact claim profile actually emitted for the selected project/environment and must not make optional claims mandatory without evidence.
+- Unity recommends refreshing JWKS about every eight hours and refreshing again when a token `kid` is not in cache, while avoiding excessive refreshes. Implement bounded refresh/single-flight behavior and fail closed; do not hard-code a key or trust token-supplied key URLs.
+- Current repository `Packages/manifest.json` does NOT declare `com.unity.services.authentication`, and no `Packages/packages-lock.json` is present. The repository's Unity SDK version resolution is therefore not verified. Do not add a guessed package version or compile-time adapter until the exact Unity 6.3-compatible package version and transitive dependency resolution are confirmed in Unity Package Manager.
+- `IPlayerAccessTokenProvider.GetAccessTokenAsync` is intentionally the narrow adapter seam. The concrete UGS provider adapter remains blocked on adding/resolving the Authentication package and compiling against its exact API.
+- Official references checked: https://docs.unity.com/en-us/services-web-apis/client-auth ; https://docs.unity.com/en-us/authentication/session-management ; https://docs.unity.com/en-us/authentication/get-started
