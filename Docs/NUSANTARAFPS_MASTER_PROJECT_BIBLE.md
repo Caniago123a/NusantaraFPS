@@ -2418,3 +2418,14 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - No JSON parser/package, wire DTO, mapper, endpoint, host or backend implementation was introduced. Section 101 parser decision remains a gate; exact file could not be located at the initially expected path during this section, so no claim is made that its full contents were revalidated.
 - Status: **DOKUMENTASI DAN SUMBER TES ADA DI REPOSITORY**; Unity compilation/test execution, parser selection/behavior, OpenAPI validation, backend, staging, and Android verification remain **BELUM DILAKUKAN**.
 - Economy rules unchanged: TopUp and TournamentReward diamond balances remain transferable with source provenance retained; ordinary matches do not award diamonds.
+
+
+## 20. Leaderboard page validation (Section 110, 2026-12-27)
+
+- Added `Assets/Scripts/Player/PlayerLeaderboardPage.cs` in commit `355a1dbf4c06a05c3e15d952d7e32037a5001367`. It validates a bounded page of up to 50 rows, page/row season consistency, unique public player references, non-decreasing rank order (ties allowed), and nullable/non-empty opaque cursor semantics.
+- Added `Assets/Tests/EditMode/Player/PlayerLeaderboardPageTests.cs` in commit `fa8addacbfa5548e82c7464742454a0786f35e27` with eight test cases for valid pages, null/oversized entries, foreign season, duplicate player, descending ranks, cursor handling, and ties.
+- Updated `Docs/PLAYER_PROFILE_API.md` in commit `4f059adfd4ee91f4cf4b16cc4787a1c4e845153e` to clarify page size (maximum 50), empty page allowance, season consistency, per-page player uniqueness, non-decreasing ranks with ties, and opaque cursor handling.
+- Added `Docs/LEADERBOARD_PAGE_VALIDATION_SECTION_110.md`.
+- The page validator is defensive client-side consistency checking only. It cannot authenticate rows, verify cursor integrity/expiry/query binding, enforce cross-page uniqueness, or guarantee global stable ordering. Those remain backend responsibilities.
+- Status: **SOURCE CODE, TEST SOURCES, API DRAFT, AND DOCUMENTATION ADA DI BRANCH**; Unity compilation/test execution, strict parser, HTTP transport, backend pagination, OpenAPI validation, staging, Android build, and device verification remain **BELUM DILAKUKAN**. No live leaderboard is claimed.
+- Economy invariants unchanged: TopUp and TournamentReward diamonds remain transferable with provenance retained; ordinary matches do not grant diamonds.
