@@ -164,3 +164,8 @@ Katalog 21 tier dan XP Progression Authority tetap terpisah dari competitive rat
 ## Addendum — XP progression remains independent of MMR Gate 4.5
 
 Progression Authority tetap satu-satunya pemilik XP dan katalog 21 tier. MMR/skill rating Gate 4.5 tidak menaikkan/menurunkan tier, tidak memberi XP dan tidak mengubah career progression. Season reset/carryover untuk rating tidak otomatis mereset XP atau progression history. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada progression runtime change.
+
+
+## Addendum — Ranked division is not XP progression tier Gate 4.6
+
+Ranked division/promotion/demotion Gate 4.6 sepenuhnya terpisah dari katalog 21 tier XP. Placement, MMR changes dan competitive season reset tidak menaikkan, menurunkan atau menghapus progression tier/XP. Progression history lifetime tetap dimiliki Progression Authority. Lihat `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`. Tidak ada XP runtime change.
