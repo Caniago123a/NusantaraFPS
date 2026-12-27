@@ -178,9 +178,11 @@ components:
     TransferResult:
       type: object
       additionalProperties: false
+      description: Successful transfer only. Recipient wallet balances are never disclosed to the sender.
       required:
         - accepted
         - transactionId
+        - senderWallet
       properties:
         accepted:
           type: boolean
@@ -189,8 +191,6 @@ components:
           type: string
           minLength: 1
         senderWallet:
-          $ref: '#/components/schemas/WalletSnapshot'
-        recipientWallet:
           $ref: '#/components/schemas/WalletSnapshot'
     Error:
       type: object
