@@ -742,3 +742,16 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Unity nantinya menghubungkan `IPlayerAccessTokenProvider` dan `IDiamondWalletTransport`; keduanya masih abstraksi, belum ada adapter token atau HTTP transport.
 - Kedua bucket diamond tetap dapat ditransfer dan provenance dipertahankan. History/cursor dan status transfer dibatasi ke akun yang berhak.
 - Gate 1.3 dokumentasi saja: tidak ada backend API, verifier, provider adapter, database live, Unity compile, atau tes integrasi.
+
+
+## 61. Google Play TopUp Verification & Diamond Fulfillment — Gate 1.4 (27 Desember 2026)
+
+- Dokumen baru `Docs/GOOGLE_PLAY_TOPUP_VERIFICATION_FULFILLMENT_GATE_1_4.md`.
+- Desain mengharuskan server memverifikasi purchase token melalui Google Play Developer API sebelum TopUp credit. Client callback, screenshot, order ID, dan klaim client bukan bukti pembayaran.
+- Pembelian `PENDING`/canceled/invalid tidak boleh memberi diamond. Diamond pack adalah consumable; konsumsi/acknowledgement dilakukan melalui API resmi yang sesuai setelah fulfillment berhasil, dengan pemeriksaan state dan retry tanpa credit ganda.
+- Purchase token menjadi identitas unik fulfillment; order ID saja tidak cukup. Token dilindungi, account binding tidak boleh berpindah otomatis, dan satu token tidak dapat mengkredit dua akun.
+- RTDN hanya sinyal untuk mengambil status otoritatif dari Google; voided/refund reconciliation dan compensating ledger workflow wajib.
+- Refund/chargeback setelah diamond ditransfer atau dibelanjakan memerlukan kebijakan recovery yang disetujui; tidak boleh menghapus history, membuat saldo negatif diam-diam, atau memotong saldo pemain lain tanpa aturan resmi.
+- Kedua bucket diamond tetap transferable dengan provenance dipertahankan.
+- Harga, product IDs, jumlah diamond, bundle, dan kebijakan refund/recovery belum ditetapkan.
+- Gate 1.4 desain saja: Play Console, Billing Library, service account, backend verifier, RTDN worker, database live, pembelian uji, Unity compile, dan Android tests belum dilakukan.
