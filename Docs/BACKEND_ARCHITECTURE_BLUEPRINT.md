@@ -173,3 +173,8 @@ The following remain open and must not be invented in code:
 ## 9. Current implementation status
 
 The repository contains client-side DTOs, local gameplay prototypes, and provider-neutral contracts referenced by this blueprint. This document does not add a backend runtime, database, endpoint, identity provider, Google Play Billing integration, authoritative match server, or live transaction. No deployment, Unity compilation, Play Mode test, or Android device test is claimed.
+
+
+## Addendum — Matchmaking and private-room service boundaries Gate 2.5
+
+The backend architecture separates Matchmaking Authority (queue admission/tickets/allocation orchestration), Party service (canonical membership), Room Authority (private-room lifecycle/access) and Match Authority (authoritative match roster/lifecycle/results). Durable idempotent tickets, atomic roster handoff, outbox/reconciliation and verified session binding are required. Hosting topology/provider, regions, capacity, MMR and operating cost remain open; do not infer that Relay or peer hosting provides dedicated authoritative simulation. See `Docs/MATCHMAKING_QUICK_MATCH_PRIVATE_ROOM_GATE_2_5.md`. This addendum does not deploy any service or choose a provider.
