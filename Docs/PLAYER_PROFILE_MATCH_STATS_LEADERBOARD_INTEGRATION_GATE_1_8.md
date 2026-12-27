@@ -208,3 +208,8 @@ Gate 4.3 menggunakan Gate 1.8 sebagai satu-satunya sumber trusted career/season 
 ## Addendum — Global, regional and season leaderboard boundary Gate 4.4
 
 Gate 4.4 memakai finalized trusted Match Authority participant records sebagai satu-satunya input kompetitif. Leaderboard Authority dan Season Authority hanya memproyeksikan data berdasarkan ranking policy versioned yang harus disetujui; Gate 1.8 tidak mengarang rating formula atau tie-break. Global, regional, season, career summary dan tournament standings memiliki scope terpisah. Progression 21 tier/XP bukan MMR atau leaderboard rank. Public rows mengikuti Gate 3.4 privacy dan Social Authority policy. Lihat `Docs/PLAYER_LEADERBOARD_GLOBAL_REGIONAL_COMPETITIVE_SEASONS_GATE_4_4.md`. Tidak ada leaderboard runtime/API baru.
+
+
+## Addendum — Competitive MMR source and separation Gate 4.5
+
+Gate 1.8 hanya menyediakan finalized trusted participant records sebagai sumber competitive outcome. Rating Authority mengonsumsi hasil tersebut secara idempotent dengan policy version dan result revision; Gate 1.8 tidak menetapkan MMR formula atau mengubah career aggregates. MMR, leaderboard placement, progression XP/tier dan tournament standings tetap terpisah. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada rating service runtime.
