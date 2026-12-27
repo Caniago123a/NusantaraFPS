@@ -6,7 +6,7 @@ using UnityEngine.Events;
 /// Player health with a simple prototype respawn loop.
 /// The player object is kept alive so its mobile controls remain connected.
 /// </summary>
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, ICombatantHealth
 {
     [SerializeField, Min(1)] private int maxHealth = 100;
     [SerializeField, Min(0f)] private float respawnDelay = 3f;
@@ -21,14 +21,14 @@ public class PlayerHealth : MonoBehaviour
     private Vector3 initialPosition;
     private Quaternion initialRotation;
     private Coroutine respawnRoutine;
-    private TeamDeathmatchManager matchManager;
+    private ICombatMatchState matchManager;
 
     private void Awake()
     {
         CurrentHealth = Mathf.Max(1, maxHealth);
         characterController = GetComponent<CharacterController>();
         teamIdentity = GetComponent<TeamIdentity>();
-        matchManager = FindObjectOfType<TeamDeathmatchManager>();
+        matchManager = CombatInterfaceLookup.FindFirst<ICombatMatchState>();
         initialPosition = transform.position;
         initialRotation = transform.rotation;
     }
