@@ -3,6 +3,7 @@
   "rootNamespace": "NusantaraFPS.Player",
   "references": [
     "NusantaraFPS.Contracts",
+    "NusantaraFPS.Combat",
     "NusantaraFPS.Economy",
     "Unity.Services.Authentication",
     "Unity.Services.Core"
