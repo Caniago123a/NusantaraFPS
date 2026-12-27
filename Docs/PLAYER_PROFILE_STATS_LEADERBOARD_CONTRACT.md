@@ -131,3 +131,10 @@ See `Docs/MATCH_INTEGRITY_ANTI_CHEAT_SECURITY_GATE_0_8.md` for the trusted match
 Career statistics, K/D/A, match history, XP, leaderboard, and tournament standings must derive only from finalized trusted match events. Local practice and bots are excluded. A match result does not directly mint diamonds; a unique finalized tournament award is required for prize credit. Both diamond provenance buckets remain transferable.
 
 No trusted match authority, authoritative combat simulation, event ingestion/finalization service, anti-cheat runtime, or tournament settlement is implemented by this addendum.
+
+
+## Addendum — Tournament profile and career record integrity Gate 0.9
+
+Tournament profile totals, placements, tournament titles, runner-up/third-place records, and MVP history may update only from a finalized tournament record produced by the trusted tournament service. The service must reference verified finalized match results, locked tournament roster/bracket revisions, and a completed dispute process. Repeated award/finalization events are idempotent. Corrections append audited correction records and must not silently rewrite prior history.
+
+A tournament placement or MVP record is not itself a wallet credit. Diamond prizes require a separate unique finalized award instruction and wallet settlement on the TournamentPrize bucket. Client-submitted placements, MVP choices, or prize amounts are never authoritative.
