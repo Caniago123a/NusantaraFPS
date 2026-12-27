@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -12,6 +13,9 @@ public class TeamSpawnPoint : MonoBehaviour
 
     public void SetTeam(GameTeam value)
     {
+        if (value != GameTeam.Garuda && value != GameTeam.Rajawali)
+            throw new ArgumentOutOfRangeException(nameof(value), value, "Tim spawn tidak dikenal.");
+
         team = value;
     }
 }
