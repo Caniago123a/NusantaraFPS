@@ -178,3 +178,8 @@ Documentation and security contract only. No anti-cheat client/runtime, detectio
 ## Addendum — Championship/Hall of Fame Gate 5.6
 
 Security findings under Gate 5.5 may block publication until Tournament Authority resolves the affected integrity case under published policy. A risk signal alone does not establish a false champion or justify public accusation. Champion/MVP publication must reference finalized trusted records; no Hall of Fame mutation is authorized by Security Operations alone.
+
+
+## Addendum — Series integrity and annual awards Gate 5.7
+
+Security cases and integrity holds affecting an event must be resolved or explicitly excluded under the published series policy before its placement contributes to finalized series standings. Risk signals are not verdicts. Annual awards cannot be published from pending, disputed, voided or unverified event records. No scoring or award formula is selected here.
