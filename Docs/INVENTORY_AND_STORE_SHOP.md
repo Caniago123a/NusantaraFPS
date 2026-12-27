@@ -71,3 +71,27 @@ The visual category alone never implies an attribute. For example, footwear does
 ## Implementation status
 
 The accompanying C# files define inventory/catalog DTOs and validation only. They do not create Unity UI, equip attribute equipment, contact a backend, debit diamonds, process Google Play Billing, or publish a live store catalog. No live prices or products have been configured. These files have not been compiled or tested in Unity.
+
+
+## Permanent ownership and equipment loadout validation
+
+The inventory snapshot separates:
+- `permanentlyOwnedCosmeticIds`: owned cosmetic asset IDs used by the cosmetic-only loadout.
+- `permanentlyOwnedStoreItemIds`: owned permanent store catalog item IDs, including attribute equipment.
+- `weaponEntitlements`: weapon grants with their own trial/permanent entitlement rules.
+
+These identifiers are not interchangeable. A cosmetic asset ID must not be treated as proof of owning an attribute-equipment catalog item. A trial weapon must not be inserted into either permanent store ownership list.
+
+The client-side `NusantaraAttributeEquipmentLoadout` contract validates that each equipped catalog item is permanently owned, available, classified as AttributeEquipment, belongs to an allowed equipment category, has valid server-authored bonuses, and does not conflict with another item in the same category. It validates a snapshot; it does not replace backend ownership checks or implement the final stat formula.
+
+The cosmetic loadout now rejects catalog entries that are not Cosmetic, are unavailable, or do not match the expected category.
+
+**Migration requirement:** the backend inventory response must publish the new `permanentlyOwnedStoreItemIds` collection and a compatible schema/revision. Existing backend payloads and purchase-result snapshots must be migrated before this client contract can be used in production. Missing ownership data must fail closed; it must never imply ownership.
+
+## Current source additions
+
+- `Assets/Scripts/Player/NusantaraPlayerInventorySnapshot.cs`: separate permanent store item ownership from cosmetic asset ownership.
+- `Assets/Scripts/Player/NusantaraAttributeEquipmentLoadout.cs`: validates equipped attribute equipment against inventory and catalog snapshots.
+- `Assets/Scripts/Player/NusantaraCosmeticLoadout.cs`: enforces cosmetic type, category, and availability for cosmetic slots.
+
+These source changes have not been compiled or tested in Unity. Backend schema migration, server equip endpoint, runtime stat application, UI, and Android tests remain outstanding.
