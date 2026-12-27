@@ -1254,3 +1254,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Annual awards membutuhkan kategori, bukti, metode pemilihan, konflik kepentingan dan appeal policy yang disetujui; tidak ada kategori/formula/nominal hadiah yang diciptakan.
 - Ranked MMR/leaderboard dan 21-tier XP progression tetap terpisah. Semua diamond TopUp dan tournament reward tetap transferable dengan provenance audit; Gate 5.7 tidak membuat sumber diamond baru.
 - Dokumentasi saja; tidak ada season scheduler, series calculator, annual awards engine, UI/backend atau Unity/Android validation.
+
+
+## 102. Tournament Monetization, Sponsorship, Advertising, Prize Pool Funding & Financial Transparency — Gate 5.8 (27 Desember 2026)
+
+- Dokumen: `Docs/TOURNAMENT_MONETIZATION_SPONSORSHIP_ADVERTISING_PRIZE_POOL_FUNDING_FINANCIAL_TRANSPARENCY_GATE_5_8.md`.
+- Sponsorship, advertising, usulan biaya pendaftaran, pendanaan hadiah, biaya operasional, dan Diamond Wallet dipisahkan sebagai kategori/ledger berbeda.
+- Hadiah tidak boleh diumumkan sebagai guaranteed sebelum dana yang diwajibkan terkonfirmasi, syarat dipublikasikan, dan kewajiban payout/custody direview.
+- Sponsor tidak memiliki kewenangan atas hasil pertandingan, MVP, seeding, moderasi atau akses data privat pemain. Iklan harus berlabel, privacy-reviewed dan tidak mengganggu gameplay.
+- Usulan lama Reguler Rp5.000/pemain dan Guild War Rp25.000/tim tetap proposal nonaktif; tidak ada checkout atau penagihan.
+- Paid tournament menunggu legal/tax/platform/payment-provider/security/accounting dan owner approval. Gate 5.8 tidak menyatakan kesimpulan hukum.
+- Finance ledger terpisah dari player Diamond Wallet. Semua diamond TopUp dan tournament reward tetap transferable dengan provenance audit; tidak ada sumber diamond baru.
+- Dokumentasi saja; tidak ada sponsor/ad integration, paid entry, finance ledger, escrow, payout provider, deployment atau Unity/Android validation.
