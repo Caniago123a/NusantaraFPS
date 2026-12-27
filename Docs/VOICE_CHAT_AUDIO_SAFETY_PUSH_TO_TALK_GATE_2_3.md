@@ -142,3 +142,8 @@ Do not invent provider, costs, performance guarantees, recording policy exceptio
 - [ ] Unity compile, Play Mode, Android device and multi-device/10-player online voice tests — not run.
 
 **Gate 2.3 is a voice-system design/security contract only. No live voice chat, provider integration, recording, production deployment or successful Android voice test is claimed.**
+
+
+## Addendum — Party voice membership lifecycle Gate 2.4
+
+Party voice membership must follow canonical Party service state and Gate 2.3 server-issued channel credentials. Leave, kick, party closure, block/privacy restrictions and session revocation require revalidation/revocation; party ID or invite token alone cannot grant voice access. Team voice remains controlled by locked Match Authority roster. See `Docs/PARTY_SQUAD_TEAM_INVITATION_LIFECYCLE_GATE_2_4.md`. No party/voice integration is implemented by this addendum.
