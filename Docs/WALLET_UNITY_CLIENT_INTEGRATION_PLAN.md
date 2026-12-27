@@ -34,7 +34,7 @@ The Android client must never connect directly to PostgreSQL.
 
 ## Decisions required before writing the concrete HTTP adapter
 
-1. Choose the authentication provider and confirm its supported server-side token verification method.
+1. Confirm the Unity Authentication SDK package/version and use its current `AuthenticationService.AccessToken` as the short-lived UGS bearer JWT; backend verifier must validate the UGS ID token per the official token profile. Do not use sessionToken or a Google/Apple external-provider token.
 2. Choose and deploy the backend host; record the real HTTPS API base URL.
 3. Confirm the exact token type, issuer, audience, expiry behavior, and account-linking flow.
 4. Confirm response and error payloads against the deployed API.
@@ -42,7 +42,7 @@ The Android client must never connect directly to PostgreSQL.
 
 ## Why the adapter is intentionally not implemented yet
 
-A guessed token field or unverified JWT check could make account impersonation possible. A placeholder URL cannot deliver requests. The provider-specific `IPlayerAccessTokenProvider` and concrete HTTP request transport must be written against the actual selected authentication SDK and deployed API contract, then compiled and tested in Unity 6.3 LTS.
+A guessed token field or unverified JWT check could make account impersonation possible. A placeholder URL cannot deliver requests. The provider-specific `IPlayerAccessTokenProvider` implementation and concrete HTTP request transport must be written against the exact resolved Authentication SDK package and deployed API contract, then compiled and tested in Unity 6.3 LTS. The manifest currently does not declare `com.unity.services.authentication`, so this package/API dependency is not yet verified.
 
 ## Phone-only workflow
 
