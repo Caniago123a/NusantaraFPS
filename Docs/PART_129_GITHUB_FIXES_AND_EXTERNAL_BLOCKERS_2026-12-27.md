@@ -41,3 +41,18 @@ The repository contains two distinct SQL transaction drafts. They must not both 
 - Unity compilation/tests/Android build: not verified.
 - Backend deployment, Google Play, and online multiplayer: not verified.
 - Production readiness: not established.
+
+## Additional source-level fixes in the follow-up pass
+
+The follow-up review found and corrected three issues that were safe to fix in repository code:
+
+- `NusantaraRoomStartReadiness.TryValidateConnectedParticipants` now independently requires a locked, complete, balanced, fully connected 5v5 roster before comparing participant IDs. It can no longer be called directly to bypass the normal readiness gate.
+- `TeamSpawnPoint.SetTeam` now rejects enum values other than Garuda and Rajawali instead of storing an invalid spawn team.
+- `PlayerHealth.RestoreHealth` now saturates before addition, preventing a very large positive heal from overflowing the integer health value.
+
+Regression tests were added for those behaviors:
+- `Assets/Tests/EditMode/Multiplayer/NusantaraMultiplayerContractTests.cs`
+- `Assets/Tests/EditMode/Player/PlayerHealthHealingTests.cs`
+- `Assets/Tests/EditMode/Player/TeamSpawnPointTests.cs`
+
+The GitHub static validator now also checks these source invariants, verifies both diamond provenance buckets remain transferable in the three wallet contract versions, and checks that the map catalog contains 18 unique canonical IDs. These are source-level checks only; the Unity/NUnit test files still require Unity Test Runner to execute.
