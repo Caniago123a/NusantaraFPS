@@ -22,13 +22,12 @@ namespace NusantaraFPS.Player
             errorCode = null;
             if (inventory == null || catalog == null ||
                 !inventory.TryValidate(out _) || !catalog.TryValidate(out _) ||
-                equippedStoreItemIds == null || equippedStoreItemIds.Count > 5)
+                equippedStoreItemIds == null || equippedStoreItemIds.Count > 500)
             {
                 errorCode = "attribute_loadout_source_or_collection_invalid";
                 return false;
             }
 
-            var usedCategories = new HashSet<NusantaraStoreCategory>();
             var usedItemIds = new HashSet<string>(StringComparer.Ordinal);
 
             for (int i = 0; i < equippedStoreItemIds.Count; i++)
@@ -61,8 +60,7 @@ namespace NusantaraFPS.Player
                 if (match == null || !match.isAvailable ||
                     match.itemType != NusantaraStoreItemType.AttributeEquipment ||
                     !CanEquipAttributeCategory(match.category) ||
-                    match.attributeBonuses == null || match.attributeBonuses.Count == 0 ||
-                    !usedCategories.Add(match.category))
+                    match.attributeBonuses == null || match.attributeBonuses.Count == 0)
                 {
                     errorCode = "attribute_loadout_catalog_item_invalid_or_slot_conflict";
                     return false;
