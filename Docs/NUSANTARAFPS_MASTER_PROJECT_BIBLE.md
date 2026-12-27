@@ -2533,3 +2533,17 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Persistent history, leaderboard, rank, XP and tournament evidence consume trusted finalized match records only. Ordinary matches award no diamonds.
 - No network protocol/provider, authoritative server implementation, endpoints, schemas, cryptographic/token format, lag-compensation policy, anti-cheat threshold or weapon balance values were invented. No runtime code changed.
 - Status: **AUDIT AND ACCEPTANCE MATRIX ADA DI BRANCH**. The existing combat scripts remain local prototype code; no authoritative backend, weapon replication, stat calculator, multiplayer staging tests, Unity compilation, Android build or live 5v5 verification is claimed.
+
+
+## 30. Match Authority security & combat event integrity (Section 120, 2026-12-27)
+
+- Added `Docs/MATCH_AUTHORITY_COMBAT_EVENT_INTEGRITY_AUDIT_SECTION_120.md` and `Docs/MATCH_AUTHORITY_COMBAT_EVENT_ACCEPTANCE_MATRIX_SECTION_120.md`.
+- Re-inspected `TeamDeathmatchManager.cs`, `PlayerWeapon.cs` and `TargetHealth.cs`. Current K/D/A, score, assist, timer and elimination-per-life behavior remains local in-memory prototype logic; client raycast and local health mutation are not authenticated server combat.
+- Match Authority must bind every protected combat command to a valid Nusantara game-session credential, trusted canonical Identity mapping, exact active match and roster participant. Provider proof is exchange-only; public Player ID, display name and client-supplied account IDs are not authority.
+- State-changing events require server-recognized identity scoped to participant/match, replay deduplication, altered-payload conflict rejection and an approved sequence/order policy. Exact ID/envelope format and ordering protocol remain unresolved.
+- Damage, health, ammo, elimination, K/D/A, assists and team score must transition consistently. Concurrent lethal events may produce only one elimination per victim life; old-life events cannot affect a respawned life.
+- Event processing must survive retry-after-timeout and process restart without duplicate effects. Do not acknowledge durable acceptance before commit; unknown outcomes remain pending/reconcilable.
+- Match finalization is immutable and idempotent. Late events cannot modify it. Match history, leaderboard, rank/XP and tournament consumers accept only trusted finalized results and must deduplicate retries.
+- Ordinary matches award no diamonds. No client combat event or match result can create wallet credit.
+- No network protocol, event ID format, sequence policy, backend/provider, database/transaction design, endpoint, anti-cheat threshold or penalty policy was invented. No runtime code changed.
+- Status: **AUDIT AND ACCEPTANCE MATRIX ADA DI BRANCH**. No Match Authority service, durable event store, replay cache, server transaction, Unity compilation/tests, multiplayer staging, Android build or live 5v5 verification is claimed.
