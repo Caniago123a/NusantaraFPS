@@ -1357,3 +1357,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Feedback ditriage, direproduksi di environment uji, dirutekan ke domain owner dan dirilis melalui Gate 5.13/5.14. Feedback tidak memberi reward atau mengubah hasil/sanksi.
 - Semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit. Tidak ada sumber diamond baru, pembayaran hadiah, paid entry, iklan atau monetisasi baru.
 - Status: dokumen operating model saja; tidak ada live event, dashboard, on-call, community program, API operasional atau production rollout yang diklaim.
+
+
+## Gate 5.16 — Tournament Business Continuity, Long-Term Sustainability, Governance & Project Risk Management
+
+- Dokumen: `Docs/TOURNAMENT_BUSINESS_CONTINUITY_LONG_TERM_SUSTAINABILITY_GOVERNANCE_PROJECT_RISK_MANAGEMENT_GATE_5_16.md`.
+- Menetapkan prinsip tata kelola, hak keputusan, pemisahan tugas untuk tindakan berisiko tinggi, succession maintainer, continuity package, inventaris provider, dan strategi exit vendor.
+- Biaya layanan, anggaran, kontrak, staffing, promosi dan infrastruktur berbayar memerlukan persetujuan eksplisit serta batas biaya yang terjangkau. Tidak ada provider, legal entity, anggaran atau pendanaan yang diasumsikan.
+- Risk register mencatat pemilik, dampak, kontrol, mitigasi, residual risk dan kondisi stop; dokumen saja tidak menghilangkan risiko.
+- Business continuity meliputi maintainer tidak tersedia, outage vendor, lonjakan biaya, korupsi data, kompromi akun, wallet mismatch, server match outage, serta pause/handover/shutdown yang menjaga riwayat dan hak pemain.
+- Fiat accounting, sponsor/prize funding dan ledger diamond tetap terpisah. Semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit; tidak ada sumber baru atau pembatasan transfer berdasarkan sumber.
+- Status: governance design saja; tidak ada legal entity, budget, kontrak, staffing, continuity drill, provider migration atau produksi yang diklaim.
