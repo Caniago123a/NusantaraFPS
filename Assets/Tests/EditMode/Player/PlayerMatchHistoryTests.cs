@@ -53,14 +53,33 @@ namespace NusantaraFPS.Player.Tests
             Assert.AreEqual("match_history_timestamp_invalid", error);
         }
 
-        [Test]
-        public void NegativeStatistics_AreRejected()
+        [TestCase("eliminations")]
+        [TestCase("deaths")]
+        [TestCase("assists")]
+        [TestCase("score")]
+        public void NegativeStatistics_AreRejected(string field)
         {
             var entry = CreateValidEntry();
-            entry.assists = -1;
+            switch (field)
+            {
+                case "eliminations": entry.eliminations = -1; break;
+                case "deaths": entry.deaths = -1; break;
+                case "assists": entry.assists = -1; break;
+                case "score": entry.score = -1; break;
+            }
 
             Assert.IsFalse(entry.TryValidate(out var error));
             Assert.AreEqual("match_history_statistics_invalid", error);
+        }
+
+        [Test]
+        public void MaximumAllowedDuration_IsAccepted()
+        {
+            var entry = CreateValidEntry();
+            entry.durationSeconds = PlayerMatchHistoryEntry.MaximumDurationSeconds;
+
+            Assert.IsTrue(entry.TryValidate(out var error));
+            Assert.IsNull(error);
         }
 
         [TestCase(0)]
