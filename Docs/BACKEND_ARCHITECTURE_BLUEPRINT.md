@@ -213,3 +213,8 @@ Identity persistence memakai stable server-generated `game_account_id` sebagai o
 ## Addendum — Identity API and session/device/recovery workflows Gate 3.3
 
 Identity API menyediakan kontrak provider exchange, refresh rotation, logout/revoke, session listing, linking/guest upgrade dan recovery. Principal berasal dari verified game session; account ID dari client tidak dipercaya. Per-device authorization harus mencegah akses lintas akun, refresh/revoke/challenge atomic dan idempotent, recovery enumeration-safe, dan audit tidak menyimpan credential. Domain Wallet/Store/Progression/Match/Tournament tetap memiliki otoritas masing-masing. Lihat `Docs/ACCOUNT_API_SESSION_DEVICE_RECOVERY_WORKFLOW_GATE_3_3.md`. Tidak ada API/backend runtime atau deployment.
+
+
+## Addendum — Profile identity separation Gate 3.4
+
+Gate 3.4 memperjelas pemisahan internal `game_account_id`, public player ID, username dan display name. Public ID/username tidak boleh menjadi credential atau recovery proof. Profil publik memakai allowlist; provider subject, kontak, session/recovery dan payment data tetap privat. Privacy settings dan block state ditegakkan server-side; avatar upload bebas tetap nonaktif sampai pipeline moderasi dan privacy disetujui. Lihat `Docs/PLAYER_PROFILE_PUBLIC_ID_USERNAME_AVATAR_PRIVACY_GATE_3_4.md`. Belum ada profile API/UI/backend produksi.
