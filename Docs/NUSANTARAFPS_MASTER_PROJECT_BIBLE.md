@@ -1331,3 +1331,16 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Release dossier mengikat source/artifact/config/schema yang persis diuji; memerlukan hasil test, security/privacy review, backup/restore, rollback, monitoring dan persetujuan manusia sesuai peran.
 - Release gates berstatus HOLD bila bukti hilang/gagal. Commit GitHub atau dokumen saja tidak berarti siap produksi.
 - Status: dokumen QA/governance saja; tidak ada test suite, build Android/server, test report, pentest, load test, restore drill, certification, CI/CD atau production release yang diklaim.
+
+
+## Gate 5.14 — Tournament Launch Strategy, Soft Launch, Beta Testing, Player Feedback & Controlled Rollout
+
+- Dokumen: `Docs/TOURNAMENT_LAUNCH_STRATEGY_SOFT_LAUNCH_BETA_PLAYER_FEEDBACK_CONTROLLED_ROLLOUT_GATE_5_14.md`.
+- Tahapan launch: internal readiness review, private technical alpha, closed opt-in beta, limited production availability, gradual expansion dan general availability. Setiap tahap punya entry/exit criteria dan approval terpisah.
+- Internal alpha menggunakan environment dan data sintetis; tidak ada pembayaran nyata, hadiah produksi atau mutasi wallet produksi.
+- Beta memerlukan disclosure, opt-in, dukungan support/moderasi, incident owner, feedback triage, privasi dan stop switch. Ukuran cohort, wilayah, durasi dan tanggal tidak ditentukan tanpa bukti, kapasitas dan anggaran.
+- Feature flags wajib server-owned, environment-scoped, auditable dan reversible; kill switch tidak boleh merusak match aktif, bracket, ledger atau audit history.
+- Feedback bukan bukti untuk menentukan hasil match, sanction atau reward. Jangan meminta password, OTP, token, recovery secret, private chat/voice atau data pribadi berlebihan.
+- Monetisasi, paid entry, prize payout, paid Tournament Pass, ads dan sponsorship tidak diaktifkan oleh Gate ini; Gate 5.8 legal/platform/payment approval tetap prasyarat.
+- Semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit. Tidak ada sumber diamond baru atau pembatasan transfer berdasarkan sumber.
+- Status: dokumen launch governance saja; tidak ada beta, cohort, feature flag service, feedback API, analytics dashboard, production launch atau rollout yang diklaim.
