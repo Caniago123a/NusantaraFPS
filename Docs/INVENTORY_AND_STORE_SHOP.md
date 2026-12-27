@@ -104,3 +104,14 @@ These source changes have not been compiled or tested in Unity. Backend schema m
 - These checks validate data shape only. They do not authenticate a server, prove payment, debit a wallet, grant ownership, or prevent replay by themselves.
 - The trusted backend must still authenticate the account from session context, load the live catalog and wallet, verify availability and duplicate ownership, enforce request idempotency, and commit wallet deduction plus permanent ownership atomically.
 - A caller must not grant an item or display purchase success until an authenticated store service returns a valid accepted result.
+
+
+## Diamond wallet buckets and transaction history
+
+- The wallet snapshot keeps `purchasedDiamondBalance` and `tournamentPrizeDiamondBalance` as separate nonnegative balances. A combined display total may be calculated only when the sum does not overflow; the separate source balances must remain available to the trusted service.
+- Diamonds obtained through TopUp are credited to the Purchased bucket and are **not transferable** to another player.
+- Diamonds awarded by an official tournament are credited to the TournamentPrize bucket. Only this bucket may be debited for a player-to-player tournament diamond transfer.
+- A tournament transfer must be an atomic, server-authorized debit from the sender's TournamentPrize bucket and credit to the recipient's TournamentPrize bucket. The backend must validate sender, recipient, amount, transfer eligibility, limits, and idempotency; a client request is never proof of transfer.
+- Store purchase ledger entries are debits. Which bucket is consumed first when buying an item is intentionally **not decided**; the backend must not silently assume a spending priority until the product rule is approved.
+- Ledger entries carry a unique transaction ID, UTC timestamp, bucket, source, direction, positive amount, and counterparty ID for tournament transfers. The client validates response shape and duplicate IDs but treats the authenticated backend as the source of truth.
+- These DTOs do not implement a wallet database, Google Play Billing verification, top-up fulfillment, transfer UI, fraud controls, rate limits, or live transaction endpoints. Never award diamonds from a client-submitted match result or local practice match.
