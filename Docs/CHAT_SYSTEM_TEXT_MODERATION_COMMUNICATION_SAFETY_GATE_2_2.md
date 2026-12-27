@@ -138,3 +138,7 @@ Do not invent numerical limits, provider, costs, retention periods or sanction d
 - [ ] Unity compile, Play Mode, Android keyboard/layout, network/reconnect and online integration tests — not run.
 
 **Gate 2.2 is a chat-system design/security contract only. No live chat, moderation service or production deployment is claimed.**
+
+## Addendum — Voice authorization and audio safety Gate 2.3
+
+Voice membership must consume Gate 2.1 canonical block/privacy state, Gate 2.2 communication restrictions and Match Authority roster/lifecycle. Friend status or client-side team label alone never grants voice access. Join/publish/subscribe requires fresh server-issued channel-scoped credentials; stale tokens cannot bypass kick, block, suspension or match/room closure. Push-to-talk and local mute are user controls, not substitutes for server authorization. Recording/transcription remains off by default and requires separate consent/privacy/legal review. See `Docs/VOICE_CHAT_AUDIO_SAFETY_PUSH_TO_TALK_GATE_2_3.md`. No voice service or UI is implemented by this addendum.
