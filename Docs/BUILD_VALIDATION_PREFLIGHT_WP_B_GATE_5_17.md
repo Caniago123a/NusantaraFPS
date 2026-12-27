@@ -111,3 +111,23 @@ This is a real dependency-graph defect visible from source structure, not a Unit
 Refactor the assembly boundary so each dependency points in one direction. Candidate approaches include moving the store/loadout contract family into a single owning assembly, or introducing a small shared contracts assembly for the types genuinely shared by Player and Economy. Before editing, inventory every source/test reference to the affected types, select one ownership model, update all asmdefs and file locations together, and add/adjust EditMode tests. Do not apply a one-line reference-only patch that creates a cycle.
 
 WP-B source preflight remains **blocked on assembly dependency refactor**, in addition to the unavailable Unity Editor validation. No compile or test result is claimed.
+
+## 9. Source refactor applied — shared Contracts assembly
+
+The Player/Economy dependency cycle identified in section 8 has been addressed at source/configuration level with a shared `NusantaraFPS.Contracts` assembly.
+
+Moved without namespace changes into `Assets/Scripts/Contracts/`:
+- `NusantaraProgressionCatalog.cs`
+- `NusantaraWeaponEntitlement.cs`
+- `NusantaraAttributeBonus.cs`
+- `NusantaraPlayerInventorySnapshot.cs`
+
+Assembly reference direction is now:
+
+`NusantaraFPS.Player` → `NusantaraFPS.Economy` → `NusantaraFPS.Contracts`
+
+and `NusantaraFPS.Player` → `NusantaraFPS.Contracts`.
+
+`NusantaraFPS.Economy` no longer needs a reference to Player because the shared Player-domain data contracts it consumes now compile in Contracts while retaining their existing `NusantaraFPS.Player` namespace. The Player EditMode test assembly references Player, Economy and Contracts so test sources can resolve all public contract types.
+
+This is a source-level refactor only. It has not been compiled by Unity; assembly graph correctness, package import, NUnit discovery, EditMode execution, scene generation, Play Mode and Android builds remain unverified. If Unity reports additional unresolved references, capture the exact compiler output before further edits.
