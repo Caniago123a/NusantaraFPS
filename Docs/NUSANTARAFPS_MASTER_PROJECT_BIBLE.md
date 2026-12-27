@@ -1380,3 +1380,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Tidak ada tanggal, anggaran, staffing, kapasitas, SLA atau estimasi yang direka. Urutan kerja adalah dependensi, bukan janji kalender.
 - Semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit. Mission/Achievement/Ranked diamond tetap diblokir sampai Wallet menyetujui sumber resmi. AttributeEquipment kompetitif tetap nonaktif sampai Gate 1.7 disetujui.
 - Status: roadmap dan kontrol eksekusi saja; tidak ada implementasi, build, test, deployment, beta atau release baru yang diklaim.
+
+
+## WP-A Repository Source Baseline Audit — Gate 5.17
+
+- Audit: `Docs/REPOSITORY_SOURCE_BASELINE_AUDIT_WP_A_GATE_5_17.md`.
+- Snapshot branch `feature/faksi-skenario-nusantara`, Git tree commit `b2320f273648bd0e2e1a8504f576c563ec1c72c9`, complete tree (not truncated), 194 files: 79 Assets, 3 Backend, 108 Docs, 1 Packages manifest, 1 ProjectSettings file, README and .gitignore.
+- Terdapat 73 file C#, 15 sumber tes EditMode dan 2 test assembly definitions. Keberadaan tes tidak berarti tes telah dijalankan.
+- Unity version `6000.3.0f1`; Multiplayer Services package `2.6.0`, Test Framework `1.4.5`, UGUI `2.0.0`. Package resolution belum diuji di Unity Editor.
+- Tidak ada scene `.unity`, prefab atau material yang dilacak pada snapshot ini. Prototype scene builder dapat membuat greybox scene dari Unity Editor, tetapi scene hasil generate belum ada di Git tree. Build Settings asset juga belum ada di snapshot.
+- Room service menggunakan anonymous authentication dan UGS Multiplayer/Relay untuk session; bukan authoritative dedicated server atau sinkronisasi combat FPS.
+- Wallet client service belum memiliki implementasi transport konkret. Dua file SQL wallet adalah draft dan belum dieksekusi/deploy.
+- WP-A inventaris source selesai untuk snapshot ini. Import/compile Unity, test runner, build APK dan uji Android tetap BLOCKED sampai tersedia toolchain yang sesuai. Tidak ada hasil runtime/build yang diklaim.
