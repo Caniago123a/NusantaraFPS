@@ -536,3 +536,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Dokumentasi Store Shop dan acceptance checklist diperbarui untuk membedakan validasi bentuk data dari otoritas transaksi. Idempotency, autentikasi, pemeriksaan saldo, ownership, dan debit/grant atomik tetap wajib dilakukan backend.
 - Perubahan tersimpan di branch kerja. Ini bukan implementasi wallet, backend purchase endpoint, Google Play Billing, atau bukti transaksi nyata.
 - Belum ada kompilasi Unity, automated test run, Play Mode, backend deployment, APK, atau uji Android.
+
+
+## 42. Kontrak wallet diamond berbasis sumber dan riwayat transaksi (ditambahkan 2026-12-27)
+
+- File baru `Assets/Scripts/Economy/NusantaraDiamondWalletContracts.cs` menyediakan model snapshot wallet dua bucket: `purchasedDiamondBalance` dan `tournamentPrizeDiamondBalance`, dengan validasi saldo nonnegatif, revision, dan overflow saat menghitung total.
+- Ledger transaksi membedakan sumber TopUp, hadiah turnamen, pembelian Store, dan transfer turnamen; arah credit/debit; bucket; jumlah positif; timestamp UTC; serta counterparty untuk transfer. Snapshot riwayat menolak transaction ID duplikat.
+- Aturan produk dipertahankan: diamond TopUp masuk bucket Purchased dan tidak dapat ditransfer. Diamond hadiah turnamen masuk bucket TournamentPrize dan hanya bucket ini yang boleh menjadi sumber transfer antarpemain.
+- Transfer wajib diproses backend secara atomik: debit pengirim dan kredit penerima, dengan autentikasi, validasi penerima/jumlah/eligibility, batas keamanan, dan idempotency. DTO client tidak menjadi otoritas saldo atau bukti transfer.
+- Urutan pemakaian bucket saat Store purchase belum diputuskan. Kontrak hanya menandai pembelian sebagai debit; backend tidak boleh mengarang prioritas pemakaian sebelum keputusan produk dibuat.
+- Dokumentasi Store Shop dan acceptance checklist diperbarui. Ini adalah kontrak/model data, bukan wallet database, endpoint, Google Play Billing, top-up fulfillment, transfer service/UI, atau anti-fraud production.
+- Source dibuat pada commit `24367ebd59f96cdbdf7005ad68c14844ec61d4c2`; dokumentasi Store pada commit `0f22d35019c66f8d5112a8a085aa7e11060ad1db`; acceptance checklist pada commit `09236f12402522bf73714bfb083c4563590fc216`.
+- Belum ada compile Unity, automated test run, Play Mode, backend deployment, transaksi Google Play, APK, atau pengujian Android.
