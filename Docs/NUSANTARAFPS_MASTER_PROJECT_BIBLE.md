@@ -912,3 +912,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Equipment snapshot harus tervalidasi server. AttributeEquipment tetap nonaktif untuk competitive stats sampai Gate 1.7 formula, balance, runtime dan fairness disetujui.
 - Hosting provider, tick rate, weapon/damage values, lag compensation, latency targets, reconnect grace, cost dan server topology masih keputusan terbuka.
 - Gate 2.6 desain arsitektur/keamanan saja. Dedicated server build, provider, real-time transport, combat runtime, deployment, load tests, Unity/Android validation belum dibuat/dijalankan.
+
+## 74. Server Deployment Pipeline, Build Automation & Infrastructure Cost Control — Gate 2.7 (27 Desember 2026)
+
+- Dokumen baru `Docs/SERVER_DEPLOYMENT_PIPELINE_BUILD_AUTOMATION_INFRASTRUCTURE_COST_CONTROL_GATE_2_7.md`.
+- Android client dan dedicated match server harus menjadi artifact terpisah dengan build target, versi, checksum/digest, manifest, approval dan rollback masing-masing. Unity 6.3 LTS headless/dedicated support masih harus diverifikasi.
+- CI/CD dirancang mencakup validasi source, compile/test, dependency/license/secret scan, SBOM, provenance, artifact registry, staging, smoke/load/security tests, approval produksi, staged rollout dan rollback.
+- Dev/staging/prod harus terisolasi; secret tidak boleh masuk repo, client package atau log. Staging tidak boleh memproses pembayaran/top-up atau settlement uang sungguhan.
+- Deployment harus drain instance agar tidak menerima match baru, menjaga match aktif sesuai kebijakan, serta merekonsiliasi kegagalan allocation/server tanpa membuat hasil atau hadiah palsu.
+- Capacity, autoscaling, provider, region, SLO, RPO/RTO, anggaran, hard cap dan alert threshold belum diputuskan; tidak boleh mengarang angka atau mengaktifkan resource berbayar tanpa persetujuan eksplisit.
+- Gate 2.7 desain saja. CI workflow, Android/server build, provider, cloud resource, deployment, billing alert, load test, rollback dan backup restore belum dibuat/dijalankan.
