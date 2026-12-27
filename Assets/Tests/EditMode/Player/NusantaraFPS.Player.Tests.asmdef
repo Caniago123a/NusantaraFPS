@@ -6,7 +6,8 @@
     "NusantaraFPS.Contracts",
     "NusantaraFPS.Combat",
     "NusantaraFPS.Match",
-    "NusantaraFPS.Economy"
+    "NusantaraFPS.Economy",
+    "NusantaraFPS.Multiplayer.Contracts"
   ],
   "includePlatforms": [
     "Editor"
