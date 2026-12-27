@@ -124,10 +124,12 @@ HTTP 409 pada v1 dikhususkan untuk pemakaian ulang request ID dengan payload ber
 
 Unity client harus memakai satu lapisan transport wallet yang bertanggung jawab mengirim kredensial sesi ke backend melalui HTTPS. Kode UI tidak boleh membuat saldo sendiri atau menyimpan secret server.
 
-Repository menyediakan interface `IDiamondWalletTransport` sebagai batas integrasi:
+Repository menyediakan interface `IDiamondWalletV1Transport` sebagai batas integrasi:
 - `GetWalletAsync` meminta snapshot akun yang sedang terautentikasi.
 - `TransferAsync` mengirim request transfer beserta request ID yang stabil.
 - Interface tersebut belum memiliki implementasi HTTP dan belum terhubung ke endpoint produksi.
+- DTO respons penolakan hanya menerima `errorCode` yang tercantum pada tabel kode kegagalan stabil di atas; kode yang tidak dikenal dianggap payload tidak valid.
+- Implementasi transport wajib memetakan HTTP non-2xx ke DTO penolakan hanya setelah memvalidasi status dan body terhadap kontrak v1.
 
 Sebelum backend menerima token dari Unity Authentication, implementasi server harus menetapkan mekanisme verifikasi token yang didukung dan memeriksa signature, issuer, audience, expiry, serta identitas subjek sesuai dokumentasi layanan yang dipilih. Jangan sekadar mempercayai player ID yang dikirim di body atau header buatan klien.
 
