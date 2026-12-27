@@ -202,3 +202,8 @@ Documentation and governance contract only. No sponsorship contract, ad integrat
 ## Addendum — Monetization restrictions during launch Gate 5.14
 
 Soft launch/beta does not authorize paid entry, prize payout, paid Tournament Pass, ads, sponsorship contracts or external payment workarounds. Gate 5.8 legal, Google Play, consumer protection, contest/sweepstakes/gambling, tax, refund, payout and privacy reviews remain required. Existing TopUp and tournament reward diamonds remain transferable with provenance audit; no new diamond source or source-based transfer restriction is introduced.
+
+
+## Addendum — Financial sustainability Gate 5.16
+
+No revenue, sponsor funding, prize pool, paid entry, ad income or diamond sale is assumed to fund operating costs. Paid commitments require explicit approval, legal/platform review where applicable, separate fiat records and cost limits. Existing TopUp and tournament reward diamonds remain transferable with provenance; no new diamond source is introduced.
