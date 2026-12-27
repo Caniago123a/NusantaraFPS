@@ -182,3 +182,8 @@ Gate 3.8 is support policy, UX and integration contract only. No Support Center 
 Gate closes after product/legal policy and operational staffing are approved; Support Case Service and agent console are implemented with least privilege; domain-specific verification/reconciliation flows are integrated; privacy/security/audit tests pass; and Android client acceptance tests pass.
 
 **Status akhir Gate 3.8:** dokumentasi dan rancangan kontrak saja — tidak ada fitur runtime yang diklaim selesai.
+
+
+## Addendum — Ranked reward dispute and support boundary Gate 4.7
+
+Support Center dapat menerima laporan reward hilang/duplikat dan merutekannya ke Season, Match, Rating, Achievement, Inventory, Progression atau Wallet Authority. Agent tidak boleh mengedit balance, grant/revoke item, mengubah season standings, menentukan winner atau mengubah rating. Koreksi harus berasal dari owning authority, idempotent dan audited; player diberi status yang akurat. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada support/reward tooling runtime.
