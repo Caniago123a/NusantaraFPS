@@ -2320,3 +2320,17 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added `Docs/WALLET_API_V2_IDENTITY_SAFE_RECONCILIATION_SECTION_97.md` with migration controls, privacy behavior, idempotency, acceptance tests and explicit non-claims.
 - No server endpoint, public-ID resolver, credential issuer/storage, database migration, HTTP transport, production API, or live transfer was implemented. OpenAPI validation, Unity/EditMode, backend, staging and Android tests remain NOT RUN.
 - Economy invariants unchanged: both TopUp and TournamentReward diamonds remain transferable with provenance; ordinary matches award no diamonds.
+
+## 98. Audit DTO Wallet v1/v2 dan kontrak klien v2 (2026-12-27)
+
+Status: **ADA DI REPOSITORY — DTO v2 dan tes sumber ditambahkan; eksekusi Unity belum diverifikasi.**
+
+- Audit menemukan tiga keluarga kontrak yang berbeda: `DiamondWalletContracts.cs` (model historis tanpa versi), `DiamondWalletV1Contracts.cs` (wire v1 berbasis account ID), serta `NusantaraDiamondWalletContracts.cs` / `NusantaraDiamondTransferContracts.cs` (model domain/ledger). Jangan menganggap semuanya DTO wire yang saling kompatibel.
+- Ditambahkan `Assets/Scripts/Economy/DiamondWalletV2Contracts.cs` sebagai kontrak terpisah untuk draft `/v2`. Snapshot tidak memuat owner ID; request memakai `recipientPublicPlayerId`; result sukses hanya memuat wallet pengirim; error code mengikuti enum string pada OpenAPI v2 draft.
+- Validator v2 memeriksa saldo negatif/overflow, revision, recipient kosong, amount, source bucket, kecocokan persis `Idempotency-Key` dan `requestId`, respons sukses cacat, serta error code tak dikenal.
+- Ditambahkan `Assets/Tests/EditMode/DiamondWalletV2ContractsTests.cs`, termasuk pemeriksaan refleksi bahwa DTO v2 tidak mempunyai field internal account ID, `recipientAccountId`, `recipientPlayerId`, `senderAccountId`, atau wallet penerima.
+- Laporan audit: `Docs/WALLET_V1_V2_DTO_AUDIT_SECTION_98.md`.
+- V1 dan model historis dipertahankan tanpa perubahan; tidak ada dual-accept, konversi otomatis, transport, endpoint, credential, backend, database, atau wiring runtime baru.
+- Batasan: OpenAPI v2 masih draft; serializer/transport kelak wajib menolak properti JSON tambahan sesuai `additionalProperties: false`. DTO validator ini sendiri tidak dapat membuktikan perilaku parser terhadap properti asing. Panjang/format karakter Public Player ID belum ditetapkan dalam OpenAPI, jadi tidak ditambahkan asumsi format.
+- Kedua bucket `TopUp` dan `TournamentReward` tetap transferable dan terpisah untuk audit. Match biasa tetap tidak memberi diamond.
+- Belum ada klaim Unity compilation atau eksekusi EditMode tests; perubahan kode dan tes baru ada di repository.
