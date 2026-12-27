@@ -823,3 +823,17 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Wallet saat ini tidak memiliki source MissionReward. Hadiah diamond dari misi/achievement diblokir sampai ada keputusan produk dan desain ledger/API baru. Jangan memakai TournamentPrize sebagai jalan pintas.
 - Diamond TopUp dan hadiah turnamen tetap transferable dengan provenance tercatat. Match biasa tetap tidak memberi diamond.
 - Gate 1.9 dokumentasi saja; mission catalog, backend consumer, claim API, reward adapter, UI, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
+
+
+## 67. Player Notification, Inbox & Reward Delivery Integration — Gate 2.0 (27 Desember 2026)
+
+- Dokumen baru `Docs/PLAYER_NOTIFICATION_INBOX_REWARD_DELIVERY_GATE_2_0.md`.
+- Notifikasi adalah kanal pemberitahuan, bukan bukti hasil match, pembelian, saldo, klaim misi, atau kepemilikan item. Domain asal tetap menjadi satu-satunya authority.
+- Inbox dibuat server untuk akun hasil resolusi sesi terautentikasi; client tidak memilih penerima, membuat notifikasi otoritatif, atau membaca inbox akun lain.
+- Event hanya berasal dari service tepercaya; inbox dan delivery outbox harus atomic, idempotent, deduplicated, serta memiliki retry/dead-letter dan audit.
+- Push payload dibatasi pada metadata routing non-sensitif. Push token harus terikat instalasi/akun, direvokasi saat logout/account switch, dan tidak diekspos atau dicatat dalam log.
+- Klik notifikasi/deep link/read receipt tidak boleh mengkredit diamond, memberi item, XP, statistik atau menyelesaikan misi. Status hadiah harus dibaca ulang dari authority pemilik domain.
+- Tournament reward tetap memerlukan award FINALIZED dan Wallet settlement; TopUp tetap memerlukan verifikasi Google Play; Store/XP/mission grants berasal dari authority masing-masing.
+- Mission/achievement diamond reward tetap diblokir karena source MissionReward belum disetujui. Diamond TopUp dan tournament reward tetap transferable dengan provenance; match biasa tidak memberi diamond.
+- Kategori notifikasi, provider push, retention, quiet hours, consent, dan kebijakan mandatory/optional masih keputusan terbuka.
+- Gate 2.0 adalah kontrak desain saja. Database/API, worker, provider adapter, UI inbox, push configuration, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
