@@ -84,17 +84,37 @@ namespace NusantaraFPS.Economy
     {
         public bool accepted;
         public string transactionId;
+        public string errorCode;
         public DiamondWalletV1Snapshot senderWallet;
 
         public bool TryValidate(out string errorCode)
         {
             errorCode = null;
-            if (!accepted ||
-                !DiamondWalletV1ContractValidation.IsIdentifier(transactionId, 128) ||
-                senderWallet == null ||
-                !senderWallet.TryValidate(out _))
+
+            if (accepted)
             {
-                errorCode = "transfer_result_invalid";
+                if (!DiamondWalletV1ContractValidation.IsIdentifier(transactionId, 128) ||
+                    !string.IsNullOrWhiteSpace(this.errorCode) ||
+                    senderWallet == null ||
+                    !senderWallet.TryValidate(out _))
+                {
+                    errorCode = "transfer_success_payload_invalid";
+                    return false;
+                }
+
+                return true;
+            }
+
+            if (!DiamondWalletV1ContractValidation.IsIdentifier(this.errorCode, 128) ||
+                !string.IsNullOrWhiteSpace(transactionId))
+            {
+                errorCode = "transfer_rejection_payload_invalid";
+                return false;
+            }
+
+            if (senderWallet != null && !senderWallet.TryValidate(out _))
+            {
+                errorCode = "transfer_rejection_wallet_invalid";
                 return false;
             }
 
