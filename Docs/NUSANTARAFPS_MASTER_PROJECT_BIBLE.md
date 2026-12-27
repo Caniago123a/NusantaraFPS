@@ -2094,3 +2094,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - No concrete backend, identity mapping database, token verification, provider linking/recovery, or account resolver implementation is present. Therefore the room service is not yet wired to this interface and match start remains blocked until trusted resolution is deployed and verified.
 - GitHub source read-back and static checks are the only verification performed; no Unity compile, NUnit/EditMode execution, live Unity session, backend request, Relay connection, Android build, or device test was run.
 - Next gate: implement and test the smallest backend identity-resolution endpoint only after selecting the provider/server verification method and backend runtime. Then add a Unity client adapter that obtains the credential from Unity Authentication without logging it, calls the endpoint over HTTPS, and passes the response through this fail-closed contract. Do not fabricate an endpoint or token validation behavior.
+
+
+## 76. WP-B — canonical account and Unity identity PostgreSQL schema draft (2026-12-27)
+
+- Added `Backend/postgres/003_account_identity_mapping_schema.sql` as a design-only additive schema draft.
+- Introduces stable UUID `nusantara_accounts.account_id`, account lifecycle status, and `unity_account_identities` mapping records scoped by Unity project and environment.
+- A partial unique index prevents one active Unity principal from mapping to multiple Nusantara accounts within the same project/environment. Revoked identities retain history rather than being deleted.
+- Adds an identity audit envelope for link, revoke and recovery-review events. No provider tokens, bearer credentials, email addresses, or raw secrets are stored.
+- The schema explicitly requires trusted backend verification of Unity Authentication credentials, deriving the Unity Player ID from verified claims, atomic account/mapping creation, conflict-safe linking, and server-only database privileges.
+- Alignment note: wallet schema drafts 001/002 use legacy `player_id` column names with comments that values must represent Nusantara Account ID. Before any deployment, a separately reviewed additive migration must reconcile those legacy names/types with the UUID `account_id` representation. Existing draft migrations must not be edited if ever applied.
+- This SQL is NOT deployed, executed, validated against a selected PostgreSQL version, or security-reviewed. It is not connected to a backend runtime. No endpoint, Unity token verifier, database, credentials, CI migration test, or staging environment is present.
+- Next gate: choose and document backend hosting/runtime and PostgreSQL provider based on Android-independent server secret handling, free-tier limits/cost, backups, regional/data protection requirements and operational capability. Then implement a server-side token verifier and transactional identity-resolution endpoint, with disposable staging identities and database concurrency tests before wiring Unity client transport.
