@@ -130,6 +130,74 @@ namespace NusantaraFPS.Player.Tests
             Assert.AreEqual("profile_summary_achievement_invalid", error);
         }
 
+
+        [Test]
+        public void TryValidate_UnknownSeasonStatus_ReturnsFalse()
+        {
+            PlayerProfileSummary summary = CreateValidSummary();
+            summary.currentSeason = new CompetitiveSeason
+            {
+                seasonId = "season_01",
+                displayName = "Season Perdana",
+                startsAtUtc = "2027-01-01T00:00:00Z",
+                endsAtUtc = "2027-02-01T00:00:00Z",
+                status = (CompetitiveSeasonStatus)99
+            };
+
+            Assert.IsFalse(summary.TryValidate(out string error));
+            Assert.AreEqual("profile_summary_season_invalid", error);
+        }
+
+        [Test]
+        public void TryValidate_TournamentProfileBelongsToAnotherPlayer_ReturnsFalse()
+        {
+            PlayerProfileSummary summary = CreateValidSummary();
+            summary.currentSeasonTournament = new PlayerTournamentProfile
+            {
+                playerId = "someone_else",
+                displayName = "PemainLain",
+                seasonId = "season_01",
+                tournamentRatingPoints = 100,
+                tournamentsPlayed = 1,
+                tournamentWins = 0,
+                podiumFinishes = 0,
+                mvpAwards = 0,
+                bestPlacement = 4
+            };
+
+            Assert.IsFalse(summary.TryValidate(out string error));
+            Assert.AreEqual("profile_summary_tournament_profile_invalid", error);
+        }
+
+        [Test]
+        public void TryValidate_CurrentSeasonDoesNotMatchTournamentProfile_ReturnsFalse()
+        {
+            PlayerProfileSummary summary = CreateValidSummary();
+            summary.currentSeason = new CompetitiveSeason
+            {
+                seasonId = "season_02",
+                displayName = "Season Kedua",
+                startsAtUtc = "2027-01-01T00:00:00Z",
+                endsAtUtc = "2027-02-01T00:00:00Z",
+                status = CompetitiveSeasonStatus.Active
+            };
+            summary.currentSeasonTournament = new PlayerTournamentProfile
+            {
+                playerId = "player_001",
+                displayName = "Pemain01",
+                seasonId = "season_01",
+                tournamentRatingPoints = 100,
+                tournamentsPlayed = 1,
+                tournamentWins = 0,
+                podiumFinishes = 0,
+                mvpAwards = 0,
+                bestPlacement = 4
+            };
+
+            Assert.IsFalse(summary.TryValidate(out string error));
+            Assert.AreEqual("profile_summary_season_mismatch", error);
+        }
+
         private static PlayerAchievementHistoryEntry CreateAchievement(string recordId)
         {
             return new PlayerAchievementHistoryEntry
