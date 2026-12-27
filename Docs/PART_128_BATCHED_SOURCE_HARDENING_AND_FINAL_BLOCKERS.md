@@ -103,9 +103,9 @@ SOURCE-LEVEL FIXES COMMITTED; STATIC REPOSITORY CHECKS COMPLETED; UNITY/RUNTIME/
 This report intentionally separates everything that cannot be truthfully completed through source editing alone.
 
 
-## Final repository recheck after Part 128 commits
+## Repository recheck at source-verification snapshot
 
-- Final branch head: e44a8b066a12e9a0b95d59bf5221f88ef3ce3f24.
-- Final compare against main: diverged, 1,126 commits ahead and 2 behind; merge base remains b2aad6f742b43d92543a96d4fd93e0587ac5b815.
-- Final main head remains e56831b4268f2df90a3fab0734695f44692b0354; main was not modified.
-- No push workflow run exists for the final branch head.
+- Source-verification snapshot before this report-only addendum: e44a8b066a12e9a0b95d59bf5221f88ef3ce3f24.
+- At that snapshot, comparison against main was diverged: 1,126 commits ahead and 2 behind; merge base b2aad6f742b43d92543a96d4fd93e0587ac5b815.
+- main head at inspection was e56831b4268f2df90a3fab0734695f44692b0354; main was not modified.
+- No push workflow run existed for the inspected source-verification snapshot. The report-only update itself adds a further documentation commit.
