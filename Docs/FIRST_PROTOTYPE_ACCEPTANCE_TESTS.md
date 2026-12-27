@@ -124,3 +124,17 @@ Next milestone: complete sections A–D on the first greybox scene, fix blocking
 - [ ] Missing new ownership data fails closed and does not create ownership.
 
 These are source-contract acceptance cases only. No automated test runner or Unity compilation has been executed for this update.
+
+
+### G2. Central attribute aggregate resolver (model-level; NOT RUN)
+
+- [ ] Resolver rejects null or invalid inventory, catalog, or loadout snapshots.
+- [ ] Resolver includes only bonuses from equipped item IDs present in the validated catalog and permanent ownership snapshot.
+- [ ] Resolver rejects a bonus whose source item ID does not match its catalog item.
+- [ ] Two different equipped items can contribute the same stat and their percentages remain separately attributable by source item.
+- [ ] A combined contribution above 5% across different valid items is accepted; the 5% rule remains per item, not per loadout.
+- [ ] Duplicate occurrences of the same stat from the same source item are rejected.
+- [ ] Un-equipped catalog items do not contribute to the aggregate.
+- [ ] Resolver does not invent baseline values, final gameplay stats, rounding, or additive/multiplicative behavior.
+
+Resolver tests are not run. This is not proof that the backend or runtime gameplay uses the aggregate.
