@@ -202,7 +202,14 @@ public class NusantaraRoomService : MonoBehaviour
             return false;
         }
 
-        return NusantaraRoomStartReadiness.TryValidate(roster, out error);
+        if (!NusantaraRoomStartReadiness.TryValidate(roster, out error))
+            return false;
+
+        if (!TryGetConnectedSessionPlayerIds(out IReadOnlyList<string> connectedIds, out error))
+            return false;
+
+        return NusantaraRoomStartReadiness.TryValidateConnectedParticipants(
+            roster, connectedIds, out error);
     }
 
     /// <summary>
