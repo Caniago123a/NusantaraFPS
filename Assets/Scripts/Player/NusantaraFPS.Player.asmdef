@@ -3,7 +3,8 @@
   "rootNamespace": "NusantaraFPS.Player",
   "references": [
     "NusantaraFPS.Contracts",
-    "NusantaraFPS.Economy"
+    "NusantaraFPS.Economy",
+    "Unity.Services.Authentication"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
