@@ -173,3 +173,17 @@ A focused static review was completed for `NusantaraPrototypeSceneBuilder.cs`, `
 Detailed checklist: `Docs/ANDROID_BUILD_SETTINGS_AND_PROTOTYPE_SCENE_PREFLIGHT_WP_B_GATE_5_17.md`.
 
 WP-B remains blocked on actual Unity Editor access for package resolution, compile, EditMode tests, prototype scene generation, Play Mode and Android device build. No successful build or test is claimed.
+
+## 13. Combat prototype source audit — target damage and bot scoring
+
+Inspected `EnemyChase.cs`, `PrototypeEnemySpawner.cs`, `PlayerWeapon.cs`, `TargetHealth.cs`, `PlayerHealth.cs`, `TeamDeathmatchManager.cs`, `MatchHUD.cs`, `TeamIdentity.cs`, `TeamSpawnPoint.cs`, and mobile input scripts.
+
+- The practice spawner creates local Rajawali capsule bots with `CharacterController`, `TeamIdentity`, `TargetHealth`, and `EnemyChase`; it is explicitly a local greybox helper, not a network player spawner.
+- `EnemyChase` periodically seeks opposing objects tagged `Player`, moves/attacks locally, and uses line-of-sight raycasts. It does not implement server authority or network replication.
+- `PlayerWeapon` fires a center-screen raycast, applies damage to `PlayerHealth` or `TargetHealth`, and has local fire-rate/range/damage settings. These are prototype values, not approved competitive balance values.
+- Static review found a score/statistics inconsistency: `TargetHealth` previously used the score-only elimination method, so player kills against team-identified practice bots did not increment local K/D/A or contribute assist attribution. Updated `TargetHealth` to record valid opposing damage and route team-identified eliminations through `RegisterPlayerElimination`, which updates K/D/A, assists and team score. Commit: `f0bf360de637e325e04e108ea1e8f39c5bfa6f3c`.
+- `PlayerHealth` retains the local player object and runs a delayed respawn; spawn selection prefers safe same-team markers. The match-end coroutine and physical spawn safety still require runtime verification.
+- HUD reads local TDM state; it is not a trusted persistent or online result source.
+- Mobile joystick/look handlers are pointer-driven; source inspection cannot establish multitouch behavior, device compatibility or layout usability.
+
+No Unity compilation, EditMode/Play Mode test, bot simulation, Android test or online test was run. The code change is source-level only and must be validated in Unity before release.
