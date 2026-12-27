@@ -211,3 +211,14 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - Concrete request transports remain supplied by a future approved backend integration. This composition layer does not define URL, HTTP method, serialization format, retries, or server identity rules.
 - Added source tests for both requests using the shared token provider and for each missing dependency.
 - Verification boundary: GitHub source read-back only. Unity compilation and EditMode execution remain unverified; no live API or backend is connected.
+
+
+## 15. Account overview load lifecycle coordinator (Section 91)
+
+- `PlayerAccountOverviewLoadCoordinator` owns only the lifetime of read-only account overview requests for one screen/session; it does not own authentication or protected-operation authorization.
+- Starting a newer load cancels the coordinator's previous load. Caller cancellation is linked to the active request, and disposing the coordinator cancels the active request and rejects future loads.
+- A result is returned only if its request is still the active generation when the service completes. This prevents a slow, superseded response from being presented as the latest screen state, even if a future transport fails to observe cancellation promptly.
+- Cancellation remains cancellation; it is not converted to a guest state, service success, or an ordinary failure snapshot.
+- The coordinator accepts the already-composed `PlayerAccountOverviewService`; it does not invent backend transports, endpoint URLs, UI objects, or scene references.
+- Added EditMode source tests for superseding loads, disposal, and missing dependencies.
+- Verification boundary: GitHub source write/read-back only. Unity compilation, EditMode execution, scene/UI wiring, backend/API integration, and Android runtime remain unverified.
