@@ -209,3 +209,8 @@ Season length/calendar, start/end time, timezone presentation, regional calendar
 ## Addendum — Season close and ranked match integrity Gate 4.9
 
 Season closing/finalization must reconcile disconnect, reconnect, server crash, invalid event stream and disputed match outcomes under Gate 4.9 before the immutable final snapshot is committed. Invalid/unfinalized matches cannot affect final standings or Gate 4.7 rewards. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada season integrity runtime.
+
+
+## Addendum — Ranked season source and tournament qualification Gate 5.0
+
+Tournament qualification may consume only a finalized immutable ranked-season snapshot and published policy revision. It does not convert Ranked standings into a tournament result or authorize a Tournament reward. Tournament Authority remains the only owner of bracket/finalization/award intent. See `Docs/RANKED_TOURNAMENT_QUALIFICATION_SEEDING_CHAMPIONSHIP_INTEGRATION_GATE_5_0.md`. No qualification or seeding runtime exists.
