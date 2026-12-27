@@ -102,6 +102,11 @@ namespace NusantaraFPS.Player
                 // The load may have completed and disposed its source after
                 // this coordinator released the lock.
             }
+            catch (AggregateException)
+            {
+                // A faulty cancellation callback must not block the newer
+                // load or prevent disposal from completing.
+            }
         }
 
         private void ThrowIfDisposed()
