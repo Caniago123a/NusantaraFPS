@@ -190,3 +190,14 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - `AuthenticatedPlayerAccountSecurityTransport` obtains the current token from the shared token-provider abstraction, rejects missing/blank tokens before any request, and forwards cancellation.
 - The adapter does not define an endpoint, HTTP method, JSON schema, retry policy, or server response parser. Those remain blocked on an approved backend API contract.
 - The adapter does not cache account-link state or infer guest status from network errors. The higher-level service remains responsible for mapping transport outcomes.
+
+
+## 13. Combined account overview fault isolation (Section 89)
+
+- The account overview starts profile and account-security reads concurrently, but an unexpected exception from either dependency must not escape as an unhandled UI flow or be mistaken for a successful guest state.
+- Unexpected account-security transport faults fail closed as `ServiceUnavailable`; unexpected profile faults become `ProfileUnavailable`.
+- An unauthorized exception from either read maps to `AuthenticationRequired`. Caller-requested cancellation remains cancellation and is never converted into a normal failure snapshot.
+- No exception message, credential, token, provider subject, or account identifier is exposed in the presentation snapshot.
+- These mappings are presentation safety behavior only. The server remains authoritative for account identity and protected operations.
+- Added source tests for unexpected security faults, unexpected profile faults, and unauthorized exceptions during combined loading.
+- Verification boundary: source committed and read-back only. Unity compilation and EditMode execution have not been performed; no backend endpoint or live service is implied.
