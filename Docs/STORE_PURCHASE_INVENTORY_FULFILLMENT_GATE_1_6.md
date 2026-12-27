@@ -195,3 +195,8 @@ Do not invent prices, items, balance formulas, slot rules, or spending priority.
 - [ ] Live store purchase enabled — not done.
 
 **Gate 1.6 is a store purchase and inventory fulfillment design contract only. No live store transaction or item grant is being claimed.**
+
+
+## Addendum — Customer Support store dispute boundary Gate 3.8
+
+Support dapat membuka reconciliation case untuk missing item/order mismatch, tetapi Store Authority tetap memverifikasi order/price/idempotency dan Inventory Authority tetap pemilik entitlement. Agent tidak boleh grant/revoke item atau mengedit ownership secara lokal. Refund/revoke mengikuti approved policy dan audited compensating flow. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada store support runtime.
