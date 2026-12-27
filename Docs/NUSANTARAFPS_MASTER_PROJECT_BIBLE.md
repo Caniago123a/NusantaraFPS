@@ -2642,3 +2642,20 @@ Tanggal: 2026-12-27. Part 126 menutup risiko operasi asynchronous yang tumpang t
 - Aturan room kapasitas 10, target 5 GARUDA/5 RAJAWALI, password, join code, Unity Authentication bootstrap dan Relay tidak diubah.
 - Status: **Part 126 source change selesai; Unity/SDK dan two-device validation pending**. Unity compile, automated tests, live Unity Services, Android build/device dan online 5v5 belum diverifikasi.
 - Invarian ekonomi tidak berubah: TopUp dan TournamentReward diamonds tetap dapat ditransfer dengan provenance; match biasa tidak memberikan diamond.
+
+
+## 38. Part 127 — Deep Assembly, Roster Membership & Respawn Hardening
+
+Tanggal: 2026-12-27. Part 127 menindaklanjuti audit mendalam setelah Part 126. Rincian checklist dan temuan tersisa: `Docs/PART_127_DEEP_ASSEMBLY_ROSTER_RESPAWN_HARDENING_AUDIT.md`.
+
+- Ditambahkan assembly definition eksplisit untuk Combat dan Match. Combat mereferensikan Contracts; Match mereferensikan Combat, Contracts, dan Unity UGUI; Player mereferensikan Combat. Test assembly mereferensikan Player, Match, Combat, Contracts, dan Economy.
+- Ditambahkan `CombatInterfaces.cs` untuk memisahkan kontrak health, damageable target, dan match state. PlayerHealth, EnemyChase, PlayerWeapon, TargetHealth, dan TeamDeathmatchManager kini berkomunikasi melalui interface yang menghindari referensi silang Player/Combat/Match yang membentuk siklus.
+- Reflection-based tests diperbarui agar mencari tipe di assembly eksplisit, bukan mengasumsikan semua tipe berada di `Assembly-CSharp`.
+- Room-start validation kini membandingkan himpunan `NusantaraRoomParticipant.ParticipantId` secara tepat dengan Unity session player IDs yang benar-benar terhubung. Jumlah sama tetapi anggota berbeda, ID duplikat, dan anggota yang hilang ditolak. Ditambahkan empat test source untuk helper perbandingan ini.
+- `NusantaraRoomService` kini mengikat event callback pada referensi sesi asal dan mengabaikan callback terlambat yang bukan berasal dari active session. Delegate yang sama digunakan untuk detach.
+- `PlayerHealth` kini menerapkan pemeriksaan keamanan yang sama pada team spawn marker, configured respawn point, dan initial-position fallback. Bila tidak ada posisi aman, pemain tetap dead dan mencoba lagi setelah delay; match selesai tetap menghentikan respawn.
+- Status Part 127: **source hardening dan checklist committed; Unity validation belum dijalankan**. Jumlah authored test source bertambah dari 17 menjadi 21 sebelum empat test roster baru, sehingga total saat ini 25 test source; tidak ada yang boleh disebut lulus sebelum Unity Test Runner dijalankan.
+- Belum diverifikasi: Unity 6000.3.0f1 package import/compile, asmdef resolution, Test Runner discovery/pass-fail, Play Mode physics/respawn/bot behavior, Unity Multiplayer Services event ordering, Android build/device, backend, dan online 5v5.
+- Batas penting: `ParticipantId` harus berasal dari trusted session membership mapping; Unity player ID bukan Nusantara AccountId. Pemetaan `NusantaraRoomRosterSnapshot.RoomId` ke Unity session ID masih belum didefinisikan dan tidak boleh ditebak. Pemeriksaan roster di client tetap bukan host/server authority.
+- Aturan produk tidak berubah: semua diamond TopUp dan TournamentReward tetap transferable dengan provenance; match biasa tidak memberikan diamond; store items/skins/weapons/equipment tetap non-transferable.
+
