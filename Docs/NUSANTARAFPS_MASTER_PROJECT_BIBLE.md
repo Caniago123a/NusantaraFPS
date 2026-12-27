@@ -2692,3 +2692,8 @@ Tanggal: 2026-12-27. Part 128 menggabungkan perbaikan source yang dapat dilakuka
 - Jangan aktifkan pembayaran uang nyata atau hadiah turnamen bernilai uang sebelum verifikasi teknis, kebijakan platform, dan tinjauan hukum selesai.
 
 **Status Part 128: source hardening committed; runtime and production validation pending.** Detailed consolidated checklist and final blockers: Docs/PART_128_BATCHED_SOURCE_HARDENING_AND_FINAL_BLOCKERS.md. Authored player suite now contains 28 test cases; none executed.
+
+
+## 40. Branch alignment correction — 2026-12-27
+
+Branch `feature/faksi-skenario-nusantara` was realigned directly on current `main` after detecting historical divergence. The pre-alignment history and full snapshot are preserved at `archive/faksi-skenario-nusantara-pre-sync-20261227`. Active branch head at alignment: `b2f6283f5bfebde1ce6cba636519c6d0f03f9b85`, parent/current main: `e56831b4268f2df90a3fab0734695f44692b0354`. Verified status: 1 commit ahead, 0 behind, merge base equals main. Main itself was not modified. Full tree count at verification: 361 entries, including Part128 report and source hardening files. The active branch now follows main; future project changes should continue from this branch and periodically sync main through reviewed fast-forward updates.
