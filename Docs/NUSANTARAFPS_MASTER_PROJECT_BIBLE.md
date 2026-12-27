@@ -589,3 +589,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Urutan delivery: pemilihan provider/arsitektur; fondasi identity; persistence dan wallet read; mutasi economy; competitive authority; release hardening. Biaya kuota/overage, dukungan Android/Unity 6.3, region, dan migrasi harus diperiksa sebelum vendor dipilih.
 - Acceptance checklist menambahkan Gate 0–5 dan skenario release-gate arsitektur. Dokumen ini tidak membuat backend runtime, database, endpoint, Billing, authoritative server, atau deployment.
 - Belum ada Unity compile, Play Mode, automated backend test, APK, atau tes perangkat Android.
+
+
+## 47. Evaluasi provider backend Gate 0 (27 Desember 2026)
+
+- Dokumen baru `Docs/BACKEND_PROVIDER_EVALUATION_2026-12.md` membandingkan UGS, Microsoft PlayFab, Supabase, dan Firebase.
+- Temuan penting: Unity Economy tidak menerima pendaftaran project baru sejak 8 September 2026; Unity Multiplay Hosting didepresiasi pada 2026 dan bukan pilihan hosting baru. Relay adalah konektivitas peer/listen-host, bukan dedicated authoritative server.
+- UGS tetap relevan karena fondasi anonymous auth/room sudah ada. Cloud Code/Cloud Save dapat dievaluasi, tetapi jaminan transaksi wallet lintas akun belum dibuktikan hanya dengan write lock.
+- PlayFab menjadi kandidat proof-of-concept backend game terintegrasi; biaya/region Asia dan migrasi identitas UGS harus diperiksa. Supabase menjadi kandidat database relasional untuk transaksi wallet, tetapi Free dapat pause setelah aktivitas rendah dan Pro tercantum mulai $25/bulan. Firebase Cloud Functions memerlukan Blaze dan billing account.
+- Rekomendasi sementara: proof-of-concept tanpa uang sungguhan dan tanpa migrasi akun untuk membandingkan PlayFab dengan UGS + backend relasional. Tidak ada provider dipilih/disambungkan dan tidak ada billing/deployment.
+- Gate 0 selesai pada tahap riset saja. Berikutnya audit UGS anonymous sign-in/session dan rencana proof-of-concept. Tidak ada Unity compile, server test, latency test, atau deployment yang diklaim.
