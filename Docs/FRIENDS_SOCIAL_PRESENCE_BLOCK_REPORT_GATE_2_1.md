@@ -172,3 +172,8 @@ Reports remain allegations, not proof or automatic bans. Moderation must use ser
 ## Addendum — Player profile and privacy module Gate 3.4
 
 Profile module menyimpan display/profile preferences yang server-owned dan memisahkan public projection dari private account/security data. Username/public ID bukan authentication principal; profile write mengambil owner dari verified session. Profile statistics hanya membaca finalized Match Authority aggregates. Privacy/block decisions harus konsisten dengan Social/Moderation modules. Avatar upload membutuhkan moderation/storage/privacy approval. Lihat `Docs/PLAYER_PROFILE_PUBLIC_ID_USERNAME_AVATAR_PRIVACY_GATE_3_4.md`. Tidak ada service, schema atau deployment yang diimplementasikan.
+
+
+## Addendum — Player search and friend discovery Gate 3.5
+
+Gate 2.1 Social Authority tetap canonical owner friendship, friend request, presence, block dan report. Search/Discovery hanya menghasilkan candidate profile yang lolos discoverability/privacy; tidak mengubah friendship. Setiap request transition memeriksa principal verified, target resolved server-side, current block/privacy/restriction state, idempotency dan concurrency. Block mengalahkan search/interaksi tanpa mengungkap status block; unblock tidak revive request yang dicabut. Friendship bukan izin party/chat/voice/match. Lihat `Docs/PLAYER_SEARCH_FRIEND_DISCOVERY_SOCIAL_PROFILE_INTEGRATION_GATE_3_5.md`. Tidak ada service atau UI live.
