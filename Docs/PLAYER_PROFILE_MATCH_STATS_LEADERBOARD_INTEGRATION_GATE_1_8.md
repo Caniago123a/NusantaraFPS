@@ -213,3 +213,8 @@ Gate 4.4 memakai finalized trusted Match Authority participant records sebagai s
 ## Addendum — Competitive MMR source and separation Gate 4.5
 
 Gate 1.8 hanya menyediakan finalized trusted participant records sebagai sumber competitive outcome. Rating Authority mengonsumsi hasil tersebut secara idempotent dengan policy version dan result revision; Gate 1.8 tidak menetapkan MMR formula atau mengubah career aggregates. MMR, leaderboard placement, progression XP/tier dan tournament standings tetap terpisah. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada rating service runtime.
+
+
+## Addendum — Ranked-only finalized results and placement eligibility Gate 4.6
+
+Gate 1.8 hanya menyediakan finalized trusted Match Authority records. Gate 4.6 menambahkan playlist eligibility context: hanya hasil dari playlist ranked yang diaktifkan policy dapat diteruskan ke Rating Authority untuk placement/MMR. Practice, bot, incomplete, voided, disputed/unverified dan client-submitted outcomes bukan hasil ranked confirmed. Career aggregates tidak diubah oleh division transition. Lihat `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`. Tidak ada ranked statistics runtime.
