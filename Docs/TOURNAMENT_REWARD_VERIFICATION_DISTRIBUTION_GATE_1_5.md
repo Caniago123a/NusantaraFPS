@@ -228,3 +228,8 @@ Tournament Series/annual award eligibility does not itself authorize diamond cre
 ## Addendum — Prize pool and Wallet separation Gate 5.8
 
 Cash prize funding, sponsor contributions, advertising revenue and event fees are separate from the in-game Diamond Wallet. Tournament diamond awards still require Gate 1.5 verified Tournament Authority instructions and Wallet idempotent ledger credit. No finance ledger entry can directly change player diamonds. Existing TopUp and tournament reward diamond transferability remains unchanged.
+
+
+## Addendum — Tournament reward and wallet QA Gate 5.13
+
+QA fixtures must be isolated synthetic ledger data. Verify only finalized eligible tournament outcomes can trigger the Gate 1.5 reward path; duplicate delivery/retry cannot duplicate credit; correction uses audited compensating entries; no direct balance edits. All TopUp and tournament reward diamonds remain transferable with source provenance audit. Staging must never credit production wallets or use real payment credentials. No Wallet settlement test or production certification is claimed.
