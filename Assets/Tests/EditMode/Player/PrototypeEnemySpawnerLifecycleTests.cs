@@ -39,11 +39,6 @@ namespace NusantaraFPS.Player.Tests
         [TearDown]
         public void TearDown()
         {
-            foreach (GameObject obj in GameObject.FindObjectsOfType<GameObject>())
-            {
-                if (obj != null && obj.GetComponent(markerType) != null)
-                    UnityEngine.Object.DestroyImmediate(obj);
-            }
             if (spawnerObject != null) UnityEngine.Object.DestroyImmediate(spawnerObject);
             if (managerObject != null) UnityEngine.Object.DestroyImmediate(managerObject);
         }
@@ -100,9 +95,9 @@ namespace NusantaraFPS.Player.Tests
         private int CountMarkedBots()
         {
             int count = 0;
-            foreach (GameObject obj in GameObject.FindObjectsOfType<GameObject>())
+            foreach (Component marker in spawnerObject.GetComponentsInChildren(markerType, true))
             {
-                if (obj != null && obj.GetComponent(markerType) != null)
+                if (marker != null)
                     count++;
             }
             return count;
@@ -110,11 +105,12 @@ namespace NusantaraFPS.Player.Tests
 
         private void DestroyOneMarkedBot()
         {
-            foreach (GameObject obj in GameObject.FindObjectsOfType<GameObject>())
+            Component[] markers = spawnerObject.GetComponentsInChildren(markerType, true);
+            foreach (Component marker in markers)
             {
-                if (obj != null && obj.GetComponent(markerType) != null)
+                if (marker != null)
                 {
-                    UnityEngine.Object.DestroyImmediate(obj);
+                    UnityEngine.Object.DestroyImmediate(marker.gameObject);
                     return;
                 }
             }
