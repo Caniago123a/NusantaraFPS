@@ -1392,3 +1392,12 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Room service menggunakan anonymous authentication dan UGS Multiplayer/Relay untuk session; bukan authoritative dedicated server atau sinkronisasi combat FPS.
 - Wallet client service belum memiliki implementasi transport konkret. Dua file SQL wallet adalah draft dan belum dieksekusi/deploy.
 - WP-A inventaris source selesai untuk snapshot ini. Import/compile Unity, test runner, build APK dan uji Android tetap BLOCKED sampai tersedia toolchain yang sesuai. Tidak ada hasil runtime/build yang diklaim.
+
+
+## WP-B — Build & Validation Preflight
+
+- Audit preflight: `Docs/BUILD_VALIDATION_PREFLIGHT_WP_B_GATE_5_17.md`.
+- Ditemukan konfigurasi `Assets/Scripts/Player/NusantaraFPS.Player.asmdef` menggunakan `noEngineReferences: true`, padahal script PlayerMobileController memakai UnityEngine. Diubah menjadi `false` pada commit `8511701510b5ccd1fcffbf0f2e9509d6c8fffeec`.
+- Ini koreksi konfigurasi berdasarkan inspeksi source; belum diverifikasi oleh Unity compile. Package Manager resolution, assembly compile, test runner, scene generation, Play Mode dan APK masih pending.
+- `ProjectSettings/EditorBuildSettings.asset` tidak ada di snapshot; builder prototype akan membuat scene dan menambahkannya ke Build Settings saat dijalankan di Unity Editor. Belum dijalankan.
+- Acceptance evidence: editor revision, package resolution, compile log, EditMode report, generated scene, Play Mode checklist, Android artifact digest dan device test. Tanpa bukti tersebut status tetap pending.
