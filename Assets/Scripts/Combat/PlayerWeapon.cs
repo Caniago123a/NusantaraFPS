@@ -9,15 +9,15 @@ public class PlayerWeapon : MonoBehaviour
     [SerializeField] private LayerMask hitMask = ~0;
     private float nextShotTime;
     private TeamIdentity teamIdentity;
-    private PlayerHealth ownerHealth;
-    private TeamDeathmatchManager matchManager;
+    private ICombatantHealth ownerHealth;
+    private ICombatMatchState matchManager;
 
     private void Awake()
     {
         if (aimCamera == null) aimCamera = Camera.main;
         teamIdentity = GetComponentInParent<TeamIdentity>();
-        ownerHealth = GetComponentInParent<PlayerHealth>();
-        matchManager = FindObjectOfType<TeamDeathmatchManager>();
+        ownerHealth = CombatInterfaceLookup.FindInParents<ICombatantHealth>(this);
+        matchManager = CombatInterfaceLookup.FindFirst<ICombatMatchState>();
     }
 
     public void Fire()
@@ -31,7 +31,7 @@ public class PlayerWeapon : MonoBehaviour
             return;
 
         // Resolve a combatant first so player/bot health and TDM scoring use the same route.
-        PlayerHealth playerTarget = hit.collider.GetComponentInParent<PlayerHealth>();
+        ICombatantHealth playerTarget = CombatInterfaceLookup.FindInParents<ICombatantHealth>(hit.collider);
         if (playerTarget != null)
         {
             if (playerTarget == ownerHealth) return;
@@ -39,7 +39,7 @@ public class PlayerWeapon : MonoBehaviour
             return;
         }
 
-        TargetHealth target = hit.collider.GetComponentInParent<TargetHealth>();
+        ICombatDamageable target = CombatInterfaceLookup.FindInParents<ICombatDamageable>(hit.collider);
         if (target != null)
             target.TakeDamage(damage, teamIdentity);
     }
