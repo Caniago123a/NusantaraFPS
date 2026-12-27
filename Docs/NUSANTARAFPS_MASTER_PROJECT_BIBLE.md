@@ -2505,3 +2505,18 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Economy invariants unchanged: **TopUp and TournamentReward remain transferable** with provenance preserved; ordinary matches award no diamonds.
 - No amount, team split, dispute duration, endpoint, schema, database, cryptographic format, service provider, legal interpretation or recovery policy was invented. No runtime code changed.
 - Status: **AUDIT AND ACCEPTANCE DOCUMENTATION ADA DI BRANCH**. Tournament/wallet backend, database, admin console, automated settlement, staging tests, Unity compilation, Android build and live award delivery remain **BELUM DILAKUKAN**.
+
+
+## 28. Inventory ownership, item entitlement & theft-resistance security (Section 118, 2026-12-27)
+
+- Added `Docs/INVENTORY_OWNERSHIP_ITEM_ENTITLEMENT_SECURITY_AUDIT_SECTION_118.md` and `Docs/INVENTORY_ITEM_ENTITLEMENT_ACCEPTANCE_MATRIX_SECTION_118.md`.
+- Updated `Docs/INVENTORY_AND_STORE_SHOP.md` with canonical owner, session-derived authorization, permanent/trial/cosmetic ID separation, atomic purchase/grant, match-locked loadout, admin controls and transfer boundaries.
+- Reviewed existing `NusantaraStoreContracts.cs`, `NusantaraAttributeEquipmentLoadout.cs` and `NusantaraCosmeticLoadout.cs`: client-side DTO and loadout validation exists as source, but it is not server authentication or authoritative ownership enforcement. No Unity compilation/test execution is claimed.
+- Stable Nusantara Account ID owns inventory. Protected reads/mutations derive owner from verified Nusantara game-session credential and trusted identity mapping; client owner/account ID is never authority.
+- Permanent store item IDs, cosmetic asset IDs and weapon entitlements remain distinct. Trial weapon grants remain timed and never become permanent by equip/reconnect/cache/device-clock manipulation; expiry uses trusted server time.
+- Backend purchase debit and permanent ownership grant must be atomic/idempotent. Store spending priority between TopUp and TournamentReward remains undecided.
+- Match Authority locks trusted equipment/loadout snapshot for each match; reconnect/respawn cannot alter it. Cosmetics remain visual-only; AttributeEquipment follows existing 5% per attribute per item cap and approved compatibility rules.
+- Store items, skins, weapons and equipment are **not transferable** under current product rule. No gifting/trading/marketplace is introduced. This does not restrict diamond transfers: **TopUp and TournamentReward diamonds remain transferable**, with provenance preserved; ordinary matches award no diamonds.
+- Support/admin cannot directly edit ownership or wallet balance. Private inventory is owner-only; corrections require approved auditable compensating events.
+- No endpoint, database schema, item transfer feature, MFA/device policy, fraud threshold or new gameplay effect was invented. No C# runtime source changed.
+- Status: **AUDIT AND ACCEPTANCE DOCUMENTATION ADA DI BRANCH**. Backend/database implementation, service authentication, atomic transaction tests, Unity compilation, EditMode/PlayMode tests, Android build and live account/inventory tests remain **BELUM DILAKUKAN**.
