@@ -2117,3 +2117,14 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Compatibility boundary: legacy `DiamondWalletContracts.cs`, `DiamondWalletService.cs`, and `IDiamondWalletTransport.cs` are deliberately unchanged. The new v1 DTOs are not yet wired to a transport or UI, avoiding an unverified breaking rename of serialized public fields. A later integration pass must migrate callers/serialization atomically and then compile in Unity.
 - Tests were added but not executed. No Unity compilation, backend request, database migration, live transfer, or Android build was run.
 - Next gate: implement and test an authenticated HTTP transport only after backend runtime, hosting, token-verification method, and a real staging endpoint are selected. The transport must send the exact v1 JSON field names and Idempotency-Key, reject malformed/extra fields, and never accept sender identity from the client.
+
+
+## 78. WP-B — wallet v1 transport seam and rejection semantics (2026-12-27)
+
+- Added `IDiamondWalletV1Transport`, an authenticated transport boundary that accepts canonical v1 DTOs and does not accept a sender ID or production URL.
+- Added `DiamondWalletV1Service` to validate wallet snapshots and transfer requests/responses before returning data to UI callers. It does not mutate or cache balances.
+- Corrected `DiamondTransferV1Result` so a well-formed business rejection (`accepted=false`, stable `errorCode`, no transaction ID) is valid data rather than a malformed success. Successful responses still require a transaction ID and validated sender wallet snapshot.
+- Added `DiamondWalletV1ServiceTests.cs` for missing transport, malformed wallet snapshot, valid wallet snapshot, invalid request short-circuit, exact request object/idempotency preservation, valid business rejection, and malformed success response.
+- Transport contract rule: a future HTTP adapter maps HTTP 200 success JSON and documented non-2xx `{errorCode}` responses into the typed result; it must reject unknown error codes, malformed JSON, unexpected properties, wrong content types, and mismatched Idempotency-Key. Authentication must come from the active session credential.
+- This is an interface/service seam only. No HTTP implementation, base URL, authentication provider, backend, staging endpoint, or live wallet operation exists. Tests were added but not run; Unity compile and Android build remain unverified.
+- Next gate: choose backend host/runtime and identity-token verification method; only then implement a concrete HTTPS adapter and test it against disposable staging accounts.
