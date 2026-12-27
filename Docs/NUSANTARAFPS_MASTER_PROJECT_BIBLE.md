@@ -2659,3 +2659,36 @@ Tanggal: 2026-12-27. Part 127 menindaklanjuti audit mendalam setelah Part 126. R
 - Batas penting: `ParticipantId` harus berasal dari trusted session membership mapping; Unity player ID bukan Nusantara AccountId. Pemetaan `NusantaraRoomRosterSnapshot.RoomId` ke Unity session ID masih belum didefinisikan dan tidak boleh ditebak. Pemeriksaan roster di client tetap bukan host/server authority.
 - Aturan produk tidak berubah: semua diamond TopUp dan TournamentReward tetap transferable dengan provenance; match biasa tidak memberikan diamond; store items/skins/weapons/equipment tetap non-transferable.
 
+
+
+## 39. Part 128 — Batched Source Hardening & Final External Validation Register
+
+Tanggal: 2026-12-27. Part 128 menggabungkan perbaikan source yang dapat dilakukan melalui GitHub tanpa mengklaim Unity runtime validation. Perubahan dibuat di branch kerja saja.
+
+### Perbaikan source
+- CombatInterfaceLookup.FindFirst kini mengembalikan implementasi hanya jika ditemukan tepat satu kandidat aktif. Jika tidak ada atau ada lebih dari satu match-state manager, lookup mengembalikan null (fail closed) alih-alih memilih manager secara arbitrer. Ini mengurangi risiko combat event diarahkan ke manager pertandingan yang salah ketika beberapa scene/manager aktif.
+- PrototypeEnemySpawner kini menghitung bot hanya dari hierarchy yang dimilikinya. Bot yang dibuat dijadikan child spawner; bot milik spawner lain atau objek lain tidak ikut dihitung.
+- PrototypeEnemySpawnerLifecycleTests kini menghitung dan menghancurkan hanya bot di bawah spawner yang sedang diuji. Test tidak lagi menghapus semua marker bot di seluruh scene, sehingga mengurangi kontaminasi antar-test dan risiko mengganggu objek scene lain.
+- Ditambahkan tiga source test untuk lookup match-state: tidak ada manager, tepat satu manager, dan beberapa manager (fail closed).
+
+### Batas status
+- Perubahan di atas hanya source-level. Unity 6000.3.0f1 import/compile, Test Runner discovery, 28 authored test cases, Play Mode, scene/prefab serialization, dan perangkat Android tetap harus diverifikasi di Unity.
+- Pemilihan manager yang unik tetap mengasumsikan satu match-state manager aktif per proses/scene gameplay. Jika arsitektur nantinya mendukung beberapa pertandingan lokal dalam satu proses, lookup global harus diganti dengan dependency injection atau scene-scoped reference.
+- Parenting bot pada transform spawner berarti spawner harus menjadi anchor yang stabil; bila spawner dipindahkan saat match, bot ikut bergerak. Validasi scene nyata tetap diperlukan.
+
+### Register pekerjaan yang tidak dapat dituntaskan hanya dari GitHub source
+1. Unity & tests: package resolution, asmdef import, compile, Console, Test Runner, EditMode dan Play Mode.
+2. Scenes & assets: pemeriksaan Inspector, GUID/meta yang dibuat Unity, prefab references, Build Settings, greybox scene, dan 18 map scene katalog.
+3. Android: APK/AAB, kontrol sentuh, safe area, performa, panas, memori, dan uji perangkat.
+4. Multiplayer: UGS/Relay live sessions, dua perangkat, reconnect, authoritative roster/host, Netcode gameplay replication, server-authoritative combat dan 5v5.
+5. Backend & ekonomi: layanan produksi Identity, Match Authority, Wallet, Inventory, History, Leaderboard, Rank/XP, Tournament; transaksi atomik, idempotensi, ledger, rekonsiliasi dan Google Play server verification.
+6. Kebijakan & operasi: kredensial/secret, deployment, monitoring, anti-cheat, privacy/account deletion, Play policy, dan tinjauan hukum/pembayaran Indonesia.
+7. Keputusan produk yang masih terbuka: refund/reversal diamond ketika diamond sudah ditransfer atau dibelanjakan; prioritas pemakaian diamond TopUp versus TournamentReward; kebijakan pembatalan/settlement terkait timeout. Jangan menebak keputusan ini.
+
+### Aturan produk yang tetap berlaku
+- Diamond dari TopUp dan TournamentReward sama-sama dapat ditransfer antarpemain; provenance tetap tercatat.
+- Match biasa tidak memberikan diamond.
+- Item toko, skin, senjata, dan equipment tidak dapat ditransfer.
+- Jangan aktifkan pembayaran uang nyata atau hadiah turnamen bernilai uang sebelum verifikasi teknis, kebijakan platform, dan tinjauan hukum selesai.
+
+**Status Part 128: source hardening committed; runtime and production validation pending.**
