@@ -761,3 +761,24 @@ Gate 2.5 adalah kontrak desain matchmaking/private room; layanan live belum ters
 - [ ] Unity 6.3 dedicated/headless server build, Android client build and real multi-device 10-player 5v5 tests run before release.
 
 Gate 2.6 adalah kontrak arsitektur dedicated server; belum ada server atau combat authority live.
+
+### AN. Server Deployment Pipeline, Build Automation & Infrastructure Cost Control Gate 2.7 (DESIGN ONLY — NOT RUN)
+
+- [ ] Android client dan dedicated server menghasilkan artifact terpisah dengan manifest, versi dan digest immutable.
+- [ ] Unity 6.3 LTS dedicated/headless target, module, platform dan licensing support diverifikasi.
+- [ ] CI memvalidasi source, compile/test, dependency/license/secret scan, SBOM dan provenance.
+- [ ] Signing key, token, service account dan production secret tidak masuk repo, client, artifact atau log.
+- [ ] Dev/staging/prod terisolasi; staging tidak dapat memicu pembayaran atau reward uang sungguhan.
+- [ ] Artifact registry dibatasi; deploy memakai digest yang disetujui dan punya rollback artifact.
+- [ ] Staging smoke, security, concurrency, load, soak, reconnect dan recovery tests lulus.
+- [ ] Production rollout memerlukan approval, health gate, audit dan rollback teruji.
+- [ ] Server drain mencegah allocation baru tanpa mengganggu match aktif di luar kebijakan.
+- [ ] Database migration, backup dan restore diuji; rollback binary tidak diasumsikan membalik schema.
+- [ ] Budget, hard cap jika tersedia, alert routing, autoscaling bounds dan idle shutdown dikonfigurasi.
+- [ ] Biaya compute, egress, storage, logs, backups, registry, support, tax dan overage diperhitungkan.
+- [ ] Cost per match-hour/player-hour diukur pada beban representatif.
+- [ ] Monitoring membedakan metrik server authoritative dari telemetry client.
+- [ ] Incident response, secret rotation, cost anomaly dan rollback procedure diuji.
+- [ ] Unity compile, Android build, dedicated server build, staging deployment, load test dan rollback benar-benar dijalankan sebelum release.
+
+Gate 2.7 adalah kontrak desain deployment dan cost control; pipeline, artifact, hosting, deployment dan tes belum tersedia/terverifikasi.
