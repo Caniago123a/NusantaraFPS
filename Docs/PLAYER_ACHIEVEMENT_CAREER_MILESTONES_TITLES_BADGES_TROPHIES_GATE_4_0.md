@@ -171,3 +171,8 @@ Career timeline boleh menampilkan achievement milestone hanya dari unlock record
 ## Addendum — Competitive milestone reward fulfillment Gate 4.7
 
 Achievement Authority tetap pemilik milestone definition dan title/badge/trophy entitlement. Ranked reward intent bukan bukti entitlement; Authority harus memvalidasi trusted finalized source dan catalog revision. XP tetap Progression Authority, cosmetics/items tetap Inventory Authority. Diamond milestone/reward tidak boleh menggunakan TournamentPrize/TopUp sebagai workaround. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada grant runtime.
+
+
+## Addendum — Achievement and trophy continuity across seasons Gate 4.8
+
+Career achievements, earned titles, badges dan trophies tidak dihapus oleh season rollover atau rank decay. Season-specific achievements boleh ditautkan ke immutable season ID/catalog revision; corrections mengikuti Achievement Authority dan audit. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada achievement/archive runtime change.
