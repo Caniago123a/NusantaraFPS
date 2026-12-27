@@ -1607,3 +1607,14 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Exact C# session-player member fields and compatibility with resolved Multiplayer Services 2.6.0 remain to be confirmed inside Unity 6.3; repository package lock/source and Editor compilation were unavailable. No guessed adapter was added.
 - This section changed documentation only. No Unity compile, NUnit execution, live session test, backend deployment, Android build, or online 5v5 test was performed.
 - Next gate: inspect the resolved 2.6.0 package API in Unity, decide the trusted Unity Player ID ↔ Nusantara AccountId mapping, then implement and test a session-membership adapter plus authoritative host/server checks.
+
+
+## 43. WP-B follow-up — account identity mapping contract (2026-12-27)
+
+- Contract document: `Docs/WP_B_ACCOUNT_IDENTITY_MAPPING_CONTRACT_2026-12-27.md`.
+- Confirmed from official Unity documentation that Unity Authentication Player ID is the authenticated player identifier and that Multiplayer Services session Player ID is that same Unity Authentication Player ID; the session `Players` collection is service-managed.
+- Defined explicit identity semantics for the existing pure room contract: `ParticipantId` represents the Unity Player ID in the current session; `AccountId` represents a separate stable Nusantara Account ID issued/owned by a trusted Nusantara backend.
+- Defined the required trusted mapping direction as UnityPlayerId → NusantaraAccountId. Backend must verify Unity-issued credentials and derive the Player ID from verified claims; it must not trust a client-supplied Player ID/Account ID pair.
+- Defined the join/membership validation flow, account-linking/recovery requirements, backend uniqueness/audit constraints, fail-closed behavior, and acceptance criteria for a future adapter.
+- No runtime source was changed. No deployed Nusantara identity backend, token verification endpoint, session membership adapter, Unity package resolution/compile, NUnit execution, live session test, Android build, or online 5v5 was performed.
+- Next gate: resolve Multiplayer Services 2.6.0 in Unity 6.3 and verify the exact `ISession.Players` API; then implement a read-only membership adapter and backend mapping only against verified SDK/API behavior.
