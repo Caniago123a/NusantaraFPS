@@ -1024,3 +1024,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Evidence harus memiliki provenance, minimisasi data, access control, retention/legal policy dan audit. Voice recording/transcription tetap off by default sesuai Gate 2.3.
 - Moderation lifecycle, role separation, least privilege, safe notifications, proportional enforcement dan appeal review dirancang; angka ambang/durasi/SLA tidak ditetapkan tanpa keputusan produk/legal.
 - Gate 3.7 kontrak policy/UX/service saja. Belum ada block/report UI, moderation console/backend, evidence store, sanctions runtime, appeal service, deployment atau Unity/Android validation.
+
+
+## 85. Gate 3.8 — Player Support Center, Customer Service, Account Appeals & Dispute Resolution (27 Desember 2026)
+
+- Dokumen baru: `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`.
+- Support Center mencakup akses akun/recovery, Google Play TopUp/missing diamond, store item, hadiah turnamen, bug/crash, ticket status dan eskalasi.
+- Support adalah case-management layer, bukan authority Identity, Wallet, Store, Inventory, Match/Tournament atau Moderation. Agent tidak boleh mengedit saldo, grant item, menetapkan hasil atau mengubah pemilik akun secara langsung.
+- TopUp diverifikasi server-side; pending purchase tidak diberi diamond. Refund/chargeback melalui payment verification dan compensating ledger. Kedua bucket diamond tetap transferable; provenance audit dipertahankan; spending priority belum diputuskan.
+- Store ownership dan tournament reward tetap melalui owning authority. Support tidak bisa membuat fulfillment/award manual.
+- Ticket, attachment, diagnostic consent, agent RBAC, audit, privacy, SLA dan retention dirancang; keputusan produk/legal/operasional tetap terbuka.
+- Gate 3.8 dokumentasi dan kontrak saja. Belum ada Support UI/backend/agent console/attachment service, payment verifier, refund tooling, deployment atau Unity/Android validation.
