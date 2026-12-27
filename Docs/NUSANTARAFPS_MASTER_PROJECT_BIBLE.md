@@ -1855,3 +1855,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Next gate: perform a bounded full tracked-text reference sweep for exact duplicate DTO type names and wallet service methods, inspect matching serialized/config assets, and then decide whether duplicate DTOs are deprecated, adapted, or retained.
 - No C# source/tests, UI, assets, assembly definitions, package manifest/lock, backend, SQL, database, or API changed. No DTO renamed/deleted, serializer selected, Unity compile, NUnit/EditMode run, JSON test, OpenAPI validation, backend deployment, Android build, device test, or online 5v5 test was performed.
 - Section 58 is a focused audit, not proof of absence of uninspected references or operational wallet transfer.
+
+
+## 59. WP-B follow-up — wallet repository reference classification and API v1 terminology alignment (2026-12-27)
+
+- Audit report: `Docs/WP_B_WALLET_REPOSITORY_REFERENCE_CLASSIFICATION_2026-12-27.md`.
+- Read the complete recursive feature-branch Git tree: 232 tracked paths; `truncated=false`. The content review was targeted, not a full content scan of every tracked path. Default-branch GitHub code search was not treated as evidence of feature-branch completeness.
+- Reconfirmed the active general `DiamondWallet*` family is used by `DiamondWalletService` / `IDiamondWalletTransport`; its DTOs still expose legacy `playerId`, `recipientPlayerId`, and `DiamondTransferResult.recipientWallet`.
+- Reconfirmed the separate `NusantaraDiamond*` family remains in tracked source, uses legacy `recipientPlayerId` / `counterpartyPlayerId` and `Purchased` / `TournamentPrize` enum labels, and is not referenced by the inspected active service/transport. No deletion or deprecation decision was made.
+- Inspected `MobileHUDBuilder.cs` and `NusantaraRoomUIController.cs`; neither contains direct wallet service/DTO calls. This is not a complete UI call-site census.
+- Found `Docs/INVENTORY_AND_STORE_SHOP.md` still described the duplicate Nusantara request DTO and legacy Purchased/TournamentPrize labels as current transfer contract. Updated it to align with API v1: `requestId`, `recipientAccountId`, `sourceBucket`, `amount`; exact bucket strings `TopUp` / `TournamentReward`; backend-resolved public handle; sender derived from authentication; sender-wallet-only success response; explicit adapter required for legacy bucket labels.
+- Reaffirmed that stable Nusantara Account ID is the wallet owner/recipient key; Unity Authentication Player ID is only a verified authentication subject; do not globally rename unrelated profile/progression `playerId` fields.
+- Reaffirmed both TopUp and TournamentReward diamonds are transferable with provenance preserved; ordinary matches grant no diamonds.
+- Next gate: complete a manageable batched census of every tracked C# source and serialized Unity/config asset for exact wallet type/method/field references, classify each result, then verify serializer/package resolution in Unity 6.3 before any runtime migration.
+- Only the Inventory/Store design document and Section 59 report/Bible documentation were changed. No C# source/tests, UI, Unity assets, asmdefs, package manifest/lock, backend, SQL, database, endpoint, or serializer changed. No JSON test, OpenAPI validation, Unity compile, NUnit/EditMode run, backend deployment, Android build/device test, or online 5v5 test was performed.
+- Section 59 is a bounded reference classification and documentation correction, not proof of a complete repository-wide consumer census or operational wallet transfer.
