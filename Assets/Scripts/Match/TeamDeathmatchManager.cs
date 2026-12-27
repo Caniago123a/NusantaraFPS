@@ -29,6 +29,8 @@ public class TeamDeathmatchManager : MonoBehaviour
         new Dictionary<TeamIdentity, PlayerMatchStats>();
     private readonly Dictionary<TeamIdentity, List<DamageContribution>> damageByVictim =
         new Dictionary<TeamIdentity, List<DamageContribution>>();
+    // One elimination per victim life; cleared only when that player respawns.
+    private readonly HashSet<TeamIdentity> eliminatedThisLife = new HashSet<TeamIdentity>();
     [SerializeField, Min(1f)] private float assistWindowSeconds = 10f;
     [SerializeField, Min(30f)] private float matchDurationSeconds = 300f;
     [SerializeField, Min(1)] private int scoreLimit = 20;
@@ -88,7 +90,7 @@ public class TeamDeathmatchManager : MonoBehaviour
     /// </summary>
     public void RegisterPlayerElimination(TeamIdentity attacker, TeamIdentity victim)
     {
-        if (!IsRunning || IsFinished || victim == null)
+        if (!IsRunning || IsFinished || victim == null || !eliminatedThisLife.Add(victim))
             return;
 
         PlayerMatchStats victimStats = GetPlayerStats(victim);
@@ -119,7 +121,15 @@ public class TeamDeathmatchManager : MonoBehaviour
         }
 
         damageByVictim.Remove(victim);
-        RegisterElimination(attacker, victim);
+        AwardTeamScore(attacker, victim);
+    }
+
+    /// <summary>Re-arms elimination tracking for a player after a valid respawn.</summary>
+    public void RegisterPlayerRespawned(TeamIdentity player)
+    {
+        if (player == null) return;
+        eliminatedThisLife.Remove(player);
+        damageByVictim.Remove(player);
     }
 
     private void Start()
@@ -144,18 +154,26 @@ public class TeamDeathmatchManager : MonoBehaviour
         IsRunning = true;
         playerStats.Clear();
         damageByVictim.Clear();
+        eliminatedThisLife.Clear();
     }
 
     public void RegisterElimination(TeamIdentity attacker, TeamIdentity victim)
     {
-        if (!IsRunning || IsFinished || attacker == null || victim == null) return;
-        if (attacker.Team == victim.Team) return;
+        if (!IsRunning || IsFinished || attacker == null || victim == null ||
+            !eliminatedThisLife.Add(victim)) return;
+        AwardTeamScore(attacker, victim);
+    }
+
+    private void AwardTeamScore(TeamIdentity attacker, TeamIdentity victim)
+    {
+        if (!IsRunning || IsFinished || attacker == null || victim == null ||
+            attacker.Team == victim.Team) return;
 
         if (attacker.Team == GameTeam.Garuda) BlueScore++;
         else if (attacker.Team == GameTeam.Rajawali) RedScore++;
         else return;
 
-        if (BlueScore >= scoreLimit || RedScore >= scoreLimit)
+        if (BlueScore >= Mathf.Max(1, scoreLimit) || RedScore >= Mathf.Max(1, scoreLimit))
             FinishMatch();
     }
 
