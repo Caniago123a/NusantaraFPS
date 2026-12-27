@@ -113,3 +113,7 @@ Event types, individual/team availability, guild integration provider, team owne
 ## 14. Implementation status
 
 This gate is documentation and integration contract only. No registration API, guild service integration, captain dashboard, invitation worker, roster database, check-in service, event operations console, payment flow, deployment, Unity UI, Android test or live tournament operation has been implemented or verified.
+
+## Addendum — Bracket, schedule and match flow Gate 5.2
+
+Gate 5.2 takes the locked roster snapshot and event ruleset from Gate 5.1. Tournament Authority owns bracket, schedule, arena, lobby, readiness and advancement. Match Authority alone supplies trusted finalized result. No bracket progression can be triggered by captain, client or lobby host. See `Docs/TOURNAMENT_BRACKET_MATCH_SCHEDULING_ARENA_ASSIGNMENT_LOBBY_MATCH_FLOW_GATE_5_2.md`.
