@@ -9,7 +9,7 @@ public class MatchEndedEvent : UnityEvent<GameTeam> { }
 /// Small team-deathmatch rules core. Call RegisterElimination when a team
 /// member is eliminated; the manager handles score limit and match timer.
 /// </summary>
-public class TeamDeathmatchManager : MonoBehaviour
+public class TeamDeathmatchManager : MonoBehaviour, ICombatMatchState
 {
     [System.Serializable]
     public struct PlayerMatchStats
