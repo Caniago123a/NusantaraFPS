@@ -166,3 +166,8 @@ Achievement Authority boleh membaca accepted progression events untuk milestone 
 ## Addendum — Achievement events in player career timeline Gate 4.3
 
 Career timeline boleh menampilkan achievement milestone hanya dari unlock records yang committed oleh Achievement Authority, dengan visibility sesuai Gate 3.4. Timeline tidak membuka achievement, memberi XP/item/diamond, atau membuktikan tournament settlement. Hidden achievements dan trophy data tidak boleh bocor lewat public history, pagination, cache atau metadata. Lihat `Docs/PLAYER_CAREER_TIMELINE_MATCH_HISTORY_SEASON_RECORDS_PERFORMANCE_OVERVIEW_GATE_4_3.md`. Tidak ada achievement/timeline runtime change.
+
+
+## Addendum — Competitive milestone reward fulfillment Gate 4.7
+
+Achievement Authority tetap pemilik milestone definition dan title/badge/trophy entitlement. Ranked reward intent bukan bukti entitlement; Authority harus memvalidasi trusted finalized source dan catalog revision. XP tetap Progression Authority, cosmetics/items tetap Inventory Authority. Diamond milestone/reward tidak boleh menggunakan TournamentPrize/TopUp sebagai workaround. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada grant runtime.
