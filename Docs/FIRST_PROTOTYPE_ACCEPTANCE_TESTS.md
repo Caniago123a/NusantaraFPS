@@ -697,3 +697,27 @@ Gate 2.2 adalah kontrak desain chat/communication safety; tidak ada layanan chat
 - [ ] Unity compile, Play Mode, Android device, multi-device dan 10-player online voice tests belum dilakukan.
 
 Gate 2.3 adalah kontrak desain voice; tidak ada layanan voice live yang diklaim.
+
+
+### AK. Party, Squad & Team Invitation Lifecycle Gate 2.4 (DESIGN ONLY — NOT RUN)
+
+- [ ] Party operations require verified session; cross-account, expired and revoked sessions rejected.
+- [ ] Client cannot spoof leader, member list, capacity, role, ready state, party state or faction.
+- [ ] Membership is canonical/revisioned; concurrent invite/accept/leave/kick/transfer preserve one valid state.
+- [ ] One active matchmaking party per account enforced if approved; no silent party switching.
+- [ ] Invite is intended-recipient-only, expiring, single-use and replay-safe; accept revalidates block/privacy, authority, capacity and eligibility.
+- [ ] Block invalidates applicable pending invitations; unblock does not revive old invites.
+- [ ] Leader succession and disconnect/deletion recovery follow deterministic approved policy.
+- [ ] Queue ticket is idempotent and bound to party membership revision; retries cannot duplicate tickets.
+- [ ] Queue cancel/timeout and membership freeze reconcile without ghost tickets or duplicate allocations.
+- [ ] Match Authority—not Party—assigns exactly 10 unique players as 5v5 and determines faction.
+- [ ] Party split/keep-together policy is explicit and cannot override team balance/playlist constraints.
+- [ ] Private room uses Room Authority; party invite/queue token is not room credential.
+- [ ] Party chat/voice access is revalidated after membership changes.
+- [ ] Notifications do not disclose block/report data or grant membership/queue/room access.
+- [ ] Rate limits resist invite spam, enumeration, brute force and leader abuse.
+- [ ] Outage/retry/account switch cannot corrupt party or active match/economy state.
+- [ ] Automated security, concurrency, replay, abuse and queue reconciliation tests run before release.
+- [ ] Unity compile, Play Mode, Android party UI, reconnect and multi-device 5v5 handoff tests run before release.
+
+Gate 2.4 adalah kontrak desain party/squad; belum ada party service atau matchmaking handoff live.
