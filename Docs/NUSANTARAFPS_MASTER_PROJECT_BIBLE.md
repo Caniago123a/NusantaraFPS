@@ -2691,4 +2691,4 @@ Tanggal: 2026-12-27. Part 128 menggabungkan perbaikan source yang dapat dilakuka
 - Item toko, skin, senjata, dan equipment tidak dapat ditransfer.
 - Jangan aktifkan pembayaran uang nyata atau hadiah turnamen bernilai uang sebelum verifikasi teknis, kebijakan platform, dan tinjauan hukum selesai.
 
-**Status Part 128: source hardening committed; runtime and production validation pending.**
+**Status Part 128: source hardening committed; runtime and production validation pending.** Detailed consolidated checklist and final blockers: Docs/PART_128_BATCHED_SOURCE_HARDENING_AND_FINAL_BLOCKERS.md. Authored player suite now contains 28 test cases; none executed.
