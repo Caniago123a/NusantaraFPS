@@ -114,3 +114,8 @@ Gate dapat ditutup setelah keputusan produk dan privacy/legal disetujui; schema/
 ## Addendum — Search and friend discovery Gate 3.5
 
 Gate 3.5 menggunakan public ID/username Gate 3.4 hanya sebagai lookup key, bukan credential atau authorization. Search hanya mengembalikan allowlisted profile yang discoverable setelah privacy dan block enforcement. Normalisasi query harus identik dengan username normalization; hasil cache/cursor tidak menjadi otoritas. Friend request dan friendship state dimiliki Social Authority Gate 2.1, bukan Profile service. Lihat `Docs/PLAYER_SEARCH_FRIEND_DISCOVERY_SOCIAL_PROFILE_INTEGRATION_GATE_3_5.md`. Tidak ada search/profile discovery runtime yang diimplementasikan.
+
+
+## Addendum — Support identity disclosure boundary Gate 3.8
+
+Public Player ID/username dapat membantu routing ticket, tetapi bukan credential, proof of ownership atau recovery factor. Support UI dan agent views hanya menampilkan allowlisted profile data sesuai role; private identity/contact/recovery/session/payment fields tetap restricted. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada support/profile runtime.
