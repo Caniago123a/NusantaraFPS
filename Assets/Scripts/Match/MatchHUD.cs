@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Optional lightweight scoreboard display for a TeamDeathmatchManager.
-/// Assign the three legacy UGUI Text fields in the Inspector.
+/// Displays the live local TDM scoreboard and a match-end result overlay.
+/// Online results must be supplied by a trusted server.
 /// </summary>
 public class MatchHUD : MonoBehaviour
 {
@@ -12,14 +12,20 @@ public class MatchHUD : MonoBehaviour
     [SerializeField] private Text redScoreText;
     [SerializeField] private Text timerText;
     [SerializeField] private Text resultText;
+    [SerializeField] private Text finalScoreText;
+    [SerializeField] private GameObject resultPanel;
 
-    public void Configure(TeamDeathmatchManager manager, Text blue, Text red, Text timer, Text result)
+    public void Configure(TeamDeathmatchManager manager, Text blue, Text red, Text timer,
+        Text result, Text finalScore, GameObject panel)
     {
         matchManager = manager;
         blueScoreText = blue;
         redScoreText = red;
         timerText = timer;
         resultText = result;
+        finalScoreText = finalScore;
+        resultPanel = panel;
+        if (resultPanel != null) resultPanel.SetActive(false);
     }
 
     private void Start()
@@ -27,7 +33,11 @@ public class MatchHUD : MonoBehaviour
         if (matchManager == null)
             matchManager = FindObjectOfType<TeamDeathmatchManager>();
         if (matchManager != null)
+        {
             matchManager.OnMatchEnded.AddListener(ShowResult);
+            if (matchManager.IsFinished)
+                ShowResult(GetWinnerFromCurrentScore());
+        }
         Refresh();
     }
 
@@ -46,8 +56,25 @@ public class MatchHUD : MonoBehaviour
 
     private void ShowResult(GameTeam winner)
     {
-        if (resultText == null) return;
-        resultText.text = (int)winner < 0 ? "SERI" : winner.ToString().ToUpper() + " MENANG";
+        if (resultPanel != null) resultPanel.SetActive(true);
+        if (resultText != null)
+        {
+            if ((int)winner < 0)
+                resultText.text = "PERTANDINGAN SERI";
+            else
+                resultText.text = winner == GameTeam.Garuda ? "GARUDA MENANG" : "RAJAWALI MENANG";
+        }
+        if (finalScoreText != null && matchManager != null)
+            finalScoreText.text = "GARUDA  " + matchManager.GarudaScore +
+                "     -     " + matchManager.RajawaliScore + "  RAJAWALI";
+    }
+
+    private GameTeam GetWinnerFromCurrentScore()
+    {
+        if (matchManager == null || matchManager.GarudaScore == matchManager.RajawaliScore)
+            return (GameTeam)(-1);
+        return matchManager.GarudaScore > matchManager.RajawaliScore
+            ? GameTeam.Garuda : GameTeam.Rajawali;
     }
 
     private void OnDestroy()
