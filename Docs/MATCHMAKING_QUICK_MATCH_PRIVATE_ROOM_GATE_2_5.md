@@ -190,3 +190,8 @@ Queue allocation must hand off a validated locked roster to an authenticated ded
 ## Addendum — Deployment capacity and queue backpressure Gate 2.7
 
 Matchmaking allocation must respect the dedicated-server fleet's authenticated readiness and approved capacity bounds. Queue admission/backpressure must respond safely when no healthy capacity is available; it must not over-allocate, silently add bots or claim a match is ready before the server and roster are validated. Draining instances stop new allocations while existing matches follow the approved completion/failure policy. Capacity, region limits, queue thresholds, provider and cost ceilings remain open and must be measured/approved. No matchmaking capacity or deployment runtime is implemented by this addendum. See `Docs/SERVER_DEPLOYMENT_PIPELINE_BUILD_AUTOMATION_INFRASTRUCTURE_COST_CONTROL_GATE_2_7.md`.
+
+
+## Addendum — Skill rating input and fair queue integration Gate 4.5
+
+Matchmaking Authority boleh menggunakan bounded skill estimate dari Rating Authority sebagai salah satu input candidate search, setelah rating policy disetujui. Queue ticket tetap server-owned, idempotent dan terikat party membership revision. Queue expansion tidak boleh melewati eligibility, roster, block/sanction, region/latency atau healthy capacity checks. Standard 5v5 tetap 10 unique human accounts, tanpa silent bot substitution; Match Authority yang mengunci roster dan faction. Rating formula, wait-time expansion, latency thresholds dan party policy belum dipilih. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada queue/rating runtime baru.
