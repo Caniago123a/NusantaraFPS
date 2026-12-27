@@ -2211,3 +2211,19 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`.
 - No URL, HTTP verb, wire DTO, retry policy, or backend endpoint was invented. The concrete HTTPS request implementation remains blocked until an approved backend API contract exists.
 - Verification boundary: source files committed to the GitHub branch; Unity compilation, EditMode execution, backend integration, and Android runtime have not been verified.
+
+
+## 88. Status note — sequence gap
+
+- No Section 88 implementation or Section 88 record is present in the current branch history inspected for this continuation.
+- Do not infer that Section 88 was completed from conversation wording alone. Preserve this gap for reconciliation against the full project plan; Section 89 work below is independently scoped and does not claim to replace Section 88.
+
+## 89. WP-B — Account overview fault isolation and fail-closed presentation
+
+- Hardened `PlayerAccountOverviewService` so unexpected faults from the parallel profile/security reads are mapped to safe presentation outcomes instead of escaping as unhandled task exceptions.
+- Unexpected account-security faults map to `ServiceUnavailable`; unexpected profile faults map to `ProfileUnavailable`; unauthorized faults from either side map to `AuthenticationRequired`.
+- Caller cancellation is rethrown and is not converted into a guest prompt or ordinary failure snapshot.
+- Added EditMode source tests for unexpected account-security faults, unexpected profile faults, and unauthorized faults in the combined overview.
+- Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md` with the fault-isolation contract.
+- No identity state is inferred from transport failure. No endpoint, response schema, retry strategy, or backend behavior was invented.
+- Verification boundary: GitHub source write/read-back only. Unity compilation, EditMode test execution, backend/API integration, Android build/device tests, and production runtime remain unverified.
