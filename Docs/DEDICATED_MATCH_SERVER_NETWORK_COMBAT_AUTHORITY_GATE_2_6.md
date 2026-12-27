@@ -249,3 +249,8 @@ Dedicated Match Server hanya memasok authenticated simulation events; Match Auth
 ## Addendum — Ranked reconnect and integrity Gate 4.9
 
 Dedicated Match Server remains authoritative for simulation, connection lifecycle evidence and match event stream. Reconnect restores only server state for the same authenticated account and locked match/roster; client state is never accepted as truth. Disconnect is not proof of abandonment. Match validity and terminal result must be finalized exactly once before downstream rating/progression/reward. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada reconnect/AFK runtime.
+
+
+## Addendum — Tournament match execution boundary Gate 5.2
+
+Tournament Authority schedules and binds an event match to a locked roster, arena and ruleset. Dedicated Match Server executes authoritative simulation under Gate 2.6; Match Authority validates authenticated server event stream and finalizes the result. A lobby, client scoreboard or callback cannot act as match/result authority. Gate 5.2 does not implement server allocation or combat runtime.
