@@ -222,3 +222,10 @@ Provider selection, build environment, cost ceiling, maintainers, feature sequen
 ## 12. Implementation status
 
 Gate 5.17 is a roadmap and execution-control document only. It does not create code, Unity scenes, a build pipeline, a backend, payment integration, dedicated server, tournament runtime, QA certification or a release. All such work requires implementation and evidence under the gates above.
+
+
+## WP-A execution result — repository baseline
+
+The initial read-only repository inventory is recorded in `Docs/REPOSITORY_SOURCE_BASELINE_AUDIT_WP_A_GATE_5_17.md`. Snapshot contains 194 tracked files, including 73 C# files and 15 EditMode test source files, but no tracked Unity scenes, prefabs or materials. Unity project version is 6000.3.0f1 and Multiplayer Services package is 2.6.0. Package resolution, compilation and tests have not been run.
+
+The Editor scene builder exists, but its generated greybox scene is absent from the repository. The room service is UGS anonymous session/Relay foundation, not authoritative online combat. Wallet transport has no concrete implementation; SQL schemas are drafts only. The next execution blocker is access to a Unity 6.3 LTS Editor/build environment for import, compile, scene generation and EditMode test evidence. No APK, device test, backend or online 5v5 is claimed.
