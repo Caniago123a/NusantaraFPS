@@ -541,3 +541,21 @@ Gate 1.5 adalah rancangan verifikasi dan distribusi hadiah; tidak ada hadiah tur
 - [ ] Unity compile, Play Mode, Android build/device tests not yet performed.
 
 Gate 1.6 adalah rancangan fulfillment store; tidak ada pembelian live atau item grant yang diklaim.
+
+
+### AD. Player Inventory, Loadout & Character Attribute Runtime Integration Gate 1.7 (DESIGN ONLY — NOT RUN)
+
+- [ ] Inventory, catalog, cosmetic loadout and attribute loadout revisions are bound to authenticated player identity.
+- [ ] Client cannot claim ownership or submit authoritative bonus/final stat values.
+- [ ] Equip/unequip is server-validated, revision-checked and idempotent.
+- [ ] Match authority locks immutable equipment snapshot and ruleset/balance revision.
+- [ ] Cosmetic loadout applies visuals only after ownership confirmation.
+- [ ] AttributeEquipment remains disabled in competitive gameplay until formula, balance, runtime authority and fairness rules are approved.
+- [ ] One authoritative calculator feeds health, movement, sprint and weapon systems consistently.
+- [ ] Respawn/reconnect/scene reload/weapon swap do not cumulatively reapply bonuses.
+- [ ] Per-item 5% limit and cross-item stacking without combined 5% cap are preserved.
+- [ ] Technical limits (500 loadout IDs, 64 aggregate bonuses, 8 per item, 1,000 catalog items) are not treated as product slot counts; approved maxima and early rejection are aligned.
+- [ ] Invalid/stale/mismatched snapshots fail closed; no client-computed fallback authority.
+- [ ] Backend APIs, runtime adapter, multiplayer replication, automated tests, Unity compile, Play Mode and Android tests are not yet implemented/run.
+
+Gate 1.7 is a runtime integration/security contract only. No live competitive attribute effects are enabled.
