@@ -448,3 +448,23 @@ Gate 1.0 adalah audit dan blueprint dokumentasi saja, bukan wallet atau ekonomi 
 - [ ] Backend procedures/API, payment integration, store/tournament service, Unity compile, dan Android tests belum dilakukan.
 
 Gate 1.1 adalah schema proposal dan kontrak; tidak ada wallet database live.
+
+
+### Y. Wallet backend transaction engine Gate 1.2 (DESIGN ONLY — NOT RUN)
+
+- [ ] Actor berasal dari sesi/service identity yang diverifikasi server; client tidak dapat memilih sender atau authority.
+- [ ] Idempotency key terikat actor + operation + canonical payload hash; same key/same payload returns original result; changed payload conflicts.
+- [ ] Semua wallet mutation menggunakan deterministic row-lock order dan re-read balance setelah lock.
+- [ ] Transfer membuat tepat dua ledger lines dengan amount sama, bucket sama, opposite direction, dan dua player berbeda.
+- [ ] Kedua bucket `top_up` dan `tournament_reward` transferable; provenance tidak berubah.
+- [ ] Ledger, projection, transaction status, dan outbox commit/rollback bersama.
+- [ ] BIGINT overflow, nonpositive amounts, insufficient funds, and negative balance ditolak.
+- [ ] Deadlock/serialization retry mengulang seluruh transaksi dengan idempotency key yang sama.
+- [ ] Commit-response loss retry mengembalikan hasil transaksi semula, bukan mem-posting ulang.
+- [ ] TopUp hanya setelah provider verification; tournament award hanya dari issuer tepercaya setelah final/dispute selesai.
+- [ ] Store debit + inventory grant atomic atau saga/recovery diuji sebelum rilis.
+- [ ] Reconciliation membandingkan ledger posted dengan balance projection dan tidak auto-adjust tanpa audit.
+- [ ] SQL procedures, API, provider adapters, outbox worker, concurrency/failure-injection/security tests belum dibuat/dijalankan.
+- [ ] Unity compile, Play Mode, Android build/device tests belum dilakukan.
+
+Gate 1.2 adalah desain transaction engine; belum ada wallet runtime aktif.
