@@ -4,8 +4,8 @@
 
 ## 1. Locked product rules
 
-1. Every diamond is transferable between players, including TopUp-origin Purchased diamonds and TournamentPrize diamonds.
-2. `Purchased` and `TournamentPrize` are provenance buckets for audit and accounting, not transfer eligibility classes.
+1. Every diamond is transferable between players, including TopUp-origin diamonds and TournamentReward-origin diamonds.
+2. `TopUp` and `TournamentReward` are canonical API provenance buckets; `Purchased` and `TournamentPrize` are legacy aliases only for audit and accounting, not transfer eligibility classes.
 3. Ordinary matches do not award diamonds.
 4. Tournament rewards are credited only from a verified, finalized tournament award.
 5. Diamond purchases, tournament prize credits, Store debits, and player transfers are separate ledger event types.
@@ -15,7 +15,7 @@
 
 - Require a valid authenticated session and verify its issuer, audience, signature, expiry, revocation/session status, and required claims.
 - Resolve the sender's internal `game_account_id` from the verified session. Never accept sender account ID, sender player ID, wallet owner ID, balance, or ownership from the request body.
-- Resolve the recipient public player ID to one active internal account on the server. Do not reveal private account or provider identity data.
+- Resolve `recipientAccountId` (a stable Nusantara Account ID) to one active internal account on the server. If the product UI accepts a public player handle, resolve that handle server-side before constructing the canonical request. Do not reveal private account or provider identity data.
 - Reject unknown, unavailable, restricted, or otherwise ineligible recipient accounts according to the account security policy.
 - Re-check account transfer restrictions and session status immediately before committing.
 - Apply rate limits and risk controls at account/session/network levels. Thresholds must be configured and approved server-side, not embedded in the client.
@@ -24,8 +24,8 @@
 
 The client intent contains only:
 - `requestId`: bounded idempotency key generated for one user intent.
-- `recipientPlayerId`: public player identifier.
-- `bucket`: Purchased or TournamentPrize provenance bucket.
+- `recipientAccountId`: stable Nusantara Account ID of the recipient.
+- `sourceBucket`: exact string `TopUp` or `TournamentReward`.
 - `amount`: positive integer diamond amount.
 
 The client cannot set sender identity, account IDs, price, fee, balance, transaction ID, ledger direction, timestamps, or resulting ownership.
@@ -52,7 +52,7 @@ The service must perform the following as one ACID database transaction:
 4. Validate sender/recipient eligibility, selected-bucket available balance, amount, configured limits, and risk decision.
 5. Apply any approved fee only if a versioned fee policy exists; absent an approved policy, do not invent or deduct a fee.
 6. Debit the sender's selected bucket by the exact transfer amount.
-7. Credit the recipient's matching provenance bucket by the exact amount, preserving Purchased versus TournamentPrize origin.
+7. Credit the recipient's matching provenance bucket by the exact amount, preserving the exact `TopUp` versus `TournamentReward` source bucket.
 8. Append immutable debit and credit ledger entries linked by one transfer transaction/group ID, with both account references, bucket, amount, UTC server timestamp, and source PlayerTransfer.
 9. Update both wallet revisions and store the idempotent response.
 10. Commit once. If any step fails, roll back all wallet and ledger mutations.
@@ -65,7 +65,7 @@ Each transfer creates a paired immutable record:
 - Sender side: selected bucket, PlayerTransfer, Debit, positive amount, recipient counterparty.
 - Recipient side: same bucket, PlayerTransfer, Credit, positive amount, sender counterparty.
 - Both sides share a transfer group/transaction identifier and server timestamp.
-- Provenance is not converted during transfer. Purchased remains Purchased; TournamentPrize remains TournamentPrize.
+- Provenance is not converted during transfer. TopUp remains TopUp; TournamentReward remains TournamentReward. Legacy storage/API aliases must be translated only by an explicit versioned adapter.
 - Corrections or reversals are new audited compensating entries linked to the original transfer. Never silently edit or delete committed ledger history.
 - A transfer must not mint or destroy diamonds. Without fees, total balance across sender and recipient remains conserved per provenance bucket.
 
@@ -83,7 +83,7 @@ Each transfer creates a paired immutable record:
 - Unauthenticated, expired, wrong-issuer, wrong-audience, revoked, and malformed sessions are rejected.
 - Sender identity in a forged request body is ignored or rejected; the session account remains authoritative.
 - Unknown, self, restricted, and unavailable recipients follow the explicitly approved policy without account enumeration.
-- Both Purchased and TournamentPrize balances can be transferred.
+- Both TopUp and TournamentReward balances can be transferred.
 - Insufficient balance in the selected bucket rejects the request even if the other bucket has funds, unless a future explicit product rule changes the request semantics.
 - Zero, negative, fractional, overflow, malformed, and excessive amounts are rejected.
 - Concurrent transfers cannot spend the same balance twice or produce negative balances.
@@ -124,3 +124,14 @@ Do not turn these open decisions into client constants. No production transfer s
 ## 11. Current implementation status
 
 The repository contains client-side wallet, ledger, transfer request/result DTOs, and acceptance documentation. This contract adds the required server behavior but does not implement a backend runtime, database, endpoint, authentication provider, anti-fraud system, or live player transfer. No backend deployment, Unity compilation, Play Mode test, or Android device test is claimed.
+
+
+## Section 53 — canonical identity and bucket vocabulary alignment (2026-12-27)
+
+This contract follows the approved wallet v1 wire contract:
+- Request field is `recipientAccountId`, never `recipientPlayerId`.
+- Request bucket field is `sourceBucket`, with exact API strings `TopUp` and `TournamentReward`.
+- Sender is derived from verified authentication and mapped to stable Nusantara Account ID. The request contains no sender identity.
+- Legacy `Purchased` and `TournamentPrize` labels may exist in old storage/design material, but may only be mapped through an explicit adapter; they are not the canonical v1 API vocabulary.
+- Internal database account identifiers must be stable Nusantara Account IDs, not Unity Authentication Player IDs. Existing SQL draft columns named `player_id` are ambiguous and must be resolved by a reviewed additive migration before deployment; do not infer their meaning or edit an already-applied migration in place.
+- Transfer success follows wallet API v1: sender snapshot only; never expose recipient balance or ledger to sender.
