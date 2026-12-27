@@ -958,3 +958,23 @@ Gate 3.5 adalah kontrak desain; belum ada search/social runtime, UI, deployment 
 - [ ] Unity compile, Play Mode, Android, multi-device dan accessibility tests dijalankan sebelum release.
 
 Gate 3.6 adalah UX/integration contract; belum ada Unity UI/runtime, backend, deployment atau Android validation.
+
+
+## AX. Player Safety, Blocking, Reporting, Moderation & Appeals Gate 3.7 — DESIGN ONLY / NOT RUN
+
+- [ ] Block/unblock hanya memengaruhi block list akun terautentikasi dan idempotent.
+- [ ] Block diterapkan konsisten pada search, friendship, party, chat, voice dan invitations.
+- [ ] Unblock tidak menghidupkan relasi/request/invitation yang dicabut; match roster aktif tidak berubah diam-diam.
+- [ ] Report target/context dikonfirmasi; client tidak dapat memalsukan metadata evidence otoritatif.
+- [ ] Retry report tidak membuat duplicate case; report status hanya terlihat bagi pihak berwenang.
+- [ ] Jumlah laporan tidak otomatis membuktikan pelanggaran atau menjatuhkan permanent ban.
+- [ ] Automated signal hanya memprioritaskan review atau containment reversible sesuai policy.
+- [ ] Moderator access, evidence view/export, decision dan enforcement tercatat serta role-scoped.
+- [ ] Notifikasi tidak membocorkan pelapor, evidence, reviewer atau detail investigasi.
+- [ ] Appeal terautentikasi, terhubung ke sanction yang tepat, idempotent dan dapat ditinjau independen.
+- [ ] Evidence retention/deletion, redaction, privacy dan breach response diuji.
+- [ ] Report/appeal abuse control tidak memblokir urgent safety escalation.
+- [ ] Android UI menangani offline/session expiry/accessibility/small screens.
+- [ ] Unity compile, backend integration, security dan Android tests benar-benar lulus sebelum release.
+
+Gate 3.7 adalah policy/UX/service contract; belum ada runtime, deployment, legal approval atau Unity/Android validation.
