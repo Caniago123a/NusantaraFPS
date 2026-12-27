@@ -154,3 +154,8 @@ XP source weights/amounts; cumulative tier thresholds; commendation conditions; 
 ## Addendum — Cross-domain career timeline boundary Gate 4.3
 
 Progression history dari Gate 4.2 dapat ditampilkan sebagai satu kategori timeline melalui referensi event Progression Authority yang sudah committed. Career timeline tidak boleh mengubah XP, tier, reward claim atau menghapus event progression. Lifetime progression history tetap terpisah dari season match statistics; season rollover tidak mereset career progression. Lihat `Docs/PLAYER_CAREER_TIMELINE_MATCH_HISTORY_SEASON_RECORDS_PERFORMANCE_OVERVIEW_GATE_4_3.md`. Tidak ada timeline service atau UI runtime.
+
+
+## Addendum — Progression tier versus competitive leaderboard Gate 4.4
+
+Katalog 21 tier dan XP Progression Authority tetap terpisah dari competitive rating/MMR/global/regional/season placement. Tier-up, commendation, campaign completion dan progression reward tidak menjadi leaderboard score tanpa keputusan produk terpisah. Competitive board hanya menggunakan eligible finalized trusted match records dari Gate 1.8. Season rollover tidak otomatis mereset progression career. Lihat `Docs/PLAYER_LEADERBOARD_GLOBAL_REGIONAL_COMPETITIVE_SEASONS_GATE_4_4.md`. Tidak ada progression/leaderboard runtime change.
