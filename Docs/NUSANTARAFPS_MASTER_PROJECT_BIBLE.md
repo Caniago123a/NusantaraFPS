@@ -2106,3 +2106,14 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Alignment note: wallet schema drafts 001/002 use legacy `player_id` column names with comments that values must represent Nusantara Account ID. Before any deployment, a separately reviewed additive migration must reconcile those legacy names/types with the UUID `account_id` representation. Existing draft migrations must not be edited if ever applied.
 - This SQL is NOT deployed, executed, validated against a selected PostgreSQL version, or security-reviewed. It is not connected to a backend runtime. No endpoint, Unity token verifier, database, credentials, CI migration test, or staging environment is present.
 - Next gate: choose and document backend hosting/runtime and PostgreSQL provider based on Android-independent server secret handling, free-tier limits/cost, backups, regional/data protection requirements and operational capability. Then implement a server-side token verifier and transactional identity-resolution endpoint, with disposable staging identities and database concurrency tests before wiring Unity client transport.
+
+
+## 77. WP-B — canonical wallet v1 client DTO boundary (2026-12-27)
+
+- Added `Assets/Scripts/Economy/DiamondWalletV1Contracts.cs` with dedicated wire DTOs matching the canonical account-oriented API: wallet `accountId`, transfer `recipientAccountId`, and success response containing only `senderWallet`.
+- The transfer request contains no sender identity field. The backend must derive the sender from verified authentication.
+- Added validation for identifier shape, nonnegative balances and overflow, positive transfer amount, and the two permitted source buckets (`TopUp` and `TournamentReward`).
+- Added `Assets/Tests/EditMode/DiamondWalletV1ContractsTests.cs` covering valid account snapshots, malformed account IDs, negative/overflow balances, both transferable buckets, invalid recipients/amounts/buckets, and successful response requirements.
+- Compatibility boundary: legacy `DiamondWalletContracts.cs`, `DiamondWalletService.cs`, and `IDiamondWalletTransport.cs` are deliberately unchanged. The new v1 DTOs are not yet wired to a transport or UI, avoiding an unverified breaking rename of serialized public fields. A later integration pass must migrate callers/serialization atomically and then compile in Unity.
+- Tests were added but not executed. No Unity compilation, backend request, database migration, live transfer, or Android build was run.
+- Next gate: implement and test an authenticated HTTP transport only after backend runtime, hosting, token-verification method, and a real staging endpoint are selected. The transport must send the exact v1 JSON field names and Idempotency-Key, reject malformed/extra fields, and never accept sender identity from the client.
