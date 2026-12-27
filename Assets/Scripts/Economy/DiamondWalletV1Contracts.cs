@@ -105,7 +105,7 @@ namespace NusantaraFPS.Economy
                 return true;
             }
 
-            if (!DiamondWalletV1ContractValidation.IsIdentifier(this.errorCode, 128) ||
+            if (!DiamondWalletV1ContractValidation.IsKnownErrorCode(this.errorCode) ||
                 !string.IsNullOrWhiteSpace(transactionId))
             {
                 errorCode = "transfer_rejection_payload_invalid";
@@ -124,6 +124,29 @@ namespace NusantaraFPS.Economy
 
     internal static class DiamondWalletV1ContractValidation
     {
+        internal static bool IsKnownErrorCode(string value)
+        {
+            switch (value)
+            {
+                case "malformed_request":
+                case "idempotency_key_mismatch":
+                case "unauthorized":
+                case "request_id_reused_with_different_payload":
+                case "recipient_not_found":
+                case "recipient_unavailable":
+                case "self_transfer_not_allowed":
+                case "insufficient_balance":
+                case "transfer_limit_exceeded":
+                case "transfer_cooldown_active":
+                case "account_restricted":
+                case "rate_limited":
+                case "transfer_temporarily_unavailable":
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         internal static bool IsIdentifier(string value, int maxLength)
         {
             if (string.IsNullOrWhiteSpace(value) ||
