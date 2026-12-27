@@ -83,3 +83,12 @@ Do not enable purchases, player-to-player diamond transfers, or paid tournament 
 - The room service does not currently attach authenticated profile identity to a roster.
 - `NusantaraTeamAssignment` builds a 5v5 assignment from ten IDs but is not connected to an authoritative server.
 - Quick Match, Netcode gameplay synchronization, dedicated authoritative server, and end-to-end Android tests are not implemented/verified.
+
+
+## Addendum — Player session lifecycle Gate 0.7
+
+See `Docs/PLAYER_SESSION_LIFECYCLE_SECURITY_GATE_0_7.md` for the authoritative design of session states, trusted login/renewal, expiry, logout-this-device/logout-all, revocation, safe device/session controls, reconnect, logging, and acceptance tests.
+
+Room membership and join codes are not authentication. A reconnect must revalidate the same internal `game_account_id` and restore the existing match participant under match-authority rules. Duplicate sessions cannot create duplicate roster entries or combatants. Session revocation must not delete player data or mutate wallet/economy state.
+
+No provider adapter, session backend, revocation API, secure Android credential storage, device UI, or reconnect authority is implemented. Existing `NusantaraRoomService` remains an anonymous Unity Multiplayer session foundation; it is not a persistent account or session-security system.
