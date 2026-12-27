@@ -177,3 +177,8 @@ No numeric rewards, thresholds, schedule, mission count or diamond credit policy
 ## Addendum — Notification delivery boundary Gate 2.0
 
 Mission/achievement progress and claim receipts may emit notification events only after the Mission/owning reward authority commits the corresponding state. A notification or push click is presentation only: it cannot complete a mission, claim a reward, mint XP, credit diamonds or create item ownership. Mission/achievement diamond credit remains blocked under the current Wallet source contract. Inbox/outbox and delivery retries must not repeat the reward-domain transaction. See `Docs/PLAYER_NOTIFICATION_INBOX_REWARD_DELIVERY_GATE_2_0.md`. No notification worker or live delivery is implemented.
+
+
+## Addendum — Daily and weekly engagement Gate 3.9
+
+Gate 3.9 memperluas mission contract ke daily check-in, daily missions dan weekly missions. Assignment terikat internal account, server cycle dan immutable catalog version; progress hanya dari trusted source events; client/practice/bot results tidak boleh menghasilkan competitive rewards. Claim idempotent dan reward dikirim oleh owning authority. Mission/achievement diamond credit tetap blocked sampai Wallet menyediakan source resmi MissionReward; jangan gunakan TournamentPrize/TopUp sebagai workaround. Baseline UTC cycle Gate 1.9 tetap berlaku sampai reset timezone/boundary disetujui. Lihat `Docs/PLAYER_RETENTION_DAILY_LOGIN_DAILY_WEEKLY_MISSIONS_ENGAGEMENT_GATE_3_9.md`. Tidak ada mission runtime baru.
