@@ -195,3 +195,8 @@ Documentation and integration contract only. No participant portal, tournament p
 ## Addendum — Official event communications Gate 5.10
 
 Gate 5.9 portal may present official announcements and participant inbox references from Gate 5.10, but it does not own message delivery or event state. Notices must be versioned, audience-scoped and sourced from committed Tournament Authority transitions. Read/open/acknowledge cannot accept rules, perform check-in, authorize lobby admission or claim rewards. Push is best-effort; portal/inbox must reconcile current server revision. Team notices follow current event roster revision and Gate 2.2 channel authorization. No communication runtime or UI is implemented.
+
+
+## Addendum — Tournament onboarding and rules education Gate 5.11
+
+Portal Gate 5.9 may expose a resumable Android-first onboarding/tutorial. It explains account safety, event rules revision, explicit participant slot consent, captain boundaries, check-in, lobby admission, fair play, disputes and reward status. Tutorial completion is educational progress only; it cannot substitute for rules acknowledgement, identity verification, roster acceptance, check-in, match authorization or reward claim. Offline cache cannot perform critical event mutations. No tutorial UI or runtime is implemented.
