@@ -2334,3 +2334,17 @@ Status: **ADA DI REPOSITORY — DTO v2 dan tes sumber ditambahkan; eksekusi Unit
 - Batasan: OpenAPI v2 masih draft; serializer/transport kelak wajib menolak properti JSON tambahan sesuai `additionalProperties: false`. DTO validator ini sendiri tidak dapat membuktikan perilaku parser terhadap properti asing. Panjang/format karakter Public Player ID belum ditetapkan dalam OpenAPI, jadi tidak ditambahkan asumsi format.
 - Kedua bucket `TopUp` dan `TournamentReward` tetap transferable dan terpisah untuk audit. Match biasa tetap tidak memberi diamond.
 - Belum ada klaim Unity compilation atau eksekusi EditMode tests; perubahan kode dan tes baru ada di repository.
+
+
+## 99. Audit batas keamanan transport Wallet v2 (2026-12-27)
+
+Status: **RANCANGAN KEAMANAN / BELUM DIWIRE KE RUNTIME.** Audit memeriksa kontrak credential Section 94, DTO Section 98, dan OpenAPI v2 draft.
+
+- Laporan: `Docs/WALLET_V2_TRANSPORT_SECURITY_BOUNDARY_SECTION_99.md`.
+- Wallet v2 hanya boleh memakai `PlayerGameSessionCredential` yang diterbitkan issuer sesi Nusantara setelah kontrak issuer, audience, expiry, refresh dan revocation disetujui. Token Unity Authentication bukan pengganti credential ini dan tidak boleh menjadi fallback.
+- `IPlayerGameSessionCredentialProvider` masih interface; belum ada implementasi secure storage Android, session exchange, refresh/rotation, revocation, HTTP transport atau backend issuer.
+- Transport masa depan wajib HTTPS-only, fail-closed, tidak mengirim owner/internal ID, tidak mencatat secret, memiliki timeout/cancellation/batas ukuran, strict JSON parsing (termasuk penolakan properti asing), serta retry transfer hanya dengan requestId, payload, bucket dan Idempotency-Key identik.
+- Public Player ID hanya lookup penerima; requestId dan Idempotency-Key hanya idempotensi; keduanya bukan autentikasi atau owner selector. Canonical owner tetap ditentukan server dari game session terverifikasi.
+- Tidak dibuat transport palsu, token dummy, atau endpoint placeholder yang diklaim aktif. OpenAPI v2 tetap draft dan `.invalid` bukan endpoint layanan.
+- Kedua bucket `TopUp` dan `TournamentReward` tetap transferable dengan provenance ledger; match biasa tidak memberi diamond. Tidak ada perubahan ekonomi atau runtime wiring.
+- Tidak ada klaim Unity compile, test execution, Android secure storage, backend, staging, HTTPS, atau transaksi online berhasil. Seluruhnya masih menunggu implementasi dan pengujian nyata.
