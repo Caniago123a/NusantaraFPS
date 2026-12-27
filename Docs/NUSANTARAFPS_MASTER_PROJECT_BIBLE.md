@@ -1179,3 +1179,13 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Hasil tournament hanya dari Match Authority finalized trusted result; screenshot/client scoreboard bukan result authority. Incomplete, invalid, disputed atau server-crash match tidak otomatis menghasilkan winner.
 - Gate 1.5 tetap mengatur tournament prize. Ranked reward Gate 4.7 adalah source/program berbeda; jangan memakai tournament_reward/top_up sebagai pengganti RankedSeasonReward. Semua TopUp dan tournament reward diamonds tetap transferable dengan provenance.
 - Gate 5.0 dokumentasi/kontrak saja; belum ada qualification API, registration service, seeding engine, bracket backend, admin console, deployment, Unity/Android test atau championship live.
+
+
+## 95. Tournament Registration, Team/Guild Roster, Captain Authority & Check-in — Gate 5.1 (27 Desember 2026)
+
+- Dokumen: `Docs/TOURNAMENT_REGISTRATION_TEAM_GUILD_ROSTER_CAPTAIN_AUTHORITY_CHECKIN_GATE_5_1.md`.
+- Tournament Authority owns registration, event-scoped captain permissions, roster revisions, reserves/substitutions, check-in and immutable roster lock. Guild membership, party membership or friendship does not automatically register a team.
+- Every player must explicitly accept their event slot; captain cannot impersonate consent, take over accounts, change match results or grant rewards. Captain permissions are limited, audited and scoped per event.
+- Invitations are recipient-bound, expiring, single-use and replay-safe. Check-in uses server UTC; notification, screenshot and client clock are not proof. Grace periods, roster size, reserve count, expiry and substitution limits remain open.
+- Roster changes create revisions. After lock, changes only through published, authorized and audited substitution workflow. Match Authority independently validates active lineup; standard 5v5 remains 10 unique humans, 5 GARUDA and 5 RAJAWALI.
+- Support cannot edit roster/results/rewards; Wallet and Tournament reward boundaries remain unchanged. Gate 5.1 documentation only; no registration/guild/check-in runtime or Unity/Android validation.
