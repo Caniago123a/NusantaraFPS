@@ -151,3 +151,8 @@ Achievement catalog and categories; objective thresholds; hidden/public rules; s
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests — not run.
 
 **Gate 4.0 is documentation and integration contract only. No live achievement, title, badge, trophy or reward runtime is claimed.**
+
+
+## Addendum — Title, badge and trophy presentation Gate 4.1
+
+Gate 4.1 menggunakan Gate 4.0 achievement entitlements sebagai sumber sah untuk title, badge dan trophy showcase. Profile Presentation hanya membaca referensi entitlement; equip/unequip tidak membuat unlock baru dan tidak memvalidasi hasil tournament/settlement. Public visibility mengikuti Gate 3.4 privacy; hidden achievements/trophies tidak boleh bocor melalui inventory, asset URL, metadata atau cache. Semua title/badge/trophy cosmetic-only, tanpa combat stats atau AttributeEquipment bonus. Lihat `Docs/PLAYER_PROFILE_CUSTOMIZATION_AVATAR_NAMEPLATE_FRAMES_SHOWCASE_GATE_4_1.md`. Tidak ada profile showcase UI/runtime.
