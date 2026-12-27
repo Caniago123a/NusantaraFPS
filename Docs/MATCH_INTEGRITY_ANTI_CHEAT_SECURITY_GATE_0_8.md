@@ -175,3 +175,8 @@ All tests require synthetic accounts and a controlled test environment. No real-
 - [ ] Unity compile, Play Mode, Android device, and 10-player online tests — not run.
 
 Gate 0.8 is a security design and acceptance contract only. It does not implement or prove anti-cheat, authoritative online 5v5, tournament settlement, or production readiness.
+
+
+## Addendum — Matchmaking and private-room authority Gate 2.5
+
+Matchmaking may request candidate allocation but cannot declare trusted match start, roster, faction, result or finalization. Match Authority must atomically validate exactly 10 unique eligible players with 5 per faction for standard 5v5, lock the roster and bind authenticated sessions. Queue cancellation, reconnect and hosting failure must reconcile without duplicate matches or ghost tickets. Private-room admission is owned by Room Authority; room code is not an authorization credential. See `Docs/MATCHMAKING_QUICK_MATCH_PRIVATE_ROOM_GATE_2_5.md`. No authoritative match host or queue service is implemented by this addendum.
