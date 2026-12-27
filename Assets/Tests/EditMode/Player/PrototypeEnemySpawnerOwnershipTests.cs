@@ -18,15 +18,15 @@ namespace NusantaraFPS.Player.Tests
         [SetUp]
         public void SetUp()
         {
-            identityType = Type.GetType("TeamIdentity, Assembly-CSharp");
-            markerType = Type.GetType("PrototypeBotMarker, Assembly-CSharp");
-            enemyChaseType = Type.GetType("EnemyChase, Assembly-CSharp");
+            identityType = Type.GetType("TeamIdentity, NusantaraFPS.Combat");
+            markerType = Type.GetType("PrototypeBotMarker, NusantaraFPS.Match");
+            enemyChaseType = Type.GetType("EnemyChase, NusantaraFPS.Combat");
             Assert.IsNotNull(identityType);
             Assert.IsNotNull(markerType);
             Assert.IsNotNull(enemyChaseType);
 
             spawnerObject = new GameObject("Practice Spawner Ownership Test");
-            spawner = spawnerObject.AddComponent(Type.GetType("PrototypeEnemySpawner, Assembly-CSharp"));
+            spawner = spawnerObject.AddComponent(Type.GetType("PrototypeEnemySpawner, NusantaraFPS.Match"));
             Assert.IsNotNull(spawner);
         }
 
@@ -88,7 +88,7 @@ namespace NusantaraFPS.Player.Tests
 
         private void SetTeam(Component identity, string team)
         {
-            Type gameTeamType = Type.GetType("GameTeam, Assembly-CSharp");
+            Type gameTeamType = Type.GetType("GameTeam, NusantaraFPS.Contracts");
             identityType.GetMethod("SetTeam").Invoke(
                 identity, new[] { Enum.Parse(gameTeamType, team) });
         }
