@@ -755,3 +755,16 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Kedua bucket diamond tetap transferable dengan provenance dipertahankan.
 - Harga, product IDs, jumlah diamond, bundle, dan kebijakan refund/recovery belum ditetapkan.
 - Gate 1.4 desain saja: Play Console, Billing Library, service account, backend verifier, RTDN worker, database live, pembelian uji, Unity compile, dan Android tests belum dilakukan.
+
+
+## 62. Tournament Reward Verification & Diamond Distribution — Gate 1.5 (27 Desember 2026)
+
+- Dokumen baru `Docs/TOURNAMENT_REWARD_VERIFICATION_DISTRIBUTION_GATE_1_5.md`.
+- Tournament service hanya boleh mengeluarkan award instruction setelah turnamen FINALIZED, roster/match authority tervalidasi, masa sanggah selesai, dan approval sesuai policy.
+- Wallet adalah satu-satunya service yang mengkreditkan diamond. Award harus terautentikasi antarlayanan, idempotent, dan atomik.
+- Bucket award wajib `tournament_reward` (legacy TournamentPrize); service turnamen tidak dapat mengkredit `top_up` atau mengubah ledger secara langsung.
+- Receipt settlement dikembalikan hanya setelah commit. Timeout/retry memakai award ID dan idempotency key yang sama.
+- Sengketa, koreksi hasil, reversal, dan hadiah yang sudah ditransfer/dibelanjakan memerlukan workflow audit dan recovery policy; history tidak dihapus dan saldo tidak dibuat negatif diam-diam.
+- Kedua bucket diamond tetap transferable dengan provenance dipertahankan. Match biasa tidak memberi diamond.
+- Nominal podium/MVP, masa sanggah, format bukti/signature, dan recovery policy belum ditetapkan.
+- Gate 1.5 desain saja: tournament service, award endpoint, signer, database constraints, outbox/inbox worker, tests, Unity/Android integration belum dibuat/dijalankan.
