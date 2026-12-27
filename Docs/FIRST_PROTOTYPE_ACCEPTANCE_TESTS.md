@@ -47,6 +47,21 @@ The first prototype is one local player plus practice bots. It is not a ten-huma
 - [ ] Confirm GARUDA win, RAJAWALI win, and draw labels match the final score.
 - [ ] Confirm the final score is displayed correctly and the overlay blocks gameplay touches after match completion.
 
+### C2. Local individual match statistics
+
+- [ ] Confirm a valid opposing hit is recorded as damage for assist attribution.
+- [ ] Confirm the final opposing hit adds exactly one kill to the attacker.
+- [ ] Confirm the eliminated player receives exactly one death.
+- [ ] Confirm a different teammate who damaged the victim within the assist window receives one assist.
+- [ ] Confirm the killer does not also receive an assist for the same elimination.
+- [ ] Confirm same-team damage and self-damage do not create kill/assist credit.
+- [ ] Confirm damage outside the assist window does not award an assist.
+- [ ] Confirm statistics reset when a new local match begins.
+- [ ] Confirm a death without an attributable attacker still increments the victim's death count.
+- [ ] Confirm practice targets without player identity do not change player K/D/A.
+
+These are local session statistics only. Persistence, anti-cheat validation, cross-session history, and online authoritative stats remain unimplemented.
+
 ## D. Team spawn behavior
 
 - [ ] Confirm the prototype builder creates five GARUDA and five RAJAWALI spawn markers.
