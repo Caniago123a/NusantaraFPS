@@ -505,3 +505,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Checklist penerimaan menambah skenario pemisahan ownership, item tidak dimiliki, tipe salah, item tidak tersedia, kategori bentrok, serta batas bonus per item.
 - Perubahan source tersimpan di branch kerja: inventory snapshot commit `a4c1cd80eb72abd0b9782f4818262458de6485ca`; attribute loadout commit `5f08d0368cbc3d63557a67930eeb2731878dec4b`; validasi cosmetic loadout commit `5041afdad99c27d6edbf8455ebd79bd8fca7fabd`. Dokumentasi diperbarui pada commit `177e4bd72dc6c23acaf14e6b36d0aed6e81b3d89` dan `8359ec4568225598905eba3baf2889887d8a078e`.
 - Ini adalah model dan validasi snapshot sisi client; bukan backend ownership enforcement, equip endpoint, penerapan statistik runtime, atau UI. Belum ada compile Unity, automated tests, Play Mode, Android test, atau APK.
+
+
+## 39. Resolver terpusat kontribusi atribut loadout (ditambahkan 2026-12-27)
+
+- File baru `Assets/Scripts/Player/NusantaraAttributeLoadoutResolver.cs` mengumpulkan bonus katalog dari item AttributeEquipment yang sedang terpasang, dimiliki permanen, tersedia, dan lolos validasi snapshot.
+- Resolver menyalin kontribusi bonus beserta source item ID ke `NusantaraAttributeBonusSet`; bonus dari item berbeda pada stat kompatibel tetap dapat dijumlahkan sebagai kontribusi tanpa cap gabungan 5%.
+- Resolver tidak menentukan formula additive/multiplicative, baseline, rounding, batas total gameplay, atau nilai akhir MaxHealth/MovementSpeed/ReloadSpeed dan atribut lain. Keputusan balance tersebut tetap belum disetujui.
+- Resolver sisi client hanya pemeriksaan konsistensi snapshot terbaru yang dikonfirmasi server; bukan otoritas kepemilikan atau perhitungan kompetitif. Backend tetap wajib memvalidasi sendiri.
+- Kontrak loadout dan checklist acceptance diperbarui untuk mencatat perilaku resolver serta kasus uji agregasi lintas item.
+- Commit resolver: `9d2cbd36f014413f10549d5f6326bba8cac271b1`; dokumentasi kontrak: `c8840f510b35127b193e4435fbab35cb92c0b91a`; acceptance tests: `b00e3e0d83949d5b7eeecf3e340fdd289e8b51e2`.
+- Belum ada compile Unity, unit test run, Play Mode, backend deployment, atau Android test.
