@@ -15,7 +15,8 @@ namespace NusantaraFPS.Economy
         TopUp = 0,
         TournamentPrize = 1,
         StorePurchase = 2,
-        TournamentTransfer = 3
+        PlayerTransfer = 3,
+        TournamentTransfer = PlayerTransfer
     }
 
     public enum NusantaraDiamondTransactionDirection
@@ -136,12 +137,12 @@ namespace NusantaraFPS.Economy
                 return false;
             }
 
-            if (source == NusantaraDiamondTransactionSource.TournamentTransfer)
+            if (source == NusantaraDiamondTransactionSource.PlayerTransfer)
             {
                 if (string.IsNullOrWhiteSpace(counterpartyPlayerId) ||
                     counterpartyPlayerId.Length > 80)
                 {
-                    errorCode = "diamond_tournament_transfer_invalid";
+                    errorCode = "diamond_player_transfer_invalid";
                     return false;
                 }
             }
