@@ -177,3 +177,8 @@ Profile module menyimpan display/profile preferences yang server-owned dan memis
 ## Addendum — Player search and friend discovery Gate 3.5
 
 Gate 2.1 Social Authority tetap canonical owner friendship, friend request, presence, block dan report. Search/Discovery hanya menghasilkan candidate profile yang lolos discoverability/privacy; tidak mengubah friendship. Setiap request transition memeriksa principal verified, target resolved server-side, current block/privacy/restriction state, idempotency dan concurrency. Block mengalahkan search/interaksi tanpa mengungkap status block; unblock tidak revive request yang dicabut. Friendship bukan izin party/chat/voice/match. Lihat `Docs/PLAYER_SEARCH_FRIEND_DISCOVERY_SOCIAL_PROFILE_INTEGRATION_GATE_3_5.md`. Tidak ada service atau UI live.
+
+
+## Addendum — Social Hub UI boundary Gate 3.6
+
+Social Hub hanya mempresentasikan Friends/Requests/Presence dari Social Authority. UI tidak menulis friendship, presence atau block state secara lokal. Semua friend mutations revalidate current relationship/privacy/block/restriction and session; stale cache direkonsiliasi lintas perangkat. Presence hanya ditampilkan sesuai visibility dan freshness policy. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada UI/service live.
