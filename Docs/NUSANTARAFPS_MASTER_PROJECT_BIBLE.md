@@ -2480,3 +2480,15 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Confirmed immutable economy rules: **TopUp and TournamentReward diamonds are both transferable**; provenance remains attached to the same bucket across transfer; ordinary matches award no diamonds.
 - No endpoint, database engine/isolation level, schema migration, backend, payment provider, transfer limit/cooldown, fee, or refund/chargeback policy was invented. No C# runtime code changed.
 - Status: **AUDIT AND CONTRACT DOCUMENTATION ADA DI BRANCH**. Unity compilation/tests, HTTP transport, backend/database implementation, staging/concurrency/failure-injection tests, deployment, Android build, and live transfer remain **BELUM DILAKUKAN**.
+
+## 26. Google Play TopUp verification, entitlement and refund security (Section 116, 2026-12-27)
+
+- Added `Docs/GOOGLE_PLAY_TOPUP_VERIFICATION_SECURITY_SECTION_116.md` and `Docs/GOOGLE_PLAY_TOPUP_SECURITY_TEST_PLAN_SECTION_116.md`.
+- Updated `Docs/DIAMOND_WALLET_BACKEND_API.md` with the Section 116 purchase verification boundary.
+- TopUp diamonds may be granted only after backend verification of the Google Play purchase token with the Google Play Developer API, `PURCHASED` state, package/product/account attribution, uniqueness, eligibility, and server-owned product-to-diamond mapping. Client callback, screenshot, Order ID alone, local flag, and client-supplied amount are not proof.
+- Pending purchases grant zero diamonds. Purchase record plus TopUp ledger credit must be atomic and idempotent. Consume/acknowledgment and RTDN reconciliation follow Google's current lifecycle guidance.
+- Refund/revocation after transferable TopUp diamonds have moved remains an unresolved product/legal policy decision. No silent clawback from innocent recipients, no unrelated TournamentReward seizure, and no ledger history rewrite.
+- Economy invariants unchanged: **TopUp and TournamentReward diamonds remain transferable**, with provenance preserved; ordinary matches grant no diamonds.
+- Google Play policy requires Play Billing for in-app digital goods/virtual currency in Play-distributed apps unless a documented exception applies; virtual currency must be used within the app/game title for which it was purchased. Transferability must receive policy/legal review before release; no compliance approval is claimed.
+- No product IDs, package name, diamond quantities, prices, bonus, backend endpoint, service account, RTDN topic, refund/clawback policy, or legal interpretation was invented. No C# runtime code changed.
+- Status: **SECURITY CONTRACT AND TEST SPECIFICATION ADA DI BRANCH**. Billing Library integration, Google Developer API verification, RTDN subscriber, Play Console configuration, staging tests, Unity compilation, Android build, and production deployment remain **BELUM DILAKUKAN**.
