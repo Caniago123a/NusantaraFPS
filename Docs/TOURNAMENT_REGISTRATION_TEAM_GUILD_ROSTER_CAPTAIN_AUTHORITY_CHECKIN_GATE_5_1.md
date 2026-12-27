@@ -127,3 +127,8 @@ Organizer tools may review registration, consent, roster revision, check-in and 
 ## Addendum — Series membership and event roster continuity Gate 5.7
 
 Series eligibility is separate from guild, party, friendship or captain status. Team/individual series mode and roster continuity rules must be explicitly published. Event participant acceptance and locked roster remain Gate 5.1 Tournament Authority responsibilities; series membership cannot impersonate consent or modify locked rosters.
+
+
+## Addendum — Participant education Gate 5.11
+
+Onboarding must teach event-scoped captain permissions, explicit per-player slot acceptance, roster revisions, server-time check-in and authorized substitution workflow. Tutorial progress cannot act as consent or mutate roster/check-in. Captain cannot accept a slot for another participant or override Tournament Authority. No roster rules or limits are changed by the tutorial.
