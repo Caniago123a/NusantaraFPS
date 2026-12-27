@@ -438,3 +438,11 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Current status remains **NOT RUN**. The checklist is a plan, not evidence of Unity compilation, Play Mode, Android testing, automated test execution, or an APK build.
 - The first prototype remains one local player plus practice bots; it is not a ten-human-player online match.
 - Next implementation milestone: perform the checklist in Unity 6.3 LTS, record actual failures, and fix the first blocking defect before expanding map production.
+
+
+## Match result overlay source update (2026-12-27)
+
+- `MatchHUD.cs` now listens for the local TDM end event and displays a full-screen result overlay with GARUDA/RAJAWALI winner or draw text and the final score.
+- `MobileHUDBuilder.cs` creates the overlay hidden by default and wires it to the scoreboard controller.
+- The controller also handles the case where it starts after the manager has already finished, deriving the winner from the final score.
+- Source changes were committed and fetched for verification. This is a local UI source update only; Unity compilation, scene execution, visual layout, touch blocking, match-end runtime behavior, and Android device testing remain NOT RUN.
