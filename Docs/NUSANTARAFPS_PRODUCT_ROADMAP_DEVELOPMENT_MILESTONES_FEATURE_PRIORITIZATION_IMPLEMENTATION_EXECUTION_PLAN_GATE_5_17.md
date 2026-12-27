@@ -256,3 +256,9 @@ Next action: inventory all references to the affected loadout, store, inventory 
 Applied a source/configuration refactor to remove the Player/Economy assembly cycle. Added `NusantaraFPS.Contracts` and moved the progression catalog, weapon entitlement, attribute bonus and player inventory snapshot types into it while preserving their namespaces. Economy now references Contracts; Player references Economy and Contracts; Player tests reference all three. The intended dependency graph is one-way: Player → Economy → Contracts, with Player → Contracts.
 
 This is not Unity compile evidence. WP-B source-level assembly-cycle blocker is addressed in the repository, but WP-B remains pending Unity package resolution, compilation, EditMode tests, prototype scene generation, Play Mode and Android device validation.
+
+## 14. WP-B follow-up — dependency graph rechecked
+
+Post-refactor inspection confirms the Economy-to-Player namespace import is limited to `NusantaraStoreContracts.cs`, whose referenced attribute and inventory types were moved into Contracts while preserving namespace. Player references Economy and Contracts; Economy references Contracts; Contracts has no project assembly references. The inspected Economy and Contracts sources do not use UnityEngine. No additional source/asmdef changes were justified by this pass.
+
+The repository contains no tracked scenes/prefabs and no metadata files for the moved scripts, so serialized Unity references and generated GUID behavior cannot be validated from GitHub. WP-B is **static assembly dependency review completed for inspected scope; Unity validation pending**. Do not report compilation or tests as passed.
