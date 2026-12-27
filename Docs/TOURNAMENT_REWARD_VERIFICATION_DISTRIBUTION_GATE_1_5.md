@@ -178,3 +178,8 @@ No amount, threshold, timeline, or provider is invented by this gate.
 - [ ] Live tournament and prize settlement — not done.
 
 **Gate 1.5 is a tournament award verification and distribution design contract only. No live tournament reward is being issued.**
+
+
+## Addendum — Customer Support tournament dispute boundary Gate 3.8
+
+Support hanya membuat/mengarahkan dispute case; Tournament Authority dan Match Authority tetap memverifikasi roster, trusted result, finalization dan award eligibility. Support tidak dapat mengubah bracket, menyatakan pemenang atau menerbitkan diamond manual. Wallet tetap satu-satunya authority credit/reversal melalui ledger idempotent dan audited. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada tournament support runtime.
