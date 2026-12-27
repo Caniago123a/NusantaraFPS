@@ -60,6 +60,10 @@ The first prototype is one local player plus practice bots. It is not a ten-huma
 - [ ] Confirm a death without an attributable attacker still increments the victim's death count.
 - [ ] Confirm practice targets without player identity do not change player K/D/A.
 
+- [ ] Confirm the local HUD shows the local player's K/D/A while the match is running.
+- [ ] Confirm the result overlay shows the same final local K/D/A after match completion.
+- [ ] Confirm a scene without a resolvable local TeamIdentity safely shows zero stats rather than another player's data.
+
 These are local session statistics only. Persistence, anti-cheat validation, cross-session history, and online authoritative stats remain unimplemented.
 
 ## D. Team spawn behavior
