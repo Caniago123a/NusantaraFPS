@@ -170,3 +170,8 @@ Do not invent party capacity, invitation expiry, reconnect grace, queue timeout,
 - [ ] Unity compile, Play Mode, Android device and multi-device 5v5 handoff tests — not run.
 
 **Gate 2.4 is a party/squad lifecycle design contract only. No live party service, invitations, matchmaking handoff or operational 5v5 party feature is claimed.**
+
+
+## Addendum — Queue and private-room handoff Gate 2.5
+
+Party service remains the authority for membership and membership revision. Matchmaking queue tickets bind to that canonical revision; queue/cancel/allocation transitions must reconcile before membership can change. Private rooms are a separate Room Authority domain and do not inherit party invitation or queue credentials. Match Authority alone validates and locks the final 5v5 roster. See `Docs/MATCHMAKING_QUICK_MATCH_PRIVATE_ROOM_GATE_2_5.md`. No queue or room integration is implemented by this addendum.
