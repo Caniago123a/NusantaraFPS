@@ -280,3 +280,7 @@ Detailed evidence checklist is in `Docs/ANDROID_BUILD_SETTINGS_AND_PROTOTYPE_SCE
 ## 17. WP-B combat prototype audit and source correction
 
 Static source review covered local bot spawn/AI, weapon raycast, target/player health, respawn, TDM score/KDA/assists, HUD, team identity and mobile input. The prototype is local-only and not an authoritative online match implementation. A source defect was corrected: team-identified practice bot damage now contributes to assist attribution, and bot eliminations use the same player elimination path as K/D/A and team scoring. Commit `f0bf360de637e325e04e108ea1e8f39c5bfa6f3c`. No Unity compilation or tests were run; treat this as an unverified source correction until Editor validation. Details are in the WP-B preflight document.
+
+## 18. WP-B respawn and combat lifecycle follow-up
+
+Static review confirms same-team damage rejection for known identities, one-time death guards in player/target health, local respawn safety checks, no player respawn after a finished match, Rajawali-only practice bot replacement, and local HUD event subscription. A defensive healing clamp was corrected in `PlayerHealth.RestoreHealth`: health now remains within a valid range and dead players/non-positive healing are ignored. Commit `9328e37f376929ec46da6a911f0972ac1537d5f8`. These are source-level findings only; no Unity compile, tests, Play Mode or Android validation.
