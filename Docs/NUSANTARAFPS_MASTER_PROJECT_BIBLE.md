@@ -932,3 +932,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Backup harus terenkripsi/terisolasi dan restore diuji terhadap ledger diamond, idempotency, inventory, progression, tournament settlement dan outbox sebelum mutasi dibuka kembali.
 - Match crash atau event stream tidak valid tidak boleh menghasilkan pemenang/XP/reward palsu. Wallet tidak boleh dikoreksi dari nilai client; koreksi melalui ledger compensating entries yang diaudit.
 - Gate 2.8 desain saja. Monitoring, paging, backup, failover, restore drill, on-call, provider, budget dan operational tests belum dibuat/dijalankan.
+
+## 76. Security Operations, Anti-Cheat Monitoring, Fraud Detection & Player Protection — Gate 2.9 (27 Desember 2026)
+
+- Dokumen baru `Docs/SECURITY_OPERATIONS_ANTI_CHEAT_FRAUD_DETECTION_PLAYER_PROTECTION_GATE_2_9.md`.
+- Threat model mencakup modified client, protocol/replay abuse, account takeover, payment fraud, diamond transfer abuse, tournament collusion, social abuse, insider dan supply-chain compromise.
+- Dedicated server dan Match Authority tetap sumber kebenaran untuk combat/result; Wallet Authority satu-satunya pemilik mutasi saldo; laporan, telemetry client dan anomali statistik adalah sinyal investigasi, bukan bukti otomatis.
+- Aturan diamond tetap: seluruh diamond dapat ditransfer, termasuk bucket TopUp/Purchased dan TournamentPrize/TournamentReward. Provenance disimpan untuk audit, bukan untuk membatasi transfer berdasarkan sumber.
+- TopUp harus diverifikasi server-side dan idempotent; store debit/ownership atomic; tournament prize hanya setelah roster dan hasil final terpercaya.
+- Tidak boleh ada confiscation, permanent ban, tournament disqualification atau sanksi berat otomatis dari satu laporan/model score tanpa review dan jalur banding.
+- Threshold anti-cheat/fraud, transfer limit/cooldown/fee, sanction duration, provider, retention dan staffing belum diputuskan; tidak boleh mengarang angka atau kebijakan.
+- Gate 2.9 desain saja. Anti-cheat runtime, fraud detector, account protection, moderation console, automated sanctions dan security tests belum dibuat/dijalankan.
