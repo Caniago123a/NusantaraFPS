@@ -4,6 +4,8 @@
   "references": [
     "NusantaraFPS.Player",
     "NusantaraFPS.Contracts",
+    "NusantaraFPS.Combat",
+    "NusantaraFPS.Match",
     "NusantaraFPS.Economy"
   ],
   "includePlatforms": [
