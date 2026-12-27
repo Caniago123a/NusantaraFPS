@@ -672,3 +672,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Session lifecycle tidak berwenang mengubah diamond, XP, inventory, entitlement, atau hasil pertandingan.
 - Aturan diamond tetap: Purchased/TopUp dan TournamentPrize dicatat terpisah, tetapi keduanya dapat ditransfer antarpemain.
 - Gate 0.7 masih kontrak desain. Belum ada session backend/store/API, global logout, device manager UI, secure credential storage, provider adapter, reconnect authority, atau tes Android.
+
+
+## 55. Match Integrity & Anti-Cheat Security — Gate 0.8 (27 Desember 2026)
+
+- Dokumen baru `Docs/MATCH_INTEGRITY_ANTI_CHEAT_SECURITY_GATE_0_8.md` menetapkan trust boundary match, state machine pertandingan, roster 5v5, validasi combat, event ledger, finalisasi hasil, deteksi kecurangan, penanganan disconnect/dispute, dan integrasi hadiah turnamen.
+- Hanya match authority tepercaya yang boleh menentukan posisi valid, damage, eliminasi, K/D/A, skor, pemenang, waktu pertandingan, dan hasil final.
+- Roster wajib berisi 10 akun unik dan tepat 5 GARUDA serta 5 RAJAWALI. Klien tidak boleh memilih tim atau mengunci roster.
+- Hasil lokal, greybox, dan bot latihan tidak boleh memberi XP, rank, leaderboard, atau hadiah kompetitif.
+- Hasil match final harus idempotent agar pengiriman ulang tidak menggandakan statistik, XP, leaderboard, atau hadiah.
+- Match biasa tidak memberi diamond. Hadiah turnamen harus berasal dari award final tepercaya.
+- Aturan diamond tetap: Purchased/TopUp dan TournamentPrize dicatat terpisah untuk audit, tetapi keduanya dapat ditransfer antarpemain.
+- Gate 0.8 adalah desain dan acceptance contract. Dedicated server, authoritative combat, anti-cheat runtime, settlement turnamen, dan pengujian online belum diimplementasikan.
