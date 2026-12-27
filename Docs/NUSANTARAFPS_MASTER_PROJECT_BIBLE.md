@@ -1757,3 +1757,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - No C# source or tests changed. No serializer selected, JSON tests, OpenAPI validator, Unity compile, NUnit run, backend deployment, Android build, or online 5v5 test was performed.
 - Section 52 completes the design-level field mapping only. Runtime migration remains blocked until serializer choice and duplicate DTO consumer status are resolved.
 - Next gate: inspect non-C# references and repository asset/fixture formats for the duplicate DTO family, then choose an explicit serializer implementation/version before the atomic C# migration.
+
+
+## 53. WP-B follow-up — wallet non-C# reference and schema identity audit (2026-12-27)
+
+- Audit report: `Docs/WP_B_WALLET_NON_CSHARP_SCHEMA_IDENTITY_AUDIT_2026-12-27.md`.
+- Performed a focused audit of wallet/economy documentation and both PostgreSQL SQL drafts, in addition to the Section 49 tracked C# inventory. This was not an exhaustive scan of every non-C# file or external consumer.
+- Found and corrected stale transfer service contract wire names: request recipient is now `recipientAccountId`; source bucket is `sourceBucket`; canonical v1 strings are `TopUp` and `TournamentReward`. Sender remains derived from verified authentication.
+- Updated the tournament/economy ledger documentation to use `accountId` and optional `counterpartyAccountId`, and clarified `recipientAccountId` for transfer intent.
+- Confirmed SQL draft storage buckets `top_up` and `tournament_reward` align semantically with the v1 buckets. However, SQL draft columns still use legacy `player_id` naming. Both SQL drafts now explicitly state that these columns must represent stable internal Nusantara Account IDs, never Unity Authentication Player IDs.
+- No SQL DDL or schema behavior was changed. Any future column rename must be a reviewed additive migration before deployment; never edit an already-applied migration in place.
+- Other design documents use legacy aliases `Purchased` / `TournamentPrize`; these require explicit adapters to `TopUp` / `TournamentReward`, not enum integer assumptions.
+- Preserved product rules: both TopUp and TournamentReward are transferable, transfer provenance stays in the same bucket, ordinary matches grant no diamonds, and transfer responses do not disclose recipient balances.
+- No C# runtime source, tests, SQL DDL, JSON fixtures, serializer, endpoint, backend, or database was implemented. No SQL test, OpenAPI validation, Unity compile, NUnit run, backend deployment, Android build, or online 5v5 test was performed.
+- Section 53 completes a focused documentation/schema identity audit only; it does not prove a complete non-C# repository or external-consumer sweep.
+- Next gate: finish non-C# asset/config consumer inventory and design an additive SQL identity-column migration for review; then select the serializer and proceed with the coordinated C# v1 migration.
