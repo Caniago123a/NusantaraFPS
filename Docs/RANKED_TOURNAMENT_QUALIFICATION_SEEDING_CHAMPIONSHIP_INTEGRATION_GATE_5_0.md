@@ -109,3 +109,7 @@ Tournament types/calendar, qualification format, eligible seasons/playlists, cut
 ## 13. Implementation status
 
 This gate is documentation and integration contract only. No qualification API, tournament registration service, seeding engine, bracket backend, admin console, reward worker, paid tournament flow, deployment, Unity integration, Android test or live championship has been implemented or verified.
+
+## Addendum — Registration, roster and check-in Gate 5.1
+
+Gate 5.1 follows Gate 5.0 qualification and seeding. Qualification does not create registration automatically. Tournament Authority validates participant consent, captain scope, roster revision, check-in and final roster lock before handing a lineup to Match Authority. See `Docs/TOURNAMENT_REGISTRATION_TEAM_GUILD_ROSTER_CAPTAIN_AUTHORITY_CHECKIN_GATE_5_1.md`. No runtime is implemented.
