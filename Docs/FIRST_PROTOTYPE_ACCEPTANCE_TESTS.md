@@ -937,3 +937,24 @@ Gate 3.4 adalah kontrak desain; belum ada API/database/UI/avatar pipeline/deploy
 - [ ] Semua tes tetap NOT RUN sampai backend staging dan client Android tersedia.
 
 Gate 3.5 adalah kontrak desain; belum ada search/social runtime, UI, deployment atau Unity/Android validation.
+
+
+## AW. Social Hub, Friends List, Player Search UI & Invitation Center Gate 3.6 — DESIGN ONLY / NOT RUN
+
+- [ ] Hub membuka Friends/Search/Requests/Invitations/Inbox sesuai session state.
+- [ ] Panel memiliki loading, empty, error, retry, offline, unauthorized dan rate-limited states.
+- [ ] Friend rows hanya menampilkan allowlisted profile/presence.
+- [ ] Search dan profile preview mematuhi privacy, normalization, block dan rate limits.
+- [ ] Friend actions memakai Social Authority; double tap/retry tidak menggandakan transisi.
+- [ ] Cross-device changes direkonsiliasi; stale state tidak menghidupkan request lama.
+- [ ] Party invitations berasal dari canonical Party/Inbox state; push tidak menerima atau join otomatis.
+- [ ] Accept/Decline invitation revalidate policy; tidak memberi akses chat/voice/queue secara otomatis.
+- [ ] Expired/revoked/consumed invitation tidak dapat digunakan ulang.
+- [ ] Cache, badge, presence dan privacy state diinvalidasi atau ditandai stale.
+- [ ] PII, token, room code, moderation evidence dan block reason tidak bocor ke UI/log/telemetry.
+- [ ] Session expiry/revocation menghentikan mutasi dan memicu re-auth.
+- [ ] Touch target, readability, accessibility dan layout diuji di Android.
+- [ ] Semua kontrol memiliki action serta success/failure/reconciliation.
+- [ ] Unity compile, Play Mode, Android, multi-device dan accessibility tests dijalankan sebelum release.
+
+Gate 3.6 adalah UX/integration contract; belum ada Unity UI/runtime, backend, deployment atau Android validation.
