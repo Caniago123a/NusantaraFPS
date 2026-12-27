@@ -190,3 +190,8 @@ Invitation Center adalah presentation layer atas canonical Party Authority/Inbox
 ## Addendum — Party fairness in ranked matchmaking Gate 4.5
 
 Party Authority tetap pemilik canonical membership dan membership revision. Ranked queue ticket harus terikat revision dan revalidate membership, leader, block/privacy, sanction, capacity dan eligibility sebelum allocation. Party rating aggregation, maximum party size, solo/group queue, opposing premade policy dan party split/keep-together belum diputuskan; client tidak boleh menentukan team atau rating. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada party/ranked runtime baru.
+
+
+## Addendum — Tournament roster isolation Gate 5.1
+
+Party membership and party captain permissions do not grant tournament captain authority or event roster ownership. Tournament invitations/acceptance are separate, event-scoped and independently authorized by Tournament Authority. Party/queue membership cannot bypass event roster lock or substitution policy. See `Docs/TOURNAMENT_REGISTRATION_TEAM_GUILD_ROSTER_CAPTAIN_AUTHORITY_CHECKIN_GATE_5_1.md`.
