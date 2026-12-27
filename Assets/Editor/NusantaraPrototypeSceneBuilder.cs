@@ -29,8 +29,9 @@ public static class NusantaraPrototypeSceneBuilder
         controller.height = 1.8f;
         controller.radius = 0.35f;
         PlayerMobileController movement = player.AddComponent<PlayerMobileController>();
-        player.AddComponent<PlayerHealth>();
+        // Add identity before health: PlayerHealth caches TeamIdentity in Awake.
         player.AddComponent<TeamIdentity>();
+        player.AddComponent<PlayerHealth>();
         PlayerWeapon weapon = player.AddComponent<PlayerWeapon>();
         MobileHUDBuilder hud = player.AddComponent<MobileHUDBuilder>();
 
