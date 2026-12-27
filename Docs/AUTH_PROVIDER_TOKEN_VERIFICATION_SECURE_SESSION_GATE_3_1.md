@@ -153,3 +153,8 @@ Gate 3.1 adalah blueprint teknis provider-neutral. Tidak ada provider yang dipil
 ## Addendum — Persistent account schema and identity/session storage Gate 3.2
 
 Gate 3.2 menetapkan rancangan tabel internal untuk account, provider identity mapping, game sessions, hashed refresh credentials, linking challenges, recovery requests dan append-only security events. Provider subject harus unik dan terikat atomik ke satu `game_account_id`; client tidak boleh mengirim owner yang dipercaya. Session credential mentah tidak disimpan; rotation/reuse handling harus transactional. Legacy economy schema migration 002 masih memakai `player_id TEXT`, sehingga pemetaan ke UUID internal memerlukan migration additive dan rekonsiliasi, bukan asumsi atau perubahan destruktif. Provider, database, session lifetime, recovery dan retensi tetap terbuka. Lihat `Docs/ACCOUNT_DATABASE_SCHEMA_IDENTITY_MAPPING_SESSION_PERSISTENCE_MIGRATION_GATE_3_2.md`. Tidak ada migration, database, verifier atau session runtime yang dijalankan.
+
+
+## Addendum — API contract and secure session/device workflows Gate 3.3
+
+Gate 3.3 menetapkan alur provider exchange, refresh rotation, logout/revocation, session listing, per-device revoke, guest upgrade/linking dan recovery. Provider proof diverifikasi server-side; client tidak memilih account ID. Refresh credential lama harus atomically consumed, replay/reuse ditangani, dan sesi revoked tidak boleh mengakses endpoint protected. Credential tidak dikembalikan pada session listing atau dicatat ke log. Lihat `Docs/ACCOUNT_API_SESSION_DEVICE_RECOVERY_WORKFLOW_GATE_3_3.md`. Ini kontrak saja; verifier/API/session runtime belum aktif.
