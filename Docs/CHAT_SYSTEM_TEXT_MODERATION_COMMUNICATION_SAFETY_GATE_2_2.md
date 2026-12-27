@@ -142,3 +142,8 @@ Do not invent numerical limits, provider, costs, retention periods or sanction d
 ## Addendum — Voice authorization and audio safety Gate 2.3
 
 Voice membership must consume Gate 2.1 canonical block/privacy state, Gate 2.2 communication restrictions and Match Authority roster/lifecycle. Friend status or client-side team label alone never grants voice access. Join/publish/subscribe requires fresh server-issued channel-scoped credentials; stale tokens cannot bypass kick, block, suspension or match/room closure. Push-to-talk and local mute are user controls, not substitutes for server authorization. Recording/transcription remains off by default and requires separate consent/privacy/legal review. See `Docs/VOICE_CHAT_AUDIO_SAFETY_PUSH_TO_TALK_GATE_2_3.md`. No voice service or UI is implemented by this addendum.
+
+
+## Addendum — Party chat membership lifecycle Gate 2.4
+
+Party chat membership must follow the canonical Party service state. Join, send, read and subscribe revalidate current membership; leave, kick, party closure and account/session revocation remove party-channel access. A party invitation or party ID alone is not chat authorization. Match team chat remains controlled by locked Match Authority roster, not party membership. See `Docs/PARTY_SQUAD_TEAM_INVITATION_LIFECYCLE_GATE_2_4.md`. No party/chat integration is implemented by this addendum.
