@@ -177,3 +177,8 @@ Organizer/referee dashboard may prepare or review championship publication but c
 ## Addendum — Season-wide administration scope Gate 5.7
 
 Gate 5.4 event-scoped organizer/referee roles do not automatically grant season-wide authority. Season publication, calendar revisions, scoring policy changes and final series snapshot require separate Tournament Season Authority permissions, revision checks, audit and conflict-of-interest controls. No admin runtime is implemented.
+
+
+## Addendum — Organizer financial permissions Gate 5.8
+
+Organizer/referee roles may view only approved event-scoped financial summaries. They cannot edit finance ledger, player Diamond Wallet, sponsor funding confirmation or payout status. Finance initiation and independent approval must be separated, audited and permission-scoped. No finance dashboard or payout runtime is implemented.
