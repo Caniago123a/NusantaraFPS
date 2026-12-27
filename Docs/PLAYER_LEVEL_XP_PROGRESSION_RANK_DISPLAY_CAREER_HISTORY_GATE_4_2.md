@@ -169,3 +169,8 @@ Progression Authority tetap satu-satunya pemilik XP dan katalog 21 tier. MMR/ski
 ## Addendum — Ranked division is not XP progression tier Gate 4.6
 
 Ranked division/promotion/demotion Gate 4.6 sepenuhnya terpisah dari katalog 21 tier XP. Placement, MMR changes dan competitive season reset tidak menaikkan, menurunkan atau menghapus progression tier/XP. Progression history lifetime tetap dimiliki Progression Authority. Lihat `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`. Tidak ada XP runtime change.
+
+
+## Addendum — XP progression is not season-reset state Gate 4.8
+
+Existing 21-tier career progression dan lifetime XP tidak di-reset oleh Ranked season rollover, soft reset, division change atau rank decay. Progression Authority tetap memvalidasi XP dari trusted sources; season-scoped competitive rating terpisah. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada progression runtime change.
