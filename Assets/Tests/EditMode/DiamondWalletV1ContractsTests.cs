@@ -159,5 +159,25 @@ namespace NusantaraFPS.Economy.Tests
             Assert.IsFalse(result.TryValidate(out var error));
             Assert.AreEqual("transfer_rejection_payload_invalid", error);
         }
+
+        [Test]
+        public void TransferResult_RejectsWalletSnapshotOnBusinessRejection()
+        {
+            var result = new DiamondTransferV1Result
+            {
+                accepted = false,
+                errorCode = "insufficient_balance",
+                senderWallet = new DiamondWalletV1Snapshot
+                {
+                    accountId = "account_1",
+                    topUpBalance = 0,
+                    tournamentRewardBalance = 10,
+                    revision = "rev_2"
+                }
+            };
+
+            Assert.IsFalse(result.TryValidate(out var error));
+            Assert.AreEqual("transfer_rejection_payload_invalid", error);
+        }
     }
 }
