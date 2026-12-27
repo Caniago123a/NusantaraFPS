@@ -205,3 +205,8 @@ Queue ticket ranked harus mengikat authenticated principal, playlist ID/revision
 ## Addendum — Ranked disconnect handling at queue/match boundary Gate 4.9
 
 Queue ticket and roster lock remain Matchmaking/Match Authority owned. Reconnect cannot mint a new ticket, change roster/faction or substitute bots in standard ranked 5v5. Matchmaking must honor Match Authority terminal state and reject stale match/season credentials. Disconnect/abandonment classification and any queue restriction follow Gate 4.9; no thresholds are assumed. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada enforcement runtime.
+
+
+## Addendum — Tournament allocation is separate from casual matchmaking Gate 5.2
+
+Tournament match allocation must consume an authorized tournament match ticket bound to event, bracket revision, match ID, arena/ruleset and locked roster. Casual Quick Match/private room queue state cannot admit or mutate tournament matches. Dedicated server capacity/allocation must be separately approved and fenced against duplicate active allocation. See Gate 5.2; no allocation integration is implemented.
