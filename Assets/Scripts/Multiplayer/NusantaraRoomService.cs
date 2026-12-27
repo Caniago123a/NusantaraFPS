@@ -17,6 +17,14 @@ public class NusantaraRoomService : MonoBehaviour
     private const string SessionType = "nusantarafps-room";
 
     private ISession activeSession;
+    private ISession subscribedSession;
+    private Action sessionChangedHandler;
+    private Action<string> sessionPlayerJoinedHandler;
+    private Action<string> sessionPlayerLeftHandler;
+    private Action sessionPlayerPropertiesChangedHandler;
+    private Action sessionRemovedHandler;
+    private Action sessionDeletedHandler;
+    private Action<SessionState> sessionStateChangedHandler;
     // Service-level guard: UI button guards alone cannot protect callers that
     // invoke create/join/leave through another path while an async request waits.
     private bool isRoomOperationInProgress;
@@ -30,80 +38,85 @@ public class NusantaraRoomService : MonoBehaviour
         if (session == null)
             return;
 
-        session.Changed += OnSessionChanged;
-        session.PlayerJoined += OnSessionPlayerChanged;
-        session.PlayerHasLeft += OnSessionPlayerLeft;
-        session.PlayerPropertiesChanged += OnSessionPlayerPropertiesChanged;
-        session.RemovedFromSession += OnSessionRemovedFromLocalPlayer;
-        session.Deleted += OnSessionDeleted;
-        session.StateChanged += OnSessionStateChanged;
+        if (subscribedSession != null)
+            DetachSessionEvents(subscribedSession);
+
+        subscribedSession = session;
+        sessionChangedHandler = () => PublishCurrentPlayerCount(session);
+        sessionPlayerJoinedHandler = _ => PublishCurrentPlayerCount(session);
+        sessionPlayerLeftHandler = _ => PublishCurrentPlayerCount(session);
+        sessionPlayerPropertiesChangedHandler = () => PublishCurrentPlayerCount(session);
+        sessionRemovedHandler = () => OnSessionRemovedFromLocalPlayer(session);
+        sessionDeletedHandler = () => OnSessionDeleted(session);
+        sessionStateChangedHandler = state => OnSessionStateChanged(session, state);
+
+        session.Changed += sessionChangedHandler;
+        session.PlayerJoined += sessionPlayerJoinedHandler;
+        session.PlayerHasLeft += sessionPlayerLeftHandler;
+        session.PlayerPropertiesChanged += sessionPlayerPropertiesChangedHandler;
+        session.RemovedFromSession += sessionRemovedHandler;
+        session.Deleted += sessionDeletedHandler;
+        session.StateChanged += sessionStateChangedHandler;
     }
 
     private void DetachSessionEvents(ISession session)
     {
-        if (session == null)
+        if (session == null || !ReferenceEquals(subscribedSession, session))
             return;
 
-        session.Changed -= OnSessionChanged;
-        session.PlayerJoined -= OnSessionPlayerChanged;
-        session.PlayerHasLeft -= OnSessionPlayerLeft;
-        session.PlayerPropertiesChanged -= OnSessionPlayerPropertiesChanged;
-        session.RemovedFromSession -= OnSessionRemovedFromLocalPlayer;
-        session.Deleted -= OnSessionDeleted;
-        session.StateChanged -= OnSessionStateChanged;
+        session.Changed -= sessionChangedHandler;
+        session.PlayerJoined -= sessionPlayerJoinedHandler;
+        session.PlayerHasLeft -= sessionPlayerLeftHandler;
+        session.PlayerPropertiesChanged -= sessionPlayerPropertiesChangedHandler;
+        session.RemovedFromSession -= sessionRemovedHandler;
+        session.Deleted -= sessionDeletedHandler;
+        session.StateChanged -= sessionStateChangedHandler;
+
+        subscribedSession = null;
+        sessionChangedHandler = null;
+        sessionPlayerJoinedHandler = null;
+        sessionPlayerLeftHandler = null;
+        sessionPlayerPropertiesChangedHandler = null;
+        sessionRemovedHandler = null;
+        sessionDeletedHandler = null;
+        sessionStateChangedHandler = null;
     }
 
-    private void OnSessionChanged()
+    private void OnSessionRemovedFromLocalPlayer(ISession session)
     {
-        PublishCurrentPlayerCount();
-    }
-
-    private void OnSessionPlayerChanged(string playerId)
-    {
-        PublishCurrentPlayerCount();
-    }
-
-    private void OnSessionPlayerLeft(string playerId)
-    {
-        PublishCurrentPlayerCount();
-    }
-
-    private void OnSessionPlayerPropertiesChanged()
-    {
-        PublishCurrentPlayerCount();
-    }
-
-    private void OnSessionRemovedFromLocalPlayer()
-    {
-        ClearActiveSession(activeSession);
+        if (!ReferenceEquals(activeSession, session)) return;
+        ClearActiveSession(session);
         SetStatus("Kamu sudah tidak menjadi anggota room.");
     }
 
-    private void OnSessionDeleted()
+    private void OnSessionDeleted(ISession session)
     {
-        ClearActiveSession(activeSession);
+        if (!ReferenceEquals(activeSession, session)) return;
+        ClearActiveSession(session);
         SetStatus("Room sudah ditutup oleh host atau layanan.");
     }
 
-    private void OnSessionStateChanged(SessionState state)
+    private void OnSessionStateChanged(ISession session, SessionState state)
     {
+        if (!ReferenceEquals(activeSession, session)) return;
+
         if (state == SessionState.Disconnected || state == SessionState.Deleted)
         {
-            ClearActiveSession(activeSession);
+            ClearActiveSession(session);
             SetStatus(state == SessionState.Deleted
                 ? "Room sudah tidak tersedia."
                 : "Koneksi ke room terputus.");
         }
         else
         {
-            PublishCurrentPlayerCount();
+            PublishCurrentPlayerCount(session);
         }
     }
 
-    private void PublishCurrentPlayerCount()
+    private void PublishCurrentPlayerCount(ISession session)
     {
-        if (activeSession != null)
-            PlayerCountChanged?.Invoke(activeSession.PlayerCount, activeSession.MaxPlayers);
+        if (!ReferenceEquals(activeSession, session)) return;
+        PlayerCountChanged?.Invoke(session.PlayerCount, session.MaxPlayers);
     }
 
     private void ClearActiveSession(ISession session)
