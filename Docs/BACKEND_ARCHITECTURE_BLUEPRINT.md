@@ -178,3 +178,8 @@ The repository contains client-side DTOs, local gameplay prototypes, and provide
 ## Addendum — Matchmaking and private-room service boundaries Gate 2.5
 
 The backend architecture separates Matchmaking Authority (queue admission/tickets/allocation orchestration), Party service (canonical membership), Room Authority (private-room lifecycle/access) and Match Authority (authoritative match roster/lifecycle/results). Durable idempotent tickets, atomic roster handoff, outbox/reconciliation and verified session binding are required. Hosting topology/provider, regions, capacity, MMR and operating cost remain open; do not infer that Relay or peer hosting provides dedicated authoritative simulation. See `Docs/MATCHMAKING_QUICK_MATCH_PRIVATE_ROOM_GATE_2_5.md`. This addendum does not deploy any service or choose a provider.
+
+
+## Addendum — Dedicated match server control/data plane Gate 2.6
+
+Separate control-plane identity/allocation/lifecycle from real-time simulation data plane. Dedicated server instances require authenticated identity, short-lived match-scoped credentials, health/readiness, secure event handoff, bounded simulation and operational observability. Provider selection must evaluate Unity 6.3 headless support, regions, autoscaling, bandwidth/egress, concurrency, security and cost. Relay/listen-host is not equivalent to authoritative dedicated simulation. See `Docs/DEDICATED_MATCH_SERVER_NETWORK_COMBAT_AUTHORITY_GATE_2_6.md`. No provider, runtime or infrastructure is deployed by this addendum.
