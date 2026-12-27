@@ -2296,3 +2296,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added `Docs/ACCOUNT_WIRE_DTO_STATUS_MAPPING_SECTION_95.md` with the required versioned OpenAPI decisions, DTO/validator implementation requirements, negative-test matrix, and acceptance checklist.
 - No speculative DTO, JSON property, server status string, serializer dependency, endpoint, HTTP transport, or API call was added. The implementation remains gated on approved OpenAPI/schema and game-session contract.
 - Unity compilation, EditMode tests, backend/OpenAPI validation, staging, Android build, and device tests were not run. TopUp and TournamentReward diamonds remain transferable with provenance; ordinary matches grant no diamonds.
+
+
+## 96. WP-B — Cross-module API authentication and identity exposure audit
+
+- Audited Gate 3.3, Sections 93–95, the typed game-session credential contract, and `Docs/DIAMOND_WALLET_OPENAPI.yaml`.
+- Identified that Wallet OpenAPI uses generic Bearer/JWT wording without identifying whether the credential is a Unity provider credential or a Nusantara game-session credential. Under the current Gate 3.1/3.3 architecture, protected Wallet APIs must use the approved Nusantara game-session credential; UGS provider credentials remain at the approved exchange boundary.
+- Identified that WalletSnapshot currently requires `accountId` described as the stable Nusantara Account ID, while canonical `game_account_id UUID` is an internal owner key. The client-visible necessity and privacy of this field must be resolved before shipping; do not expose internal owner IDs without a justified approved contract.
+- Identified recipient reference ambiguity (`recipientAccountId`) against the distinct public Player ID and private canonical owner model. Recipient lookup must be public-safe and server-resolved; sender identity remains session-derived.
+- Identified error-envelope mismatch: Gate 3.3 proposes `code/message/correlation_id`, while Wallet OpenAPI defines `errorCode/message`. Account and Wallet contracts need a shared versioned error convention.
+- Added `Docs/CROSS_MODULE_API_AUTH_IDENTITY_EXPOSURE_AUDIT_SECTION_96.md` with cross-service invariants and an OpenAPI reconciliation checklist.
+- Did not edit Wallet OpenAPI or add speculative field renames because recipient identifier and shared error semantics require cross-module approval. No endpoint, backend, issuer, transport, serializer, database migration, or deployment was added.
+- Unity, EditMode, OpenAPI validation, backend, staging, and Android tests remain unrun. TopUp and TournamentReward diamonds remain transferable with provenance; ordinary matches award no diamonds.
