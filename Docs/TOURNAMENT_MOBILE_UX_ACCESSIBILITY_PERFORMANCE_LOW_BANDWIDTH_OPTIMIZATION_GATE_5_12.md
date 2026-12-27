@@ -193,3 +193,8 @@ Documentation and engineering contract only. No Unity UI implementation, Android
 - Gate 5.10: official announcements and participant communication.
 - Gate 5.11: onboarding/tutorial and rules education.
 - Gate 2.6–2.8: authoritative server, deployment, observability and reliability.
+
+
+## Addendum — QA and release readiness Gate 5.13
+
+Gate 5.12 mobile UX requirements must be validated against the exact Android artifact and approved device/OS/network matrix. Accessibility, low-bandwidth, cache isolation, account switching, offline mutation rejection, timeout reconciliation, crash/ANR, memory, battery and startup performance require recorded reproducible evidence. Proposed targets remain provisional until benchmarked and approved. No Android benchmark or device certification is claimed.
