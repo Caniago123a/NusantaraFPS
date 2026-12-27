@@ -1221,3 +1221,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Admin/support cannot directly edit diamond balances, grant inventory/XP, impersonate player consent, change account ownership, fabricate winners or bypass locked roster workflow.
 - Tournament rewards remain Gate 1.5/Wallet authority; all TopUp and tournament reward diamonds remain transferable with provenance audit. No new reward source or paid tournament operation created.
 - Gate 5.4 documentation only; no admin console, RBAC backend, dispute service, evidence store, audit runtime or Unity/Android validation.
+
+
+## 99. Tournament Anti-Cheat Enforcement, Match Integrity Review, Fraud Detection & Competitive Security — Gate 5.5 (27 Desember 2026)
+
+- Dokumen: `Docs/TOURNAMENT_ANTI_CHEAT_MATCH_INTEGRITY_FRAUD_DETECTION_COMPETITIVE_SECURITY_GATE_5_5.md`.
+- Memperluas Gate 2.9 dengan perlindungan turnamen lintas Identity, roster, dedicated server, Match Authority, bracket, dispute dan reward settlement.
+- Dedicated Match Server dan Match Authority tetap satu-satunya otoritas simulasi/hasil; client score, screenshot, report atau risk score tidak dapat memfinalisasi hasil.
+- Detection signals bukan bukti final. Review mempertimbangkan latency, packet loss, perangkat, aksesibilitas dan gameplay sah; tidak ada permanent auto-ban dari satu sinyal/laporan.
+- Investigasi berbasis case, provenance, least privilege, conflict check, human review, keputusan beralasan dan appeal. Tournament disposition terpisah dari platform sanctions Moderation Authority.
+- Wallet tetap satu-satunya otoritas diamond. Semua diamond TopUp dan tournament reward tetap transferable dengan provenance audit; Gate 5.5 tidak mengubah aturan transfer atau spending priority.
+- Gate 5.5 dokumentasi/kontrak keamanan saja; tidak ada anti-cheat runtime, fraud engine, detection model, enforcement automation atau Unity/Android validation.
