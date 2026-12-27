@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Unity.Services.Authentication;
-using Unity.Services.Core;
 using Unity.Services.Multiplayer;
+using NusantaraFPS.Player;
 using UnityEngine;
 
 /// <summary>
@@ -18,7 +17,6 @@ public class NusantaraRoomService : MonoBehaviour
     private const string SessionType = "nusantarafps-room";
 
     private ISession activeSession;
-    private bool isInitializing;
 
     public event Action<string> StatusChanged;
     public event Action<string> RoomCodeReady;
@@ -204,35 +202,14 @@ public class NusantaraRoomService : MonoBehaviour
         return NusantaraRoomStartReadiness.TryValidate(roster, out error);
     }
 
-    /// <summary>Initialize Unity Gaming Services and sign in anonymously if needed.</summary>
+    /// <summary>
+    /// Uses the shared player authentication bootstrap so room, profile, and
+    /// wallet operations cannot race separate Unity Services sign-in flows.
+    /// </summary>
     public async Task InitializeAsync()
     {
-        if (AuthenticationService.Instance.IsSignedIn)
-            return;
-
-        if (isInitializing)
-        {
-            while (isInitializing)
-                await Task.Yield();
-            if (AuthenticationService.Instance.IsSignedIn)
-                return;
-        }
-
-        isInitializing = true;
-        try
-        {
-            if (UnityServices.State != ServicesInitializationState.Initialized)
-                await UnityServices.InitializeAsync();
-
-            if (!AuthenticationService.Instance.IsSignedIn)
-                await AuthenticationService.Instance.SignInAnonymouslyAsync();
-
-            SetStatus("Terhubung ke layanan multiplayer.");
-        }
-        finally
-        {
-            isInitializing = false;
-        }
+        await new PlayerAuthenticationBootstrap().EnsureSignedInAsync();
+        SetStatus("Terhubung ke layanan multiplayer.");
     }
 
     /// <summary>
