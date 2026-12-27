@@ -216,3 +216,8 @@ Playlist catalog/mode/map pool; ranked eligibility; placement requirement/count/
 - [ ] Unity compile, Play Mode, Android build/device and real online ranked 5v5 tests — not run.
 
 **Gate 4.6 is documentation and integration contract only. No live Ranked Mode, placement, promotion/demotion or online ranked 5v5 is claimed.**
+
+
+## Addendum — Ranked season reward fulfillment Gate 4.7
+
+Gate 4.6 hanya menetapkan ranked lifecycle; hadiah season/milestone mengikuti Gate 4.7. Hanya final season snapshot dan trusted finalized milestone dapat memicu reward intent. Reward Orchestrator tidak mengubah rating/division/season standings dan tidak grant reward langsung. Owning authority memvalidasi setiap fulfillment. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada ranked reward runtime.
