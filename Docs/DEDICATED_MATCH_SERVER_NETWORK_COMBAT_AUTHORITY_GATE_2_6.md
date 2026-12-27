@@ -259,3 +259,8 @@ Tournament Authority schedules and binds an event match to a locked roster, aren
 ## Addendum — Spectator read-only isolation Gate 5.3
 
 Spectator feeds and observer cameras must remain isolated from dedicated server player input and match-control channels. They consume only approved filtered projections and cannot inspect or modify authoritative simulation state. Spectator load/outage must not affect match tick, combat, result finalization or server capacity reserved for active matches. No live feed implementation is claimed.
+
+
+## Addendum — Tournament authoritative event integrity Gate 5.5
+
+Tournament match events must bind authenticated dedicated server identity, match, event/bracket revision, locked roster, ruleset, arena version, monotonic sequence and timestamps. Replay, stale, duplicate, invalid or roster-mismatched events are rejected/quarantined. Match Authority alone finalizes; client-reported outcomes cannot produce competitive results. No runtime implementation is claimed.
