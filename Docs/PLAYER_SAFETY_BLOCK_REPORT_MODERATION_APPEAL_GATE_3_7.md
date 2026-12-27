@@ -211,3 +211,8 @@ Viewing access does not imply consent to recording, VOD, voice capture, transcri
 ## Addendum — Moderation and dispute review separation Gate 5.4
 
 Tournament disputes and player moderation are related but distinct workflows. Tournament Authority resolves event/match/roster/advancement under event policy; Moderation Authority owns player sanctions and appeals. A referee or organizer cannot independently impose or remove platform sanctions. Evidence access is scoped, minimized and audited; reports/signals are not proof.
+
+
+## Addendum — Tournament investigation and player protection Gate 5.5
+
+Security investigation and player moderation are separate. Evidence is minimized, provenance-preserving, access-controlled and retained only under approved policy. Automated signals and report volume are not proof. Sanctions require Moderation Authority, proportionality, reasoned notice where safe and appeal. Voice recording/transcription remains off by default.
