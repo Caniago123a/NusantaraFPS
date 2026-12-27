@@ -1447,3 +1447,7 @@ Mobile HUD source is runtime-generated, but no visual, touch, safe-area, perform
 ## 26. WP-B combat prototype source audit
 
 The local practice stack has a bot spawner/AI, center-screen raycast weapon, player and target health, team identity/spawn markers, TDM timer/score, K/D/A/assist HUD, and mobile touch handlers. It remains a local prototype, not online/server-authoritative gameplay. Static review found and corrected a bot-scoring path issue: team-identified target damage now records assist contributions, and eliminations route through the local player K/D/A/assist + team-score method. Commit `f0bf360de637e325e04e108ea1e8f39c5bfa6f3c`. Unity compile, EditMode, Play Mode, and Android tests remain unrun; do not treat the source correction as runtime-verified.
+
+## 27. WP-B respawn and combat lifecycle audit
+
+Static review checked friendly-fire rejection, death guards, respawn delay/team spawn safety/match-end suppression, practice-bot replacement, AI stop conditions and local match HUD event lifecycle. Corrected `PlayerHealth.RestoreHealth` so healing cannot put health outside the valid range when serialized max health is invalid, and dead players/non-positive heals are ignored. Commit `9328e37f376929ec46da6a911f0972ac1537d5f8`. No Unity compilation or runtime/device tests have been performed; online/server-authoritative behavior remains unimplemented.
