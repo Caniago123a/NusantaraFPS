@@ -210,3 +210,8 @@ Store/Inventory Authority tetap satu-satunya sumber store cosmetic ownership. Pr
 ## Addendum — Ranked reward item fulfillment Gate 4.7
 
 Inventory Authority tetap satu-satunya pemilik item catalog, permanent ownership dan item grant/revoke. Ranked Season Reward Orchestrator hanya mengirim idempotent intent; Inventory memeriksa catalog revision, availability dan ownership serta mengembalikan durable receipt. Item yang retired/unavailable memerlukan fallback policy eksplisit; tidak boleh silent substitution. AttributeEquipment tidak boleh memberi competitive stat advantage melalui reward ini sebelum Gate 1.7 disetujui/diimplementasikan. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada inventory reward runtime.
+
+
+## Addendum — Store/TopUp and tournament monetization separation Gate 5.8
+
+Store purchases and Google Play TopUp remain separate from tournament sponsorship, advertising and event registration. No external sponsor payment or tournament fee may masquerade as a Google Play purchase or grant TopUp diamonds. Payment verification, refunds and chargebacks follow their owning provider/Wallet contracts; no client callback can fulfill a purchase.
