@@ -195,3 +195,8 @@ Season/series naming, cadence, dates, timezone, event count, enrollment model, t
 ## 15. Implementation status
 
 Documentation and authority contract only. No tournament-season backend, calendar scheduler, series points calculator, annual awards engine, admin console, player UI, notification worker, archive service, production deployment, Unity compilation, Play Mode, APK or Android validation has been implemented or verified.
+
+
+## Addendum — Tournament season commercial governance Gate 5.8
+
+Season/series calendar and event membership may reference an approved commercial budget, sponsor disclosure and funding status, but Tournament Season Authority cannot collect or settle money. Sponsor/advertising revenue and any event fees must be separately classified and reconciled. No paid event becomes active from this addendum.
