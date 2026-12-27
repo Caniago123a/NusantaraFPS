@@ -180,7 +180,7 @@ namespace NusantaraFPS.Player.Tests
 
         private void Invoke(string methodName, params object[] args)
         {
-            managerType.GetMethod(methodName).Invoke(manager, args);
+            managerType.GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).Invoke(manager, args);
         }
 
         private int GetProperty(string propertyName)
