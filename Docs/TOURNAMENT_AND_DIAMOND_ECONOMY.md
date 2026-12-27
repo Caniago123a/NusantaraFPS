@@ -75,7 +75,8 @@ Backend menjadi sumber kebenaran. Klien Android tidak boleh mengubah saldo secar
 
 Setiap transaksi ledger minimal menyimpan:
 - transactionId unik dan idempotency key;
-- playerId;
+- accountId (Nusantara Account ID pemilik posting);
+- counterpartyAccountId bila transaksi memiliki pihak lawan;
 - bucket: TopUp atau TournamentReward;
 - jenis operasi: purchase_credit, tournament_award, tournament_transfer_debit, tournament_transfer_credit, refund_reversal, atau admin_adjustment;
 - jumlah integer positif dan mata uang selalu diamond;
@@ -86,7 +87,7 @@ Setiap transaksi ledger minimal menyimpan:
 Aturan:
 1. Saldo tidak boleh negatif.
 2. Transfer harus atomik: debit pengirim dan kredit penerima berhasil bersama-sama atau keduanya batal.
-3. Transfer dapat berasal dari bucket TopUp atau TournamentReward sesuai pilihan pengirim.
+3. Transfer dapat berasal dari bucket TopUp atau TournamentReward sesuai pilihan pengirim; request menggunakan recipientAccountId dan sender diturunkan dari autentikasi server, bukan body klien.
 4. Transfer harus tetap berada di dalam game dan tidak boleh menjadi penarikan uang tunai atau penukaran uang.
 4. Pengirim tidak boleh mengirim ke dirinya sendiri.
 5. Idempotensi wajib untuk callback pembayaran dan permintaan transfer.
