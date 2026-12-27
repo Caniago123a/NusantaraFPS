@@ -214,3 +214,8 @@ Season closing/finalization must reconcile disconnect, reconnect, server crash, 
 ## Addendum — Ranked season source and tournament qualification Gate 5.0
 
 Tournament qualification may consume only a finalized immutable ranked-season snapshot and published policy revision. It does not convert Ranked standings into a tournament result or authorize a Tournament reward. Tournament Authority remains the only owner of bracket/finalization/award intent. See `Docs/RANKED_TOURNAMENT_QUALIFICATION_SEEDING_CHAMPIONSHIP_INTEGRATION_GATE_5_0.md`. No qualification or seeding runtime exists.
+
+
+## Addendum — Ranked season calendar and Tournament Season separation Gate 5.7
+
+Ranked season reset/archive rules do not define Tournament Season calendar, event cadence or Championship Series scoring. Tournament Season Authority owns its own server-time calendar, lifecycle and archive revisions. No Ranked MMR reset or XP progression change follows from a tournament series rollover.
