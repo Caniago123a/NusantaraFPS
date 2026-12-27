@@ -55,7 +55,9 @@ public class PrototypeEnemySpawner : MonoBehaviour
         // Count only this prototype's AI objects; do not mistake future human
         // RAJAWALI players for bots if this helper is accidentally reused.
         int count = 0;
-        EnemyChase[] bots = FindObjectsOfType<EnemyChase>();
+        // This spawner owns only its child hierarchy. Never count bots belonging
+        // to another scene, another spawner, or a human participant.
+        EnemyChase[] bots = GetComponentsInChildren<EnemyChase>(true);
         foreach (EnemyChase bot in bots)
         {
             if (bot == null) continue;
@@ -78,6 +80,7 @@ public class PrototypeEnemySpawner : MonoBehaviour
     {
         GameObject enemy = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         enemy.name = "Rajawali Practice Bot";
+        enemy.transform.SetParent(transform, true);
         enemy.transform.position = position + Vector3.up;
         enemy.transform.localScale = new Vector3(0.85f, 1f, 0.85f);
 
