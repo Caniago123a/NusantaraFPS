@@ -158,3 +158,8 @@ Gate 4.3 career/season read model dapat membaca leaderboard snapshot yang diterb
 ## Addendum — Career timeline continuity across season rollover Gate 4.8
 
 Season rollover menambah season-scoped record baru dan tidak menghapus lifetime match history, finalized results, career XP atau progression tier. Historical season archive hanya membaca finalized authoritative snapshots dan privacy-filtered fields. Corrections menambah superseding event/revision, bukan menghapus jejak lama. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada archive UI/service runtime.
+
+
+## Addendum — Career timeline championship events Gate 5.6
+
+Career timeline may display champion, runner-up (when defined) and MVP events only from finalized Tournament Authority publication snapshots with stable source references and correction revisions. Disputed, voided, pending or unverified event records are not displayed as official achievements. Lifetime history is not rewritten by later profile or guild changes.
