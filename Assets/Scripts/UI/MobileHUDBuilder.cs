@@ -91,8 +91,25 @@ public class MobileHUDBuilder : MonoBehaviour
         Text timer = CreateLabel(panel, "05:00", Vector2.zero, new Vector2(150f, 65f), TextAnchor.MiddleCenter);
         Text red = CreateLabel(panel, "RAJAWALI  0", new Vector2(190f, 0f), new Vector2(180f, 65f), TextAnchor.MiddleCenter);
         Text result = CreateLabel(panel, "", new Vector2(0f, -55f), new Vector2(420f, 45f), TextAnchor.MiddleCenter);
+
+        // Full-screen overlay stays hidden until the local match ends.
+        RectTransform overlay = CreatePanel(canvasRoot, "Match Result Overlay",
+            Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero,
+            new Color(0f, 0f, 0f, 0.82f));
+        Text headline = CreateLabel(overlay, "PERTANDINGAN SELESAI",
+            new Vector2(0f, 90f), new Vector2(900f, 110f), TextAnchor.MiddleCenter);
+        headline.fontSize = 58;
+        Text finalScore = CreateLabel(overlay, "GARUDA  0  -  0  RAJAWALI",
+            new Vector2(0f, -15f), new Vector2(900f, 90f), TextAnchor.MiddleCenter);
+        finalScore.fontSize = 42;
+        Text note = CreateLabel(overlay, "HASIL AKHIR",
+            new Vector2(0f, -105f), new Vector2(600f, 60f), TextAnchor.MiddleCenter);
+        note.fontSize = 28;
+        overlay.SetAsLastSibling();
+        overlay.gameObject.SetActive(false);
+
         MatchHUD matchHud = canvasRoot.gameObject.AddComponent<MatchHUD>();
-        matchHud.Configure(manager, blue, red, timer, result);
+        matchHud.Configure(manager, blue, red, timer, headline, finalScore, overlay.gameObject);
     }
 
     private Text CreateLabel(Transform parent, string label, Vector2 position, Vector2 size, TextAnchor alignment)
