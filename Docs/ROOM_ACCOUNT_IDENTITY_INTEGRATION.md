@@ -92,3 +92,10 @@ See `Docs/PLAYER_SESSION_LIFECYCLE_SECURITY_GATE_0_7.md` for the authoritative d
 Room membership and join codes are not authentication. A reconnect must revalidate the same internal `game_account_id` and restore the existing match participant under match-authority rules. Duplicate sessions cannot create duplicate roster entries or combatants. Session revocation must not delete player data or mutate wallet/economy state.
 
 No provider adapter, session backend, revocation API, secure Android credential storage, device UI, or reconnect authority is implemented. Existing `NusantaraRoomService` remains an anonymous Unity Multiplayer session foundation; it is not a persistent account or session-security system.
+
+
+## Addendum — Match authority and result integrity Gate 0.8
+
+The match-result and career-stat rules in this contract are extended by `Docs/MATCH_INTEGRITY_ANTI_CHEAT_SECURITY_GATE_0_8.md`. Only a trusted match authority may finalize results. Client-submitted results, career totals, kills, assists, damage, winner, or match duration are untrusted. Each finalized match contributes at most once; duplicate event delivery must be idempotent, and corrections must preserve the original record with an audited correction event.
+
+Tournament awards require a separate trusted finalized award instruction. Ordinary matches award no diamonds. The match authority cannot mutate wallets. Both Purchased/TopUp and TournamentPrize diamond buckets remain separately auditable and transferable.
