@@ -1915,3 +1915,17 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Noted documentation drift to reconcile during a later API docs update: OpenAPI Error enum is the canonical enumerated set, while the backend markdown's example list is not exhaustive. The report does not silently alter either contract file.
 - Only this report and Bible entry were added. No JSON fixture, C# source/test, serializer code, OpenAPI/API markdown, manifest, asmdef, package lock, backend, database or UI was changed. No JSON/OpenAPI validation, Unity compilation, NUnit/EditMode tests, Android build, backend deployment or live transfer was performed.
 - This section is a specification, not evidence of working serialization or wallet transfer. Wallet transfer remains non-operational.
+
+
+## 63. WP-B — wallet API v1 error-code and HTTP-status reconciliation (2026-12-27)
+
+- Report: `Docs/WP_B_WALLET_API_V1_ERROR_HTTP_MAPPING_RECONCILIATION_2026-12-27.md`.
+- Updated `Docs/DIAMOND_WALLET_BACKEND_API.md` and `Docs/DIAMOND_WALLET_OPENAPI.yaml` to align the stable error vocabulary and HTTP semantics.
+- Canonical mapping: 400 `malformed_request` / `idempotency_key_mismatch`; 401 `unauthorized`; 409 `request_id_reused_with_different_payload`; 422 `recipient_not_found`, `recipient_unavailable`, `self_transfer_not_allowed`, `insufficient_balance`, `transfer_limit_exceeded`, `transfer_cooldown_active`, `account_restricted`; 429 `rate_limited`; 503 `transfer_temporarily_unavailable`.
+- Optional error `message` is limited to 256 characters and display-only. Do not expose stack traces, secrets, internal implementation details or sensitive account data.
+- GET wallet documents only 401, 429 and 503 as relevant error statuses. Transfer-specific business rejections are not GET errors.
+- HTTP 409 is reserved for same-sender request ID reuse with a different payload. An identical completed request replays its original success as HTTP 200 without a second debit. HTTP 429 is request rate limiting; transfer business limits are HTTP 422 `transfer_limit_exceeded`.
+- No generic conflict code was invented. API remains a draft and the placeholder server URL remains non-production.
+- Re-fetched both modified API documents and verified the complete 13-code list matches the OpenAPI Error enum, and the 409 description matches the idempotency rule. This was a textual consistency check only; no OpenAPI parser/validator or runtime test was run.
+- Added the Section 63 report and this Bible entry. No C# source/tests, JSON fixtures, serializer package, manifest, asmdef, package lock, backend, database, endpoint, payment integration, UI or assets changed. No Unity compile, EditMode test, Android/IL2CPP build, backend deployment or live transfer was performed.
+- Wallet API and diamond transfer remain non-operational. Next gate is a retry/error state-machine specification for timeout/unknown outcomes, replayed success, business rejection, cancellation and malformed responses, before any transport implementation.
