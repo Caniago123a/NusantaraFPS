@@ -147,3 +147,8 @@ Voice membership must consume Gate 2.1 canonical block/privacy state, Gate 2.2 c
 ## Addendum — Party chat membership lifecycle Gate 2.4
 
 Party chat membership must follow the canonical Party service state. Join, send, read and subscribe revalidate current membership; leave, kick, party closure and account/session revocation remove party-channel access. A party invitation or party ID alone is not chat authorization. Match team chat remains controlled by locked Match Authority roster, not party membership. See `Docs/PARTY_SQUAD_TEAM_INVITATION_LIFECYCLE_GATE_2_4.md`. No party/chat integration is implemented by this addendum.
+
+
+## Addendum — Friend discovery and channel authorization Gate 3.5
+
+Search result atau friendship tidak otomatis memberikan hak join/send/read/subscribe ke chat channel. Chat authorization tetap berdasarkan verified session dan canonical channel membership; block/privacy dan moderation state diperiksa saat operasi. Voice mengikuti aturan Gate 2.3 secara terpisah. Lihat `Docs/PLAYER_SEARCH_FRIEND_DISCOVERY_SOCIAL_PROFILE_INTEGRATION_GATE_3_5.md`. Tidak ada chat/search runtime yang diimplementasikan.
