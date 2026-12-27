@@ -47,3 +47,13 @@ A guessed token field or unverified JWT check could make account impersonation p
 ## Phone-only workflow
 
 The documentation and source files can be reviewed from GitHub on Android. A real Unity compile, EditMode test run, Android build, and device test still require a compatible Unity Editor/build environment; GitHub commits alone do not perform those checks.
+
+## UGS Authentication SDK adapter implementation (Section 82)
+
+The repository now declares `com.unity.services.authentication@3.9.1`, the released Authentication package listed by Unity for Editor 6000.3 / Unity 6.3. The `NusantaraFPS.Player` assembly references `Unity.Services.Authentication`.
+
+`UnityAuthenticationAccessTokenProvider` implements `IPlayerAccessTokenProvider` by reading `AuthenticationService.Instance.IsAuthorized` and `AuthenticationService.Instance.AccessToken`. It returns null when the player is not currently authorized or the token is empty, observes cancellation, and never exposes `SessionToken`. It does not initialize Unity Services or sign in; the application authentication bootstrap remains responsible for that lifecycle.
+
+A delegate-injection constructor supports deterministic EditMode tests without depending on a live Unity Authentication singleton. Tests cover authorized token return, unauthorized rejection, empty token, cancellation, and null dependencies.
+
+**Important:** package declaration and source commits are not proof Unity Package Manager resolved the dependency or that code compiles. Unity 6.3 must resolve packages and compile the project; the new tests must be run in EditMode. Backend token verification and HTTPS wallet transport remain separate unimplemented gates.
