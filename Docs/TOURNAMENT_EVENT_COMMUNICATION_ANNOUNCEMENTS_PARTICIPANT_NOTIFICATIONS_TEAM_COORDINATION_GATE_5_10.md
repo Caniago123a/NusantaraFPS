@@ -205,3 +205,8 @@ Documentation and integration contract only. No announcement service, notificati
 ## Addendum — Onboarding communication and education Gate 5.11
 
 Gate 5.10 announcements/inbox may link to versioned onboarding lessons and current event rule revisions. Notifications only remind; opening a lesson or push does not acknowledge rules, accept roster slot, check in, enter lobby or claim reward. If rules or safety content changes, the portal fetches the authoritative revision and clearly distinguishes educational completion from formal Tournament Authority acknowledgement. No new notification or tutorial runtime is implied.
+
+
+## Addendum — Mobile communication and low-bandwidth behavior Gate 5.12
+
+Announcements/inbox should be text-first, paginated, revision-aware and privacy-scoped. Push remains best-effort; disabling push does not block tournament participation. Cached notices are visibly stale and deep links reauthorize. Avoid aggressive polling, autoplay and large media downloads. No performance or accessibility validation is claimed.
