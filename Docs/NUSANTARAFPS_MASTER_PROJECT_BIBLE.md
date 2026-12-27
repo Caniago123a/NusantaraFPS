@@ -922,3 +922,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Deployment harus drain instance agar tidak menerima match baru, menjaga match aktif sesuai kebijakan, serta merekonsiliasi kegagalan allocation/server tanpa membuat hasil atau hadiah palsu.
 - Capacity, autoscaling, provider, region, SLO, RPO/RTO, anggaran, hard cap dan alert threshold belum diputuskan; tidak boleh mengarang angka atau mengaktifkan resource berbayar tanpa persetujuan eksplisit.
 - Gate 2.7 desain saja. CI workflow, Android/server build, provider, cloud resource, deployment, billing alert, load test, rollback dan backup restore belum dibuat/dijalankan.
+
+## 75. Server Observability, SRE, Incident Response, Capacity Planning & Disaster Recovery — Gate 2.8 (27 Desember 2026)
+
+- Dokumen baru `Docs/SERVER_OBSERVABILITY_SRE_INCIDENT_RESPONSE_CAPACITY_DISASTER_RECOVERY_GATE_2_8.md`.
+- Merancang metrics, structured logs, traces, correlation IDs, pemisahan telemetry client dan bukti server authoritative, redaksi data sensitif serta kontrol akses/retensi.
+- SLI/SLO, error budget, alert threshold, response coverage, capacity, region failover, RPO/RTO dan retensi belum ditentukan; harus berdasarkan benchmark, provider dan anggaran yang disetujui.
+- Runbook mencakup identitas, dedicated match server, matchmaking, wallet/payment, tournament, database, komunikasi, security dan cost anomaly.
+- Backup harus terenkripsi/terisolasi dan restore diuji terhadap ledger diamond, idempotency, inventory, progression, tournament settlement dan outbox sebelum mutasi dibuka kembali.
+- Match crash atau event stream tidak valid tidak boleh menghasilkan pemenang/XP/reward palsu. Wallet tidak boleh dikoreksi dari nilai client; koreksi melalui ledger compensating entries yang diaudit.
+- Gate 2.8 desain saja. Monitoring, paging, backup, failover, restore drill, on-call, provider, budget dan operational tests belum dibuat/dijalankan.
