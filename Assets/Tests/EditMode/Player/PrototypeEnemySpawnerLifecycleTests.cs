@@ -49,6 +49,18 @@ namespace NusantaraFPS.Player.Tests
         }
 
         [Test]
+        public void Update_WaitsUntilManagerBeginsMatchBeforeInitialWave()
+        {
+            Invoke(manager, "FinishMatch");
+            Invoke(spawner, "Update");
+            Assert.AreEqual(0, CountMarkedBots());
+
+            Invoke(manager, "BeginMatch");
+            Invoke(spawner, "Update");
+            Assert.AreEqual(2, CountMarkedBots());
+        }
+
+        [Test]
         public void Update_SpawnsInitialWaveOnlyOnce()
         {
             Invoke(spawner, "Update");
