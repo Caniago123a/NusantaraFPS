@@ -242,3 +242,8 @@ Reconnect grace, token TTL, retry policy, AFK definition/thresholds, warning flo
 ## Addendum — Ranked tournament qualification and championship Gate 5.0
 
 Tournament qualification must use a finalized immutable season snapshot and published qualification policy. Tournament Authority owns registration, roster, seeding, bracket, disputes and finalization. Ranked rank/MMR is not itself tournament placement. See `Docs/RANKED_TOURNAMENT_QUALIFICATION_SEEDING_CHAMPIONSHIP_INTEGRATION_GATE_5_0.md`. No tournament qualification or bracket runtime is implemented.
+
+
+## Addendum — Tournament disconnect and fair-play review Gate 5.5
+
+Disconnect, reconnect, AFK and anomaly signals must be evaluated against authoritative server evidence and contextual network/device conditions. A disconnect, low score, defensive play, loss or player report alone does not prove misconduct. Tournament hold/forfeit/remake follows published event policy; no automatic winner or permanent sanction is created by a signal. No detection service is implemented.
