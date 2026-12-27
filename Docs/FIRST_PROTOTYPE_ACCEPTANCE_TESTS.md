@@ -339,3 +339,23 @@ Gate 0.4 documentation review is complete. No verifier, provider project, sandbo
 - [ ] Official token profile, Unity 6.3 token API, and resolved packages are rechecked before implementation.
 
 Gate 0.5 defines requirements only. No verifier code, endpoint, sandbox, deployment, or automated test has been created or run.
+
+
+### S. Account linking and recovery security Gate 0.6 (POLICY DESIGN ONLY)
+
+- [ ] Server-authoritative account security state machine is enforced; client displays only confirmed state.
+- [ ] Linking challenge is random, single-use, short-lived, and bound to authenticated game_account_id, session, purpose, and provider flow.
+- [ ] Expired, consumed, wrong-account/session/purpose, altered, and concurrently replayed challenges are rejected.
+- [ ] Provider identity is verified server-side and unique mapping prevents linking an identity already owned by another account.
+- [ ] Linking preserves the same internal game_account_id and all profile, campaign, rank, inventory, entitlement, statistics, history, and wallet ownership.
+- [ ] New-device login resolves the same account; unknown identity follows explicit guest/new-account flow without silent duplication.
+- [ ] Last recovery method cannot be unlinked without verified replacement and step-up authentication.
+- [ ] Recovery approval requires reviewed evidence, verified new identity, uniqueness check, atomic rebind, session revocation, audit, and notifications where supported.
+- [ ] Player tag, display name, screenshot, or purchase reference alone cannot prove ownership.
+- [ ] Support never requests password, OTP, bearer/refresh token, or recovery code.
+- [ ] Recovery denial, review, link, unlink, and provider outage do not mint, burn, move, or reclassify diamonds.
+- [ ] Purchased/TopUp and TournamentPrize diamond buckets remain separately auditable; both remain transferable under approved project rule.
+- [ ] Identity service cannot grant TopUp credit, tournament prizes, XP, or weapon entitlements.
+- [ ] Synthetic end-to-end tests, privacy/security review, and actual support operation are complete before release.
+
+Gate 0.6 is policy/acceptance design only. No login/link/recovery UI, endpoint, database, support workflow, or runtime test has been implemented.
