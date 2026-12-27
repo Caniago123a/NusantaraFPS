@@ -126,7 +126,38 @@ namespace NusantaraFPS.Economy.Tests
 
             result.senderWallet = null;
             Assert.IsFalse(result.TryValidate(out error));
-            Assert.AreEqual("transfer_result_invalid", error);
+            Assert.AreEqual("transfer_success_payload_invalid", error);
+        }
+
+        [TestCase("insufficient_balance")]
+        [TestCase("unauthorized")]
+        [TestCase("transfer_temporarily_unavailable")]
+        public void TransferResult_AcceptsDocumentedBusinessRejectionCodes(string code)
+        {
+            var result = new DiamondTransferV1Result
+            {
+                accepted = false,
+                errorCode = code
+            };
+
+            Assert.IsTrue(result.TryValidate(out var error));
+            Assert.IsNull(error);
+        }
+
+        [TestCase("made_up_error")]
+        [TestCase("internal_stack_trace")]
+        [TestCase("")]
+        [TestCase(null)]
+        public void TransferResult_RejectsUnknownOrEmptyRejectionCodes(string code)
+        {
+            var result = new DiamondTransferV1Result
+            {
+                accepted = false,
+                errorCode = code
+            };
+
+            Assert.IsFalse(result.TryValidate(out var error));
+            Assert.AreEqual("transfer_rejection_payload_invalid", error);
         }
     }
 }
