@@ -138,3 +138,4 @@ Gate 3.2 memperjelas penyimpanan `game_account_id` internal, provider mapping un
 ## Addendum — Account API, session/device controls and recovery Gate 3.3
 
 Gate 3.3 merinci login exchange, refresh, logout satu/semua sesi, pengelolaan perangkat, linking, guest upgrade dan recovery. Recovery tidak boleh mengandalkan public ID atau screenshot dan tidak boleh mengubah wallet/inventory/progression. Session revocation dan challenge sekali pakai wajib server-side, atomic dan diaudit. Lihat `Docs/ACCOUNT_API_SESSION_DEVICE_RECOVERY_WORKFLOW_GATE_3_3.md`. Belum ada login/recovery endpoint atau UI produksi.
+undefined
