@@ -233,3 +233,18 @@ Cash prize funding, sponsor contributions, advertising revenue and event fees ar
 ## Addendum — Tournament reward and wallet QA Gate 5.13
 
 QA fixtures must be isolated synthetic ledger data. Verify only finalized eligible tournament outcomes can trigger the Gate 1.5 reward path; duplicate delivery/retry cannot duplicate credit; correction uses audited compensating entries; no direct balance edits. All TopUp and tournament reward diamonds remain transferable with source provenance audit. Staging must never credit production wallets or use real payment credentials. No Wallet settlement test or production certification is claimed.
+
+
+## Addendum — Finalization snapshot, recipient integrity & settlement reconciliation (Section 117)
+
+See `Docs/TOURNAMENT_AWARD_FINALIZATION_RECIPIENT_RECONCILIATION_AUDIT_SECTION_117.md` and `Docs/TOURNAMENT_AWARD_SETTLEMENT_ACCEPTANCE_MATRIX_SECTION_117.md`.
+
+- Freeze an immutable finalization snapshot and award manifest revision referencing published prize policy, locked roster, trusted Match Authority finalization IDs, placement/MVP evidence and completed dispute/appeal dispositions. Corrections create linked revisions; never overwrite original evidence.
+- Resolve recipients only from the locked roster and trusted Identity mapping. Client, captain, admin UI, public Player ID, display name, notification, screenshot or account relink cannot redirect an award. Team award split must be published before registration; undefined split holds the award.
+- Validate manifest completeness and uniqueness before settlement. Every logical award must map to one unique award ID and exactly one policy-authorized recipient/amount/type.
+- Wallet alone atomically posts one `tournament_reward` ledger credit. Tournament marks SETTLED only after validating the durable Wallet receipt. Timeout remains unknown/pending and retries reuse the exact award ID and payload.
+- Reconciliation compares expected manifest, issued instructions, Wallet receipts and ledger postings. It detects missing/extra/duplicate/mismatched/orphan entries but never silently edits balances or ledger history.
+- Disputes hold affected unsettled awards. Corrections/reversals use linked, approved compensating entries. Already transferred/spent prizes remain subject to a separately approved recovery policy; no silent innocent-recipient clawback.
+- Notifications are advisory and follow confirmed Wallet settlement; they cannot create or prove a reward.
+- No new source or restriction: TopUp and TournamentReward remain transferable with provenance retained; ordinary matches award no diamonds.
+- This addendum is documentation only. No tournament/wallet backend, database, admin console, automated settlement, Unity build or live test is implemented.
