@@ -67,7 +67,7 @@ The response example is a schema illustration, not a real player or live respons
 `GET /v1/seasons/{seasonId}/leaderboard?limit=50&cursor=<opaque-cursor>`
 
 Headers:
-- `Authorization: Bearer <access-token>`
+- `Authorization: Bearer <nusantara-game-session-credential>`
 - `Accept: application/json`
 
 Rules:
@@ -132,11 +132,11 @@ Before implementation or launch:
 1. Select a backend and identity provider compatible with Unity 6.3 LTS.
 2. Implement provider-proof verification/exchange, Nusantara game-session issuance, revocation, and canonical account mapping.
 3. Approve the public-safe semantics of `playerId`; never serialize internal `game_account_id` or provider subject.
-3. Define and test stable leaderboard tie-break rules.
-4. Add authorization, rate-limit, pagination, privacy, and abuse tests.
-5. Confirm retention, account deletion, privacy policy, and support workflows.
-6. Run integration tests using separate test accounts.
-7. Do not claim online profile or leaderboard functionality until deployed and verified.
+4. Define and test stable leaderboard tie-break rules.
+5. Add authorization, rate-limit, pagination, privacy, and abuse tests.
+6. Confirm retention, account deletion, privacy policy, and support workflows.
+7. Run integration tests using separate test accounts.
+8. Do not claim online profile or leaderboard functionality until deployed and verified.
 
 ## Status
 
