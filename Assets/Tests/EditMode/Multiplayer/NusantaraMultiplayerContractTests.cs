@@ -200,6 +200,37 @@ public class NusantaraMultiplayerContractTests
         Assert.AreEqual(0, blankResult.Count);
     }
 
+
+    [Test]
+    public void TeamAssignment_TrimsPlayerIdsBeforeCreatingAssignments()
+    {
+        var ids = new List<string>
+        {
+            " p01 ", "p02", "p03", "p04", "p05",
+            "p06", "p07", "p08", "p09", "p10 "
+        };
+
+        Assert.IsTrue(NusantaraTeamAssignment.TryCreateBalancedTeams(
+            ids, out var assignments, out var error), error);
+        Assert.IsTrue(assignments.ContainsKey("p01"));
+        Assert.IsTrue(assignments.ContainsKey("p10"));
+        Assert.IsFalse(assignments.ContainsKey(" p01 "));
+    }
+
+    [Test]
+    public void TeamAssignment_RejectsIdsThatDuplicateAfterTrimming()
+    {
+        var ids = new List<string>
+        {
+            "player-1", " player-1 ", "p03", "p04", "p05",
+            "p06", "p07", "p08", "p09", "p10"
+        };
+
+        Assert.IsFalse(NusantaraTeamAssignment.TryCreateBalancedTeams(
+            ids, out var assignments, out _));
+        Assert.AreEqual(0, assignments.Count);
+    }
+
     private static int CountTeam(Dictionary<string, GameTeam> assignments, GameTeam team)
     {
         int count = 0;
