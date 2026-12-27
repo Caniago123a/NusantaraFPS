@@ -109,3 +109,8 @@ Gate 3.4 adalah kontrak desain. Belum ada profile API/database, username reserva
 Gate dapat ditutup setelah keputusan produk dan privacy/legal disetujui; schema/constraints dan endpoint diimplementasikan; profile allowlist/privacy/block enforcement lulus security dan concurrency tests; trusted statistics read model terintegrasi; moderation/appeal dan data lifecycle tersedia; serta Android client diuji lintas perangkat.
 
 **Status akhir Gate 3.4:** dokumentasi dan kontrak saja — tidak ada fitur runtime yang diklaim selesai.
+
+
+## Addendum — Search and friend discovery Gate 3.5
+
+Gate 3.5 menggunakan public ID/username Gate 3.4 hanya sebagai lookup key, bukan credential atau authorization. Search hanya mengembalikan allowlisted profile yang discoverable setelah privacy dan block enforcement. Normalisasi query harus identik dengan username normalization; hasil cache/cursor tidak menjadi otoritas. Friend request dan friendship state dimiliki Social Authority Gate 2.1, bukan Profile service. Lihat `Docs/PLAYER_SEARCH_FRIEND_DISCOVERY_SOCIAL_PROFILE_INTEGRATION_GATE_3_5.md`. Tidak ada search/profile discovery runtime yang diimplementasikan.
