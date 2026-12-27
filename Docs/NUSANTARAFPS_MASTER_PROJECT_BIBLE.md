@@ -612,3 +612,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Dokumen baru `Docs/UGS_ANONYMOUS_IDENTITY_AUDIT_GATE_0_1.md` mencatat bukti, risiko, keputusan, dan acceptance tests.
 - Gate 0.1 selesai pada tahap audit source/dokumentasi. Belum ada perubahan source identity, provider permanen, linking/recovery, token verification backend, database, Unity compile, Play Mode, tes perangkat kedua/reinstall, deployment, atau APK.
 - Berikutnya: siapkan POC identity adapter dan token verification dengan synthetic accounts; bandingkan PlayFab dan UGS + backend relasional tanpa menyentuh akun, saldo, atau pembayaran nyata.
+
+
+## 49. Identity Adapter & Backend POC — Gate 0.2 (27 Desember 2026)
+
+- Dokumen baru `Docs/IDENTITY_ADAPTER_POC_GATE_0_2.md` menetapkan POC perbandingan PlayFab dan UGS Authentication + relational backend dengan synthetic accounts.
+- Kontrak memisahkan provider subject dari internal `game_account_id`; account mapping dibuat dan diverifikasi server-side, bukan dari player ID yang dikirim client.
+- POC membatasi endpoint pada health check dan identitas pemanggil terverifikasi. Tidak mencakup account linking/recovery produksi, wallet, transfer, TopUp, tournament reward, atau mutasi akun.
+- Matriks uji mencakup credential invalid/expired, issuer/audience/environment, spoofing request ID, race pada first sign-in, identity conflict, retry, outage, secret hygiene, dan pemisahan sandbox/production.
+- Kandidat dibandingkan berdasarkan kompatibilitas Unity 6.3/Android, verifikasi token resmi, recovery, database/transaction path, region/latency, billing/overage, backup, dan beban operasional.
+- Tidak ada provider dipilih, SDK ditambahkan, sandbox dibuat, server/database dideploy, credential diverifikasi, akun dimigrasikan, pembayaran dilakukan, atau Unity/Android test dijalankan.
+- Gate 0.2 masih tahap spesifikasi. POC baru dapat dinyatakan lulus setelah synthetic-account test benar-benar dijalankan dan hasilnya dicatat. Persetujuan pemilik proyek tetap diperlukan sebelum provider dipilih atau akun produksi disentuh.
