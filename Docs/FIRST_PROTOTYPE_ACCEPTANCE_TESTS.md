@@ -414,3 +414,20 @@ Gate 0.8 is design-only. No authoritative server, anti-cheat runtime, tournament
 - [ ] Admin dual-control, audit, privacy, appeal, outage, refund/reversal, dan anti-replay lulus pengujian.
 
 Gate 0.9 adalah desain saja. Tournament backend, bracket engine, pembayaran, award settlement, UI/admin console, dan pengujian belum diimplementasikan.
+
+
+### W. Backend economy & wallet implementation blueprint Gate 1.0 (DESIGN ONLY)
+
+- [ ] Audit menemukan DTO/service/interface wallet, SQL draft 001, OpenAPI draft, security test plan, dan client integration plan; keberadaan file tidak berarti runtime aktif.
+- [ ] SQL draft 001 dinyatakan transfer-only; full economy ledger harus mendukung TopUp credit, tournament credit, transfer pair, store debit/grant, refund/chargeback reversal, dan privileged adjustment.
+- [ ] Bucket naming TopUp/TournamentReward vs Purchased/TournamentPrize harus memiliki canonical mapping yang eksplisit sebelum implementasi.
+- [ ] Google Play TopUp hanya dikreditkan setelah receipt/purchase token diverifikasi server-side dan source reference unik.
+- [ ] Transfer kedua bucket mempertahankan provenance dan memakai atomic paired debit/credit serta idempotency.
+- [ ] Store debit dan inventory grant harus atomic/recoverable; client tidak menentukan harga, balance, ownership, atau entitlement.
+- [ ] Tournament award hanya dari service tepercaya setelah FINALIZED/dispute selesai dan hanya masuk bucket TournamentReward.
+- [ ] Ledger immutable, reconciliation, outbox, backup/restore, least privilege, audit, privacy, dan anti-abuse masuk acceptance.
+- [ ] Provider, hosting, product ID/harga, bucket spending priority, transfer limits, dan kebijakan refund tetap keputusan terbuka.
+- [ ] Tidak ada real-money activation sebelum review Google Play, hukum/pembayaran Indonesia, security, recovery, dan operational readiness.
+- [ ] Backend/database/API/HTTP transport/Google Play Billing/store/award endpoint belum diimplementasikan; sandbox tests belum dijalankan; Unity/Android build belum diverifikasi.
+
+Gate 1.0 adalah audit dan blueprint dokumentasi saja, bukan wallet atau ekonomi live.
