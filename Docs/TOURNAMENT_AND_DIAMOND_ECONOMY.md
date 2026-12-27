@@ -114,3 +114,12 @@ Aturan:
 ## Status implementasi
 
 Keputusan paket awal Rp5.000 = 50 diamond telah dicatat sebagai rancangan produk. Belum ada billing, QR payment, wallet, transfer, bracket, hadiah otomatis, atau backend ekonomi yang aktif. Seluruh alur harus melalui implementasi dan pengujian Unity/backend terlebih dahulu.
+
+
+## Addendum — Tournament integrity and prize protection Gate 0.9
+
+See `Docs/TOURNAMENT_INTEGRITY_PRIZE_PROTECTION_GATE_0_9.md` for the full tournament lifecycle, rules publication, registration eligibility, roster lock, bracket/seed integrity, trusted match results, placement/MVP, dispute window, and prize settlement contract.
+
+Existing proposed fees (Regular Rp5,000/player and Guild War Rp25,000/team) remain plans only, not permission to collect payment. Paid entry requires written platform/payment-provider and Indonesian legal review. Podium prizes are operator-allocated TournamentPrize diamonds, not an automatic share of entry fees. Prize instructions require a finalized tournament, completed appeal window, unique award ID, and idempotent wallet credit. The wallet alone mutates balances.
+
+Both Purchased/TopUp and TournamentPrize diamonds remain transferable between players while preserving their provenance. No tournament backend, bracket engine, payment flow, admin console, or automated prize settlement is implemented.
