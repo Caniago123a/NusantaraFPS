@@ -154,3 +154,20 @@ Resolver tests are not run. This is not proof that the backend or runtime gamepl
 - [ ] Client never grants an item or reports success before a valid authenticated server confirmation.
 
 These are acceptance cases only. No automated test, backend transaction, wallet debit, Google Play Billing, or Unity runtime integration has been executed.
+
+
+### I. Diamond wallet and ledger contract checks (model-level; NOT RUN)
+
+- [ ] Wallet snapshot accepts nonnegative purchased and tournament-prize balances with a valid revision.
+- [ ] Negative bucket balances, malformed revisions, and total-balance overflow are rejected.
+- [ ] TopUp ledger entries are accepted only as Purchased-bucket credits.
+- [ ] Tournament prize ledger entries are accepted only as TournamentPrize-bucket credits.
+- [ ] Store purchase entries are accepted only as debits; bucket spending priority remains a backend/product decision.
+- [ ] Tournament transfer entries are accepted only in the TournamentPrize bucket and require a counterparty player ID.
+- [ ] TopUp/purchased diamonds cannot be represented as a tournament-transfer debit.
+- [ ] Non-UTC timestamps, malformed transaction IDs, nonpositive amounts, invalid enums, and unexpected counterparty IDs are rejected.
+- [ ] Duplicate transaction IDs in one history snapshot are rejected.
+- [ ] Backend transfer processing atomically debits sender and credits recipient, and an idempotent retry cannot duplicate either side (backend integration test required).
+- [ ] Client cannot directly change wallet balances or treat a locally submitted match result as a diamond award.
+
+These are source-contract acceptance cases only. No automated tests, wallet backend, Google Play Billing, transfer service, Unity compile, Play Mode, or Android test has been executed.
