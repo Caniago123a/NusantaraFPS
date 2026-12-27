@@ -199,3 +199,8 @@ Spectator projection, scoreboard and broadcast relay are isolated from match sim
 ## Addendum — SRE, disaster recovery and production readiness QA Gate 5.13
 
 Before production authorization, run documented restore and rollback drills in isolation. Verify wallet ledger/idempotency, inventory ownership, progression, tournament snapshot/bracket revision and outbox reconciliation without duplicate rewards or advancement. Validate alert routing, incident ownership and safe suspension of new allocations/mutations. RPO/RTO and numeric SLOs remain unapproved until measured and budgeted. No restore drill or operational certification is claimed.
+
+
+## Addendum — SRE launch readiness Gate 5.14
+
+Each launch stage requires reviewed dashboards, alert ownership, incident runbooks, capacity/cost monitoring, safe feature flags, rollback and applicable backup/restore evidence. Pause expansion on integrity uncertainty, unauthorized data access, duplicate reward, unsafe payment state, critical reliability degradation, inadequate support/moderation coverage or budget-cap risk. Restart only after root-cause review and explicit approval. No operational launch readiness is claimed.
