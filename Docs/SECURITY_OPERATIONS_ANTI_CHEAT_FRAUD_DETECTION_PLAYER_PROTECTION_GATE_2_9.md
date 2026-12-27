@@ -230,3 +230,8 @@ Public spectator viewing must not reveal hidden player state, privileged anti-ch
 ## Addendum — Privileged tournament administration security Gate 5.4
 
 Staff identity, event-scoped RBAC, least privilege, revocation, step-up authentication, dual control for designated high-risk actions, immutable/tamper-evident audit, conflict-of-interest checks and break-glass review are required. Anti-cheat/fraud signals remain leads, not proof. Dashboard must not expose secrets or unrestricted raw security telemetry. No RBAC/admin security runtime is implemented.
+
+
+## Addendum — Tournament security and integrity Gate 5.5
+
+Gate 5.5 applies threat modeling, detection-signal provenance, investigation workflow, proportional enforcement and appeal to tournament operations. Signals are not verdicts; no permanent sanction solely from a single automated anomaly or report count. Tournament match results remain Match Authority-owned and platform sanctions remain Moderation Authority-owned. No security runtime is implemented.
