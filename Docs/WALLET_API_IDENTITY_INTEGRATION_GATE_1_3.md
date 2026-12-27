@@ -58,7 +58,7 @@ Returns the authenticated caller's own ledger activity with bounded page size, o
 
 Request contains only:
 - `requestId`: one stable idempotency key for this user intent;
-- `recipientAccountId`: public recipient identifier;
+- `recipientAccountId`: stable Nusantara Account ID resolved through the approved server-side public-account lookup flow;
 - `sourceBucket`: `TopUp` or `TournamentReward`;
 - `amount`: positive integer.
 
