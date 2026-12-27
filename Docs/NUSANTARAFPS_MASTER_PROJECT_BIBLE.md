@@ -1563,3 +1563,14 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Decision: before connecting the applier to live session data, define a canonical authenticated account-ID key, retain session participant IDs separately, and require exact set equality among trusted session membership, locked roster, assignment map, and spawned player identities. Display names must never be used as identity keys.
 - This is an audit and design gate, not a security fix or deployed backend. No identity-binding implementation, host authorization, backend authority, or live membership verification was added.
 - Unity import/compile, NUnit discovery/execution, Play Mode, Android build, and live multiplayer tests remain NOT RUN.
+
+
+## 39. WP-B follow-up — pure room identity-binding contract (2026-12-27)
+
+- Added `Assets/Scripts/Multiplayer/Contracts/NusantaraRoomIdentityBinding.cs` to keep identity-set validation inside the pure Multiplayer.Contracts assembly.
+- Added an immutable session identity pair model separating stable AccountId from session-scoped ParticipantId.
+- The binding validator requires a locked/ready ten-player roster; exact unique AccountId/ParticipantId pairs from trusted session membership; exact account-keyed team assignments matching the roster; and an exact, unique spawned-player AccountId set.
+- Added five NUnit test methods covering valid exact binding, participant-ID mismatch, missing/extra assignment account, assignment-team mismatch, and missing/duplicate spawned-player identity. The test source now contains 20 methods.
+- Security boundary: the validator only checks consistency of supplied values. The future caller must source session membership from a verified trusted Unity session/backend adapter. No client-provided values become trusted merely by passing this validator.
+- The existing room service and roster applier have NOT yet been wired to this contract. No authentication, host authorization, authoritative backend, or online gameplay was implemented.
+- Source changes and documentation are recorded in `Docs/WP_B_PURE_ROOM_IDENTITY_BINDING_CONTRACT_2026-12-27.md`. Unity import/compile, NUnit discovery/execution, runtime integration, Android build, and two-device multiplayer tests remain NOT RUN.
