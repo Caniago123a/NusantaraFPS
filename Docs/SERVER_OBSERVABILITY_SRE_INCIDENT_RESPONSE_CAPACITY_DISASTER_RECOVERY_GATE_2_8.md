@@ -204,3 +204,8 @@ Before production authorization, run documented restore and rollback drills in i
 ## Addendum — SRE launch readiness Gate 5.14
 
 Each launch stage requires reviewed dashboards, alert ownership, incident runbooks, capacity/cost monitoring, safe feature flags, rollback and applicable backup/restore evidence. Pause expansion on integrity uncertainty, unauthorized data access, duplicate reward, unsafe payment state, critical reliability degradation, inadequate support/moderation coverage or budget-cap risk. Restart only after root-cause review and explicit approval. No operational launch readiness is claimed.
+
+
+## Addendum — Tournament event SRE operations Gate 5.15
+
+Live event operations must use Gate 2.8 incident runbooks, service ownership, alert review, cost monitoring, backup/restore controls and evidence-based recovery. Integrity uncertainty holds bracket advancement/reward settlement. Pause/restart must be authorized by the owning domain and must not blindly retry wallet mutations or erase match/audit history. Numeric SLOs, alert thresholds and staffing remain open.
