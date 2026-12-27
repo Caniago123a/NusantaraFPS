@@ -1515,3 +1515,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Removed the former Combat enum source file after creating the Contracts source file. Existing scripts can continue referencing the global `GameTeam` type because the Contracts asmdef is auto-referenced by predefined Unity assemblies.
 - This is a source-level dependency preparation only. It has NOT been compiled or validated in Unity 6.3; serialized asset compatibility and all script references remain pending Editor verification.
 - Next: isolate pure multiplayer contract files from Unity Services/session and `TeamIdentity` adapters, then create the dedicated multiplayer runtime/test assembly boundary without introducing a reference from an asmdef assembly back to predefined `Assembly-CSharp`.
+
+
+## 34. WP-B follow-up — isolated multiplayer contracts and EditMode test source (2026-12-27)
+
+- Moved the pure C# room roster snapshot, room start readiness, and deterministic team assignment sources into `Assets/Scripts/Multiplayer/Contracts/`.
+- Added `NusantaraFPS.Multiplayer.Contracts.asmdef`, referencing `NusantaraFPS.Contracts` and disabling engine references. The session service and `TeamIdentity` roster applier remain outside this assembly because they depend on Unity Services/Combat runtime types.
+- Added `Assets/Tests/EditMode/Multiplayer/NusantaraFPS.Multiplayer.Contracts.Tests.asmdef`, referencing Contracts and Multiplayer.Contracts with Unity TestAssemblies enabled.
+- Added `NusantaraMultiplayerContractTests.cs` with source tests for participant validation, partial unlocked rosters, duplicate identities, locked 10-player 5/5 rules, complete team assignment, all-connected readiness, deterministic assignment, and invalid assignment input.
+- The test suite is source-only at this point. Unity Editor import, C# compilation, test discovery and NUnit execution are all NOT RUN. Do not interpret added test source as passing tests.
