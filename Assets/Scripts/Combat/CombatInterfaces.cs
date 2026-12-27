@@ -1,0 +1,63 @@
+using UnityEngine;
+
+/// <summary>
+/// Minimal health contract consumed by combat code without depending on the
+/// Player assembly. PlayerHealth implements this interface.
+/// </summary>
+public interface ICombatantHealth
+{
+    bool IsDead { get; }
+    void TakeDamage(int amount, TeamIdentity attacker);
+}
+
+/// <summary>
+/// Damageable non-player combat target contract.
+/// </summary>
+public interface ICombatDamageable
+{
+    void TakeDamage(int amount, TeamIdentity attacker);
+}
+
+/// <summary>
+/// Local match-state/statistics contract. The Match assembly supplies the
+/// implementation; combat code never references the Match assembly directly.
+/// </summary>
+public interface ICombatMatchState
+{
+    bool IsRunning { get; }
+    bool IsFinished { get; }
+    void RegisterPlayerDamage(TeamIdentity attacker, TeamIdentity victim);
+    void RegisterPlayerElimination(TeamIdentity attacker, TeamIdentity victim);
+}
+
+/// <summary>
+/// Unity component lookup helpers for interface-based combat boundaries.
+/// </summary>
+public static class CombatInterfaceLookup
+{
+    public static T FindInParents<T>(Component source) where T : class
+    {
+        if (source == null) return null;
+
+        MonoBehaviour[] behaviours = source.GetComponentsInParent<MonoBehaviour>(true);
+        for (int i = 0; i < behaviours.Length; i++)
+        {
+            if (behaviours[i] is T match)
+                return match;
+        }
+
+        return null;
+    }
+
+    public static T FindFirst<T>() where T : class
+    {
+        MonoBehaviour[] behaviours = Object.FindObjectsOfType<MonoBehaviour>();
+        for (int i = 0; i < behaviours.Length; i++)
+        {
+            if (behaviours[i] is T match)
+                return match;
+        }
+
+        return null;
+    }
+}
