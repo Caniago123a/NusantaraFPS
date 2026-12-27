@@ -93,7 +93,7 @@ namespace NusantaraFPS.Player.Tests
             Component attackerIdentity = attackerObject.GetComponent(identityType);
             Component victimIdentity = victimObject.GetComponent(identityType);
 
-            Invoke(targetHealth, "TakeDamage", 25, attackerIdentity);
+            Invoke(targetHealth, "TakeDamage", 25, victimIdentity);
             Assert.AreEqual(0, GetManagerProperty("GarudaScore"));
 
             Invoke(targetHealth, "TakeDamage", 100, attackerIdentity);
@@ -112,6 +112,7 @@ namespace NusantaraFPS.Player.Tests
             {
                 obj.AddComponent<CharacterController>();
                 obj.AddComponent(playerHealthType);
+                obj.AddComponent(targetHealthType);
             }
             else
             {
