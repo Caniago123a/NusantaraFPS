@@ -180,3 +180,8 @@ Gate 0.8 is a security design and acceptance contract only. It does not implemen
 ## Addendum — Matchmaking and private-room authority Gate 2.5
 
 Matchmaking may request candidate allocation but cannot declare trusted match start, roster, faction, result or finalization. Match Authority must atomically validate exactly 10 unique eligible players with 5 per faction for standard 5v5, lock the roster and bind authenticated sessions. Queue cancellation, reconnect and hosting failure must reconcile without duplicate matches or ghost tickets. Private-room admission is owned by Room Authority; room code is not an authorization credential. See `Docs/MATCHMAKING_QUICK_MATCH_PRIVATE_ROOM_GATE_2_5.md`. No authoritative match host or queue service is implemented by this addendum.
+
+
+## Addendum — Real-time dedicated server combat authority Gate 2.6
+
+The dedicated match server is authoritative for movement, collision, weapon state, hit validation, damage, death, respawn, score and match clock. Client input is intent only; client transforms, hit/damage claims and results are untrusted. Authenticated ordered server events are validated by Match Authority before finalization. Tick rate, lag compensation, weapon values and hosting provider remain open. See `Docs/DEDICATED_MATCH_SERVER_NETWORK_COMBAT_AUTHORITY_GATE_2_6.md`. No authoritative simulation is implemented by this addendum.
