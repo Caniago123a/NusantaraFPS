@@ -196,3 +196,8 @@ Gate dapat ditutup setelah provider/verifier dipilih; endpoint contract diimplem
 ## Addendum — Player profile and privacy Gate 3.4
 
 Gate 3.4 menetapkan profile read/write sebagai proyeksi server-owned yang dipisahkan dari internal account identity. Public ID dan username tidak pernah menjadi credential atau owner key. Public profile menggunakan allowlist; privacy settings dan block state wajib ditegakkan server-side. Avatar bebas-upload tetap nonaktif sebelum moderasi, storage, privacy dan biaya disetujui. Statistics hanya dibaca dari trusted Match Authority aggregates. Lihat `Docs/PLAYER_PROFILE_PUBLIC_ID_USERNAME_AVATAR_PRIVACY_GATE_3_4.md`. Tidak ada profile API, database, UI atau deployment yang diklaim aktif.
+
+
+## Addendum — Support Center account recovery boundary Gate 3.8
+
+Support Center dapat membantu navigasi dan status recovery, tetapi Identity Authority tetap satu-satunya pemilik identity mapping, linking, session dan recovery challenge. Agent tidak boleh menetapkan game_account_id/provider subject berdasarkan public ID, screenshot atau klaim. Recovery mengikuti authenticated secure workflow, anti-enumeration, audit dan revalidation Gate 3.0–3.3. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada recovery/support runtime baru.
