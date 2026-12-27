@@ -2601,3 +2601,16 @@ Tanggal: 2026-12-27. Part 123 melanjutkan WP-B dengan audit integrasi `PlayerHea
 - Ditambahkan `Assets/Tests/EditMode/Player/CombatLifecycleIntegrationTests.cs` dengan 3 authored integration cases untuk jalur PlayerHealth, friendly fire, dan TargetHealth. Bersama 10 test manager pada file terpisah, seluruhnya masih test source, belum dijalankan.
 - Status: **Part 123 source audit dan test authoring selesai; Unity validation pending**. Unity compile, Test Runner, Play Mode, Android build/device, backend, dan online 5v5 belum diverifikasi.
 - Part ini tidak mengubah statistik lokal menjadi authoritative dan tidak mengulang kontrak Match History Parts 121–122.
+
+
+## 35. Part 124 — Practice Bot Ownership Isolation
+
+Tanggal: 2026-12-27. Part 124 menutup temuan Part 123 tentang spawner yang berpotensi salah menghitung combatant Rajawali manusia sebagai bot latihan. Audit rinci: `Docs/PART_124_PRACTICE_BOT_OWNERSHIP_ISOLATION_AUDIT.md`.
+
+- Ditambahkan `Assets/Scripts/Match/PrototypeBotMarker.cs` sebagai marker lokal khusus bot latihan greybox. Marker ini bukan network identity, bukan bukti AI pada online match, dan tidak boleh dipakai sebagai otoritas roster.
+- `PrototypeEnemySpawner` kini menambahkan marker pada setiap bot Rajawali yang dibuatnya.
+- `CountAlivePracticeBots` hanya menghitung objek yang memiliki `EnemyChase`, `PrototypeBotMarker`, dan `TeamIdentity` Rajawali. Combatant tanpa marker, marker tanpa AI, serta marker bertim Garuda tidak dihitung.
+- Ditambahkan `Assets/Tests/EditMode/Player/PrototypeEnemySpawnerOwnershipTests.cs` dengan empat authored test cases untuk memastikan batas kepemilikan tersebut.
+- Tidak mengubah aturan faksi/tim, damage, K/D/A, assist, skor, respawn, atau finalisasi match.
+- Online 5v5 tetap wajib memakai roster/AI ownership dari catatan participant server tepercaya; komponen Unity di client bukan bukti identitas.
+- Status: **Part 124 source change dan test authoring selesai; Unity validation pending**. Unity compile, Test Runner, Play Mode, scene generation, Android build/device, backend dan online 5v5 belum diverifikasi.
