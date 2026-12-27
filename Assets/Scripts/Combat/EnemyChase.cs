@@ -19,7 +19,7 @@ public class EnemyChase : MonoBehaviour
     private float nextAttackTime;
     private float nextTargetRefreshTime;
     private float verticalVelocity;
-    private PlayerHealth playerHealth;
+    private ICombatantHealth playerHealth;
     private CharacterController characterController;
     private TeamIdentity teamIdentity;
     private TeamDeathmatchManager matchManager;
@@ -98,7 +98,7 @@ public class EnemyChase : MonoBehaviour
         float nearestDistance = float.MaxValue;
         foreach (GameObject player in players)
         {
-            PlayerHealth candidateHealth = player.GetComponent<PlayerHealth>();
+            ICombatantHealth candidateHealth = CombatInterfaceLookup.FindInParents<ICombatantHealth>(player.transform);
             TeamIdentity candidateTeam = player.GetComponent<TeamIdentity>();
             if (candidateHealth == null || candidateHealth.IsDead ||
                 candidateTeam == null || candidateTeam.Team == teamIdentity.Team)
@@ -131,7 +131,7 @@ public class EnemyChase : MonoBehaviour
     private bool IsEnemyTarget()
     {
         if (teamIdentity == null || playerHealth == null) return false;
-        TeamIdentity targetTeam = playerHealth.GetComponent<TeamIdentity>();
+        TeamIdentity targetTeam = target != null ? target.GetComponent<TeamIdentity>() : null;
         return targetTeam != null && targetTeam.Team != teamIdentity.Team;
     }
 }
