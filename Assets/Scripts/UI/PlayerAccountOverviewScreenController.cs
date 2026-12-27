@@ -37,6 +37,7 @@ public sealed class PlayerAccountOverviewScreenController : MonoBehaviour
 
         if (isActiveAndEnabled)
         {
+            isRefreshing = false;
             ReplaceCoordinator();
             _ = RefreshAsync();
         }
