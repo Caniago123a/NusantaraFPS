@@ -40,7 +40,7 @@ The history and leaderboard DTOs describe data returned by a trusted backend. Th
 1. No match-history request transport or match-history service was found under `Assets/Scripts`.
 2. No leaderboard request transport or leaderboard service was found under `Assets/Scripts`.
 3. No dedicated match-server runtime, authoritative combat simulation, or server-side finalization implementation was found in the inspected Unity scripts.
-4. The existing EditMode inventory contains tests for the history and leaderboard DTO validators, but no dedicated tests for `TeamDeathmatchManager` or `PlayerHealth` lifecycle behavior.
+4. At the time of this Section 103 audit, the EditMode inventory contained tests for the history and leaderboard DTO validators but no dedicated `TeamDeathmatchManager` tests. Section 104 subsequently added six local TDM bookkeeping tests; they remain unexecuted and do not cover `PlayerHealth` lifecycle behavior.
 5. The existing anti-cheat and dedicated-server documents explicitly describe architecture/security contracts only, not deployed or implemented runtime services.
 
 ## 4. Security boundary that remains mandatory
