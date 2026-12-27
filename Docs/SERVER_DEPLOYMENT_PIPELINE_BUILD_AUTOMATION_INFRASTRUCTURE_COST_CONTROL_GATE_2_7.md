@@ -183,3 +183,4 @@ A release dossier must bind source revision, immutable Android/server artifact d
 ## Addendum — Cost sustainability and provider exit Gate 5.16
 
 Any deployment/provider decision must include billing owner, variable-cost assumptions, approved ceiling, alerting, shutdown/cancellation and data export/exit plan. Free-tier availability, pricing and SLA are not assumed stable. Failover cannot create split-brain authority or duplicate wallet/match mutations. No paid resource is authorized by this addendum.
+\n\n## Addendum — Build reproducibility dan biaya pada roadmap Gate 5.17\n\nWork package build/test Gate 5.17 harus mengunci Unity/toolchain/package, menyimpan build manifest dan menghindari rahasia dalam repo. Build automation atau cloud runner hanya dipilih setelah evaluasi biaya dan persetujuan eksplisit. Jika toolchain tidak tersedia, status pekerjaan tetap blocked; tidak boleh menandai build berhasil.\n
