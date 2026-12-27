@@ -2165,3 +2165,13 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Official documentation: Unity package release matrix for 6000.3; Unity Authentication Session Management; Unity Client Authentication and ID Token/JWKS validation guidance.
 - Commits recorded for manifest, assembly definition, adapter, tests, and wallet integration plan.
 - **Verification boundary:** GitHub source read/write only. Unity Package Manager resolution, generated packages-lock.json, C# compilation, EditMode test execution, Android build/device test, backend token verifier, live API endpoint, and online wallet are NOT verified or deployed.
+
+## 83. WP-B — Shared Unity Services and player authentication bootstrap
+
+- Added `Assets/Scripts/Player/PlayerAuthenticationBootstrap.cs`. It serializes initialization/sign-in through a semaphore so callers share a single in-process authentication lifecycle.
+- The production adapter initializes Unity Services when not initialized, checks `AuthenticationService.Instance.IsAuthorized`, and calls `SignInAnonymouslyAsync` only when authorization is absent. It verifies authorization again before returning success.
+- This follows Unity's documented cached-session behavior: `SignInAnonymouslyAsync` restores a cached player when session credentials exist; otherwise it creates an anonymous player. The project must still add a recoverable external identity-linking/account recovery flow. Never clear session tokens merely to force a new player.
+- `NusantaraRoomService.InitializeAsync` now delegates to the shared bootstrap, removing its duplicate `isInitializing` loop and checking valid authorization rather than only `IsSignedIn`.
+- Player assembly explicitly references `Unity.Services.Core`. Added EditMode source tests for already-authorized flow, sign-in flow, failed authorization, cancellation, and invalid dependencies.
+- Official references: Unity Authentication session management and anonymous sign-in documentation; Unity Authentication 3.9.1 release matrix for Editor 6000.3.
+- Status: source files committed and to be statically read back. Unity Package Manager resolution, compilation, EditMode execution, Android build/device test, external identity linking, backend verifier, and live wallet API remain unverified/not deployed.
