@@ -178,3 +178,8 @@ Deployment readiness must include actionable metrics/logs/traces, tested alert d
 ## Addendum — CI/CD and release artifact certification Gate 5.13
 
 A release dossier must bind source revision, immutable Android/server artifact digests, toolchain, dependencies/SBOM, environment/configuration, migration versions, test evidence, approvals and rollback artifact. Pipeline gates require reproducible build, source/security scans, automated suites, staging evidence and human production approval. Missing evidence means HOLD; no CI/CD provider or deployment is implemented by this addendum.
+
+
+## Addendum — Cost sustainability and provider exit Gate 5.16
+
+Any deployment/provider decision must include billing owner, variable-cost assumptions, approved ceiling, alerting, shutdown/cancellation and data export/exit plan. Free-tier availability, pricing and SLA are not assumed stable. Failover cannot create split-brain authority or duplicate wallet/match mutations. No paid resource is authorized by this addendum.
