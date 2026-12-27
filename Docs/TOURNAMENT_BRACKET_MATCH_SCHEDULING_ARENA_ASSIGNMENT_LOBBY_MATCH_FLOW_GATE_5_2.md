@@ -114,3 +114,7 @@ Bracket format, event stage rules, match duration, scheduling notice, check-in/r
 ## 14. Implementation status
 
 This gate is documentation and integration contract only. No bracket engine, scheduler, arena allocator, tournament lobby, server allocation integration, match orchestration backend, spectator system, admin console, deployment, Unity UI, Android test or live tournament operation has been implemented or verified.
+
+## Addendum — Spectator and broadcast separation Gate 5.3
+
+Spectator is an optional read-only view, never a tournament match authority. Spectator authorization must bind event/match, policy revision and approved audience role. Broadcast/scoreboard cannot change match state, readiness, score, result or bracket. Public viewing must honor approved anti-collusion delay and privacy filtering. See Gate 5.3; no spectator service is implemented.
