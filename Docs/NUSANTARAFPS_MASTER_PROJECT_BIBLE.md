@@ -864,3 +864,16 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Realtime transport/provider, channel launch order, DM policy, retention, edit/delete, attachment, moderation thresholds dan sanction duration masih terbuka.
 - Chat outage tidak boleh memengaruhi match authority, wallet, progression, inventory atau tournament settlement.
 - Gate 2.2 desain saja. Chat database/API, realtime transport, UI, moderation service/console, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
+
+
+## 70. Voice Chat, Audio Safety & Push-to-Talk Integration — Gate 2.3 (27 Desember 2026)
+
+- Dokumen baru `Docs/VOICE_CHAT_AUDIO_SAFETY_PUSH_TO_TALK_GATE_2_3.md`.
+- Kandidat voice channel: party/room, private room, team GARUDA/RAJAWALI berdasarkan locked authoritative roster, dan lobby hanya setelah keputusan produk.
+- Join/publish/subscribe memerlukan sesi terverifikasi dan credential server-issued yang singkat, channel-scoped, serta dapat direvokasi. Client tidak memilih identitas, tim atau roster.
+- Push-to-talk harus berhenti aman saat release, touch cancel, focus loss, app background/interruption, disconnect, channel exit dan match end. Mute lokal bukan pengganti server authorization.
+- Android microphone permission diminta secara kontekstual; denial/revocation tidak boleh memblokir gameplay atau text chat.
+- Recording, transcription dan voice analysis tetap off secara default; fitur tersebut memerlukan gate consent/privacy/legal tersendiri.
+- Gate 2.1 block/report, Gate 2.2 communication moderation, Gate 2.0 notification privacy dan Gate 0.8 match authority menjadi dependency.
+- Provider, channel launch order, open-mic/PTT default, retention, audio quality targets, moderation evidence dan biaya masih keputusan terbuka.
+- Gate 2.3 desain saja. Voice provider/backend, token broker, Android UI, moderation workflow, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
