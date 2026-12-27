@@ -420,3 +420,12 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - `EnemyChase.cs` kini menerapkan gravitasi vertikal dan bias ke bawah saat grounded melalui `CharacterController.Move`, termasuk ketika bot sedang berhenti dalam jarak serang. Gerak horizontal berhenti pada jarak serang, tetapi grounding vertikal tetap berjalan.
 - Ini memperbaiki konsistensi penempatan/gerak pada tingkat source. Kontak tanah, lereng, step, dan collision tetap harus diuji di Unity; belum ada compile Unity, Play Mode, atau tes Android.
 - Source blob terverifikasi: `EnemyChase.cs` `0317cae056eca04424b172fb8c50dfabb9181d91`; `PrototypeEnemySpawner.cs` `81bc75eb5afc39f2d320d4dd773e78a6bd0b08a0`. Commit: `296900d78efe0c2fe8ad21ff5d78fe4db1706bc2` dan `f2b69a2982ef24af45037beb688495a079968ec9`.
+
+
+## 33. Pengaman akhir pertandingan lokal (ditambahkan 2026-12-27)
+
+- AI latihan `EnemyChase` berhenti memperbarui target, bergerak, dan menyerang ketika `TeamDeathmatchManager` lokal tidak berjalan atau sudah selesai.
+- `PlayerWeapon.Fire()` menolak tembakan jika pemilik senjata sudah mati atau pertandingan lokal belum berjalan/sudah selesai.
+- `PlayerHealth` tidak melakukan respawn tertunda setelah pertandingan selesai. CharacterController pemain yang tereliminasi tetap nonaktif; layar hasil dan transisi kembali ke lobi masih perlu dibuat.
+- Ini hanya pengaman prototipe lokal, bukan otoritas server atau bukti sinkronisasi status pertandingan online. Belum ada compile Unity, pengujian Play Mode, maupun tes Android.
+- Source blob terverifikasi: `EnemyChase.cs` `088470deedfac162190cf351ac7166c2fb0b0f85`; `PlayerWeapon.cs` `9bafcc842f0fa3528e90b75d906307bc6e706197`; `PlayerHealth.cs` `4c2e90abef934630e5d431e546e0a4497f2c65bf`.
