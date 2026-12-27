@@ -206,3 +206,8 @@ Rating Authority memasok state MMR/division yang authoritative dan versioned, te
 ## Addendum — Rating state across competitive seasons Gate 4.8
 
 Rating Authority harus membuat state season baru berdasarkan versioned policy yang disetujui; season rollover tidak boleh diam-diam mengubah historical rating/standings. Soft reset/carryover formula, placement dan decay masih open. Rank decay tidak aktif sampai policy terpisah disetujui. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada rating reset runtime.
+
+
+## Addendum — Rating consequences require finalized match integrity Gate 4.9
+
+Rating Authority may apply ranked consequences only from trusted finalized Match Authority outcomes under the relevant versioned policy. Disconnect signals, AFK risk, reports and client declarations do not independently update MMR. Invalid/disputed matches are excluded until resolved. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada penalty/rating runtime.
