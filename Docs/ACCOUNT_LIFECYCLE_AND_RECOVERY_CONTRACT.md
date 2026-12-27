@@ -176,3 +176,10 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - `PlayerAccountSecurityService` maps valid guest/linked display snapshots, unauthorized responses, empty responses, explicit service-unavailable failures, and timeouts into distinct outcomes.
 - An unavailable/empty/unauthorized response is never converted into `GuestUnlinked`. This prevents the UI from falsely telling a player their account is unsecured when the server did not provide an authoritative answer.
 - The seam is read-only. It does not implement provider linking, unlinking, recovery, or wallet authorization. No endpoint path or wire JSON shape is invented; a concrete transport must wait for the selected backend API contract.
+
+## 11. Combined account overview orchestration
+
+- `PlayerAccountOverviewService` loads the authenticated player's profile summary and authoritative account-link status concurrently, then creates the existing immutable `PlayerAccountScreenSnapshot`.
+- The UI receives a guest recovery prompt only when the security service explicitly returns `GuestUnlinked`. Missing configuration, empty response, unauthorized session, timeout, or service outage never becomes a guest state.
+- Profile and security failures remain distinct: authentication-required, service-unavailable, or profile-unavailable. No local player ID is accepted as an identity selector.
+- This service only prepares presentation data. It does not perform identity linking, account recovery, wallet operations, or authorization decisions.
