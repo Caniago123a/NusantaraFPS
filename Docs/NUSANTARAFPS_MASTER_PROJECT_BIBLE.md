@@ -2373,3 +2373,14 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Setelah parser dipilih, implementasikan adapter terbatas dan EditMode tests; jalankan tes di Unity sebelum menyatakan lulus.
 - Invarian ekonomi tidak berubah: TopUp dan TournamentReward sama-sama dapat ditransfer dengan provenance dipertahankan; match biasa tidak memberi diamond. Identitas pengirim tetap ditentukan server dari sesi Nusantara terverifikasi.
 - Status Section 101: tinjauan repository dan keputusan dokumentasi selesai; parser runtime, package resolution, Unity compile/tests, Android build, backend, dan staging belum dijalankan atau diverifikasi.
+
+
+## 16. Profile protected-read credential adapter (Section 106, 2026-12-27)
+
+- Added `Assets/Scripts/Player/AuthenticatedPlayerGameSessionProfileTransport.cs` through commit `d0091b87d02d50261caa457aa81074219c438d28`.
+- Added `Assets/Tests/EditMode/Player/AuthenticatedPlayerGameSessionProfileTransportTests.cs` through commit `cef43335158b4f2582dd2304d7afbe11a1b07019`.
+- Added audit record `Docs/PLAYER_PROFILE_GAME_SESSION_AUTH_ADAPTER_SECTION_106.md`.
+- The new adapter requires `IPlayerGameSessionCredentialProvider` and `IPlayerGameSessionProfileRequestTransport`, and forwards only typed `PlayerGameSessionCredential` values to the request boundary. Missing credentials/dependencies fail closed; cancellation is checked around credential acquisition.
+- Four EditMode test cases were added to cover credential forwarding, missing session, cancellation, and missing dependencies.
+- The legacy `AuthenticatedPlayerProfileTransport` using raw provider access-token strings remains present and is not silently repurposed. The profile API draft must be reconciled with Gates 3.1/3.3 and Sections 93–96 before any concrete API transport is wired.
+- Status: **ADA DI REPOSITORY** for adapter/test/doc sources; **BELUM DIVERIFIKASI** for Unity compilation, test execution, secure credential storage, token refresh/revocation, backend/API integration, staging, and Android device behavior. No online profile feature is claimed as working.
