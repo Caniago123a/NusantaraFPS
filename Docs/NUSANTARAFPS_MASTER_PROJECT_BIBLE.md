@@ -2031,3 +2031,17 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added Section 70 report and this Bible entry only. No backend, database, rate limiter, fraud detector, admin console, payment verifier, tournament settlement service, C# source/tests, Unity assets or client integration was implemented or tested.
 - No production telemetry/data accessed, SQL executed, Unity compile/EditMode test, Android build/device test, backend deployment or live transfer performed.
 - Next gate: Wallet Security Acceptance Test Traceability Matrix mapping threats and controls to server-side tests, evidence, owners and release gates. Numeric thresholds remain pending policy approval.
+
+
+## 71. WP-B — wallet security acceptance test traceability matrix (2026-12-27)
+
+- Report: `Docs/WP_B_WALLET_SECURITY_ACCEPTANCE_TEST_TRACEABILITY_MATRIX_2026-12-27.md`.
+- Converted Section 70 threats and the existing backend security test plan into traceable acceptance rows covering identity, authorization, strict API parsing, atomic ledger, concurrency, idempotency, both transferable source buckets, purchase verification, tournament settlement, abuse controls, privileged operations, backups and release governance.
+- Each row defines expected test behavior, evidence artifacts, accountable function and release severity. Defined evidence states so documentation, mocks, fake transports and client-only tests cannot be mistaken for server-side PASS.
+- Established execution order and a sanitized evidence-record template tied to exact backend commit, environment, migration checksum, test runner and review.
+- Explicitly left transfer caps, rate thresholds, cooldowns, account-age rules, risk thresholds and retention periods UNSET pending approved economy/security/privacy/operations policy.
+- Reaffirmed canonical account identity and fail-closed migration gates from Sections 67–69. Unknown identity namespace, deployment state, restore evidence or ledger reconciliation remains NO-GO.
+- Economy rules unchanged: TopUp and TournamentReward are both transferable with provenance preserved; ordinary matches award no diamonds.
+- This is a traceability/design document only. No backend controls, database/SQL, credentials, test fixtures, C# source/tests, Unity assets, payment verifier, fraud tooling or admin tooling were implemented or executed. No staging tests, database query, Unity compile/EditMode test, Android build or deployment was performed.
+- Current wallet production activation remains NO-GO until all Critical tests pass with evidence, High controls are accepted, accountable owners are assigned and release review is signed.
+- Next gate: obtain an authorized redacted environment evidence pack and assign accountable owners; then implement and test server-side controls. Do not activate the wallet from documentation alone.
