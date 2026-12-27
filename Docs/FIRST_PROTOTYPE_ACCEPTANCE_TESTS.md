@@ -978,3 +978,24 @@ Gate 3.6 adalah UX/integration contract; belum ada Unity UI/runtime, backend, de
 - [ ] Unity compile, backend integration, security dan Android tests benar-benar lulus sebelum release.
 
 Gate 3.7 adalah policy/UX/service contract; belum ada runtime, deployment, legal approval atau Unity/Android validation.
+
+
+## AY. Player Support Center, Customer Service & Dispute Resolution Gate 3.8 — DESIGN ONLY / NOT RUN
+
+- [ ] Support Center hanya menampilkan ticket milik principal terautentikasi.
+- [ ] Ticket create/reply/retry idempotent, rate-limited dan memiliki public/internal note separation.
+- [ ] Account recovery tidak mengubah owner/provider identity berdasarkan public ID atau screenshot.
+- [ ] Pending/unverified Google Play purchase tidak menerima diamond dari Support.
+- [ ] Verified purchase/refund direkonsiliasi lewat Google verification + Wallet ledger, bukan edit balance.
+- [ ] Semua bucket diamond tetap transferable dan provenance tetap diaudit.
+- [ ] Store Support tidak dapat grant item tanpa Store/Inventory Authority.
+- [ ] Tournament Support tidak dapat menentukan winner atau award manual.
+- [ ] Client telemetry tidak dapat mengubah score, XP, rank, diamond atau ownership.
+- [ ] Attachment opt-in, scanned, redacted, access-controlled dan retention-bound.
+- [ ] Password, OTP, refresh token, payment token dan recovery secret tidak diminta/disimpan dalam ticket.
+- [ ] Agent access, evidence, correction, escalation dan resolution diaudit serta role-scoped.
+- [ ] Notifications tidak membocorkan data privat; deep link reauthorize ticket ownership.
+- [ ] Moderation appeal tetap di Gate 3.7 authority.
+- [ ] Unity, backend, payment sandbox, security/privacy dan Android tests dijalankan sebelum release.
+
+Gate 3.8 adalah support policy/UX/service contract; belum ada runtime, deployment, SLA atau legal approval.
