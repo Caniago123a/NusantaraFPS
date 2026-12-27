@@ -1,0 +1,29 @@
+name: Repository Static Validation
+
+on:
+  push:
+    branches:
+      - main
+      - feature/faksi-skenario-nusantara
+  pull_request:
+    branches:
+      - main
+      - feature/faksi-skenario-nusantara
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    name: JSON and Unity project metadata checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repository JSON and Unity metadata
+        run: python Tools/ci/validate_repository.py
