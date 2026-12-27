@@ -469,3 +469,17 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Checklist penerimaan ditambah verifikasi K/D/A saat match berjalan dan pada overlay hasil.
 - Source dan dokumen tersimpan di branch kerja dan perlu di-fetch ulang untuk konfirmasi akhir. Belum ada compile Unity, Play Mode, screenshot runtime, uji Android, atau verifikasi visual. Data tetap statistik lokal sesi; belum menjadi riwayat akun/server.
 - Tahap berikutnya: rancang kontrak riwayat pertandingan dan XP sebagai data yang dikeluarkan backend tepercaya; jangan memberikan reward berdasarkan hasil lokal yang bisa dimanipulasi.
+
+## 36. Kontrak XP dan progresi backend (ditambahkan 2026-12-27)
+
+- Dokumen baru: `Docs/PROGRESSION_XP_BACKEND_CONTRACT.md`.
+- Kontrak ini menghubungkan hasil match/campaign yang sudah difinalisasi otoritas tepercaya ke XP, progresi 21 tingkat, dan klaim hadiah senjata.
+- Sumber XP yang diizinkan adalah hasil pertandingan terverifikasi dari match authority dan penyelesaian campaign yang dicatat layanan tepercaya. Hasil greybox lokal, bot latihan, K/D/A lokal, dan hasil yang dikirim klien tidak boleh menghasilkan XP kompetitif.
+- XP harus dicatat dalam ledger idempoten; pemrosesan event berulang tidak boleh menggandakan XP, statistik, atau hadiah.
+- Hadiah senjata harus diklaim melalui transaksi backend atomik. Trial 72 jam dihitung dari waktu UTC server; hadiah permanen tidak memiliki waktu kedaluwarsa.
+- Nilai XP, ambang kumulatif setiap tingkat, aturan bonus/cap, dan lima syarat penghargaan masih belum disetujui. Tidak ada angka atau syarat baru yang dikarang dalam implementasi ini.
+- Backend XP, database/ledger, event consumer, reward randomizer, endpoint, UI, deployment, dan integrasi runtime belum tersedia atau belum diverifikasi.
+- Referensi katalog 21 tingkat, model entitlement, kontrak profil/riwayat pertandingan, dan kontrak store/inventori diperiksa ulang sebelum dokumen ini ditulis. Tidak ada perubahan kode gameplay pada langkah ini.
+- File kontrak dibuat di branch kerja melalui commit `38f478e347453b2d59030286d862df55fa385020`. Bible diperbarui terpisah setelah fetch SHA terbaru.
+- Belum ada kompilasi Unity, test backend, deployment, APK, atau uji Android.
+
