@@ -77,3 +77,21 @@ The owner currently works from an Android phone with very limited funds. Reposit
 ## 6. Explicit non-claims
 
 This preflight does not claim that the project compiles, tests pass, scene exists, HUD works, map scenes are complete, Android build succeeds, APK exists, online 5v5 is operational or any backend/payment service is deployed.
+
+## 7. Follow-up source inspection — assembly and test boundaries
+
+Reviewed the Economy production assembly definition, both EditMode test assembly definitions, the Player assembly definition, and representative wallet/profile test sources on the working branch.
+
+- `NusantaraFPS.Economy.asmdef` keeps `noEngineReferences: true`. The inspected Economy source files use .NET/System APIs and reference the Player assembly for attribute contracts; no UnityEngine dependency was found in the inspected Economy sources. This setting is therefore intentionally retained.
+- `NusantaraFPS.Economy.Tests.asmdef` and `NusantaraFPS.Player.Tests.asmdef` both target Editor, require `UNITY_INCLUDE_TESTS`, reference `TestAssemblies`, and reference their respective production assembly. The inspected test sources use NUnit and do not show a UnityEngine dependency; `noEngineReferences: true` is retained.
+- `NusantaraFPS.Player.asmdef` now has `noEngineReferences: false`, consistent with `PlayerMobileController.cs` using UnityEngine types.
+- No further assembly-definition change is justified by this source inspection. This is a static configuration review only; Unity assembly compilation, test discovery and test execution remain pending.
+
+| Area | Static finding | Action | Runtime evidence |
+|---|---|---|---|
+| Economy production assembly | Pure System/.NET-style contracts and service boundary in inspected files | Keep engine references disabled | Not compiled |
+| Economy EditMode tests | Editor + TestAssemblies + Economy reference | Keep current definition | Not discovered/executed |
+| Player EditMode tests | Editor + TestAssemblies + Player reference | Keep current definition | Not discovered/executed |
+| Player production assembly | UnityEngine API usage | Keep engine references enabled | Not compiled |
+
+No source code or gameplay behavior was changed in this follow-up.
