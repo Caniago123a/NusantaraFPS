@@ -225,3 +225,8 @@ AFK, disconnect and collusion detections are risk signals, not proof. A single r
 ## Addendum — Spectator abuse and competitive information protection Gate 5.3
 
 Public spectator viewing must not reveal hidden player state, privileged anti-cheat signals, private team communication or real-time tactical information outside the approved anti-collusion policy. Access is revocable and auditable; rate limits, scraping defenses and privacy filtering are required. Reports remain signals, not proof. No monitoring/detection runtime is implemented.
+
+
+## Addendum — Privileged tournament administration security Gate 5.4
+
+Staff identity, event-scoped RBAC, least privilege, revocation, step-up authentication, dual control for designated high-risk actions, immutable/tamper-evident audit, conflict-of-interest checks and break-glass review are required. Anti-cheat/fraud signals remain leads, not proof. Dashboard must not expose secrets or unrestricted raw security telemetry. No RBAC/admin security runtime is implemented.
