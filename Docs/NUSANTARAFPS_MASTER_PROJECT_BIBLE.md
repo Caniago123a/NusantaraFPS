@@ -1189,3 +1189,13 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Invitations are recipient-bound, expiring, single-use and replay-safe. Check-in uses server UTC; notification, screenshot and client clock are not proof. Grace periods, roster size, reserve count, expiry and substitution limits remain open.
 - Roster changes create revisions. After lock, changes only through published, authorized and audited substitution workflow. Match Authority independently validates active lineup; standard 5v5 remains 10 unique humans, 5 GARUDA and 5 RAJAWALI.
 - Support cannot edit roster/results/rewards; Wallet and Tournament reward boundaries remain unchanged. Gate 5.1 documentation only; no registration/guild/check-in runtime or Unity/Android validation.
+
+
+## 96. Tournament Bracket, Scheduling, Arena Assignment, Lobby & Match Flow — Gate 5.2 (27 Desember 2026)
+
+- Dokumen: `Docs/TOURNAMENT_BRACKET_MATCH_SCHEDULING_ARENA_ASSIGNMENT_LOBBY_MATCH_FLOW_GATE_5_2.md`.
+- Tournament Authority owns versioned bracket, schedule, arena assignment, lobby admission, readiness, tournament state and advancement. Matchmaking/Allocation provisions capacity; dedicated server executes; Match Authority validates and finalizes results.
+- Bracket format, tie-breaks, schedule windows, map selection/veto, lobby/spectator permissions, hosting provider, grace period, remake/forfeit rules remain open; no values invented.
+- Lobby admission requires authenticated short-lived match/roster/revision-scoped authorization. Party, friendship or room code is not admission. Notifications cannot check in, ready, join or mutate bracket.
+- Standard 5v5 starts only with 10 unique humans, five GARUDA and five RAJAWALI. No silent bot fill. Incomplete, disputed, crashed or invalid matches cannot advance automatically.
+- Bracket advancement is atomic, idempotent and bound to exact revision; corrections preserve history. Gate 5.2 documentation only; no bracket/scheduler/lobby/server allocation runtime or Unity/Android validation.
