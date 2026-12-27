@@ -485,3 +485,20 @@ Gate 1.2 adalah desain transaction engine; belum ada wallet runtime aktif.
 - [ ] Unity compile, Play Mode, Android build/device tests belum dilakukan.
 
 Gate 1.3 adalah kontrak API dan integrasi identitas; belum ada wallet API live.
+
+
+### AA. Google Play TopUp Verification & Fulfillment Gate 1.4 (DESIGN ONLY — NOT RUN)
+
+- [ ] Backend memverifikasi purchase token lewat Google Play Developer API sebelum TopUp credit.
+- [ ] Purchase state harus PURCHASED; PENDING/canceled/invalid tidak memberi saldo dan tidak di-consume/acknowledge.
+- [ ] Product/package/environment/quantity diverifikasi terhadap server catalog dan hasil API Google.
+- [ ] Purchase token unik mencegah satu pembelian dikreditkan dua kali atau ke dua akun.
+- [ ] Atomic fulfillment mengikat purchase record, TopUp ledger credit, balance projection, status, dan outbox.
+- [ ] Crash/timeout retry tidak menggandakan diamond; consume/acknowledge retry tidak mengkredit ulang.
+- [ ] RTDN diperlakukan sebagai trigger untuk re-fetch state Google; duplicate/out-of-order events idempotent.
+- [ ] Voided/refund/chargeback ditangani dengan compensating ledger dan audit; kebijakan jika diamond sudah ditransfer/dibelanjakan belum disetujui.
+- [ ] Kedua bucket tetap transferable; provenance tidak berubah.
+- [ ] Play Console, Billing Library, Developer API credentials, backend verifier, RTDN, database, dan tests belum diimplementasikan/dijalankan.
+- [ ] Unity compile, Play Mode, Android build/device tests belum dilakukan.
+
+Gate 1.4 adalah rancangan integrasi Google Play; tidak ada pembelian TopUp live.
