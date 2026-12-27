@@ -235,3 +235,8 @@ Staff identity, event-scoped RBAC, least privilege, revocation, step-up authenti
 ## Addendum — Tournament security and integrity Gate 5.5
 
 Gate 5.5 applies threat modeling, detection-signal provenance, investigation workflow, proportional enforcement and appeal to tournament operations. Signals are not verdicts; no permanent sanction solely from a single automated anomaly or report count. Tournament match results remain Match Authority-owned and platform sanctions remain Moderation Authority-owned. No security runtime is implemented.
+
+
+## Addendum — Security governance and succession Gate 5.16
+
+Critical access must be role-based, least-privilege, recoverable and auditable. Do not store secrets in repository or continuity documents. Key-person unavailability triggers safe freeze of high-risk changes and authorized succession, not credential sharing. Risk documentation does not replace technical security controls or human review.
