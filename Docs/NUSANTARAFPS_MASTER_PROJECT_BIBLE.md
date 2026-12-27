@@ -2238,3 +2238,14 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Updated `Docs/ACCOUNT_LIFECYCLE_AND_RECOVERY_CONTRACT.md`.
 - This is composition only. No concrete HTTP transport, endpoint, JSON schema, provider-linking action, or backend deployment was introduced.
 - Verification boundary: GitHub source write/read-back only. Unity compilation, package resolution, EditMode execution, Android build/device testing, and backend/API integration remain unverified.
+
+
+## 91. WP-B — Account overview load lifecycle coordination
+
+- Added `PlayerAccountOverviewLoadCoordinator` to own the lifetime of read-only account overview loads for a screen/session.
+- A newer request cancels the previous request; caller cancellation is linked; disposal cancels active work and rejects future loads.
+- The coordinator checks that a completed response still belongs to the active load before returning it, preventing stale responses from replacing newer screen state.
+- Cancellation is preserved as cancellation and is never translated into a guest prompt or a successful snapshot.
+- Added EditMode source tests for superseding requests, disposal, and constructor dependency validation.
+- This is a lifecycle primitive, not a completed account screen. No scene, prefab, UI binding, concrete backend transport, endpoint, or live service was added.
+- Verification boundary: source and documentation committed and read back from GitHub. Unity compilation, EditMode execution, scene/UI integration, backend/API integration, Android build/device testing, and production runtime remain unverified.
