@@ -1243,3 +1243,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Ceremony dan Hall of Fame adalah read-only presentation/archive. Catatan historis menyimpan event-time team/roster identity dan correction revision; tidak diam-diam menulis ulang sejarah.
 - Reward mengikuti Inventory, Progression dan Gate 1.5 Wallet authority. Semua diamond TopUp dan tournament reward tetap transferable dengan provenance audit; tidak ada sumber/bucket diamond baru dibuat.
 - Gate 5.6 dokumentasi desain saja; tidak ada backend final championship, MVP engine, ceremony UI, Hall of Fame runtime, reward worker atau Unity/Android validation.
+
+
+## 101. Tournament Season Management, Multi-Event Calendar, Championship Series & Annual Awards — Gate 5.7 (27 Desember 2026)
+
+- Dokumen: `Docs/TOURNAMENT_SEASON_MANAGEMENT_MULTI_EVENT_CALENDAR_CHAMPIONSHIP_SERIES_ANNUAL_AWARDS_GATE_5_7.md`.
+- Tournament Season Authority mengelola season/series, kalender, event membership, scoring policy revision dan final series snapshot; Tournament Authority tetap mengelola setiap event, roster, bracket dan final placement.
+- Kalender memakai server UTC dan timezone tampilan yang ditetapkan eksplisit; device clock/location tidak menjadi sumber otoritas.
+- Championship Series standings hanya memakai finalized trusted event placements dan scoring policy berversi, deterministik serta dapat direproduksi. Nilai poin, bobot, tie-break, drop-event dan kalender belum diputuskan.
+- Annual awards membutuhkan kategori, bukti, metode pemilihan, konflik kepentingan dan appeal policy yang disetujui; tidak ada kategori/formula/nominal hadiah yang diciptakan.
+- Ranked MMR/leaderboard dan 21-tier XP progression tetap terpisah. Semua diamond TopUp dan tournament reward tetap transferable dengan provenance audit; Gate 5.7 tidak membuat sumber diamond baru.
+- Dokumentasi saja; tidak ada season scheduler, series calculator, annual awards engine, UI/backend atau Unity/Android validation.
