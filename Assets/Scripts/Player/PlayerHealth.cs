@@ -60,8 +60,12 @@ public class PlayerHealth : MonoBehaviour
 
     public void RestoreHealth(int amount)
     {
-        if (amount > 0 && !IsDead)
-            CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
+        if (amount <= 0 || IsDead)
+            return;
+
+        // Keep runtime healing consistent with the minimum health used by Awake/respawn.
+        int safeMaxHealth = Mathf.Max(1, maxHealth);
+        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 1, safeMaxHealth);
     }
 
     private Transform FindTeamSpawnPoint()
