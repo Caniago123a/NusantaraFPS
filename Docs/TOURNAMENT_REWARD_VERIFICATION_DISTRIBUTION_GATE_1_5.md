@@ -223,3 +223,8 @@ Championship/MVP presentation is not proof of reward fulfillment. Cosmetic/title
 ## Addendum — Tournament Series and annual award Wallet boundary Gate 5.7
 
 Tournament Series/annual award eligibility does not itself authorize diamond credit. Diamond tournament prizes continue through Gate 1.5 Tournament Authority-to-Wallet verification, idempotency and ledger provenance. Gate 5.7 creates no new bucket/source; all existing TopUp and tournament reward diamonds remain transferable. Mission/Achievement/Ranked diamond sources remain blocked pending explicit Wallet approval.
+
+
+## Addendum — Prize pool and Wallet separation Gate 5.8
+
+Cash prize funding, sponsor contributions, advertising revenue and event fees are separate from the in-game Diamond Wallet. Tournament diamond awards still require Gate 1.5 verified Tournament Authority instructions and Wallet idempotent ledger credit. No finance ledger entry can directly change player diamonds. Existing TopUp and tournament reward diamond transferability remains unchanged.
