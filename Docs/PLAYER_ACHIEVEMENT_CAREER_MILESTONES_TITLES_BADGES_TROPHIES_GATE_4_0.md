@@ -156,3 +156,8 @@ Achievement catalog and categories; objective thresholds; hidden/public rules; s
 ## Addendum — Title, badge and trophy presentation Gate 4.1
 
 Gate 4.1 menggunakan Gate 4.0 achievement entitlements sebagai sumber sah untuk title, badge dan trophy showcase. Profile Presentation hanya membaca referensi entitlement; equip/unequip tidak membuat unlock baru dan tidak memvalidasi hasil tournament/settlement. Public visibility mengikuti Gate 3.4 privacy; hidden achievements/trophies tidak boleh bocor melalui inventory, asset URL, metadata atau cache. Semua title/badge/trophy cosmetic-only, tanpa combat stats atau AttributeEquipment bonus. Lihat `Docs/PLAYER_PROFILE_CUSTOMIZATION_AVATAR_NAMEPLATE_FRAMES_SHOWCASE_GATE_4_1.md`. Tidak ada profile showcase UI/runtime.
+
+
+## Addendum — Progression display and tier-up event boundary Gate 4.2
+
+Achievement Authority boleh membaca accepted progression events untuk milestone yang disetujui, tetapi tidak menetapkan XP, membuka tier, mengubah rank atau memberi reward langsung. Tier-up event hanya dipublikasikan setelah Progression Authority commit, melalui event/outbox idempotent; notification dan profile showcase tetap presentation-only. Lihat `Docs/PLAYER_LEVEL_XP_PROGRESSION_RANK_DISPLAY_CAREER_HISTORY_GATE_4_2.md`. Tidak ada achievement/progression runtime change.
