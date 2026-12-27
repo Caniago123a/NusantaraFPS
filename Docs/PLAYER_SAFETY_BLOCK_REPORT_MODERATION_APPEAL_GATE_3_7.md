@@ -201,3 +201,8 @@ Support Center dapat membantu aksesibilitas, navigasi dan status appeal yang dii
 ## Addendum — Ranked integrity reports, review and appeals Gate 4.9
 
 Player reports about AFK, abandonment, reconnect and match validity are signals routed to Match/Security/Moderation Authority. Reports alone do not prove misconduct. Evidence minimization, controlled access, audit, proportional decisions and appeal must apply; Support/Moderation cannot directly rewrite match result or rating. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada review/appeal runtime.
+
+
+## Addendum — Spectator privacy, chat and recording Gate 5.3
+
+Viewing access does not imply consent to recording, VOD, voice capture, transcription, chat or publication. Those capabilities remain off pending explicit event policy, consent/notice, privacy/legal review, copyright clearance, moderation, retention and deletion rules. Spectator roles cannot bypass block, privacy or moderation controls. No recording or moderation runtime is implemented.
