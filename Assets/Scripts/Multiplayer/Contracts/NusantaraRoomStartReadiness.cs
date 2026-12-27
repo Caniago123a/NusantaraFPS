@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 /// <summary>
 /// Local validation gate for whether a locked room roster is ready to start.
 /// The trusted host/server must call equivalent validation authoritatively.
@@ -5,11 +8,6 @@
 /// </summary>
 public static class NusantaraRoomStartReadiness
 {
-    /// <summary>
-    /// A match is ready only when the snapshot is locked, contains exactly
-    /// ten assigned participants in a 5/5 split, and every participant is
-    /// currently reported as Connected.
-    /// </summary>
     public static bool TryValidate(
         NusantaraRoomRosterSnapshot roster,
         out string error)
@@ -54,6 +52,59 @@ public static class NusantaraRoomStartReadiness
             if (participant.ConnectionState != NusantaraParticipantConnectionState.Connected)
             {
                 error = "Semua pemain harus berstatus terhubung sebelum pertandingan dimulai.";
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Requires an exact set match between roster ParticipantId values and the
+    /// currently connected Unity session player IDs. ParticipantId must be
+    /// populated from the trusted session membership mapping, never client text.
+    /// </summary>
+    public static bool TryValidateConnectedParticipants(
+        NusantaraRoomRosterSnapshot roster,
+        IReadOnlyCollection<string> connectedParticipantIds,
+        out string error)
+    {
+        error = string.Empty;
+
+        if (roster == null)
+        {
+            error = "Data roster room belum tersedia.";
+            return false;
+        }
+
+        if (connectedParticipantIds == null)
+        {
+            error = "Snapshot anggota session belum tersedia.";
+            return false;
+        }
+
+        var connectedIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (string participantId in connectedParticipantIds)
+        {
+            if (string.IsNullOrWhiteSpace(participantId) || !connectedIds.Add(participantId))
+            {
+                error = "Snapshot anggota session memiliki ID kosong atau duplikat.";
+                return false;
+            }
+        }
+
+        if (connectedIds.Count != roster.PlayerCount)
+        {
+            error = "Jumlah ID peserta roster tidak sama dengan anggota session.";
+            return false;
+        }
+
+        for (int i = 0; i < roster.Participants.Count; i++)
+        {
+            NusantaraRoomParticipant participant = roster.Participants[i];
+            if (participant == null || !connectedIds.Contains(participant.ParticipantId))
+            {
+                error = "Roster berisi peserta yang bukan anggota session aktif.";
                 return false;
             }
         }
