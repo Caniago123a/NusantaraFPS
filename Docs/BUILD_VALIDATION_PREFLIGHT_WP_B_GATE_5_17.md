@@ -144,3 +144,18 @@ Findings:
 - Repository tree contains no tracked Unity scenes or prefabs, and only two unrelated `.meta` files. No existing serialized scene/prefab references to the relocated scripts were available to inspect. Unity will need to generate/import metadata in the Editor; this has not been checked.
 
 Static source inspection supports the intended one-way assembly graph. This is not compiler evidence. Unity package resolution, assembly compilation, test discovery/execution, scene generation, Play Mode and Android build/device validation remain pending.
+
+## 11. Unity package and test-assembly preflight
+
+Inspected `Packages/manifest.json`, `ProjectSettings/ProjectVersion.txt`, both EditMode test assembly definitions, representative test sources, and the complete Git tree at the audited snapshot.
+
+Findings:
+- Editor version is pinned to Unity `6000.3.0f1`.
+- `com.unity.services.multiplayer` is pinned to `2.6.0`; Unity's official 6000.3 released-package listing identifies Multiplayer Services 2.6.0 as released for Editor 6000.3. This is a positive compatibility signal, not proof of package resolution or runtime behavior. (Unity docs: https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/packages-all/pack-safe/com-unity-services-multiplayer)
+- `com.unity.test-framework` is pinned to `1.4.5`. Unity 6.3 documents Test Framework as a core package distributed with the Editor; core package versions are fixed to the Editor distribution. The exact resolved package version in this checkout cannot be confirmed because `Packages/packages-lock.json` is not tracked. Do not change the pin without checking Package Manager resolution in Unity 6000.3.0f1. (Unity docs: https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/packages-all/pack-core/com-unity-test-framework and https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/packages-all/pack-core)
+- Other explicit manifest pins: Collab Proxy 2.7.1, Visual Studio Editor 2.0.23, TextMeshPro 3.0.9, uGUI 2.0.0, Android JNI/Physics/UI built-in modules 1.0.0. Their actual resolution was not run here.
+- Economy and Player test asmdefs are Editor-only, constrained by `UNITY_INCLUDE_TESTS`, and opt into `TestAssemblies`. Their inspected source uses NUnit; sampled files do not import UnityEngine. This static check does not prove test discovery or execution.
+- The complete tracked tree has no `Packages/packages-lock.json`, no `.github/workflows` CI workflow, no tracked Unity scenes, and no prefabs. Package resolution, automated build/test, and scene generation therefore remain unverified.
+- Unity 6.3's official documentation describes running EditMode/PlayMode tests through Test Runner; actual execution still requires Unity Editor. (https://docs.unity.com/en-us/engine/6000.3/manual/programming-environment/test-framework-introduction)
+
+No package version was changed because the exact resolved package state is unavailable and changing a core-package pin without Editor verification would be speculative. Next action remains an Editor-side package resolve and compile on Unity 6000.3.0f1, followed by EditMode test discovery and execution. No successful build or test is claimed.
