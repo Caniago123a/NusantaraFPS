@@ -106,15 +106,10 @@ namespace NusantaraFPS.Economy
             }
 
             if (!DiamondWalletV1ContractValidation.IsKnownErrorCode(this.errorCode) ||
-                !string.IsNullOrWhiteSpace(transactionId))
+                !string.IsNullOrWhiteSpace(transactionId) ||
+                senderWallet != null)
             {
                 errorCode = "transfer_rejection_payload_invalid";
-                return false;
-            }
-
-            if (senderWallet != null && !senderWallet.TryValidate(out _))
-            {
-                errorCode = "transfer_rejection_wallet_invalid";
                 return false;
             }
 
