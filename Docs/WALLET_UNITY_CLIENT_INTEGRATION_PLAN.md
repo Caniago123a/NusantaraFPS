@@ -67,3 +67,11 @@ A delegate-injection constructor supports deterministic EditMode tests without d
 - Added injected-dependency EditMode source tests for already-authorized state, sign-in path, failed authorization, cancellation, and null dependencies.
 - Added explicit `Unity.Services.Core` assembly reference to Player.
 - No Unity compile, Package Manager resolution, EditMode execution, backend token verification, or Android runtime test has been performed.
+
+## Authenticated token composition (Section 84)
+
+- Added `BootstrappedPlayerAccessTokenProvider` as the composition decorator for authenticated profile and wallet transports. Its default constructor uses the shared bootstrap and Unity Authentication token reader.
+- Each token request first ensures Unity Services are initialized and the player is authorized, then reads the short-lived token. A failed bootstrap prevents token retrieval and therefore prevents the downstream authenticated request.
+- Composition roots should pass one `BootstrappedPlayerAccessTokenProvider` to both `AuthenticatedPlayerProfileTransport` and `AuthenticatedDiamondWalletV1Transport`, so both features use the same player identity and lifecycle.
+- Added EditMode source tests for ordering, failed authentication short-circuit, empty token handling, and null dependencies.
+- This does not create a backend, implement HTTP, or replace the future external identity-linking/recovery flow.
