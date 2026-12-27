@@ -158,3 +158,7 @@ Do not invent provider, cost, retention duration, delivery guarantee or product 
 - [ ] Unity compile, Play Mode, Android build/device and provider sandbox tests — not run.
 
 **Gate 2.0 is a notification/inbox/reward-delivery design contract only. No live inbox, push notification, reward service or production deployment is claimed.**
+
+## Addendum — Social notification privacy Gate 2.1
+
+Friend requests, invitations, block/report state and presence changes may emit only approved notification events through the Gate 2.0 trusted event pipeline. Notifications must not reveal a block action, reporter identity, moderation evidence, private presence details or social graph data to unauthorized recipients. A notification click cannot accept an invite, bypass block/privacy checks or grant room access; the server revalidates the invitation and current relationship state. Social actions never create XP, items or diamond credits. See `Docs/FRIENDS_SOCIAL_PRESENCE_BLOCK_REPORT_GATE_2_1.md`. No social notification integration is implemented by this addendum.
