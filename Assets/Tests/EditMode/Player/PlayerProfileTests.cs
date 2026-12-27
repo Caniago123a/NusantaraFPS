@@ -38,6 +38,25 @@ namespace NusantaraFPS.Player.Tests
             Assert.AreEqual("display_name_characters_invalid", error);
         }
 
+        [TestCase("NamaDenganSpasi")]
+        [TestCase("Nama\tTab")]
+        [TestCase("Nama\nBaris")]
+        [TestCase("NusantaraFPS_é")]
+        [TestCase("NusantaraFPS_日本語")]
+        public void DisplayNameValidator_RejectsWhitespaceControlsAndNonAscii(string name)
+        {
+            Assert.IsFalse(PlayerDisplayNameValidator.TryValidate(name, out var error));
+            Assert.AreEqual("display_name_characters_invalid", error);
+        }
+
+        [TestCase("Abc")]
+        [TestCase("1234567890123456")]
+        public void DisplayNameValidator_AcceptsLengthBoundaries(string name)
+        {
+            Assert.IsTrue(PlayerDisplayNameValidator.TryValidate(name, out var error));
+            Assert.IsNull(error);
+        }
+
         [Test]
         public void DisplayNameValidator_TrimsOuterWhitespace()
         {
