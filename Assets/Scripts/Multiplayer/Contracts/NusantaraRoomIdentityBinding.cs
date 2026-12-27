@@ -114,13 +114,25 @@ public static class NusantaraRoomIdentityBinding
             return false;
         }
 
+        // Validate assignment keys with ordinal comparison independently of the
+        // dictionary's comparer. A caller-supplied case-insensitive dictionary
+        // must not make a non-canonical key appear to match a roster AccountId.
+        var assignmentAccounts = new HashSet<string>(StringComparer.Ordinal);
         foreach (string accountId in assignmentsByAccountId.Keys)
         {
-            if (!rosterAccounts.Contains(accountId))
+            if (string.IsNullOrWhiteSpace(accountId) ||
+                !assignmentAccounts.Add(accountId) ||
+                !rosterAccounts.Contains(accountId))
             {
-                error = "Assignment memuat Account ID yang tidak ada di roster.";
+                error = "Assignment memuat Account ID kosong, duplikat, atau tidak kanonis.";
                 return false;
             }
+        }
+
+        if (!assignmentAccounts.SetEquals(rosterAccounts))
+        {
+            error = "Himpunan Account ID assignment tidak cocok persis dengan roster.";
+            return false;
         }
 
         var spawnedAccounts = new HashSet<string>(StringComparer.Ordinal);
