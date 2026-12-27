@@ -175,3 +175,8 @@ Do not invent party capacity, invitation expiry, reconnect grace, queue timeout,
 ## Addendum — Queue and private-room handoff Gate 2.5
 
 Party service remains the authority for membership and membership revision. Matchmaking queue tickets bind to that canonical revision; queue/cancel/allocation transitions must reconcile before membership can change. Private rooms are a separate Room Authority domain and do not inherit party invitation or queue credentials. Match Authority alone validates and locks the final 5v5 roster. See `Docs/MATCHMAKING_QUICK_MATCH_PRIVATE_ROOM_GATE_2_5.md`. No queue or room integration is implemented by this addendum.
+
+
+## Addendum — Friend discovery boundary Gate 3.5
+
+Friendship atau hasil pencarian pemain tidak memberi akses otomatis ke party. Party invitation tetap dibuat, diterima dan divalidasi oleh Party Authority dengan pemeriksaan block/privacy terbaru; target harus resolve ke account principal yang sah. Friend list bukan party roster dan public player ID bukan credential. Lihat `Docs/PLAYER_SEARCH_FRIEND_DISCOVERY_SOCIAL_PROFILE_INTEGRATION_GATE_3_5.md`. Tidak ada integrasi runtime yang dibuat.
