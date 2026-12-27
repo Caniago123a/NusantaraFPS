@@ -147,6 +147,9 @@ public class PlayerHealth : MonoBehaviour
 
         CurrentHealth = Mathf.Max(1, maxHealth);
         IsDead = false;
+        // Allow exactly one new elimination after this player's respawn.
+        if (matchManager != null && teamIdentity != null)
+            matchManager.RegisterPlayerRespawned(teamIdentity);
 
         if (characterController != null) characterController.enabled = true;
         respawnRoutine = null;
