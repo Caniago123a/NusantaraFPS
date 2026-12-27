@@ -232,3 +232,16 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - The controller does not construct request transports, select an identity provider, create a scene/prefab, or perform account linking/recovery. A scene composition root and approved backend request transports are still required before the screen can load live data.
 - Added source tests for guest prompting, linked-provider display, service-outage fail-closed messaging, authentication-required profile hiding, and null snapshots.
 - Verification boundary: GitHub source write/read-back only. Unity compilation, EditMode execution, Inspector wiring, scene integration, backend/API integration, and Android device behavior remain unverified.
+
+
+## 17. Account overview API and session credential boundary (Section 93)
+
+- The Unity Authentication provider credential and the Nusantara game-session credential are separate credential stages. The provider credential proves the provider principal at the approved exchange boundary; under Gate 3.1, protected profile/security APIs use the Nusantara game session after server verification, account mapping, and lifecycle checks.
+- Existing client token-provider and authenticated profile/security adapters currently pass an untyped string and do not encode this distinction. They must not be connected to protected endpoints until the accepted credential type is explicitly approved. Do not reinterpret a UGS token as a game-session token.
+- Proposed own-account reads are `GET /v1/me/profile` (Gate 3.4 profile allowlist) and `GET /v1/me/security` (minimal account-link/recovery display state). These are proposed semantics only, not implemented endpoints.
+- Both endpoints derive the canonical owner from the verified game session and accept no client-selected `game_account_id`, Account ID, Unity Player ID, or sender identity.
+- `PlayerProfile.playerId` remains an ambiguous legacy/domain field until its wire mapping is approved. It must never expose internal `game_account_id` or provider subject. Public Player ID, username, display name, and internal account owner are distinct concepts.
+- Profile/career statistics must be allowlisted and sourced from trusted Match/Tournament authorities. Account-security outage, empty response, malformed status, or unauthorized state must never be represented as guest-unlinked.
+- Wallet SQL owner-key reconciliation remains a separate additive migration design. Legacy TEXT player-ID values must be proven and mapped to the canonical UUID; no blind cast, destructive rename, or edit to applied migration is permitted.
+- Full source audit and acceptance checklist: `Docs/ACCOUNT_OVERVIEW_API_SESSION_BOUNDARY_SECTION_93.md`.
+- No backend, API, OpenAPI, transport, serializer, verifier, credential storage, or database migration was implemented. Unity, backend, EditMode, and Android integration tests remain unrun.
