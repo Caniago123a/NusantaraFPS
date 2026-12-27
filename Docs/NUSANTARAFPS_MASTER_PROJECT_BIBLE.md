@@ -850,3 +850,17 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Player report adalah sinyal moderasi, bukan bukti otomatis atau auto-ban. Evidence server-side dibatasi akses, laporan deduplicated, review role-scoped, audit dan appeal policy wajib.
 - Gate 2.0 notification hanya menyampaikan status sosial yang diizinkan; notifikasi tidak memberi reward atau membuka data privat.
 - Gate 2.1 desain saja. Social API/database, presence service, moderation console, UI, abuse controls, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
+
+
+## 69. Chat System, Text Moderation & Communication Safety — Gate 2.2 (27 Desember 2026)
+
+- Dokumen baru `Docs/CHAT_SYSTEM_TEXT_MODERATION_COMMUNICATION_SAFETY_GATE_2_2.md`.
+- Channel kandidat: DM antarteman, party/room, team GARUDA/RAJAWALI, match, dan system message tepercaya. Urutan peluncuran dan kebijakan DM belum disetujui.
+- Sender dan membership ditentukan server dari sesi terverifikasi; client tidak dapat spoof sender, team, moderator, system identity atau channel access.
+- Akses team chat hanya dari locked authoritative roster. Client HUD/team label bukan bukti membership.
+- Gate 2.1 block/privacy harus ditegakkan server-side pada channel yang disetujui; conversation ID lama/replay/reconnect tidak boleh bypass.
+- Moderasi harus menangani spam, harassment, threats, hate, scams, malicious links dan personal-data exposure dengan policy berversi, review dan appeal. Filter kata kunci saja tidak cukup.
+- Report merujuk immutable message/evidence server-side; report count bukan bukti otomatis dan tidak memicu irreversible ban otomatis.
+- Realtime transport/provider, channel launch order, DM policy, retention, edit/delete, attachment, moderation thresholds dan sanction duration masih terbuka.
+- Chat outage tidak boleh memengaruhi match authority, wallet, progression, inventory atau tournament settlement.
+- Gate 2.2 desain saja. Chat database/API, realtime transport, UI, moderation service/console, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
