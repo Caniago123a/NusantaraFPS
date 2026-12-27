@@ -1929,3 +1929,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Re-fetched both modified API documents and verified the complete 13-code list matches the OpenAPI Error enum, and the 409 description matches the idempotency rule. This was a textual consistency check only; no OpenAPI parser/validator or runtime test was run.
 - Added the Section 63 report and this Bible entry. No C# source/tests, JSON fixtures, serializer package, manifest, asmdef, package lock, backend, database, endpoint, payment integration, UI or assets changed. No Unity compile, EditMode test, Android/IL2CPP build, backend deployment or live transfer was performed.
 - Wallet API and diamond transfer remain non-operational. Next gate is a retry/error state-machine specification for timeout/unknown outcomes, replayed success, business rejection, cancellation and malformed responses, before any transport implementation.
+
+
+## 64. WP-B — wallet API v1 retry and transaction outcome state machine (2026-12-27)
+
+- Report: `Docs/WP_B_WALLET_API_V1_RETRY_TRANSACTION_STATE_MACHINE_2026-12-27.md`.
+- Re-fetched current API markdown/OpenAPI, Sections 62/63 reports, and active wallet service/contracts/transport.
+- Current `DiamondWalletService.TransferAsync` delegates one attempt, performs no automatic retry or optimistic debit, and expects caller to retain the same request on unknown outcome. `IDiamondWalletTransport` remains interface-only. Current mutable domain DTOs and `recipientPlayerId` do not match API v1 wire DTOs; future transport must freeze an immutable AccountId-based request snapshot.
+- Defined states: `Draft`, `Ready`, `Submitting`, `OutcomeUnknown`, `Succeeded`, `Rejected`, and `CancelledBeforeSend`. Cancellation after dispatch, timeout, connection loss, malformed/truncated HTTP 200, and ambiguous 5xx are unknown outcomes, not confirmed failures.
+- Confirmed success requires valid HTTP 200, `accepted == true`, transaction ID, and validated sender wallet. Only server-provided sender balance can update the display; no optimistic debit.
+- Valid known 400/401/409/422 errors are classified as rejected for that immutable request. 429/503 are retryable responses but should remain unresolved unless backend explicitly guarantees no commit; honor Retry-After and use bounded backoff/manual retry.
+- Every retry must preserve authenticated sender context, requestId, Idempotency-Key, recipientAccountId, sourceBucket and amount. Never create a fresh ID after timeout, mutate payload under an existing ID, or auto-create a replacement after 409.
+- App lifecycle section requires pending operation recovery without storing bearer tokens. Persistence is not implemented. Backend prerequisites include atomic idempotency+ledger commit, key scope/retention, concurrent duplicate behavior, 429/503 commit semantics, and a secure reconciliation/status path for expired retention.
+- UI rules block duplicate submissions while submitting/unknown, clearly communicate uncertain outcome, and keep recipient wallet private. Both TopUp and TournamentReward remain transferable with provenance; ordinary matches grant no diamonds.
+- Added the Section 64 report and Bible entry only. No C# source/DTO/transport/UI, tests/fixtures, serializer package, manifest, asmdef, API/OpenAPI, backend or database changed. No Unity compilation, EditMode test, Android build, deployment or live transfer performed.
+- Wallet transfer remains non-operational. Next gate: define backend idempotency retention and in-progress duplicate semantics, plus a secure transaction reconciliation contract, before implementation.
