@@ -126,6 +126,47 @@ namespace NusantaraFPS.Player.Tests
             Assert.IsFalse(snapshot.CanShowProfile);
         }
 
+
+        [Test]
+        public async Task UnexpectedSecurityTransportFault_FailsClosedAsUnavailable()
+        {
+            var snapshot = await Create(
+                ValidSummary(), null,
+                securityError: new SystemException("unexpected transport failure"))
+                .LoadAsync(CancellationToken.None);
+
+            Assert.AreEqual(PlayerAccountScreenStatus.ServiceUnavailable, snapshot.Status);
+            Assert.IsNull(snapshot.AccountLink);
+            Assert.IsFalse(snapshot.ShouldPromptToSecureAccount);
+        }
+
+        [Test]
+        public async Task UnexpectedProfileTransportFault_DoesNotExposeReadyProfile()
+        {
+            var snapshot = await Create(
+                null,
+                new PlayerAccountLinkState(PlayerAccountLinkStatus.Linked, "Provider"),
+                profileError: new SystemException("unexpected profile failure"))
+                .LoadAsync(CancellationToken.None);
+
+            Assert.AreEqual(PlayerAccountScreenStatus.ProfileUnavailable, snapshot.Status);
+            Assert.IsFalse(snapshot.CanShowProfile);
+        }
+
+        [Test]
+        public async Task UnauthorizedUnexpectedFault_RequiresAuthentication()
+        {
+            var snapshot = await Create(
+                ValidSummary(),
+                new PlayerAccountLinkState(PlayerAccountLinkStatus.GuestUnlinked),
+                securityError: new UnauthorizedAccessException())
+                .LoadAsync(CancellationToken.None);
+
+            Assert.AreEqual(
+                PlayerAccountScreenStatus.AuthenticationRequired, snapshot.Status);
+            Assert.IsFalse(snapshot.ShouldPromptToSecureAccount);
+        }
+
         [Test]
         public void MissingDependency_ReturnsUnavailableSnapshot()
         {
