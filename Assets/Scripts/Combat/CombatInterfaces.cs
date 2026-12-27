@@ -54,12 +54,22 @@ public static class CombatInterfaceLookup
 
     public static T FindFirst<T>() where T : class
     {
-        MonoBehaviour[] behaviours = Object.FindObjectsOfType<MonoBehaviour>();
-        T candidate = null;
+        return FindUnique<T>(Object.FindObjectsOfType<MonoBehaviour>());
+    }
 
+    /// <summary>
+    /// Returns the only matching component in a supplied snapshot. Exposed
+    /// separately so uniqueness behavior can be tested without scene-global state.
+    /// </summary>
+    public static T FindUnique<T>(MonoBehaviour[] behaviours) where T : class
+    {
+        if (behaviours == null)
+            return null;
+
+        T candidate = null;
         for (int i = 0; i < behaviours.Length; i++)
         {
-            if (!(behaviours[i] is T match))
+            if (behaviours[i] == null || !(behaviours[i] is T match))
                 continue;
 
             if (candidate != null)
