@@ -232,3 +232,4 @@ Documentation and governance design only. No legal entity, operating budget, pai
 - Gate 1.4–1.7: payment verification, wallet, store and inventory controls.
 - Gate 5.8: monetization, financial transparency and legal/platform review.
 - Gate 5.13–5.15: QA certification, controlled rollout and post-launch operations.
+\n\n## Addendum — Roadmap eksekusi Gate 5.17\n\nGate 5.16 governance dan continuity harus diterapkan pada roadmap Gate 5.17: setiap work package memiliki pemilik keputusan, dependensi, risiko, bukti penerimaan, batas biaya dan opsi pause/rollback. Provider exit, maintainer succession dan pemulihan akses menjadi prasyarat tata kelola, bukan asumsi. Tidak ada anggaran, staffing atau drill yang dibuat oleh roadmap ini.\n
