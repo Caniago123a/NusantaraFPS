@@ -207,3 +207,8 @@ Support may route a tournament registration, captain, roster, schedule, match di
 ## Addendum — Support boundaries for tournament finance Gate 5.8
 
 Support may receive and route sponsorship, registration, prize disclosure or payout inquiries under an approved process, but cannot promise payout dates, edit finance records, alter player wallet balances, confirm unverified payment or redirect prize recipients. Payment and payout disputes must be reconciled by Finance and owning payment/Wallet authorities.
+
+
+## Addendum — Onboarding support and account-safety education Gate 5.11
+
+Tutorial directs participants to official support for account compromise, registration, check-in, match dispute and reward delivery issues. It must warn users never to share password, OTP, refresh token, payment token or recovery secret. Public Player ID, screenshots and Tournament Pass are not proof of account ownership. Support staff cannot impersonate participant consent or alter identity ownership, roster, match result, sanction, wallet or rewards. No new support SLA or recovery proof is introduced.
