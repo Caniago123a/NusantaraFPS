@@ -581,3 +581,25 @@ Gate 1.7 is a runtime integration/security contract only. No live competitive at
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests not yet performed.
 
 Gate 1.8 is an integration/security contract only; no production profile/statistics/leaderboard service is claimed.
+
+
+### AF. Achievement, Mission & Reward Integrity Gate 1.9 (DESIGN ONLY — NOT RUN)
+
+- [ ] Client cannot submit progress, completion, objective counters, XP, diamonds, item IDs or reward amounts.
+- [ ] Local practice, bots, greybox/debug and local saves never satisfy competitive mission conditions or grant competitive rewards.
+- [ ] Only authenticated trusted finalized Match/Campaign/Tournament source events are accepted.
+- [ ] Event IDs, source revisions and account participation are validated; duplicate/replayed events cannot double-count.
+- [ ] Daily/weekly cycle boundaries use server UTC and versioned definitions, not device clock.
+- [ ] Catalogue rejects duplicate IDs, invalid prerequisites/cycles, unsupported event sources and unknown reward types.
+- [ ] Definition revisions do not silently reset or reinterpret existing progress.
+- [ ] One-time unlocks and concurrent/retried claims grant once and return stable receipts.
+- [ ] XP grants only through Progression authority and approved XP policy; values/thresholds remain pending.
+- [ ] Store, cosmetic and weapon entitlement rewards use their owning authority.
+- [ ] Mission/achievement diamond credits remain blocked under current Wallet source rules.
+- [ ] Tournament achievement requires finalized tournament result after dispute; placement does not itself mint diamonds.
+- [ ] Corrections/reversals preserve evidence and append audited compensating records.
+- [ ] Account recovery preserves progress, unlocks and reward receipts.
+- [ ] Mission UI, catalog, backend consumer, claim workflow, adapters and automated tests not yet implemented/run.
+- [ ] Unity compile, Play Mode, Android build/device and online integration tests not yet performed.
+
+Gate 1.9 is a design/security contract only; no live mission or reward service is claimed.
