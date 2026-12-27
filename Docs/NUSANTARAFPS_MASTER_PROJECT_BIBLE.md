@@ -1724,3 +1724,21 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - No C# source/tests, serializer, backend, endpoint, database, or payment integration changed or was created. No JSON round-trip, OpenAPI validation, Unity 6.3 compile, NUnit run, backend deployment, Android build, or online 5v5 test was performed.
 - Section 50 completes the focused wallet serialization/transport audit only. It does not complete wallet implementation; runtime renaming remains gated on an actual transport, serializer, versioned contract, and trusted backend.
 - Next gate: reconcile the API markdown and OpenAPI draft, decide stable string bucket values and response/error envelopes, then design a versioned transport contract before implementing the backend or client serializer.
+
+
+## 51. WP-B follow-up — wallet wire contract v1 alignment (2026-12-27)
+
+- Alignment report: `Docs/WP_B_WALLET_WIRE_CONTRACT_V1_ALIGNMENT_2026-12-27.md`.
+- Updated `Docs/DIAMOND_WALLET_BACKEND_API.md` and `Docs/DIAMOND_WALLET_OPENAPI.yaml` to align the proposed v1 wallet wire contract.
+- Defined `/v1` as the URL version, JSON UTF-8/`application/json`, case-sensitive camelCase fields, explicit string bucket values `TopUp` and `TournamentReward`, int64 integer balances/amounts, required-field validation, and rejection of unknown properties.
+- Required `Idempotency-Key` header to equal body `requestId`; retries must preserve the exact key and payload.
+- Wallet snapshots carry server-derived Nusantara `accountId`. The transfer success response contains `accepted: true`, `transactionId`, and `senderWallet` only.
+- Removed recipient wallet balance disclosure from the proposed transfer response. The recipient retrieves their own balance through authenticated `GET /v1/wallet`.
+- Documented non-2xx error envelope/status mapping for malformed requests, authentication, idempotency conflicts, business-rule rejection, rate limits, and temporary outages.
+- Reaffirmed sender identity is derived from verified authentication and mapped to Nusantara Account ID; no sender ID is client-controlled.
+- Economy rules remain: TopUp and TournamentReward are both transferable, bucket provenance is preserved exactly across debit/credit, and ordinary matches grant no diamonds.
+- Compatibility gate: current C# DTOs still include legacy `recipientPlayerId` and `recipientWallet`; no C# runtime migration occurred. The future migration must update DTOs, transport, serializer, UI, tests, and contract together.
+- Re-fetched the modified Markdown and OpenAPI files after commit and verified the transfer response no longer exposes `recipientWallet`. No OpenAPI validator, serializer tests, Unity compile, NUnit execution, backend deployment, Android build, or online 5v5 test was performed.
+- No backend, database, production endpoint, credentials, payment integration, or runtime C# source was created/changed.
+- Section 51 aligns documentation only; wallet transfer is not implemented or launched.
+- Next gate: define canonical C# DTO migration mapping and golden JSON payload fixtures for v1, then implement only after a trusted backend and serializer choice are available.
