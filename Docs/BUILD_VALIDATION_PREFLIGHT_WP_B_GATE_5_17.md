@@ -131,3 +131,16 @@ and `NusantaraFPS.Player` → `NusantaraFPS.Contracts`.
 `NusantaraFPS.Economy` no longer needs a reference to Player because the shared Player-domain data contracts it consumes now compile in Contracts while retaining their existing `NusantaraFPS.Player` namespace. The Player EditMode test assembly references Player, Economy and Contracts so test sources can resolve all public contract types.
 
 This is a source-level refactor only. It has not been compiled by Unity; assembly graph correctness, package import, NUnit discovery, EditMode execution, scene generation, Play Mode and Android builds remain unverified. If Unity reports additional unresolved references, capture the exact compiler output before further edits.
+
+## 10. Post-refactor dependency verification
+
+Verified the repository tree at the latest recorded project commit and fetched the seven Economy production source files plus the four relocated Contracts files and three Player loadout source files.
+
+Findings:
+- The only Economy source file importing `NusantaraFPS.Player` is `NusantaraStoreContracts.cs`; the referenced `NusantaraAttributeBonus` and `NusantaraPlayerInventorySnapshot` types now live in `NusantaraFPS.Contracts` while retaining the `NusantaraFPS.Player` namespace. Economy's direct assembly reference to Contracts resolves that ownership boundary without an assembly reference back to Player.
+- Player loadout/resolver/cosmetic source still imports `NusantaraFPS.Economy` for store catalog/item types and consumes the relocated attribute/inventory types from Contracts. Player references both Economy and Contracts.
+- Inspected Economy source files do not import UnityEngine. Contracts sources use System/.NET APIs; their asmdef keeps engine references disabled.
+- The two Economy EditMode tests only import Economy. The Player EditMode test assembly references Player, Economy and Contracts.
+- Repository tree contains no tracked Unity scenes or prefabs, and only two unrelated `.meta` files. No existing serialized scene/prefab references to the relocated scripts were available to inspect. Unity will need to generate/import metadata in the Editor; this has not been checked.
+
+Static source inspection supports the intended one-way assembly graph. This is not compiler evidence. Unity package resolution, assembly compilation, test discovery/execution, scene generation, Play Mode and Android build/device validation remain pending.
