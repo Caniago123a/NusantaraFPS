@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
@@ -31,6 +32,7 @@ public class NusantaraRoomService : MonoBehaviour
         session.Changed += OnSessionChanged;
         session.PlayerJoined += OnSessionPlayerChanged;
         session.PlayerHasLeft += OnSessionPlayerLeft;
+        session.PlayerPropertiesChanged += OnSessionPlayerPropertiesChanged;
         session.RemovedFromSession += OnSessionRemovedFromLocalPlayer;
         session.Deleted += OnSessionDeleted;
         session.StateChanged += OnSessionStateChanged;
@@ -44,6 +46,7 @@ public class NusantaraRoomService : MonoBehaviour
         session.Changed -= OnSessionChanged;
         session.PlayerJoined -= OnSessionPlayerChanged;
         session.PlayerHasLeft -= OnSessionPlayerLeft;
+        session.PlayerPropertiesChanged -= OnSessionPlayerPropertiesChanged;
         session.RemovedFromSession -= OnSessionRemovedFromLocalPlayer;
         session.Deleted -= OnSessionDeleted;
         session.StateChanged -= OnSessionStateChanged;
@@ -60,6 +63,11 @@ public class NusantaraRoomService : MonoBehaviour
     }
 
     private void OnSessionPlayerLeft(string playerId)
+    {
+        PublishCurrentPlayerCount();
+    }
+
+    private void OnSessionPlayerPropertiesChanged()
     {
         PublishCurrentPlayerCount();
     }
@@ -106,6 +114,48 @@ public class NusantaraRoomService : MonoBehaviour
         activeSession = null;
         PlayerCountChanged?.Invoke(0, RoomCapacity);
         RoomCodeReady?.Invoke(string.Empty);
+    }
+
+    /// <summary>
+    /// Returns the current authenticated Unity session player IDs from the SDK
+    /// snapshot. These IDs prove session membership only; they are not silently
+    /// promoted to Nusantara's canonical game AccountId without an account backend.
+    /// </summary>
+    public bool TryGetConnectedSessionPlayerIds(
+        out IReadOnlyList<string> playerIds,
+        out string error)
+    {
+        playerIds = Array.Empty<string>();
+        error = string.Empty;
+
+        if (activeSession == null)
+        {
+            error = "Belum bergabung ke room.";
+            return false;
+        }
+
+        var ids = new List<string>(activeSession.Players.Count);
+        var uniqueIds = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+        foreach (IReadOnlyPlayer player in activeSession.Players)
+        {
+            if (player == null || string.IsNullOrWhiteSpace(player.Id) ||
+                !uniqueIds.Add(player.Id))
+            {
+                error = "Snapshot anggota session memiliki ID kosong atau duplikat.";
+                return false;
+            }
+
+            ids.Add(player.Id);
+        }
+
+        if (ids.Count != activeSession.PlayerCount)
+        {
+            error = "Snapshot anggota session belum konsisten dengan jumlah pemain SDK.";
+            return false;
+        }
+
+        playerIds = ids.AsReadOnly();
+        return true;
     }
 
     public bool IsInRoom => activeSession != null;
@@ -205,7 +255,7 @@ public class NusantaraRoomService : MonoBehaviour
                 MaxPlayers = RoomCapacity,
                 IsPrivate = isPrivate,
                 Password = string.IsNullOrEmpty(password) ? null : password
-            }.WithRelayNetwork();
+            }.WithPlayerMapping().WithRelayNetwork();
 
             activeSession = await MultiplayerService.Instance.CreateSessionAsync(options);
             AttachSessionEvents(activeSession);
@@ -239,7 +289,7 @@ public class NusantaraRoomService : MonoBehaviour
             {
                 Type = SessionType,
                 Password = string.IsNullOrEmpty(password) ? null : password
-            };
+            }.WithPlayerMapping();
 
             string normalizedCode = joinCode.Trim().Replace(" ", string.Empty).ToUpperInvariant();
             activeSession = await MultiplayerService.Instance.JoinSessionByCodeAsync(normalizedCode, options);
