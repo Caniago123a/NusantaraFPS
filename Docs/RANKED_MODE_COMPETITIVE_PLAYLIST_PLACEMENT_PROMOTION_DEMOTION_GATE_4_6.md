@@ -221,3 +221,8 @@ Playlist catalog/mode/map pool; ranked eligibility; placement requirement/count/
 ## Addendum — Ranked season reward fulfillment Gate 4.7
 
 Gate 4.6 hanya menetapkan ranked lifecycle; hadiah season/milestone mengikuti Gate 4.7. Hanya final season snapshot dan trusted finalized milestone dapat memicu reward intent. Reward Orchestrator tidak mengubah rating/division/season standings dan tidak grant reward langsung. Owning authority memvalidasi setiap fulfillment. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada ranked reward runtime.
+
+
+## Addendum — Ranked season rollover Gate 4.8
+
+Ranked playlist hanya menerima ticket pada season ACTIVE dan policy revision yang berlaku. Closing menghentikan admission baru; match berjalan tetap terikat season ID/ruleset saat allocation/roster lock. Soft reset, carryover, placement dan rank decay tidak otomatis; seluruhnya menunggu policy Rating Authority. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada rollover/reset runtime.
