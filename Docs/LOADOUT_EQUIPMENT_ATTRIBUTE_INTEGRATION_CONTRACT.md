@@ -112,3 +112,17 @@ Jangan menampilkan bonus seolah aktif sebelum server mengonfirmasi loadout. Jang
 ## 9. Status yang benar saat ini
 
 Sudah ada kontrak C# untuk bonus atribut dan katalog/purchase store serta dokumentasi kategori dan batas 5% per item. Belum dibuktikan tersedia: inventory/loadout backend, endpoint equip, ownership enforcement runtime, service penerapan atribut ke controller/senjata, UI inventori/loadout/store, catalog live, transaksi pembelian, compile Unity, Play Mode, backend deployment, atau APK Android.
+
+
+## 10. Client-side aggregate resolver foundation
+
+New source: `Assets/Scripts/Player/NusantaraAttributeLoadoutResolver.cs`.
+
+- Resolves the currently equipped item IDs against the supplied inventory and catalog snapshots.
+- Re-validates the loadout before collecting bonuses; only catalog-authored bonus values are copied into the aggregate.
+- Preserves each bonus's source item ID, allowing validation to reject duplicate same-item/stat entries while permitting compatible bonuses from different items to stack.
+- Exposes the existing `NusantaraAttributeBonusSet` percentage totals as contributions per stat. It does not apply a baseline or convert percentages into final health/speed/reload values.
+- Does not decide additive versus multiplicative stacking, rounding, total gameplay caps, or runtime controller integration. Those remain blocked on explicit balance approval.
+- Callers must provide the latest server-confirmed inventory, catalog, and loadout snapshots. This resolver is client-side consistency logic, not an authority boundary; the backend must independently validate and calculate competitive results.
+
+The resolver has not been compiled or tested in Unity.
