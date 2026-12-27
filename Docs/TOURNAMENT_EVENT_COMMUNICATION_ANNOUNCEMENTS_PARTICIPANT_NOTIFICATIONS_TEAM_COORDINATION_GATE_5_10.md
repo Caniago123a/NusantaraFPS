@@ -210,3 +210,8 @@ Gate 5.10 announcements/inbox may link to versioned onboarding lessons and curre
 ## Addendum — Mobile communication and low-bandwidth behavior Gate 5.12
 
 Announcements/inbox should be text-first, paginated, revision-aware and privacy-scoped. Push remains best-effort; disabling push does not block tournament participation. Cached notices are visibly stale and deep links reauthorize. Avoid aggressive polling, autoplay and large media downloads. No performance or accessibility validation is claimed.
+
+
+## Addendum — Official launch communication Gate 5.14
+
+Launch and beta announcements must be authorized, versioned and factual. Clearly state scope, exclusions, supported Android/device limitations, feedback/privacy choices and official support route. Push remains best-effort; in-app status is authoritative. Do not promise launch dates, uptime, prizes, support response times or refunds without approved evidence. A notice cannot change cohort access, event registration, check-in or rewards.
