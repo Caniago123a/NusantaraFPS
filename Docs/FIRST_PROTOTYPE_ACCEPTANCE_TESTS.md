@@ -118,7 +118,8 @@ Next milestone: complete sections A–D on the first greybox scene, fix blocking
 - [ ] An AttributeEquipment catalog item cannot be equipped in a cosmetic-only loadout.
 - [ ] An unavailable attribute equipment item is rejected.
 - [ ] Attribute equipment outside Outfit, Headgear, Backpack, Gloves, or Footwear is rejected.
-- [ ] Two attribute equipment items assigned to the same category are rejected by the current one-item-per-category loadout model.
+- [ ] Duplicate occurrences of the same attribute equipment item ID are rejected.
+- [ ] Multiple distinct items in one category are evaluated against the approved server slot configuration; the client snapshot validator must not invent a one-item-per-category rule.
 - [ ] Bonus values above 5%, negative values, NaN, Infinity, invalid source item IDs, and duplicate stats on one catalog item are rejected.
 - [ ] Different valid equipped items can each retain their own per-item bonus without a combined 5% validation cap.
 - [ ] Missing new ownership data fails closed and does not create ownership.
