@@ -193,3 +193,8 @@ Tournament Authority tetap memproses tournament awards dari finalized tournament
 ## Addendum — Ranked qualification versus tournament award lifecycle Gate 5.0
 
 Ranked qualification and seeding are admission/placement inputs only; they do not authorize a tournament prize. Tournament awards remain payable only after Tournament Authority FINALIZED lifecycle and Wallet validation under this gate. Gate 5.0 does not permit client/operator direct balance changes, nor reuse of tournament_reward for Ranked Season rewards. No live qualification or settlement service is implemented.
+
+
+## Addendum — Registration and check-in do not authorize awards Gate 5.1
+
+Registration, captain assignment, roster lock and check-in are not tournament prize eligibility or wallet credit. Tournament awards still require trusted Match Authority results, Tournament Authority FINALIZED lifecycle and Wallet atomic ledger settlement under Gate 1.5. No manual support/captain reward grant is allowed. See `Docs/TOURNAMENT_REGISTRATION_TEAM_GUILD_ROSTER_CAPTAIN_AUTHORITY_CHECKIN_GATE_5_1.md`.
