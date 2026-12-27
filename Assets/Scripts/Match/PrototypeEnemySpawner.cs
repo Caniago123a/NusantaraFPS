@@ -63,7 +63,7 @@ public class PrototypeEnemySpawner : MonoBehaviour
             if (bot == null) continue;
             PrototypeBotMarker marker = bot.GetComponent<PrototypeBotMarker>();
             TeamIdentity identity = bot.GetComponent<TeamIdentity>();
-            if (marker != null && identity != null && identity.Team == GameTeam.Rajawali)
+            if (bot.isActiveAndEnabled && marker != null && identity != null && identity.Team == GameTeam.Rajawali)
                 count++;
         }
         return count;
