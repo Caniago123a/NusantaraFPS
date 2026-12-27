@@ -63,3 +63,8 @@ Ketiga jalur saling membuka konteks cerita. Misi akhir setiap jalur memberi poto
 - Daftar senjata dan pool acak belum ditetapkan dalam dokumen ini. Senjata harus mengikuti lisensi/aset yang sah dan kebijakan rating usia.
 - File C# yang menyertai dokumen ini hanya menyediakan katalog tier dan snapshot prasyarat campaign. Belum ada UI, sistem XP, penyimpanan backend, randomizer server, timer trial, inventory grant, atau integrasi campaign.
 - Belum dikompilasi atau diuji di Unity. Tidak ada APK atau fitur live yang diklaim selesai.
+
+
+## Addendum — Progression UI and career history Gate 4.2
+
+Nama dan urutan 21 tier pada dokumen ini tetap menjadi katalog canonical. Gate 4.2 hanya menetapkan cara menampilkan rank/progression dan membaca riwayat karier; tidak menambah numeric player level, MMR ladder, XP threshold, syarat commendation atau reset season. UI wajib menggunakan data authoritative server dan tidak menebak progress ketika threshold belum disetujui. Lihat `Docs/PLAYER_LEVEL_XP_PROGRESSION_RANK_DISPLAY_CAREER_HISTORY_GATE_4_2.md`. Belum ada UI/backend/runtime.
