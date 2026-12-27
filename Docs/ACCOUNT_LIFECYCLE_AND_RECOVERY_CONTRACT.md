@@ -160,3 +160,12 @@ Jangan memilih provider hanya karena gratis sementara. Periksa batas penggunaan,
 ## 13. Status implementasi
 
 Belum ada provider dipilih, endpoint dibuat, login/link/recovery UI, email/SMS delivery, backend token validation, atau pengujian reinstall/perangkat kedua. Dokumen ini hanya kontrak desain di repository. Jangan menyebut akun NusantaraFPS sudah bisa dipulihkan sebelum tes end-to-end pada perangkat nyata.
+
+
+## Addendum — Gate 0.6 operational security policy
+
+The detailed state machine, one-time linking challenge, device-change login, unlink protection, recovery case workflow, support evidence boundaries, notification/privacy rules, economy isolation, and acceptance matrix are defined in `Docs/ACCOUNT_LINKING_RECOVERY_SECURITY_GATE_0_6.md`.
+
+Important release rule: do not enable real-money TopUp, player-to-player diamond transfers, paid tournament entry, valuable prize claims, or identity rebind/unlink until server-side token verification, linking/recovery, authorization, abuse controls, and end-to-end tests have passed. Both Purchased/TopUp and TournamentPrize diamond buckets remain separately auditable and transferable under the approved Master Project rule; account recovery must not move or reclassify balances.
+
+This remains design-only. No provider-specific linking adapter, UI, endpoint, database, support operation, or runtime test exists.
