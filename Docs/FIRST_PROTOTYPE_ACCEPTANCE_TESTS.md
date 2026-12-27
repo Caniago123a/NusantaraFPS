@@ -803,3 +803,25 @@ Gate 2.7 adalah kontrak desain deployment dan cost control; pipeline, artifact, 
 - [ ] Unity/server, Android, load/soak, outage, restore dan disaster recovery tests dijalankan sebelum production.
 
 Gate 2.8 adalah kontrak reliability dan disaster recovery; monitoring, backup, failover dan recovery drill belum tersedia/terverifikasi.
+
+### AP. Security Operations, Anti-Cheat Monitoring, Fraud Detection & Player Protection Gate 2.9 (DESIGN ONLY — NOT RUN)
+
+- [ ] Client tidak dapat menetapkan movement/combat state, hit, score, result atau trusted reward.
+- [ ] Server menolak replay, stale, malformed dan cross-match command/credential.
+- [ ] Client telemetry/statistical outlier diperlakukan sebagai sinyal, bukan bukti tunggal.
+- [ ] False-positive test mencakup latency, packet loss, device performance dan accessibility.
+- [ ] Account recovery/linking, session revocation dan rate limits aman serta diaudit.
+- [ ] Transfer diamond dari kedua provenance bucket tetap diizinkan, atomic dan idempotent.
+- [ ] Provenance dapat diaudit tanpa pembatasan transfer berdasarkan sumber diamond.
+- [ ] Risk signal tidak otomatis menyita diamond atau menjatuhkan permanent sanction.
+- [ ] Purchase token, pending purchase, replay, void/refund dan retry diuji.
+- [ ] Store debit dan permanent ownership grant atomic/idempotent.
+- [ ] Tournament reward memerlukan locked roster, trusted final result dan Wallet Authority.
+- [ ] Report tidak otomatis ban; evidence, reason code, reviewer dan appeal dapat diaudit.
+- [ ] Permanent/high-impact sanction memerlukan human review dan appeal independen.
+- [ ] Staff privilege least-privilege, time-limited dan tercatat.
+- [ ] Evidence retention, privacy, redaction dan access policy disetujui.
+- [ ] Security incident dan false-positive rollback runbook dilatih.
+- [ ] Adversarial, concurrency, privacy, payment, wallet dan appeal tests lulus sebelum release.
+
+Gate 2.9 adalah kontrak desain security/player protection; anti-cheat, fraud detector, moderation dan enforcement belum tersedia/terverifikasi.
