@@ -458,3 +458,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - File checklist `Docs/FIRST_PROTOTYPE_ACCEPTANCE_TESTS.md` ditambah skenario kill/death/assist, friendly-fire, jendela assist, reset pertandingan, dan target latihan netral.
 - Source dan dokumen disimpan di branch kerja. Perubahan belum dikompilasi atau dijalankan di Unity; belum ada Play Mode, pengujian Android, uji multiplayer, maupun verifikasi statistik pada runtime.
 - Tahap berikutnya setelah validasi Unity: tampilkan K/D/A pada scoreboard/layar hasil lokal, lalu rancang penyimpanan riwayat akun dan sinkronisasi statistik hanya melalui backend tepercaya. Jangan memberi XP, koin, diamond, atau hadiah progresi berdasarkan statistik lokal yang belum tervalidasi server.
+
+
+## 35. Tampilan K/D/A pada HUD dan hasil pertandingan lokal (ditambahkan 2026-12-27)
+
+- `MobileHUDBuilder.cs` menambahkan baris statistik pemain lokal pada panel scoreboard dan baris statistik akhir pada overlay hasil.
+- `MatchHUD.cs` mengambil statistik dari `TeamDeathmatchManager.GetPlayerStats()` menggunakan `TeamIdentity` yang ditemukan pada parent player controller. Tampilan menggunakan K (kill), D (death), A (assist).
+- Jika identitas pemain lokal tidak ditemukan, manager mengembalikan statistik default nol; identitas pemain lain tidak dipilih sebagai pengganti.
+- Panel scoreboard diperbesar untuk menyediakan ruang bagi baris statistik. Posisi visual, keterbacaan pada rasio layar Android, dan interaksi sentuh tetap memerlukan pengujian Unity/perangkat.
+- Checklist penerimaan ditambah verifikasi K/D/A saat match berjalan dan pada overlay hasil.
+- Source dan dokumen tersimpan di branch kerja dan perlu di-fetch ulang untuk konfirmasi akhir. Belum ada compile Unity, Play Mode, screenshot runtime, uji Android, atau verifikasi visual. Data tetap statistik lokal sesi; belum menjadi riwayat akun/server.
+- Tahap berikutnya: rancang kontrak riwayat pertandingan dan XP sebagai data yang dikeluarkan backend tepercaya; jangan memberikan reward berdasarkan hasil lokal yang bisa dimanipulasi.
