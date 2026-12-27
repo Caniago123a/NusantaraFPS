@@ -916,3 +916,24 @@ Gate 3.3 adalah kontrak API/workflow; belum ada endpoint/backend/UI/deployment a
 - [ ] Semua tes tetap NOT RUN sampai benar-benar dijalankan.
 
 Gate 3.4 adalah kontrak desain; belum ada API/database/UI/avatar pipeline/deployment atau Unity/Android validation.
+
+
+## AV. Player search, friend discovery & social profile integration Gate 3.5 — DESIGN ONLY / NOT RUN
+
+- [ ] Search hanya mengembalikan discoverable profiles dan allowlisted fields.
+- [ ] Exact public ID/username tidak melewati privacy atau block.
+- [ ] Search tidak membocorkan account existence, provider identity, kontak, internal account ID atau moderation state.
+- [ ] Normalisasi query sama dengan Gate 3.4; Unicode/case/confusable diuji.
+- [ ] Cursor terikat query/principal/policy revision dan tidak dapat dipakai untuk scraping lintas akun.
+- [ ] Block mengalahkan discovery/interaksi tanpa mengungkap status block.
+- [ ] Friend request memakai principal verified session dan target server-resolved.
+- [ ] Duplicate, crossed, concurrent, replayed requests menghasilkan satu canonical state.
+- [ ] Accept/decline/cancel/remove memeriksa ownership, state, privacy dan block.
+- [ ] Unblock tidak menghidupkan request/friendship yang dicabut.
+- [ ] User A tidak dapat membaca/mengubah request atau friend list User B.
+- [ ] Friendship tidak otomatis memberi akses party, room, match, chat atau voice.
+- [ ] Presence/statistics/history mematuhi privacy dan sumber otoritatif.
+- [ ] Cache invalidation, rate limits, abuse detection, audit, pagination dan outage/retry diuji.
+- [ ] Semua tes tetap NOT RUN sampai backend staging dan client Android tersedia.
+
+Gate 3.5 adalah kontrak desain; belum ada search/social runtime, UI, deployment atau Unity/Android validation.
