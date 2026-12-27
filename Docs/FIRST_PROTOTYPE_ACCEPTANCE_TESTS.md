@@ -874,3 +874,24 @@ Gate 2.9 adalah kontrak desain security/player protection; anti-cheat, fraud det
 - [ ] Semua tes tetap NOT RUN sampai benar-benar dijalankan dan dicatat.
 
 Gate 3.2 adalah blueprint; belum ada schema migration yang dieksekusi, database/backend deployment, data migration atau Unity/Android validation.
+
+## AT. Account API, session/device management & secure recovery Gate 3.3 — DESIGN ONLY / NOT RUN
+
+- [ ] Provider exchange memverifikasi proof server-side dan menolak issuer/audience/expiry/nonce/environment yang salah.
+- [ ] Timeout/provider outage tidak membuat session atau identity mapping parsial.
+- [ ] Concurrent exchange tidak membuat akun/mapping ganda.
+- [ ] Refresh rotation atomic; parallel refresh/reuse aman dan terdeteksi.
+- [ ] Logout current, logout all dan revoke satu perangkat benar-benar menolak sesi di server.
+- [ ] Pemain hanya dapat melihat/mencabut sesi miliknya sendiri.
+- [ ] Session list tidak membocorkan token, IP lengkap atau fingerprint invasif.
+- [ ] Link challenge terikat account/purpose/provider, sekali pakai, expiry dan replay-safe.
+- [ ] Identity conflict ditolak tanpa auto-merge/asset transfer.
+- [ ] Guest upgrade mempertahankan account ID dan seluruh aset tepat satu kali.
+- [ ] Recovery response mencegah account enumeration; request ID saja bukan proof.
+- [ ] Recovery tidak mengubah owner, wallet, inventory, progression atau history.
+- [ ] Restricted/closed account tidak melewati policy menggunakan sesi lama.
+- [ ] Idempotency, rate limit, abuse, concurrency dan secret redaction diuji.
+- [ ] Cross-device login memulihkan akun yang sama dengan data server yang sama.
+- [ ] Seluruh tes masih NOT RUN sampai benar-benar dijalankan.
+
+Gate 3.3 adalah kontrak API/workflow; belum ada endpoint/backend/UI/deployment atau Unity/Android validation.
