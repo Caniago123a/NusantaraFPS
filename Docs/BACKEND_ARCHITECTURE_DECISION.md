@@ -58,3 +58,12 @@ Provider yang dipilih harus memenuhi semuanya:
 ## Status implementasi
 
 Dokumen ini adalah keputusan arsitektur sementara. Belum ada provider database dipilih, server function dibuat, token diverifikasi, database disiapkan, atau transfer produksi diaktifkan.
+
+
+## Addendum — Gate 0.4 technical verification (27 December 2026)
+
+Official Unity documentation now confirms a server-verifiable UGS Authentication ID token flow using the published JWKS endpoint, signature verification, and claim checks including exp, nbf, issuer, and project_id. This makes retaining UGS identity with a relational backend the lowest-disruption first POC candidate, but not a final provider decision.
+
+Official PlayFab Server AuthenticateSessionTicket requires a server-held Title Secret Key and may return PII. Evaluation Mode is limited to 1,000 lifetime unique player accounts and excludes Multiplayer Servers; MPS requires usage-based billing.
+
+UGS anonymous identities remain unrecoverable cross-device when the session token is lost and no portable identity is linked. No provider, sandbox, verifier, deployment, or runtime test has been performed. Unity 6.3 resolved package compatibility remains unverified because the repository branch tree lacks Packages/packages-lock.json.
