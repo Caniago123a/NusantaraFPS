@@ -178,3 +178,16 @@ Any future public-profile feature must use a public-safe player reference, retur
 Display-name changes must be a server-authorized operation bound to the authenticated game session. The backend must normalize and validate the proposed name, enforce uniqueness and moderation, apply abuse/rate controls, and return the canonical accepted value. A client-side `PlayerDisplayNameValidator` is only immediate UI feedback; it does not reserve a name, prove uniqueness, moderate content, or authorize a change. The backend must explicitly define normalization, case-folding, allowed Unicode/character policy, reserved names, rename limits/cooldowns, and conflict/error behavior before any mutation endpoint is designed.
 
 No rename endpoint, cooldown duration, public-profile endpoint, privacy visibility default, or server normalization algorithm is specified by this draft. The current client validator's ASCII letters/digits/underscore policy is a local implementation detail and must not silently become the final product-wide name policy without product approval.
+
+
+### Account identity isolation and session lifecycle security (Section 114)
+
+The provider credential, canonical internal account owner, and Nusantara game session are three distinct security layers. Provider proof is accepted only at the approved provider-verification/exchange boundary. Every protected profile/leaderboard request must authenticate with a valid Nusantara-issued game-session credential; a provider token, public player reference, username, display name, room code, or client-supplied account ID is never a fallback credential or ownership proof.
+
+The backend derives the owner from the verified game session on every protected request and enforces account lifecycle/restriction. Provider subject mapping to internal `game_account_id` must be unique and atomic. Linking conflicts must fail safely; never auto-merge accounts or move wallet, inventory, progression, match history, or tournament history.
+
+Client account switching is an isolation concern, not an authorization mechanism. After a confirmed principal change or logout, the client must cancel/supersede outstanding account-scoped reads, prevent late responses from the previous account overwriting the current screen, and clear previous-account private in-memory/cache snapshots. A timeout, empty response, or network failure must not be treated as a successful logout, guest state, recovery, or account switch.
+
+Logout must follow the approved server revocation contract and then clear local credentials safely. Local credential deletion alone does not prove server-side revocation. Refresh rotation, expiry, replay/reuse response, session-family revocation, device limits, and step-up requirements remain server-owned and must be defined by the selected provider/backend contract. Never log provider proofs, game-session credentials, Authorization headers, linking/recovery challenges, or recovery proofs.
+
+These are security requirements only. No new endpoint, token format, lifetime, refresh grace period, MFA policy, recovery channel, device limit, or rate-limit value is defined by this draft.
