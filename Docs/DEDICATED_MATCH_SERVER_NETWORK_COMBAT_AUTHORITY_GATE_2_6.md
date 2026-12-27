@@ -239,3 +239,8 @@ Dedicated server validates legal movement, weapon, ammo, cooldown, hit and state
 ## Addendum — Match history provenance and finalized participant records Gate 4.3
 
 Dedicated Match Server hanya memasok event combat kepada Match Authority melalui authenticated server event stream. Gate 4.3 boleh membaca match/participant records setelah Match Authority memvalidasi dan memfinalisasi hasil. Client telemetry, screenshot scoreboard, local history dan event stream yang tidak tervalidasi tidak boleh menjadi match history atau performance aggregate. Jika hasil void/dispute/correction, state harus eksplisit dan projection mengikuti revision resmi; timeline tidak menentukan winner. Lihat `Docs/PLAYER_CAREER_TIMELINE_MATCH_HISTORY_SEASON_RECORDS_PERFORMANCE_OVERVIEW_GATE_4_3.md`. Tidak ada match server atau history runtime baru.
+
+
+## Addendum — Rating update requires finalized authoritative result Gate 4.5
+
+Dedicated Match Server hanya memasok authenticated simulation events; Match Authority memvalidasi dan memfinalisasi match result. Rating Authority tidak boleh membaca client scoreboard, telemetry atau local result sebagai sumber rating. Roster ranked 5v5 harus terkunci 10 akun unik manusia dengan faction assignment authoritative. Disconnect, crash, remake, draw, dispute dan void memerlukan policy eksplisit sebelum rating update. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada rating runtime.
