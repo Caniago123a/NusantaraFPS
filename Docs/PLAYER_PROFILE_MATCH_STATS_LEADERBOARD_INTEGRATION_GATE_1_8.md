@@ -183,3 +183,8 @@ No rating formula, thresholds, season calendar, rank tier or privacy default is 
 ## Addendum — Profile discovery and privacy boundary Gate 3.4
 
 Profile discovery harus mengonsumsi canonical privacy dan block state Gate 2.1. Public profile hanya mengembalikan allowlisted fields; block mengalahkan discovery dan interaksi tanpa mengungkap status block atau reporter. Username/public ID bukan credential. Lihat `Docs/PLAYER_PROFILE_PUBLIC_ID_USERNAME_AVATAR_PRIVACY_GATE_3_4.md`. Tidak ada discovery/profile runtime yang dibuat.
+
+
+## Addendum — Engagement statistics source boundary Gate 3.9
+
+Mission engagement analytics must not become authoritative match statistics or leaderboard input. Only finalized trusted Match Authority results update competitive profile/statistics; daily check-in, mission claims and notification clicks do not modify K/D/A, rank, win/loss or leaderboard values. Lihat `Docs/PLAYER_RETENTION_DAILY_LOGIN_DAILY_WEEKLY_MISSIONS_ENGAGEMENT_GATE_3_9.md`. Tidak ada profile/leaderboard runtime change.
