@@ -979,3 +979,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Recovery tidak boleh mengungkap account existence atau mengandalkan public ID/screenshot; proses tidak mengubah wallet, inventory, progression atau history.
 - Provider, session lifetime/device limits, recovery factors, MFA, unlink, rate limits, retention dan SLA masih terbuka.
 - Gate 3.3 kontrak saja. Endpoint, backend, UI, provider, deployment dan Unity/Android test belum tersedia/terverifikasi.
+
+
+## 81. Gate 3.4 — Player Profile, Public Player ID, Username, Avatar & Privacy Settings (27 Desember 2026)
+
+- Dokumen baru: `Docs/PLAYER_PROFILE_PUBLIC_ID_USERNAME_AVATAR_PRIVACY_GATE_3_4.md`.
+- Memisahkan `game_account_id` internal, `public_player_id` publik, username dan display name. Public ID/username bukan credential, bukan otorisasi, dan bukan owner key aset.
+- Public ID diterbitkan server, opaque dan unik; kebijakan rotasi masih terbuka. Username uniqueness scope, normalisasi Unicode/case, panjang, reserved names, rename cooldown/fee dan moderasi belum diputuskan.
+- Profil publik memakai allowlist; provider identity, kontak, recovery/session, payment token dan bukti moderasi tetap privat.
+- Avatar katalog menjadi jalur awal; upload bebas dan URL arbitrer tidak diizinkan sebelum pipeline moderasi/privasi/biaya disetujui.
+- Privacy settings untuk discovery, friend request, presence, profile dan history harus server-owned; default dan granularitas masih terbuka. Block Gate 2.1 tetap mengalahkan discovery/interaksi dan tidak membocorkan status block.
+- Statistik hanya dibaca dari Gate 1.8/Match Authority; faksi GARUDA/RAJAWALI tetap assignment match, bukan identitas permanen akun.
+- Gate 3.4 kontrak saja. Tidak ada API/database/username service/avatar pipeline/privacy UI/moderation console/deployment atau Unity/Android test.
