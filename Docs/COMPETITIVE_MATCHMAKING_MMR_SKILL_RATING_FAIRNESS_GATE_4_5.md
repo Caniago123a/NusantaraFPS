@@ -201,3 +201,8 @@ Gate 4.6 menggunakan Rating Authority Gate 4.5 untuk MMR, provisional state dan 
 ## Addendum — MMR/division are not reward fulfillment authority Gate 4.7
 
 Rating Authority memasok state MMR/division yang authoritative dan versioned, tetapi tidak mengeluarkan item, XP atau diamond. Reward hanya mengikuti source finalization dan catalog policy Gate 4.7; division/rating tidak boleh client-submitted. Corrections mengikuti audited source revision dan owning reward authority. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada reward runtime.
+
+
+## Addendum — Rating state across competitive seasons Gate 4.8
+
+Rating Authority harus membuat state season baru berdasarkan versioned policy yang disetujui; season rollover tidak boleh diam-diam mengubah historical rating/standings. Soft reset/carryover formula, placement dan decay masih open. Rank decay tidak aktif sampai policy terpisah disetujui. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada rating reset runtime.
