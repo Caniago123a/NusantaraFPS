@@ -1,6 +1,6 @@
 # Unity wallet client integration plan
 
-**Status:** authenticated client orchestration seam added; no concrete HTTP transport, production URL, selected provider adapter, backend, or live wallet service exists.
+**Status:** authenticated client orchestration seam and Unity Authentication token adapter added at source level; no concrete HTTP transport, production URL, backend, or live wallet service exists.
 
 ## Intended dependency direction
 
