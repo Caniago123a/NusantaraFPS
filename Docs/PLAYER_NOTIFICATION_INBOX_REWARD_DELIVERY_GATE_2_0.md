@@ -197,3 +197,8 @@ Daily/weekly mission reminders and completion notices are informational only. No
 ## Addendum — Tournament event notices and participant coordination Gate 5.10
 
 Tournament official notices are sourced from committed Tournament/Tournament Season Authority transitions and delivered through Gate 2.0 durable inbox/outbox. Delivery is idempotent per recipient and notice/source revision; push remains best-effort and must not contain sensitive dispute, account, payment or anti-cheat data. Read/open/acknowledge is presentation state only and cannot imply participant consent, check-in, lobby admission, dispute action or reward claim. Deep links reauthenticate and reauthorize through the owning domain. Team audience is checked against current event roster revision; notification cannot grant chat/voice membership or mutate tournament state. No worker/provider/UI is implemented.
+
+
+## Addendum — Mobile inbox privacy and offline behavior Gate 5.12
+
+Inbox cache must be scoped to authenticated account and privacy policy, cleared on logout/account switch, and must not contain session credentials, payment secrets, recovery material or private moderation evidence. Push is only a hint; opening the app fetches authoritative current state. Read state is presentation metadata; offline cache cannot claim delivery, consent, reward or event action. No Android implementation or benchmark is implied.
