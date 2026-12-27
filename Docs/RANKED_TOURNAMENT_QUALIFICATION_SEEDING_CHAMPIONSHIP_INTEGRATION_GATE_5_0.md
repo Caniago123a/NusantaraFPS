@@ -118,3 +118,8 @@ Gate 5.1 follows Gate 5.0 qualification and seeding. Qualification does not crea
 ## Addendum — Tournament bracket and match flow Gate 5.2
 
 Qualification/seed and registration/roster lock are prerequisites only. Gate 5.2 creates versioned match slots and schedule but does not change source season standings, MMR or qualification eligibility. Tournament Authority alone advances the bracket from trusted finalized match results. No runtime is implemented.
+
+
+## Addendum — Ranked qualification and Tournament Series separation Gate 5.7
+
+Ranked qualification/season snapshots under Gate 5.0 remain distinct from multi-event Tournament Championship Series standings. Tournament Series points cannot feed Ranked MMR or ranked leaderboard unless a separate approved policy explicitly defines a future integration. No cross-system rating or points conversion is created.
