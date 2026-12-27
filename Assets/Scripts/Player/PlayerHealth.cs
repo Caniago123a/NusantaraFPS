@@ -96,8 +96,13 @@ public class PlayerHealth : MonoBehaviour, ICombatantHealth
 
     private bool IsSpawnSafe(Transform point)
     {
+        return point != null && IsSpawnPositionSafe(point.position);
+    }
+
+    private bool IsSpawnPositionSafe(Vector3 position)
+    {
         // Keep the player capsule clear of nearby level geometry.
-        Vector3 clearanceCenter = point.position + Vector3.up * 0.9f;
+        Vector3 clearanceCenter = position + Vector3.up * 0.9f;
         if (Physics.CheckSphere(clearanceCenter, 0.4f, Physics.DefaultRaycastLayers,
             QueryTriggerInteraction.Ignore))
             return false;
@@ -117,7 +122,7 @@ public class PlayerHealth : MonoBehaviour, ICombatantHealth
             if (otherHealth != null && otherHealth.IsDead)
                 continue;
 
-            if ((other.transform.position - point.position).sqrMagnitude < minimumDistanceSquared)
+            if ((other.transform.position - position).sqrMagnitude < minimumDistanceSquared)
                 return false;
         }
 
@@ -128,30 +133,59 @@ public class PlayerHealth : MonoBehaviour, ICombatantHealth
     {
         if (characterController != null) characterController.enabled = false;
 
-        yield return new WaitForSeconds(respawnDelay);
-
-        // A finished match must not bring eliminated players back into combat.
-        if (matchManager != null && matchManager.IsFinished)
+        while (true)
         {
+            yield return new WaitForSeconds(Mathf.Max(0.1f, respawnDelay));
+
+            // A finished match must not bring eliminated players back into combat.
+            if (matchManager != null && matchManager.IsFinished)
+            {
+                respawnRoutine = null;
+                yield break;
+            }
+
+            Transform point = FindTeamSpawnPoint();
+            Vector3 spawnPosition;
+            Quaternion spawnRotation;
+            bool hasSafeSpawn = point != null;
+
+            if (hasSafeSpawn)
+            {
+                spawnPosition = point.position;
+                spawnRotation = point.rotation;
+            }
+            else if (respawnPoint != null && IsSpawnSafe(respawnPoint))
+            {
+                spawnPosition = respawnPoint.position;
+                spawnRotation = respawnPoint.rotation;
+                hasSafeSpawn = true;
+            }
+            else if (IsSpawnPositionSafe(initialPosition))
+            {
+                spawnPosition = initialPosition;
+                spawnRotation = initialRotation;
+                hasSafeSpawn = true;
+            }
+            else
+            {
+                // Fail closed: remain dead and retry later rather than placing
+                // the player at an unchecked fallback location.
+                continue;
+            }
+
+            if (!hasSafeSpawn)
+                continue;
+
+            transform.SetPositionAndRotation(spawnPosition, spawnRotation);
+            CurrentHealth = Mathf.Max(1, maxHealth);
+            IsDead = false;
+
+            if (matchManager != null && teamIdentity != null)
+                matchManager.RegisterPlayerRespawned(teamIdentity);
+
+            if (characterController != null) characterController.enabled = true;
             respawnRoutine = null;
             yield break;
         }
-
-        Transform point = FindTeamSpawnPoint();
-        if (point == null)
-            point = respawnPoint;
-
-        transform.SetPositionAndRotation(
-            point != null ? point.position : initialPosition,
-            point != null ? point.rotation : initialRotation);
-
-        CurrentHealth = Mathf.Max(1, maxHealth);
-        IsDead = false;
-        // Allow exactly one new elimination after this player's respawn.
-        if (matchManager != null && teamIdentity != null)
-            matchManager.RegisterPlayerRespawned(teamIdentity);
-
-        if (characterController != null) characterController.enabled = true;
-        respawnRoutine = null;
     }
 }
