@@ -684,3 +684,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Match biasa tidak memberi diamond. Hadiah turnamen harus berasal dari award final tepercaya.
 - Aturan diamond tetap: Purchased/TopUp dan TournamentPrize dicatat terpisah untuk audit, tetapi keduanya dapat ditransfer antarpemain.
 - Gate 0.8 adalah desain dan acceptance contract. Dedicated server, authoritative combat, anti-cheat runtime, settlement turnamen, dan pengujian online belum diimplementasikan.
+
+
+## 56. Tournament Integrity & Prize Protection — Gate 0.9 (27 Desember 2026)
+
+- Dokumen baru `Docs/TOURNAMENT_INTEGRITY_PRIZE_PROTECTION_GATE_0_9.md` menetapkan lifecycle turnamen, publikasi aturan, eligibility, pendaftaran, roster lock, bracket, hasil, placement, MVP, masa sanggah, sengketa, dan settlement hadiah.
+- Turnamen Reguler tetap memiliki rencana biaya Rp5.000 per pemain; Guild War Rp25.000 per guild/tim. Angka tersebut adalah rancangan produk, bukan pembayaran aktif.
+- Hadiah podium berupa Diamond Turnamen yang jumlahnya harus diumumkan sebelum pendaftaran. Anggaran hadiah berasal dari alokasi operator, bukan janji pembagian otomatis biaya pendaftaran.
+- Hasil turnamen hanya berasal dari match authority Gate 0.8. Tournament service tidak boleh mengubah wallet langsung.
+- Hadiah dikirim setelah hasil final dan masa sanggah selesai, menggunakan award ID unik dan idempotency ke wallet pada bucket TournamentPrize.
+- Aturan diamond tetap: Purchased/TopUp dan TournamentPrize dicatat terpisah untuk audit, tetapi keduanya dapat ditransfer antarpemain dengan provenance terjaga.
+- Paid tournament/entry fee tidak boleh diaktifkan sebelum pemeriksaan tertulis kebijakan Google Play, penyedia pembayaran, dan hukum Indonesia.
+- Gate 0.9 masih desain. Backend turnamen, bracket, UI/admin, pembayaran, award settlement, dan tes end-to-end belum ada.
