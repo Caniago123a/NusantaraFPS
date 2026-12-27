@@ -171,3 +171,19 @@ These are acceptance cases only. No automated test, backend transaction, wallet 
 - [ ] Client cannot directly change wallet balances or treat a locally submitted match result as a diamond award.
 
 These are source-contract acceptance cases only. No automated tests, wallet backend, Google Play Billing, transfer service, Unity compile, Play Mode, or Android test has been executed.
+
+
+### J. Player-to-player diamond transfer DTO checks (model-level; NOT RUN)
+
+- [ ] A transfer request accepts a valid request ID, recipient player ID, either valid provenance bucket, and a positive amount.
+- [ ] Empty/overlong/invalid-character request or recipient IDs, invalid bucket enums, zero amount, and negative amount are rejected.
+- [ ] The request has no sender ID, account ID, client balance, client price, or client transaction ID; sender identity is resolved from the authenticated session.
+- [ ] Both Purchased (TopUp-origin) and TournamentPrize buckets are accepted as transfer sources.
+- [ ] An accepted response requires a valid transaction ID, no error code, and a valid updated sender wallet.
+- [ ] A rejected response requires an error code and cannot claim a transaction ID.
+- [ ] An invalid optional wallet in a rejected response is rejected.
+- [ ] Backend verifies recipient, self-transfer policy, available balance, limits, risk checks, and idempotency.
+- [ ] Backend commits sender debit and recipient credit atomically while preserving source provenance; retry cannot duplicate either side (backend integration test required).
+- [ ] Client does not show success or alter wallet state before a valid authenticated service response.
+
+These are DTO/source-contract cases only. No automated tests, backend transfer endpoint, database transaction, transfer UI, Unity compile, Play Mode, or Android test has been executed.
