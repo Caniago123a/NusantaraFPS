@@ -106,3 +106,21 @@ Record all of the following in a dated test report:
 **NOT RUN — no Unity Editor compilation, scene-builder execution, Play Mode test, model test run, Android device test, or APK build is claimed by this document.**
 
 Next milestone: complete sections A–D on the first greybox scene, fix blocking defects, then run section E as automated EditMode tests where the project test setup permits. Only after the local vertical slice passes should production map-scene work expand beyond the first prototype.
+
+
+## G. Inventory and equipment contract checks (model-level; NOT RUN)
+
+- [ ] A valid inventory can represent cosmetic asset ownership and permanent store item ownership separately.
+- [ ] A cosmetic asset ID alone does not grant ownership of an attribute-equipment store item.
+- [ ] Duplicate or malformed permanent store item IDs are rejected.
+- [ ] An attribute equipment item not present in permanent store ownership is rejected by loadout validation.
+- [ ] A Cosmetic catalog item cannot be equipped in an attribute-equipment loadout.
+- [ ] An AttributeEquipment catalog item cannot be equipped in a cosmetic-only loadout.
+- [ ] An unavailable attribute equipment item is rejected.
+- [ ] Attribute equipment outside Outfit, Headgear, Backpack, Gloves, or Footwear is rejected.
+- [ ] Two attribute equipment items assigned to the same category are rejected by the current one-item-per-category loadout model.
+- [ ] Bonus values above 5%, negative values, NaN, Infinity, invalid source item IDs, and duplicate stats on one catalog item are rejected.
+- [ ] Different valid equipped items can each retain their own per-item bonus without a combined 5% validation cap.
+- [ ] Missing new ownership data fails closed and does not create ownership.
+
+These are source-contract acceptance cases only. No automated test runner or Unity compilation has been executed for this update.
