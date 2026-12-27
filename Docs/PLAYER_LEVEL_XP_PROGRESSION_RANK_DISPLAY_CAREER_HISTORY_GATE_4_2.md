@@ -149,3 +149,8 @@ XP source weights/amounts; cumulative tier thresholds; commendation conditions; 
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests — not run.
 
 **Gate 4.2 is documentation and integration contract only. No live XP progression UI, career history service or rank runtime is claimed.**
+
+
+## Addendum — Cross-domain career timeline boundary Gate 4.3
+
+Progression history dari Gate 4.2 dapat ditampilkan sebagai satu kategori timeline melalui referensi event Progression Authority yang sudah committed. Career timeline tidak boleh mengubah XP, tier, reward claim atau menghapus event progression. Lifetime progression history tetap terpisah dari season match statistics; season rollover tidak mereset career progression. Lihat `Docs/PLAYER_CAREER_TIMELINE_MATCH_HISTORY_SEASON_RECORDS_PERFORMANCE_OVERVIEW_GATE_4_3.md`. Tidak ada timeline service atau UI runtime.
