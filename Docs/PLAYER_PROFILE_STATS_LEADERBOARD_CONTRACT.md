@@ -152,3 +152,8 @@ See `Docs/PLAYER_PROFILE_MATCH_STATS_LEADERBOARD_INTEGRATION_GATE_1_8.md`.
 - Public profile and leaderboard must not expose internal account IDs, provider subject, tokens, device/IP, recovery evidence or wallet/payment data.
 - Tournament profile records require finalized tournament results after dispute resolution; wallet prize settlement remains separate.
 - Gate 1.8 is design only. No APIs, database, trusted event pipeline, leaderboard calculator, UI or tests are implemented.
+
+
+## Addendum — Notification and inbox privacy Gate 2.0
+
+Player inbox is a private, account-scoped read model. Notification IDs and public player IDs are not authorization credentials. Inbox reads, read receipts, dismissal and device-token operations require a verified session resolved to the internal account. Push payloads contain only minimal opaque routing metadata; sensitive profile, wallet, purchase, recovery or private match data must be fetched from its owning authorized domain. Notifications do not modify profile, match statistics, rank, wallet, inventory or mission progress. See `Docs/PLAYER_NOTIFICATION_INBOX_REWARD_DELIVERY_GATE_2_0.md`. No inbox API, push provider or UI is implemented by this addendum.
