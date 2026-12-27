@@ -210,3 +210,8 @@ Risiko leaderboard meliputi win trading, boosting, collusion, smurfing, queue/re
 ## Addendum — MMR manipulation, boosting and rating abuse Gate 4.5
 
 Threat model rating meliputi boosting, win trading, collusion, smurf/alternate accounts, intentional feeding/losses, queue dodging, party manipulation, disconnect abuse dan region hopping. Rating update hanya dari trusted finalized Match Authority result dan harus idempotent/auditable. Risk signals hanya memicu investigasi; tidak menjadi bukti tunggal untuk permanent sanction atau irreversible rating confiscation. Koreksi perlu source evidence, authorized actor, policy revision, audit dan appeal. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada anti-cheat/rating runtime baru.
+
+
+## Addendum — Ranked eligibility, disconnect and sanction safeguards Gate 4.6
+
+Ranked eligibility harus membaca canonical account/moderation state dari owning authority; risk score tidak boleh sendirian dianggap bukti atau memicu permanent ranked ban. Disconnect/server outage, forfeit, remake, no-contest dan rating correction memerlukan authoritative terminal state dari Match Authority serta audit/appeal policy. Public rank tidak boleh mengungkap private anti-cheat evidence. Lihat `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`. Tidak ada ranked enforcement runtime.
