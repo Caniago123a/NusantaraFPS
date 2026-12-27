@@ -95,3 +95,12 @@ The cosmetic loadout now rejects catalog entries that are not Cosmetic, are unav
 - `Assets/Scripts/Player/NusantaraCosmeticLoadout.cs`: enforces cosmetic type, category, and availability for cosmetic slots.
 
 These source changes have not been compiled or tested in Unity. Backend schema migration, server equip endpoint, runtime stat application, UI, and Android tests remain outstanding.
+
+
+## Purchase DTO validation foundation
+
+- `NusantaraStorePurchaseRequest.TryValidate` accepts only a bounded request ID and item ID. The client request contains no account ID, price, diamond balance, ownership flag, or attribute values.
+- `NusantaraStorePurchaseResult.TryValidate` checks response shape: a successful result must include a transaction ID, nonnegative remaining balance, no error code, and a structurally valid updated inventory snapshot. A rejected result must include an error code.
+- These checks validate data shape only. They do not authenticate a server, prove payment, debit a wallet, grant ownership, or prevent replay by themselves.
+- The trusted backend must still authenticate the account from session context, load the live catalog and wallet, verify availability and duplicate ownership, enforce request idempotency, and commit wallet deduction plus permanent ownership atomically.
+- A caller must not grant an item or display purchase success until an authenticated store service returns a valid accepted result.
