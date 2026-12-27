@@ -4,7 +4,8 @@
   "references": [
     "NusantaraFPS.Contracts",
     "NusantaraFPS.Economy",
-    "Unity.Services.Authentication"
+    "Unity.Services.Authentication",
+    "Unity.Services.Core"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
