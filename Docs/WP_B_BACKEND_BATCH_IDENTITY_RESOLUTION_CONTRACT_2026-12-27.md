@@ -196,3 +196,16 @@ Not implemented:
 
 ## Next step
 Audit the existing Backend/ artifacts and align this contract with the already planned wallet/account schema without introducing a second account system. Then choose a low-cost backend architecture only after its free-tier limits, secrets handling, and server authority requirements are understood.
+
+
+##  Existing wallet contract alignment (audit addendum)
+The existing `Docs/DIAMOND_WALLET_BACKEND_API.md` already requires the wallet backend to derive the authenticated sender from a verified token and rejects client-provided sender identity for authorization. Its conceptual `wallet_balances.player_id`, `diamond_ledger.player_id`, and `diamond_transfers.sender_player_id/recipient_player_id` fields are not yet formally defined as either Unity Player IDs or Nusantara Account IDs.
+
+To avoid creating a second account system:
+- Treat Nusantara Account ID as the canonical owner key for wallet balances, ledger entries, profiles, progression, and other durable game-owned data.
+- Keep Unity Player ID in the dedicated identity mapping table and use it only as the external authentication principal.
+- Before any wallet database migration or endpoint implementation, explicitly revise the wallet schema contract so its durable owner fields reference Nusantara Account ID (for example, rename conceptual player_id columns to account_id or document a precise compatibility mapping).
+- Resolve transfer recipients to a Nusantara Account ID on the server; do not let clients choose an arbitrary Unity Player ID as a wallet owner key.
+- Do not create a second wallet/account identity table with competing ownership semantics. Reuse one canonical account record and link one or more supported authentication identities only under an explicit linking policy.
+- No existing wallet schema was changed by this audit; this is a contract alignment decision to be applied before backend implementation.
+
