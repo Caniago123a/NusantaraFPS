@@ -1,0 +1,20 @@
+{
+  "name": "NusantaraFPS.Player",
+  "rootNamespace": "NusantaraFPS.Player",
+  "references": [
+    "NusantaraFPS.Contracts",
+    "NusantaraFPS.Combat",
+    "NusantaraFPS.Economy",
+    "Unity.Services.Authentication",
+    "Unity.Services.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

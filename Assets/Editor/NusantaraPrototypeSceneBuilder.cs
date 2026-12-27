@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -17,6 +18,7 @@ public static class NusantaraPrototypeSceneBuilder
 
         GameObject world = new GameObject("Prototype Village World");
         world.AddComponent<PrototypeVillageBuilder>();
+        CreateTeamSpawnPoints();
         new GameObject("Match Manager").AddComponent<TeamDeathmatchManager>();
         new GameObject("Enemy Spawner").AddComponent<PrototypeEnemySpawner>();
 
@@ -27,8 +29,9 @@ public static class NusantaraPrototypeSceneBuilder
         controller.height = 1.8f;
         controller.radius = 0.35f;
         PlayerMobileController movement = player.AddComponent<PlayerMobileController>();
-        player.AddComponent<PlayerHealth>();
+        // Add identity before health: PlayerHealth caches TeamIdentity in Awake.
         player.AddComponent<TeamIdentity>();
+        player.AddComponent<PlayerHealth>();
         PlayerWeapon weapon = player.AddComponent<PlayerWeapon>();
         MobileHUDBuilder hud = player.AddComponent<MobileHUDBuilder>();
 
@@ -65,13 +68,52 @@ public static class NusantaraPrototypeSceneBuilder
 
         string path = folder + "/Prototype_DesaNusantara.unity";
         EditorSceneManager.SaveScene(scene, path);
-        EditorBuildSettings.scenes = new[]
+        // Preserve existing scenes in Build Settings; only append this prototype if absent.
+        List<EditorBuildSettingsScene> buildScenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        bool alreadyListed = false;
+        foreach (EditorBuildSettingsScene buildScene in buildScenes)
         {
-            new EditorBuildSettingsScene(path, true)
-        };
+            if (buildScene != null && buildScene.path == path)
+            {
+                alreadyListed = true;
+                break;
+            }
+        }
+
+        if (!alreadyListed)
+        {
+            buildScenes.Add(new EditorBuildSettingsScene(path, true));
+            EditorBuildSettings.scenes = buildScenes.ToArray();
+        }
         AssetDatabase.SaveAssets();
         Debug.Log("NusantaraFPS prototype scene created: " + path);
         EditorUtility.DisplayDialog("NusantaraFPS", "Scene prototipe berhasil dibuat. Buka Assets/Scenes/Prototype_DesaNusantara.unity. HUD sentuh dibuat otomatis; skor TDM dan bot latihan sudah dipasang; seluruh gameplay tetap perlu diuji.", "OK");
+    }
+
+    private static void CreateTeamSpawnPoints()
+    {
+        GameObject root = new GameObject("Team Spawn Points");
+        float[] xPositions = { -16f, -8f, 0f, 8f, 16f };
+
+        for (int i = 0; i < xPositions.Length; i++)
+        {
+            CreateSpawnPoint(root.transform, "Garuda Spawn " + (i + 1),
+                new Vector3(xPositions[i], 1.1f, -31f), Quaternion.LookRotation(Vector3.forward),
+                GameTeam.Garuda);
+            CreateSpawnPoint(root.transform, "Rajawali Spawn " + (i + 1),
+                new Vector3(xPositions[i], 1.1f, 31f), Quaternion.LookRotation(Vector3.back),
+                GameTeam.Rajawali);
+        }
+    }
+
+    private static void CreateSpawnPoint(Transform parent, string objectName,
+        Vector3 position, Quaternion rotation, GameTeam team)
+    {
+        GameObject point = new GameObject(objectName);
+        point.transform.SetParent(parent);
+        point.transform.SetPositionAndRotation(position, rotation);
+        TeamSpawnPoint marker = point.AddComponent<TeamSpawnPoint>();
+        marker.SetTeam(team);
     }
 }
 #endif

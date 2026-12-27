@@ -14,12 +14,14 @@ A starter foundation for a mobile-first-person-shooter project targeting Android
 - Damage-to-elimination scoring for opposing team members, including bot eliminations
 - Basic player respawn after elimination and automatic red-bot respawning
 - Prototype spawner that creates four simple red-team bots for testing
-- Optional UGUI scoreboard component (`MatchHUD`) for score, timer, and match result
+- Optional UGUI scoreboard component (MatchHUD) for score, timer, and match result
 - Mobile fire-button bridge
+- Initial Unity Multiplayer Services package dependency
+- Initial room service code for creating and joining 10-player sessions with optional password and Relay
 
 ## Current project status
 
-This is a code and configuration scaffold, **not yet a complete playable or tested game**. The repository still needs a Unity scene, prefabs, UI layout, models, animations, audio, enemy setup, multiplayer networking, and Android build settings. No APK has been built or device-tested.
+This is a code and configuration scaffold, **not yet a complete playable or tested game**. The repository still needs a Unity scene, prefabs, UI layout, models, animations, audio, enemy setup, gameplay networking, and Android build settings. No APK has been built or device-tested.
 
 ## First scene setup in Unity 6.3 LTS
 
@@ -35,39 +37,20 @@ This is a code and configuration scaffold, **not yet a complete playable or test
 
 ## Prototype scene generation
 
-The repository now includes a first greybox environment builder and an Editor menu tool:
+The repository includes a first greybox environment builder and an Editor menu tool. In Unity 6.3, wait for scripts to import, choose **NusantaraFPS > Build First Prototype Scene**, then open Assets/Scenes/Prototype_DesaNusantara.unity. This remains a greybox prototype and requires Editor and touchscreen testing.
 
-1. Open the project in Unity 6.3 LTS.
-2. Wait for scripts and packages to import.
-3. In the Unity menu, choose **NusantaraFPS > Build First Prototype Scene**.
-4. Open `Assets/Scenes/Prototype_DesaNusantara.unity` and press Play.
-5. The prototype creates a simple village layout from Unity primitives, a player, a camera, a directional light, a practice target, and a generated touch HUD (left movement joystick, right-side look area, fire button, and live TDM scoreboard).
-6. This is still a greybox prototype, not a finished game. The generated touch controls are wired in code but must be tested on a real touchscreen. Enemy AI placement, art, audio, TDM bot balance, respawn timing, audio, scoreboard layout, and Android performance still need integration and testing.
-
-The map data catalog contains all 18 planned map IDs. `MapSelectionManager` can load map scenes after those scenes are created and added to Build Settings. The five tournament environments remain fictional regional-inspired arenas and do not recreate disaster sites.
+The map data catalog contains all 18 planned map IDs. MapSelectionManager can load map scenes after those scenes are created and added to Build Settings. The five tournament environments remain fictional regional-inspired arenas and do not recreate disaster sites.
 
 ## Android preparation
 
 In Unity Hub, install Unity 6.3 LTS with Android Build Support, Android SDK & NDK Tools, and OpenJDK. In Unity, switch the build platform to Android and configure the package identifier, orientation, minimum API level, and quality settings before testing on a device.
 
-## Important limitations
-
-The scripts are starter components. Mobile input events, scene references, colliders, UI raycast settings, bot behavior, respawn logic, scoreboard layout, UI raycast settings, and gameplay balance must be tested in the Unity Editor. Enemy movement is deliberately simple and does not use NavMesh pathfinding.
-
-
-## Rancangan map Nusantara
-
-Rancangan konten 18 map telah dicatat di [Docs/MAP_DESIGN.md](Docs/MAP_DESIGN.md):
-- 13 map utama yang terinspirasi sejarah dan lanskap dari berbagai wilayah Indonesia.
-- 5 arena turnamen fiksi yang terinspirasi lanskap regional.
-
-Map Aceh menggunakan konsep **Kota Bersejarah Banda Aceh**, bukan masjid atau tempat ibadah. Tempat ibadah dan lokasi memorial tidak dijadikan arena baku tembak. Dokumen tersebut masih berupa rancangan; map 3D dan scene Unity belum dibuat atau diuji.
-
-
-## Respawn prototype
-
-The prototype now restores the player after a short delay at the original spawn position (or an assigned respawn point), and the red-team spawner replaces eliminated bots while the match is active. Bot eliminations against the player also add a point to the red team. These are starter rules only: spawn protection, multiple spawn locations, anti-spawn-camping, and full match lifecycle handling remain future work.
-
 ## Online multiplayer roadmap
 
-The current project is **not online multiplayer yet**. Global play requires a networking solution, authoritative match server/host, matchmaking, player accounts or platform identity, latency handling, and server-side anti-cheat measures. This should be added only after the offline Android prototype is stable and tested.
+The online target is **5v5 global Quick Match plus Create Room / Join Room**. The first room service code is in `Assets/Scripts/Multiplayer/NusantaraRoomService.cs`; it provides service initialization, anonymous sign-in, session creation with Relay, public/private room selection, optional password, join code joining, and leave. The room capacity is 10.
+
+**Online multiplayer is not implemented end-to-end or tested yet.** This service does not create the UI, synchronize FPS movement/weapons, implement team balancing, Matchmaker Quick Match, or provide an authoritative dedicated server. Unity Editor package resolution, service configuration, and Android network testing are still required. No APK has been built or device-tested.
+
+## Tournament and diamond economy design
+
+The initial proposed store pack is **50 diamonds for Rp5.000**. Both Top-Up and Tournament Reward diamonds are planned to be transferable in-game while preserving their source buckets. Product rules are documented in `Docs/TOURNAMENT_AND_DIAMOND_ECONOMY.md`; the conceptual secure backend API, atomic transfer flow, and ledger requirements are documented in `Docs/DIAMOND_WALLET_BACKEND_API.md`. These are planning documents and DTO scaffolding only: payments, backend wallet, transfers, brackets, and automated prizes are not implemented or enabled.

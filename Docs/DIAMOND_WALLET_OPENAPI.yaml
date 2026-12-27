@@ -1,0 +1,222 @@
+openapi: 3.1.0
+info:
+  title: NusantaraFPS Diamond Wallet API
+  version: 1.0.0-draft
+  description: |
+    Draft contract only. No production server or endpoint currently exists.
+    The authenticated server is authoritative for identity, balances and ledger.
+servers:
+  - url: https://wallet-api.example.invalid
+    description: Placeholder only; replace after backend deployment.
+security:
+  - bearerAuth: []
+paths:
+  /v1/wallet:
+    get:
+      operationId: getMyWallet
+      summary: Get the authenticated player's wallet
+      description: The player identity is derived from the verified access token. No player ID is accepted in the request.
+      responses:
+        '200':
+          description: Current server-authoritative wallet snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletSnapshot'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/TemporarilyUnavailable'
+  /v1/wallet/transfers:
+    post:
+      operationId: createDiamondTransfer
+      summary: Transfer diamonds to another player
+      description: |
+        The sender is derived from the verified access token. The server must
+        validate the request and atomically debit and credit the same source
+        bucket. Repeating the same requestId with the same authenticated sender
+        and identical payload must return the original result without a second
+        debit. Reusing that key with a different payload must be rejected.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Must equal body.requestId and remain unchanged on retry.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferRequest'
+      responses:
+        '200':
+          description: Transfer accepted or a previously completed identical request replayed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResult'
+        '400':
+          description: Malformed request or idempotency key mismatch.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: The same requestId was reused with a different payload for the authenticated sender. An identical completed request is replayed as HTTP 200.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business rule rejected the transfer. The response errorCode identifies the specific rejection.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/TemporarilyUnavailable'
+
+  # Identity note: accountId is the durable Nusantara account key.
+  # Unity Player IDs are authentication principals and are never wallet owner keys.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+        responses:
+    Unauthorized:
+      description: Missing, invalid, expired or untrusted access token.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    RateLimited:
+      description: Request rate limit exceeded. Transfer business limits use HTTP 422 with transfer_limit_exceeded.
+      headers:
+        Retry-After:
+          description: Seconds before the client may retry, when known.
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    TemporarilyUnavailable:
+      description: Backend is temporarily unable to process the request. For transfer requests, retry only with the exact same idempotency key and payload.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    DiamondBucket:
+      type: string
+      enum:
+        - TopUp
+        - TournamentReward
+    WalletSnapshot:
+      type: object
+      additionalProperties: false
+      required:
+        - accountId
+        - topUpBalance
+        - tournamentRewardBalance
+        - revision
+      properties:
+        accountId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Stable Nusantara Account ID derived through the verified Unity Player ID mapping.
+        topUpBalance:
+          type: integer
+          format: int64
+          minimum: 0
+        tournamentRewardBalance:
+          type: integer
+          format: int64
+          minimum: 0
+        revision:
+          type: string
+          minLength: 1
+          description: Opaque server revision for this wallet snapshot.
+    TransferRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - requestId
+        - recipientAccountId
+        - sourceBucket
+        - amount
+      properties:
+        requestId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Client-generated idempotency key; preserve exactly on retry.
+        recipientAccountId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        sourceBucket:
+          $ref: '#/components/schemas/DiamondBucket'
+        amount:
+          type: integer
+          format: int64
+          minimum: 1
+    TransferResult:
+      type: object
+      additionalProperties: false
+      description: Successful transfer only. Recipient wallet balances are never disclosed to the sender.
+      required:
+        - accepted
+        - transactionId
+        - senderWallet
+      properties:
+        accepted:
+          type: boolean
+          const: true
+        transactionId:
+          type: string
+          minLength: 1
+        senderWallet:
+          $ref: '#/components/schemas/WalletSnapshot'
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+        - errorCode
+      properties:
+        errorCode:
+          type: string
+          description: Stable machine-readable code mapped to the HTTP status documented by each operation response.
+          enum:
+            - malformed_request
+            - idempotency_key_mismatch
+            - request_id_reused_with_different_payload
+            - recipient_not_found
+            - recipient_unavailable
+            - self_transfer_not_allowed
+            - insufficient_balance
+            - transfer_limit_exceeded
+            - transfer_cooldown_active
+            - account_restricted
+            - unauthorized
+            - rate_limited
+            - transfer_temporarily_unavailable
+        message:
+          type: string
+          maxLength: 256
+
+# Section 115: The bearer credential is the Nusantara game-session credential;
+# its concrete format is intentionally unspecified. Provider credentials are exchange-only.

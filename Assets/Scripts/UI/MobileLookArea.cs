@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 public class MobileLookArea : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
     [SerializeField] private PlayerMobileController player;
-    [SerializeField] private float sensitivity = 0.18f;
+    [SerializeField] private float sensitivity = 1f;
     private Vector2 previousPosition;
     private int activePointerId = int.MinValue;
 

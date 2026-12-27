@@ -1,0 +1,16 @@
+{
+  "name": "NusantaraFPS.Combat",
+  "rootNamespace": "NusantaraFPS.Combat",
+  "references": [
+    "NusantaraFPS.Contracts"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

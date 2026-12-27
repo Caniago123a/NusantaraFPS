@@ -1,0 +1,28 @@
+{
+  "name": "NusantaraFPS.Player.Tests",
+  "rootNamespace": "NusantaraFPS.Player.Tests",
+  "references": [
+    "NusantaraFPS.Player",
+    "NusantaraFPS.Contracts",
+    "NusantaraFPS.Combat",
+    "NusantaraFPS.Match",
+    "NusantaraFPS.Economy",
+    "NusantaraFPS.Multiplayer.Contracts"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "noEngineReferences": false
+}

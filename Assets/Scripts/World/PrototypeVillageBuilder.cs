@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Lightweight placeholder environment for the first greybox map.
@@ -5,21 +6,20 @@ using UnityEngine;
 public class PrototypeVillageBuilder : MonoBehaviour
 {
     [SerializeField] private int seed = 2406;
-    [SerializeField] private int treeCount = 24;
-    [SerializeField] private int coverCount = 14;
+    [SerializeField, Min(0)] private int treeCount = 24;
+    [SerializeField, Min(0)] private int coverCount = 14;
 
-    private void Start()
-    {
-        Build();
-    }
+    private void Start() { Build(); }
 
     [ContextMenu("Build Prototype Village")]
     public void Build()
     {
-        Random.InitState(seed);
+        ClearGeneratedGeometry();
+        // A local generator avoids changing Unity's global Random state.
+        System.Random random = new System.Random(seed);
+
         CreatePrimitive("Ground", PrimitiveType.Cube, new Vector3(0f, -0.5f, 0f),
             new Vector3(70f, 1f, 70f), new Color(0.32f, 0.42f, 0.24f));
-
         CreatePrimitive("Main dirt road", PrimitiveType.Cube, new Vector3(0f, 0.03f, 0f),
             new Vector3(8f, 0.08f, 70f), new Color(0.48f, 0.37f, 0.24f));
         CreatePrimitive("Cross road", PrimitiveType.Cube, new Vector3(0f, 0.04f, 0f),
@@ -33,9 +33,9 @@ public class PrototypeVillageBuilder : MonoBehaviour
 
         for (int i = 0; i < treeCount; i++)
         {
-            Vector3 p = new Vector3(Random.Range(-32f, 32f), 0f, Random.Range(-32f, 32f));
+            Vector3 p = new Vector3(Range(random, -32f, 32f), 0f, Range(random, -32f, 32f));
             if (Mathf.Abs(p.x) < 7f || Mathf.Abs(p.z) < 5f) continue;
-            GameObject trunk = CreatePrimitive("Tree trunk", PrimitiveType.Cylinder,
+            CreatePrimitive("Tree trunk", PrimitiveType.Cylinder,
                 p + Vector3.up * 1.3f, new Vector3(0.45f, 1.3f, 0.45f), new Color(0.3f, 0.19f, 0.1f));
             CreatePrimitive("Tree canopy", PrimitiveType.Sphere,
                 p + Vector3.up * 3.2f, new Vector3(3f, 3.4f, 3f), new Color(0.12f, 0.34f, 0.16f));
@@ -43,14 +43,30 @@ public class PrototypeVillageBuilder : MonoBehaviour
 
         for (int i = 0; i < coverCount; i++)
         {
-            Vector3 p = new Vector3(Random.Range(-27f, 27f), 0.8f, Random.Range(-27f, 27f));
+            Vector3 p = new Vector3(Range(random, -27f, 27f), 0.8f, Range(random, -27f, 27f));
             if (Mathf.Abs(p.x) < 6f || Mathf.Abs(p.z) < 5f) continue;
             CreatePrimitive("Low cover", PrimitiveType.Cube, p,
-                new Vector3(Random.Range(1.5f, 3.5f), 1.6f, 1.2f), new Color(0.36f, 0.31f, 0.23f));
+                new Vector3(Range(random, 1.5f, 3.5f), 1.6f, 1.2f), new Color(0.36f, 0.31f, 0.23f));
         }
 
         CreatePrimitive("Objective outpost", PrimitiveType.Cube, new Vector3(0f, 1.5f, 25f),
             new Vector3(9f, 3f, 6f), new Color(0.28f, 0.3f, 0.27f));
+    }
+
+    private void ClearGeneratedGeometry()
+    {
+        // This component owns its children; repeated builds must not duplicate geometry.
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            GameObject child = transform.GetChild(i).gameObject;
+            if (Application.isPlaying) Destroy(child);
+            else DestroyImmediate(child);
+        }
+    }
+
+    private static float Range(System.Random random, float minInclusive, float maxInclusive)
+    {
+        return minInclusive + (float)random.NextDouble() * (maxInclusive - minInclusive);
     }
 
     private void CreateHouse(Vector3 position, int index)
