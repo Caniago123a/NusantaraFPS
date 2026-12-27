@@ -213,3 +213,8 @@ Tournament organizer, referee, support and admin dashboard cannot credit/debit W
 ## Addendum — Tournament fraud and award integrity Gate 5.5
 
 Tournament fraud signals may trigger review or a policy-authorized hold, but never direct balance edits. Gate 1.5 award eligibility and Wallet idempotent ledger issuance remain mandatory. All TopUp and tournament reward diamonds remain transferable with provenance audit. Mission/Achievement/Ranked reward sources remain blocked until explicit Wallet approval; no surrogate source is permitted.
+
+
+## Addendum — Championship reward handoff Gate 5.6
+
+Championship/MVP presentation is not proof of reward fulfillment. Cosmetic/title/trophy grants remain Inventory/Achievement-owned, XP remains Progression-owned, and tournament diamond awards remain Gate 1.5 Wallet-owned and idempotent. No new diamond source or transfer restriction is introduced; TopUp and tournament reward diamonds remain transferable with provenance audit.
