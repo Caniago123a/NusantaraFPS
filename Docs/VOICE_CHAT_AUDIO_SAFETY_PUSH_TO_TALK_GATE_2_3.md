@@ -147,3 +147,8 @@ Do not invent provider, costs, performance guarantees, recording policy exceptio
 ## Addendum — Party voice membership lifecycle Gate 2.4
 
 Party voice membership must follow canonical Party service state and Gate 2.3 server-issued channel credentials. Leave, kick, party closure, block/privacy restrictions and session revocation require revalidation/revocation; party ID or invite token alone cannot grant voice access. Team voice remains controlled by locked Match Authority roster. See `Docs/PARTY_SQUAD_TEAM_INVITATION_LIFECYCLE_GATE_2_4.md`. No party/voice integration is implemented by this addendum.
+
+
+## Addendum — Voice safety report evidence Gate 3.7
+
+Gate 3.7 tidak mengaktifkan recording atau transcription voice. Report voice concern hanya dapat memakai evidence yang secara sah tersedia dengan consent, privacy/legal approval, minimization, retention dan access audit. Tidak boleh menyiratkan bahwa voice conversation direkam. Voice channel authorization/revocation tetap mengikuti Gate 2.3; block/moderation enforcement harus dipropagasikan oleh authority terkait. Lihat `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`. Tidak ada voice evidence/moderation runtime yang dibuat.
