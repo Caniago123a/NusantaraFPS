@@ -250,3 +250,9 @@ This does not complete Unity validation. Package resolution, Unity compilation, 
 A deeper source dependency inspection supersedes the earlier preliminary conclusion that all assembly boundaries were consistent. Economy store contracts use Player inventory/attribute types, while Player loadout source uses Economy store catalog/item types. The Economy and Player assemblies therefore have dependencies in both directions at the source level. Adding a reference to only one asmdef would not safely resolve this.
 
 Next action: inventory all references to the affected loadout, store, inventory and attribute types; choose a one-directional ownership boundary (single owning assembly or a shared contracts assembly); migrate files/references coherently; then validate with Unity compilation and EditMode tests when a Unity environment is available. No code/asmdef refactor or compile success is claimed yet. WP-B remains **source preflight in progress; assembly-cycle blocker open; Unity validation pending**.
+
+## 13. WP-B source refactor — shared Contracts assembly
+
+Applied a source/configuration refactor to remove the Player/Economy assembly cycle. Added `NusantaraFPS.Contracts` and moved the progression catalog, weapon entitlement, attribute bonus and player inventory snapshot types into it while preserving their namespaces. Economy now references Contracts; Player references Economy and Contracts; Player tests reference all three. The intended dependency graph is one-way: Player → Economy → Contracts, with Player → Contracts.
+
+This is not Unity compile evidence. WP-B source-level assembly-cycle blocker is addressed in the repository, but WP-B remains pending Unity package resolution, compilation, EditMode tests, prototype scene generation, Play Mode and Android device validation.
