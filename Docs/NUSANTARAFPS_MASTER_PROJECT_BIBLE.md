@@ -2175,3 +2175,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Player assembly explicitly references `Unity.Services.Core`. Added EditMode source tests for already-authorized flow, sign-in flow, failed authorization, cancellation, and invalid dependencies.
 - Official references: Unity Authentication session management and anonymous sign-in documentation; Unity Authentication 3.9.1 release matrix for Editor 6000.3.
 - Status: source files committed and to be statically read back. Unity Package Manager resolution, compilation, EditMode execution, Android build/device test, external identity linking, backend verifier, and live wallet API remain unverified/not deployed.
+
+## 84. WP-B — Bootstrap-aware authenticated token composition
+
+- Added `BootstrappedPlayerAccessTokenProvider`. Before returning a token to profile or wallet transports, it awaits the shared `PlayerAuthenticationBootstrap`, checks cancellation, and then reads the current UGS access token through the provider abstraction.
+- The default composition uses `PlayerAuthenticationBootstrap.Shared` and `UnityAuthenticationAccessTokenProvider`.
+- Failed initialization/sign-in short-circuits before token retrieval. Empty token values are normalized to null. No caller-supplied player ID or session token is accepted.
+- Added EditMode source tests for authentication-before-token ordering, failed-bootstrap short-circuit, empty-token handling, and null dependencies.
+- Composition rule: use the same `BootstrappedPlayerAccessTokenProvider` instance for profile and wallet authenticated transports to ensure both use the same shared player lifecycle.
+- Source-level work only. Unity package resolution, C# compilation, EditMode execution, actual profile/wallet HTTP transports, backend verifier, Android build, and device/network tests remain unverified.
