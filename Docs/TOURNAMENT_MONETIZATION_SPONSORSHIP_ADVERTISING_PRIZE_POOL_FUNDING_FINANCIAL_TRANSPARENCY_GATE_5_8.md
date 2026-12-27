@@ -197,3 +197,8 @@ Legal entity and jurisdiction, sponsor policy, ad provider/format, age/audience 
 ## 16. Implementation status
 
 Documentation and governance contract only. No sponsorship contract, ad integration, paid registration, payment gateway, finance ledger, escrow/custody, payout provider, tax workflow, financial dashboard, settlement worker, production deployment, Unity compilation, Play Mode, APK or Android validation has been implemented or verified.
+
+
+## Addendum — Monetization restrictions during launch Gate 5.14
+
+Soft launch/beta does not authorize paid entry, prize payout, paid Tournament Pass, ads, sponsorship contracts or external payment workarounds. Gate 5.8 legal, Google Play, consumer protection, contest/sweepstakes/gambling, tax, refund, payout and privacy reviews remain required. Existing TopUp and tournament reward diamonds remain transferable with provenance audit; no new diamond source or source-based transfer restriction is introduced.
