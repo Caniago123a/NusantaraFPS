@@ -197,8 +197,7 @@ Prioritas disarankan:
 4. Uji tombol JUMP/LOMPAT yang kini sudah ditambahkan di sumber HUD; periksa perilaku sentuh, safe area/notch, dan posisi tombol pada berbagai rasio layar Android.
 5. Uji di perangkat Android untuk kontrol, performa, memori, panas, dan kompatibilitas.
 6. Setelah satu vertical slice lulus, siapkan modular map kit dan produksi 17 scene lain sesuai katalog.
-7. Integrasikan katalog atribut dan store ke UI/inventori dengan data item eksplisit.
-8. Rancang dan implementasikan server authoritative untuk progresi, hadiah trial/permanen, wallet, transfer, dan inventori.
+7. Integrasikan katalog atribut dan store ke UI/inventori dengan data item eksplisit.8. Rancang dan implementasikan server authoritative untuk progresi, hadiah trial/permanen, wallet, transfer, dan inventori.
 9. Selesaikan identitas akun dan recovery.
 10. Integrasikan multiplayer authoritative 5v5, roster 5/5, reconnect, Quick Match, dan Private Room; lakukan pengujian multi-perangkat nyata.
 11. Tinjau legal/platform, anti-cheat, keamanan, monetisasi, dan kesiapan rilis sebelum transaksi uang sungguhan diaktifkan.
@@ -397,7 +396,6 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Source blob terverifikasi: `853ada16bb9bf352741df827b43088ee15e7df77`; commit `0ba936e373ef31fef05eaf91c5ac266f25a8cde3`.
 - Belum ada compile Unity, Play Mode, uji rintangan, atau pengujian Android.
 
-
 ## 30. Pengaturan interval pencarian target bot latihan (ditambahkan 2026-12-27)
 
 - `Assets/Scripts/Combat/EnemyChase.cs` kini memperbarui target lawan terdekat berdasarkan interval Inspector `targetRefreshInterval` (default 0,5 detik), bukan memindai seluruh objek setiap frame ketika tidak ada target. Refresh berkala juga memungkinkan bot mencari target baru setelah target sebelumnya mati dan memilih lawan yang lebih dekat.
@@ -559,3 +557,12 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Dokumentasi Store Shop dan acceptance checklist dikoreksi agar pengujian mencakup transfer dari kedua bucket. Backend tetap wajib mengotorisasi serta memproses debit/kredit secara atomik dan idempoten.
 - Source diperbarui pada commit `e76775f8626a29f7ee6b5382eaa5b2976890fbb8`; Store doc pada `d0961425fedcc47ce4ae3cd49879e83db8aff71d`; acceptance checklist pada `e593f9a899b8b4ccd61b0ac90d2ab741423983d6`.
 - Perubahan belum dikompilasi atau diuji di Unity; backend transfer, UI, dan transaksi live belum tersedia.
+
+## 44. Kontrak permintaan dan respons transfer diamond antarpemain (ditambahkan 2026-12-27)
+
+- File baru `Assets/Scripts/Economy/NusantaraDiamondTransferContracts.cs` menambahkan DTO request dan result untuk alur transfer diamond.
+- Request hanya membawa request ID, public player ID penerima, bucket provenance yang dipilih (Purchased atau TournamentPrize), dan jumlah positif. Sender/account ID, saldo, dan transaction ID tidak dapat ditentukan client; identitas pengirim harus berasal dari sesi autentikasi server.
+- Kedua bucket diterima sebagai sumber transfer. Nama sumber ledger diselaraskan menjadi `PlayerTransfer = 3`, dengan alias `TournamentTransfer` untuk kompatibilitas nilai enum lama.
+- Result memvalidasi bentuk respons: sukses wajib memiliki transaction ID dan snapshot wallet pengirim yang valid; penolakan wajib memiliki error code. Validasi DTO bukan autentikasi server dan bukan bukti transfer nyata.
+- Backend masih wajib memvalidasi penerima, kebijakan transfer ke diri sendiri, saldo bucket terpilih, limit/risk, idempotency, serta debit pengirim dan kredit penerima dalam satu transaksi atomik dengan provenance tetap tercatat.
+- Source dan dua dokumen acceptance/Store diperbarui pada branch kerja. Belum ada endpoint, database transaction, anti-fraud production, UI, automated test run, Unity compile, Play Mode, atau tes Android.
