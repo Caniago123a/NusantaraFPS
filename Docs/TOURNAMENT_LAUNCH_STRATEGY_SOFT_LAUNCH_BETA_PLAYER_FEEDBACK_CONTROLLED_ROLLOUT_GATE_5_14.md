@@ -246,3 +246,4 @@ Gate 5.14 rollout approval does not itself provide a live operations team or ser
 ## Addendum — Long-term governance Gate 5.16
 
 Gate 5.14 rollout stages require ongoing governance beyond initial launch approval: named accountable owners, risk review, budget ceiling, vendor exit considerations and documented stop/review conditions. Beta or public rollout does not imply permanent funding, legal approval or service guarantees.
+\n\n## Addendum — Tahapan rollout pada roadmap Gate 5.17\n\nSetiap tahap Gate 5.14 harus menunggu work package upstream Gate 5.17 dan bukti Gate 5.13 yang relevan. Internal alpha, closed beta, limited rollout dan GA adalah tahapan bersyarat, bukan jadwal atau komitmen. Fitur kritis yang belum diuji, review legal/platform, privasi, security, operasi atau budget yang belum disetujui berarti HOLD. Tidak ada beta/rollout yang diklaim.\n
