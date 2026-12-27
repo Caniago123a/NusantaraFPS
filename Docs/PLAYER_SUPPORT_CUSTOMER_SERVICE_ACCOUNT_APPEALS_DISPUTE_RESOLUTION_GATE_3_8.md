@@ -217,3 +217,8 @@ Tutorial directs participants to official support for account compromise, regist
 ## Addendum — Beta support readiness Gate 5.14
 
 Any closed beta or limited launch requires a named support owner, escalation path, issue categories, account-safety guidance, moderation coverage and incident communications before invitations are sent. Support agents may route and investigate cases but cannot impersonate participant consent, alter locked roster/results, edit wallet balances, grant items/XP or override sanctions. No staffing level or response SLA is invented.
+
+
+## Addendum — Post-launch participant support Gate 5.15
+
+Support remains a case-management and routing layer. Account, wallet, inventory, match, tournament and moderation decisions remain with their respective authorities. Post-event feedback and disputes cannot be used to impersonate participant consent, edit locked rosters, fabricate winners, alter diamond balances or bypass appeals. No support SLA or staffing capacity is promised.
