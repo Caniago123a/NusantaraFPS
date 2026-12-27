@@ -192,3 +192,8 @@ Support Center dapat menerima laporan reward hilang/duplikat dan merutekannya ke
 ## Addendum — Ranked disconnect and AFK support disputes Gate 4.9
 
 Support may route reconnect failures, alleged false AFK/abandonment and disputed match validity to owning authorities. Agents cannot edit match outcome, roster, rating, wallet or inventory, nor promise a penalty reversal. Final correction must be performed by Match/Rating/Moderation Authority with audit and appeal references. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada support tooling runtime.
+
+
+## Addendum — Tournament registration and roster dispute boundary Gate 5.1
+
+Support may route registration, captain, invitation, roster, check-in and substitution disputes. Support agents cannot impersonate participant consent, alter locked roster, change qualification/bracket/result or grant awards. Tournament Authority owns decisions and audit; Identity/Social/Guild authorities own their source records. See `Docs/TOURNAMENT_REGISTRATION_TEAM_GUILD_ROSTER_CAPTAIN_AUTHORITY_CHECKIN_GATE_5_1.md`.
