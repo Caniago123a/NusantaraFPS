@@ -877,3 +877,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Gate 2.1 block/report, Gate 2.2 communication moderation, Gate 2.0 notification privacy dan Gate 0.8 match authority menjadi dependency.
 - Provider, channel launch order, open-mic/PTT default, retention, audio quality targets, moderation evidence dan biaya masih keputusan terbuka.
 - Gate 2.3 desain saja. Voice provider/backend, token broker, Android UI, moderation workflow, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
+
+
+## 71. Party, Squad & Team Invitation Lifecycle — Gate 2.4 (27 Desember 2026)
+
+- Dokumen baru `Docs/PARTY_SQUAD_TEAM_INVITATION_LIFECYCLE_GATE_2_4.md`.
+- Party adalah grouping pra-match, bukan Match Team atau roster GARUDA/RAJAWALI. Party service mengelola membership/leader/invitation; Matchmaking mengelola queue; Match Authority menetapkan roster 5v5 final.
+- Membership canonical, revisioned dan transactional; client tidak dapat spoof leader, member list, capacity, ready state atau faction.
+- Invitation recipient-scoped, expiring, single-use dan replay-safe; accept revalidates block/privacy Gate 2.1, eligibility, capacity, inviter authority dan lifecycle.
+- Queue ticket terikat party membership revision dan idempotency; party mutation/cancel harus direkonsiliasi agar tidak ada ghost ticket/duplicate allocation.
+- Match Authority tetap satu-satunya penentu 10 pemain unik dan 5v5 faction roster. Party split/keep-together policy belum diputuskan.
+- Capacity, leader succession, invite expiry, queue freeze/cancel, privacy defaults dan matchmaking policy masih keputusan terbuka; jangan mengarang angka atau algoritma.
+- Gate 2.4 desain saja. Party service/API, UI, matchmaking/room integration, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
