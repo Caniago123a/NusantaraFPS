@@ -14,9 +14,13 @@ public class MatchHUD : MonoBehaviour
     [SerializeField] private Text resultText;
     [SerializeField] private Text finalScoreText;
     [SerializeField] private GameObject resultPanel;
+    [SerializeField] private TeamIdentity localPlayerIdentity;
+    [SerializeField] private Text localStatsText;
+    [SerializeField] private Text resultStatsText;
 
     public void Configure(TeamDeathmatchManager manager, Text blue, Text red, Text timer,
-        Text result, Text finalScore, GameObject panel)
+        Text result, Text finalScore, GameObject panel, TeamIdentity localIdentity,
+        Text stats, Text resultStats)
     {
         matchManager = manager;
         blueScoreText = blue;
@@ -25,6 +29,9 @@ public class MatchHUD : MonoBehaviour
         resultText = result;
         finalScoreText = finalScore;
         resultPanel = panel;
+        localPlayerIdentity = localIdentity;
+        localStatsText = stats;
+        resultStatsText = resultStats;
         if (resultPanel != null) resultPanel.SetActive(false);
     }
 
@@ -52,6 +59,11 @@ public class MatchHUD : MonoBehaviour
         if (blueScoreText != null) blueScoreText.text = "GARUDA  " + matchManager.GarudaScore;
         if (redScoreText != null) redScoreText.text = "RAJAWALI  " + matchManager.RajawaliScore;
         if (timerText != null) timerText.text = matchManager.GetFormattedTime();
+        if (localStatsText != null)
+        {
+            TeamDeathmatchManager.PlayerMatchStats stats = matchManager.GetPlayerStats(localPlayerIdentity);
+            localStatsText.text = "K  " + stats.kills + "    D  " + stats.deaths + "    A  " + stats.assists;
+        }
     }
 
     private void ShowResult(GameTeam winner)
@@ -67,6 +79,13 @@ public class MatchHUD : MonoBehaviour
         if (finalScoreText != null && matchManager != null)
             finalScoreText.text = "GARUDA  " + matchManager.GarudaScore +
                 "     -     " + matchManager.RajawaliScore + "  RAJAWALI";
+
+        if (resultStatsText != null && matchManager != null)
+        {
+            TeamDeathmatchManager.PlayerMatchStats stats = matchManager.GetPlayerStats(localPlayerIdentity);
+            resultStatsText.text = "STATISTIKMU   KILL " + stats.kills +
+                "   DEATH " + stats.deaths + "   ASSIST " + stats.assists;
+        }
     }
 
     private GameTeam GetWinnerFromCurrentScore()
