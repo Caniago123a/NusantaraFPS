@@ -2146,3 +2146,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - This is client-side orchestration only. There is no provider-specific token implementation, concrete HTTPS request transport, endpoint/base URL, backend runtime, staging service, or production credential. Do not treat this as working wallet networking.
 - Tests are source only and have NOT been executed; Unity compilation, Android build, and device tests remain unverified.
 - Next gate: inspect and verify the actual Unity Authentication SDK token API and official server verification contract, then implement provider adapter and HTTPS transport only after a real backend runtime/endpoint is selected.
+## 81. WP-B — UGS Authentication token contract verification (2026-12-27)
+
+- Checked current official Unity Authentication documentation for token lifecycle and client API terminology. `AuthenticationService.AccessToken` is the SDK surface for the current signed-in player's short-lived bearer token; Unity Web API responses refer to the UGS-issued JWT as `idToken`.
+- Clarified `IPlayerAccessTokenProvider` documentation: the UGS implementation must return the current UGS ID/access token, never the long-lived session token and never a raw Google/Apple external-provider token.
+- Updated `Docs/UGS_ID_TOKEN_VERIFIER_CONTRACT_GATE_0_5.md` with official JWKS/token guidance and claim optionality. The current Unity Web API page lists `exp` and `nbf` and marks `sub`, `project_id`, `jti`, and `iss` optional; exact project token profile must be confirmed from real configured tokens before finalizing verifier requirements. JWKS guidance describes roughly eight-hour refresh and refresh on unknown kid while avoiding rate-limit abuse.
+- Updated the wallet integration plan with the concrete token terminology and dependency blocker.
+- Repository manifest currently does not declare `com.unity.services.authentication`; no package lock is present. Exact Unity 6.3-compatible Authentication package version and resolved API are unverified. Therefore no provider-specific C# adapter was added, and no guessed package dependency was committed.
+- Official references reviewed: https://docs.unity.com/en-us/services-web-apis/client-auth ; https://docs.unity.com/en-us/authentication/session-management ; https://docs.unity.com/en-us/authentication/get-started
+- This is a documentation/interface-contract verification only. No Unity SDK compilation, EditMode tests, backend verifier, JWKS fetch implementation, live authentication, Android build, or staging test was run.
