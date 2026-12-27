@@ -2,7 +2,9 @@
   "name": "NusantaraFPS.Player.Tests",
   "rootNamespace": "NusantaraFPS.Player.Tests",
   "references": [
-    "NusantaraFPS.Player"
+    "NusantaraFPS.Player",
+    "NusantaraFPS.Contracts",
+    "NusantaraFPS.Economy"
   ],
   "includePlatforms": [
     "Editor"
