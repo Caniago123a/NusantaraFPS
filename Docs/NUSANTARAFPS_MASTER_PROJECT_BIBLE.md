@@ -2587,3 +2587,17 @@ Tanggal: 2026-12-27. Pemeriksaan lanjutan WP-B dilakukan pada jalur K/D/A, assis
 - `Assets/Tests/EditMode/Player/TeamDeathmatchManagerTests.cs` diperluas dari 6 menjadi 10 test source: assist satu kali, null attacker, eliminasi setelah match selesai, serta timer habis dengan skor seri. Test belum dijalankan.
 - Status tetap **source audit/test source siap untuk validasi; Unity validation pending**. Unity import/compile, Test Runner discovery/execution, Play Mode, Android build/device test, backend, dan online 5v5 belum diverifikasi.
 - Tidak ada klaim perubahan ini membuat statistik lokal menjadi authoritative. Hasil online, K/D/A, assist, timer dan finalisasi tetap harus berasal dari Match Authority tepercaya.
+
+
+## 34. Part 123 — Combat Lifecycle Integration Audit
+
+Tanggal: 2026-12-27. Part 123 melanjutkan WP-B dengan audit integrasi `PlayerHealth`, `TargetHealth`, `EnemyChase`, `PrototypeEnemySpawner`, dan `TeamDeathmatchManager`. Dokumen rinci: `Docs/PART_123_COMBAT_LIFECYCLE_INTEGRATION_AUDIT.md`.
+
+- `PlayerHealth` mengalirkan damage lawan dan eliminasi ke manager yang sama; friendly fire dikenal ditolak, death dijaga satu kali per life, dan respawn mengaktifkan kembali guard setelah health/posisi dipulihkan.
+- Respawn lokal menghentikan coroutine tanpa menghidupkan pemain kembali setelah match selesai. Pemilihan spawn memeriksa tim, clearance geometri, dan jarak lawan, dengan fallback ke spawn point/posisi awal.
+- `TargetHealth` mengirim damage dan eliminasi target beridentitas tim ke jalur K/D/A/assist/score yang sama; target netral tetap tidak memberi skor. Bot primitive dihancurkan pada root lalu diganti oleh spawner lokal.
+- `EnemyChase` memilih target Player hidup dari tim lawan, memperbarui target berkala, memerlukan line-of-sight untuk serangan, dan berhenti ketika match tidak berjalan/selesai.
+- Spawner menghitung objek `EnemyChase` beridentitas Rajawali sebagai bot latihan. Ini hanya aman pada scene greybox terisolasi; sebelum pemain manusia Rajawali hadir bersama bot, diperlukan marker/registry kepemilikan bot yang eksplisit.
+- Ditambahkan `Assets/Tests/EditMode/Player/CombatLifecycleIntegrationTests.cs` dengan 3 authored integration cases untuk jalur PlayerHealth, friendly fire, dan TargetHealth. Bersama 10 test manager pada file terpisah, seluruhnya masih test source, belum dijalankan.
+- Status: **Part 123 source audit dan test authoring selesai; Unity validation pending**. Unity compile, Test Runner, Play Mode, Android build/device, backend, dan online 5v5 belum diverifikasi.
+- Part ini tidak mengubah statistik lokal menjadi authoritative dan tidak mengulang kontrak Match History Parts 121–122.
