@@ -202,3 +202,8 @@ Support may route registration, captain, invitation, roster, check-in and substi
 ## Addendum — Support and tournament administration separation Gate 5.4
 
 Support may route a tournament registration, captain, roster, schedule, match dispute or award-delivery case and display authorized status. Support agents cannot impersonate consent, change locked roster, decide winner, override Match Authority, change bracket or edit wallet/inventory. All domain mutations remain with owning authorities and published workflows.
+
+
+## Addendum — Support boundaries for tournament finance Gate 5.8
+
+Support may receive and route sponsorship, registration, prize disclosure or payout inquiries under an approved process, but cannot promise payout dates, edit finance records, alter player wallet balances, confirm unverified payment or redirect prize recipients. Payment and payout disputes must be reconciled by Finance and owning payment/Wallet authorities.
