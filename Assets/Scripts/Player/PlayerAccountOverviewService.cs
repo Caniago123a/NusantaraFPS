@@ -35,7 +35,33 @@ namespace NusantaraFPS.Player
             Task<PlayerAccountSecurityLoadResult> securityTask =
                 securityService.LoadMyAccountLinkStateAsync(cancellationToken);
 
-            await Task.WhenAll(profileTask, securityTask);
+            try
+            {
+                await Task.WhenAll(profileTask, securityTask);
+            }
+            catch
+            {
+                // Preserve caller cancellation; never turn it into a guest state.
+                cancellationToken.ThrowIfCancellationRequested();
+
+                if (ContainsUnauthorized(profileTask) ||
+                    ContainsUnauthorized(securityTask))
+                    return PlayerAccountScreenSnapshot.Failure(
+                        PlayerAccountScreenStatus.AuthenticationRequired);
+
+                // An unexpected account-security fault must fail closed.
+                if (HasUnexpectedFault(securityTask))
+                    return PlayerAccountScreenSnapshot.Failure(
+                        PlayerAccountScreenStatus.ServiceUnavailable);
+
+                if (HasUnexpectedFault(profileTask))
+                    return PlayerAccountScreenSnapshot.Failure(
+                        PlayerAccountScreenStatus.ProfileUnavailable);
+
+                return PlayerAccountScreenSnapshot.Failure(
+                    PlayerAccountScreenStatus.ServiceUnavailable);
+            }
+
             cancellationToken.ThrowIfCancellationRequested();
 
             PlayerProfileLoadResult profile = await profileTask;
@@ -59,6 +85,25 @@ namespace NusantaraFPS.Player
 
             return PlayerAccountScreenSnapshot.FromProfile(
                 profile.Summary, security.AccountLink);
+        }
+
+        private static bool ContainsUnauthorized(Task task)
+        {
+            if (task == null || !task.IsFaulted || task.Exception == null)
+                return false;
+
+            foreach (Exception exception in task.Exception.Flatten().InnerExceptions)
+            {
+                if (exception is UnauthorizedAccessException)
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool HasUnexpectedFault(Task task)
+        {
+            return task != null && task.IsFaulted;
         }
     }
 }
