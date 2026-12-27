@@ -13,7 +13,7 @@ Kedua bucket boleh ditransfer antarpemain di dalam game. Asal bucket wajib diper
 ## Prinsip keamanan wajib
 
 1. Backend adalah satu-satunya sumber kebenaran saldo. Jangan menerima saldo atau identitas pengirim dari klien sebagai fakta otoritatif.
-2. Identitas pengirim diambil dari token autentikasi yang diverifikasi server. Abaikan `senderPlayerId` yang dikirim klien untuk otorisasi.
+2. Identitas pengirim diambil dari token autentikasi yang diverifikasi server. Abaikan `senderAccountId` yang dikirim klien untuk otorisasi.
 3. Setiap transfer menggunakan ID permintaan/idempotency key unik yang terikat ke akun pengirim.
 4. Periksa status akun, larangan transfer, batas harian, cooldown, penerima valid, dan saldo tersedia.
 5. Debit pengirim dan kredit penerima dilakukan dalam satu transaksi database atomik. Jika salah satu gagal, seluruh transaksi dibatalkan.
@@ -47,7 +47,7 @@ Autentikasi wajib. Mengembalikan saldo kedua bucket untuk akun yang sedang login
 Contoh respons:
 ```json
 {
-  "playerId": "server-derived-player-id",
+  "accountId": "server-derived-nusantara-account-id",
   "topUpBalance": 50,
   "tournamentRewardBalance": 120,
   "revision": "wallet-revision"
@@ -62,7 +62,7 @@ Contoh permintaan:
 ```json
 {
   "requestId": "client-generated-unique-id",
-  "recipientPlayerId": "recipient-id",
+  "recipientAccountId": "recipient-account-id",
   "sourceBucket": "TopUp",
   "amount": 10
 }
@@ -113,7 +113,7 @@ Untuk akun anonim, rencanakan proses account linking dan pemulihan akun sebelum 
 ## Skema data konseptual
 
 ### wallet_balances
-- player_id
+- account_id
 - bucket (`TopUp` atau `TournamentReward`)
 - balance (integer, tidak boleh negatif)
 - revision
@@ -122,7 +122,7 @@ Untuk akun anonim, rencanakan proses account linking dan pemulihan akun sebelum 
 ### diamond_ledger
 - transaction_id
 - idempotency_key
-- player_id
+- account_id
 - bucket
 - operation
 - amount (integer positif)
@@ -133,8 +133,8 @@ Untuk akun anonim, rencanakan proses account linking dan pemulihan akun sebelum 
 ### diamond_transfers
 - transfer_id
 - request_id
-- sender_player_id
-- recipient_player_id
+- sender_account_id
+- recipient_account_id
 - source_bucket
 - amount
 - status
@@ -169,3 +169,18 @@ Transfer diamond yang dibeli dapat memengaruhi klasifikasi dan aturan mata uang 
 ## Status implementasi
 
 Saat ini repository hanya memiliki DTO C# dan validator input dasar di `Assets/Scripts/Economy/DiamondWalletContracts.cs`. Dokumen ini mendeskripsikan backend yang harus dibangun. Belum ada endpoint, database ledger, autentikasi backend, transfer atomik, batas transfer, ataupun pengujian integrasi. Validasi klien bukan pengganti validasi server.
+
+
+## Section 46 — canonical account-key alignment (2026-12-27)
+
+The canonical durable owner key for all wallet balances and ledger postings is the stable Nusantara Account ID. Unity Player ID is an authentication principal and must first be resolved by the trusted backend. Therefore:
+- Wallet snapshot wire field is `accountId`, not `playerId`.
+- Transfer destination wire field is `recipientAccountId`, not `recipientPlayerId`.
+- The sender is always derived from the verified Unity identity mapping; a sender account ID is never accepted from the client request.
+- Suggested persistence columns use `account_id` for wallet balances, ledger ownership, and transfer sender/recipient references.
+- Do not accept a Unity Player ID as a wallet recipient key. The UI should resolve a recipient to a Nusantara Account ID through a safe public account lookup flow before submitting the transfer.
+- Unity Player ID remains in the dedicated authentication identity mapping record and is not duplicated as the wallet's owner identifier.
+
+### Client DTO migration gate
+The current `Assets/Scripts/Economy/DiamondWalletContracts.cs` still exposes legacy C# field names `playerId` and `recipientPlayerId`. They are not renamed in this documentation-only audit because all source references/serialization compatibility have not yet been exhaustively migrated and compiled. Before changing those public DTO fields, search every reference and update transport serialization, UI, tests, and API mapping together. Do not support both names as competing authoritative identities.
+
