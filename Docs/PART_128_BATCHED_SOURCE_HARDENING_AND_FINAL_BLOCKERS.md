@@ -109,3 +109,15 @@ This report intentionally separates everything that cannot be truthfully complet
 - Final compare against main: diverged, 1,126 commits ahead and 2 behind; merge base remains b2aad6f742b43d92543a96d4fd93e0587ac5b815.
 - Final main head remains e56831b4268f2df90a3fab0734695f44692b0354; main was not modified.
 - No push workflow run exists for the final branch head.
+
+
+## Branch alignment correction
+
+The previous feature branch had diverged from main. This was corrected on 2026-12-27:
+- The old branch history and full pre-alignment snapshot were preserved at `archive/faksi-skenario-nusantara-pre-sync-20261227` (old head `497cc359a11db63cb36828e9d8b80fcd26d753aa`).
+- The active `feature/faksi-skenario-nusantara` branch was rebuilt as a single snapshot commit directly on current `main`, preserving the complete 361-entry project tree and Part 128 source/report files.
+- New active branch head: `b2f6283f5bfebde1ce6cba636519c6d0f03f9b85`.
+- Parent and merge base: current main `e56831b4268f2df90a3fab0734695f44692b0354`.
+- Verified comparison: active feature branch is 1 commit ahead and 0 behind main; it now follows main with no divergence.
+- This operation changes Git history on the feature branch, not the main branch. The archive branch retains the former commit history as a recovery point.
+- The 300-file compare display is capped by the GitHub compare response; the complete resulting tree contains 361 entries and was checked for the Part 128 report, Master Bible, and combat fix files.
