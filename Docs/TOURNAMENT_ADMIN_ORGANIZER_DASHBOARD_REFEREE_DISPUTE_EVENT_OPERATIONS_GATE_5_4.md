@@ -162,3 +162,8 @@ Staff identity provider/MFA, role names and scope, event ownership model, staff 
 ## 14. Implementation status
 
 Documentation and authority contract only. No admin dashboard, referee console, dispute case service, RBAC backend, audit store, evidence service, settlement controls, API, deployment, Unity/Android validation or live tournament operations tooling has been implemented or verified.
+
+
+## Addendum — Tournament anti-cheat case visibility and referee limits Gate 5.5
+
+Organizer/referee dashboard may show only permission-filtered case state and evidence references. Raw anti-cheat telemetry, secrets and private security signals remain restricted to authorized Security Operations. Referee recommendation cannot overwrite Match Authority result or impose platform sanction; Moderation Authority owns sanctions and appeals. No live enforcement tooling is implemented.
