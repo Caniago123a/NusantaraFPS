@@ -999,3 +999,27 @@ Gate 3.7 adalah policy/UX/service contract; belum ada runtime, deployment, legal
 - [ ] Unity, backend, payment sandbox, security/privacy dan Android tests dijalankan sebelum release.
 
 Gate 3.8 adalah support policy/UX/service contract; belum ada runtime, deployment, SLA atau legal approval.
+
+
+## AZ. Player Retention, Daily Login, Daily/Weekly Missions & Engagement Gate 3.9 — DESIGN ONLY / NOT RUN
+
+- [ ] Daily check-in server-owned, cycle-bound dan idempotent across devices/reinstall/reconnect.
+- [ ] Device clock/timezone manipulation tidak menggandakan atau mereset check-in.
+- [ ] Daily/weekly assignment terikat account, cycle dan immutable catalog version.
+- [ ] Hanya trusted finalized match/campaign events yang memperbarui progress.
+- [ ] Practice/bot/client-submitted/invalid/replayed results tidak memberi competitive mission progress.
+- [ ] Mission tidak menginsentifkan AFK, intentional loss, kill trading, harassment atau exploit farming.
+- [ ] Duplicate/late/out-of-order events menghasilkan progress deterministik.
+- [ ] Catalog update tidak diam-diam mengubah assignment yang sudah ada.
+- [ ] Claim memvalidasi owner, eligibility, cycle, state, version dan idempotency.
+- [ ] Retry/partial failure tidak menggandakan XP, item atau diamond.
+- [ ] XP hanya melalui Progression Authority; item melalui Store/Inventory Authority.
+- [ ] Mission diamond reward ditolak sampai Wallet MissionReward source resmi disetujui dan tersedia.
+- [ ] Semua bucket diamond yang ada tetap transferable dan provenance dapat diaudit.
+- [ ] Notification/deep link tidak mengubah progress atau claim tanpa authenticated server action.
+- [ ] UI membedakan completed, claim pending, claimed, failed dan expired.
+- [ ] Offline/stale cache tidak menampilkan reward palsu.
+- [ ] Accessibility, localization, reduced motion dan Android small-screen diuji.
+- [ ] Replay, abuse, concurrency, backend dan Android tests lulus sebelum release.
+
+Gate 3.9 adalah product/reward/UX contract; belum ada runtime, backend, Wallet MissionReward source, deployment atau Unity/Android validation.
