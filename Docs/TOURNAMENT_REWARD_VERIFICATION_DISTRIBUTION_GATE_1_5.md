@@ -218,3 +218,8 @@ Tournament fraud signals may trigger review or a policy-authorized hold, but nev
 ## Addendum — Championship reward handoff Gate 5.6
 
 Championship/MVP presentation is not proof of reward fulfillment. Cosmetic/title/trophy grants remain Inventory/Achievement-owned, XP remains Progression-owned, and tournament diamond awards remain Gate 1.5 Wallet-owned and idempotent. No new diamond source or transfer restriction is introduced; TopUp and tournament reward diamonds remain transferable with provenance audit.
+
+
+## Addendum — Tournament Series and annual award Wallet boundary Gate 5.7
+
+Tournament Series/annual award eligibility does not itself authorize diamond credit. Diamond tournament prizes continue through Gate 1.5 Tournament Authority-to-Wallet verification, idempotency and ledger provenance. Gate 5.7 creates no new bucket/source; all existing TopUp and tournament reward diamonds remain transferable. Mission/Achievement/Ranked diamond sources remain blocked pending explicit Wallet approval.
