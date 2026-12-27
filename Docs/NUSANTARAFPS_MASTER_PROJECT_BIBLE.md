@@ -1419,3 +1419,9 @@ A deeper source-level review identified a dependency cycle between NusantaraFPS.
 - The current Economy asmdef has no Player reference; adding references in only one direction would not resolve the reverse dependency safely.
 
 This is recorded as a source-level blocker, not as a compiler result. Before Unity validation, the affected types need a coherent one-directional assembly ownership model (either a single owning assembly or a small shared contracts assembly), with all source/test references updated together. No unsafe one-line asmdef change was made. WP-B remains in source preflight with this refactor open; Unity compilation and tests remain unverified.
+
+## 22. WP-B source refactor — shared Contracts assembly
+
+The source-level Player/Economy dependency cycle has been refactored by adding `Assets/Scripts/Contracts/NusantaraFPS.Contracts.asmdef` and moving these types into the Contracts assembly without changing their namespaces: progression catalog, weapon entitlement, attribute bonus and player inventory snapshot. Economy references Contracts; Player references Economy and Contracts; Player EditMode tests reference Player, Economy and Contracts. Intended graph: Player → Economy → Contracts, plus Player → Contracts.
+
+The refactor is committed to the project branch, but has not been verified by Unity compilation or test execution. Package resolution, compilation, EditMode, scene generation, Play Mode and Android validation remain pending.
