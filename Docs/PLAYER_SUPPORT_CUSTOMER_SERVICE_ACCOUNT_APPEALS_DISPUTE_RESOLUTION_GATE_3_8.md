@@ -187,3 +187,8 @@ Gate closes after product/legal policy and operational staffing are approved; Su
 ## Addendum — Ranked reward dispute and support boundary Gate 4.7
 
 Support Center dapat menerima laporan reward hilang/duplikat dan merutekannya ke Season, Match, Rating, Achievement, Inventory, Progression atau Wallet Authority. Agent tidak boleh mengedit balance, grant/revoke item, mengubah season standings, menentukan winner atau mengubah rating. Koreksi harus berasal dari owning authority, idempotent dan audited; player diberi status yang akurat. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada support/reward tooling runtime.
+
+
+## Addendum — Ranked disconnect and AFK support disputes Gate 4.9
+
+Support may route reconnect failures, alleged false AFK/abandonment and disputed match validity to owning authorities. Agents cannot edit match outcome, roster, rating, wallet or inventory, nor promise a penalty reversal. Final correction must be performed by Match/Rating/Moderation Authority with audit and appeal references. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada support tooling runtime.
