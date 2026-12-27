@@ -186,3 +186,8 @@ Reward catalog and quantities; season and milestone eligibility; finalization/di
 ## Addendum — Season lifecycle and archive Gate 4.8
 
 Gate 4.7 reward settlement harus memakai final immutable season snapshot dari Season Authority. Calendar/lifecycle, close, dispute, finalization, correction dan archive mengikuti Gate 4.8. Reward Orchestrator tidak boleh memfinalisasi season atau mengubah standings. Settlement/receipt tetap terkait season revision; correction setelah grant menggunakan owning authority. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada scheduler/archive runtime.
+
+
+## Addendum — Ranked-to-tournament integration Gate 5.0
+
+Gate 5.0 may consume only Gate 4.8 finalized season archives, Gate 4.4 leaderboard snapshots, Gate 4.5 rating records and Gate 4.9 valid finalized matches. Tournament qualification, seeding and bracket progression must not feed back into Ranked MMR or standings unless a separately approved policy explicitly defines it. No runtime integration is implemented.
