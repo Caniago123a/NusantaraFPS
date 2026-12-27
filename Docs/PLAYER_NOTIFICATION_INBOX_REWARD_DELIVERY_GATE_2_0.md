@@ -192,3 +192,8 @@ Ticket notifications hanya memberi status aman kepada pemilik ticket; tidak memu
 ## Addendum — Engagement notification boundary Gate 3.9
 
 Daily/weekly mission reminders and completion notices are informational only. Notification/push/deep link cannot create check-in, progress, assignment, claim, XP, item entitlement or diamond credit. Opening a deep link must reauthorize and fetch current server mission state. Payload remains minimal and respects notification preferences; no manipulative pressure, private match data or sensitive account details. Reward delivery remains with Progression/Store/Inventory/Wallet authorities. Lihat `Docs/PLAYER_RETENTION_DAILY_LOGIN_DAILY_WEEKLY_MISSIONS_ENGAGEMENT_GATE_3_9.md`. Tidak ada notification runtime integration.
+
+
+## Addendum — Tournament event notices and participant coordination Gate 5.10
+
+Tournament official notices are sourced from committed Tournament/Tournament Season Authority transitions and delivered through Gate 2.0 durable inbox/outbox. Delivery is idempotent per recipient and notice/source revision; push remains best-effort and must not contain sensitive dispute, account, payment or anti-cheat data. Read/open/acknowledge is presentation state only and cannot imply participant consent, check-in, lobby admission, dispute action or reward claim. Deep links reauthenticate and reauthorize through the owning domain. Team audience is checked against current event roster revision; notification cannot grant chat/voice membership or mutate tournament state. No worker/provider/UI is implemented.
