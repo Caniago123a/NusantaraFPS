@@ -162,3 +162,8 @@ Do not invent provider, cost, retention duration, delivery guarantee or product 
 ## Addendum — Social notification privacy Gate 2.1
 
 Friend requests, invitations, block/report state and presence changes may emit only approved notification events through the Gate 2.0 trusted event pipeline. Notifications must not reveal a block action, reporter identity, moderation evidence, private presence details or social graph data to unauthorized recipients. A notification click cannot accept an invite, bypass block/privacy checks or grant room access; the server revalidates the invitation and current relationship state. Social actions never create XP, items or diamond credits. See `Docs/FRIENDS_SOCIAL_PRESENCE_BLOCK_REPORT_GATE_2_1.md`. No social notification integration is implemented by this addendum.
+
+
+## Addendum — Voice invitation and notification privacy Gate 2.3
+
+Voice/party notifications may contain only minimal approved metadata. Never include audio, transcripts, provider credentials, private room tokens, sensitive moderation evidence or reporter identity in push payloads. Tapping a notification cannot auto-join a voice channel, grant microphone permission or bypass fresh session, block/privacy, room membership and server-issued credential checks. Voice recording/transcription is not authorized by notification delivery. See `Docs/VOICE_CHAT_AUDIO_SAFETY_PUSH_TO_TALK_GATE_2_3.md`. No voice notification integration is implemented by this addendum.
