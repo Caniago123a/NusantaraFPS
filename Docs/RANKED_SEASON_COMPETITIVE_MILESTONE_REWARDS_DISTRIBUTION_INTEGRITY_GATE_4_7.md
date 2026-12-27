@@ -191,3 +191,8 @@ Gate 4.7 reward settlement harus memakai final immutable season snapshot dari Se
 ## Addendum — Ranked-to-tournament integration Gate 5.0
 
 Gate 5.0 may consume only Gate 4.8 finalized season archives, Gate 4.4 leaderboard snapshots, Gate 4.5 rating records and Gate 4.9 valid finalized matches. Tournament qualification, seeding and bracket progression must not feed back into Ranked MMR or standings unless a separately approved policy explicitly defines it. No runtime integration is implemented.
+
+
+## Addendum — Ranked season awards and Tournament annual awards separation Gate 5.7
+
+Gate 4.7 Ranked Season rewards remain distinct from Tournament Series and annual awards. Tournament Season Authority cannot reuse RankedSeasonReward or invent a diamond source. Each award must route to the owning Inventory/Progression/Wallet authority under its separately approved policy.
