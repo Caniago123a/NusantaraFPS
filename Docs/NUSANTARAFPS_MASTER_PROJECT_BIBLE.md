@@ -1645,3 +1645,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Next gate: audit existing Backend/ wallet/account artifacts and align this contract without creating a duplicate account system; then select a low-cost hosting/runtime only after cost, secret management, and authority requirements are understood.
 
 - Audit addendum: existing `Docs/DIAMOND_WALLET_BACKEND_API.md` already derives sender identity from a verified token, but its conceptual `player_id` columns do not yet say whether they mean Unity Player ID or Nusantara Account ID. Decision for future durable game data: Nusantara Account ID is the canonical owner key for wallet, ledger, profile, and progression; Unity Player ID remains an authentication identity mapped to that account. Update the wallet schema contract before implementation so transfer recipients and wallet ownership resolve to Account IDs. No wallet schema/source was changed.
+
+
+## 46. WP-B follow-up — backend wallet/account schema audit (2026-12-27)
+
+- Audit report: `Docs/WP_B_BACKEND_WALLET_ACCOUNT_SCHEMA_AUDIT_2026-12-27.md`.
+- Audited the wallet backend draft, OpenAPI draft, Unity wallet DTO, room identity-binding contract, package manifest, and Section 45 identity-resolution contract on `feature/faksi-skenario-nusantara`.
+- Probed `Backend/README.md`, `Backend/schema.sql`, `Backend/migrations/001_initial_schema.sql`, and `Backend/openapi.yaml`; all returned 404. This establishes those expected paths are absent, not that every possible backend artifact has been exhaustively enumerated.
+- Confirmed wallet API/OpenAPI are drafts only; OpenAPI server remains `example.invalid`; no production endpoint is configured.
+- Found a naming mismatch: the wallet draft used `playerId` / `recipientPlayerId` while identity decisions distinguish Unity Player ID (authentication principal / room ParticipantId) from stable Nusantara Account ID.
+- Decision: canonical durable owner key for wallet, ledger, transfer sender, and transfer recipient is Nusantara Account ID. Unity Player ID remains in the dedicated identity mapping and is not a wallet owner key.
+- Updated `Docs/DIAMOND_WALLET_BACKEND_API.md` to use `accountId`, `recipientAccountId`, and `account_id` terminology, and documented the DTO migration gate.
+- Updated `Docs/DIAMOND_WALLET_OPENAPI.yaml` to use `accountId` and `recipientAccountId`, with an explicit identity distinction note.
+- The C# DTO source still exposes legacy serialized field names `playerId` and `recipientPlayerId`. These were intentionally not renamed until all references, serializers, UI bindings, tests, and compatibility implications are audited and compiled together.
+- No backend source, SQL migration, database/provider, production endpoint, secret, or payment integration was created. No Unity compile, NUnit/backend test, deployment, live session, Android build, or online 5v5 test was performed.
+- Next gate: audit every C# reference to legacy wallet DTO fields, design safe recipient lookup by Nusantara Account ID, then perform a coordinated DTO/wire migration and provider-specific schema design after backend selection.
