@@ -321,3 +321,21 @@ Gate 0.3 is documentation/repository preparation only. The sandbox and Gate 0.2 
 - [ ] Synthetic valid/expired/tampered/wrong-issuer/wrong-project/wrong-environment/concurrency/retry tests are executed and recorded.
 
 Gate 0.4 documentation review is complete. No verifier, provider project, sandbox, deployment, or runtime test has been performed.
+
+
+### R. UGS ID token verifier security contract Gate 0.5 (DESIGN ONLY — NOT IMPLEMENTED)
+
+- [ ] Backend accepts only HTTPS bearer token input and rejects missing, malformed, ambiguous, or oversized headers.
+- [ ] JWT signature is verified with maintained library and official Unity JWKS; decode-only validation is prohibited.
+- [ ] Only documented/approved algorithm and key type are accepted; alg=none and token-supplied key URLs are rejected.
+- [ ] JWKS cache has bounded TTL/timeout, controlled unknown-kid refresh, single-flight behavior, and safe key rotation.
+- [ ] Backend fails closed if no trusted key is available; no signature-validation bypass during JWKS outage.
+- [ ] Claims exp, nbf, issuer, project_id, subject, and aud are validated according to the current official Unity token profile; no undocumented values are invented.
+- [ ] Backend derives provider subject from verified token only; client-supplied playerId/game_account_id cannot select an account.
+- [ ] Unique transactional identity mapping handles concurrent first sign-in without duplicate accounts or automatic account merge.
+- [ ] Tokens/Authorization headers are redacted from application, proxy, tracing, crash, and analytics logs.
+- [ ] Identity verifier has no authority to mutate wallet, diamond transfers, XP, inventory, or tournament awards.
+- [ ] Positive, negative, key-rotation, provider-outage, rate-limit, and log-redaction tests pass using synthetic fixtures.
+- [ ] Official token profile, Unity 6.3 token API, and resolved packages are rechecked before implementation.
+
+Gate 0.5 defines requirements only. No verifier code, endpoint, sandbox, deployment, or automated test has been created or run.
