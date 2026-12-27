@@ -28,7 +28,7 @@ Aturan tipe:
 - Weapon skin, emote, dan banner tetap kosmetik berdasarkan kontrak saat ini.
 - Kategori visual tidak otomatis menentukan atribut. Footwear tidak otomatis memberi MovementSpeed.
 
-Sebelum produksi, backend harus memiliki pemetaan kategori ke slot loadout yang eksplisit. Kebijakan jumlah item per slot, kombinasi outfit, dan apakah beberapa slot dapat memengaruhi stat yang sama harus ditetapkan dalam konfigurasi produk. Jangan mengasumsikan aturan slot yang belum disetujui.
+Sebelum produksi, backend harus memiliki pemetaan kategori ke slot loadout yang eksplisit. Kebijakan jumlah item per slot, kombinasi outfit, dan apakah beberapa slot dapat memengaruhi stat yang sama harus ditetapkan dalam konfigurasi produk. Jangan mengasumsikan aturan slot yang belum disetujui. Model client saat ini hanya menolak ID item ganda dan kategori item yang tidak diizinkan; model ini sengaja tidak menetapkan jumlah slot atau konflik antar-item berdasarkan kategori. Pemeriksaan konflik slot tetap menjadi tanggung jawab konfigurasi server yang disetujui.
 
 ## 3. Aturan bonus yang sudah dikunci
 
