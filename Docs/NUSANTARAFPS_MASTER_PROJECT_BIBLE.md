@@ -1306,3 +1306,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Tutorial tidak membuka reward, XP, MMR, leaderboard, qualification atau diamond. Semua reward mengikuti owning authority; tidak ada sumber diamond baru.
 - Progress edukasi diminimalkan, versioned dan terikat akun terautentikasi. Offline tutorial boleh dibaca, tetapi critical tournament mutations harus online dan divalidasi server.
 - Status: dokumentasi/kontrak saja; tidak ada tutorial UI, CMS, API, Unity/Android build, deployment atau pengujian live.
+
+
+## Gate 5.12 — Tournament Mobile UX, Accessibility, Performance & Low-Bandwidth Optimization
+
+- Dokumen: `Docs/TOURNAMENT_MOBILE_UX_ACCESSIBILITY_PERFORMANCE_LOW_BANDWIDTH_OPTIMIZATION_GATE_5_12.md`.
+- Desain Android-first untuk event discovery, registration, team dashboard, Tournament Pass, inbox, onboarding, check-in dan match status; layout responsif, aksesibilitas, teks-first dan progressive loading.
+- Cache aman hanya untuk data yang disetujui, terikat akun dan revision/freshness; logout/account switch membersihkan private cache. Cache, screenshot, QR, push, local clock dan Tournament Pass tidak pernah menjadi otoritas.
+- Offline hanya read-only untuk konten aman. Consent, registration, check-in, lobby admission, dispute dan reward memerlukan server-authorized mutation. Timeout harus direkonsiliasi idempotently; UI tidak boleh mengklaim sukses tanpa konfirmasi.
+- Data Saver, pagination, lazy media, bounded retry, backoff, lifecycle cancellation dan pengurangan polling dirancang untuk jaringan tidak stabil dan hemat baterai.
+- Accessibility mencakup screen reader, scalable text, contrast, reduced motion, touch ergonomics dan status non-color-only. Target touch 48dp dan performa adalah proposal untuk validasi, bukan klaim hasil.
+- Device matrix, performance budgets, cache TTL, payload caps, SLO, OS support dan release thresholds tetap menunggu benchmark dan persetujuan.
+- Status: dokumentasi saja; tidak ada Unity UI, APK, profiler, benchmark, network simulation, accessibility audit, optimization patch atau Android device validation.
