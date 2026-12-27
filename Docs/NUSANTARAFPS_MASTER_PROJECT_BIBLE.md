@@ -1401,3 +1401,12 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Ini koreksi konfigurasi berdasarkan inspeksi source; belum diverifikasi oleh Unity compile. Package Manager resolution, assembly compile, test runner, scene generation, Play Mode dan APK masih pending.
 - `ProjectSettings/EditorBuildSettings.asset` tidak ada di snapshot; builder prototype akan membuat scene dan menambahkannya ke Build Settings saat dijalankan di Unity Editor. Belum dijalankan.
 - Acceptance evidence: editor revision, package resolution, compile log, EditMode report, generated scene, Play Mode checklist, Android artifact digest dan device test. Tanpa bukti tersebut status tetap pending.
+
+## 20. WP-B follow-up — static assembly review
+
+The follow-up source inspection confirms the current assembly-reference intent:
+- Player production assembly enables Unity Engine references because player controller source uses UnityEngine APIs.
+- Economy production assembly retains `noEngineReferences: true` because inspected Economy contracts/services use System/.NET APIs and no UnityEngine dependency was found.
+- Economy and Player EditMode test assemblies remain Editor-only, constrained by `UNITY_INCLUDE_TESTS`, and reference `TestAssemblies` plus their matching production assembly.
+
+No further assembly configuration change was made. These are repository source observations only. Unity compilation, test discovery/execution, scene generation, Play Mode and Android validation remain unverified.
