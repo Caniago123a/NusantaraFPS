@@ -1788,3 +1788,20 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - No executable SQL migration 003 was created; no database provider/version selected; no database connection, migration, SQL test, backend, C# source, Unity build, or Android build occurred.
 - Section 54 is a design/runbook only and does not authorize database migration.
 - Next gate: finish non-C# dependency discovery and select database provider/PostgreSQL version; then author and test executable migration plus rollback against a disposable database before production consideration.
+
+
+## 55. WP-B follow-up — wallet SQL dependency and atomic transaction audit (2026-12-27)
+
+- Audit report: `Docs/WP_B_WALLET_SQL_DEPENDENCY_ATOMIC_TRANSACTION_AUDIT_2026-12-27.md`.
+- Audited all tracked `Backend/` artifacts and focused wallet/economy contracts. The recursive feature-branch tree contained 228 tracked paths and was not truncated; the tracked Backend directory contains the two PostgreSQL SQL drafts and the transfer transaction specification.
+- Inspected migration 001 tables, primary/unique keys, checks, declared ledger-to-transfer FK, and sender/recipient/ledger indexes. Confirmed there is no FK from wallet owner, sender, recipient, or ledger owner to a canonical account registry.
+- Inspected migration 002 transaction, balance, ledger, purchase, award, store-order, and outbox tables; uniqueness/check constraints; transaction FKs; and actor/ledger/source-reference/outbox indexes. Confirmed actor and account-owner identities are not FK-validated against an account registry.
+- Neither SQL draft declares triggers, stored procedures, views, RLS policies, or database grants/roles. DDL alone does not enforce balanced debit/credit totals, same-bucket transfer pairing, or complete idempotent replay semantics.
+- Critical architecture finding: migration 001's `wallet_transfers/wallet_balances/wallet_ledger` and migration 002's `economy_transactions/economy_wallet_balances/economy_ledger_entries/economy_outbox` are separate transaction models with no declared bridge. Activating both as authoritative writers risks divergent projections and duplicate/conflicting history.
+- Implementation planning decision: migration 002's canonical economy transaction envelope, balance projection, ledger, and outbox is the intended architecture for future wallet/economy writes, subject to further review. Migration 001 remains a legacy reference/prototype draft unless a later explicit decision changes this. Do not rewrite any migration that may already have been applied.
+- Found stale documentation: Gate 1.2 still uses `player_id` terminology; Gate 1.3 still describes an older incompatible wire shape with `playerId`, `recipientPlayerId`, and `bucket`. These conflict with Section 51 v1's `accountId`, `recipientAccountId`, and `sourceBucket`. Mark/revise those docs before runtime integration; do not implement competing v1 contracts.
+- Defined atomic transfer requirements: server-derived AccountId, canonical idempotency, deterministic row locks, overflow-safe balance checks, same-bucket debit/credit, one transaction for projections/ledger/status/outbox, commit-before-success, bounded whole-transaction retries, and ledger reconciliation.
+- Preserved economy decisions: TopUp and TournamentReward are both transferable, provenance stays in the same bucket, and ordinary matches grant no diamonds.
+- No SQL DDL/migration, backend service, database, trigger, stored procedure, RLS, serializer, C# source, Unity build, or Android build was changed or tested.
+- Section 55 is an audit and implementation plan only. No live database catalog or migration history was available; no production migration is authorized.
+- Next gate: align Gate 1.2/Gate 1.3 terminology with the approved v1 AccountId contract and record the canonical transaction-model decision before provider-specific migration implementation.
