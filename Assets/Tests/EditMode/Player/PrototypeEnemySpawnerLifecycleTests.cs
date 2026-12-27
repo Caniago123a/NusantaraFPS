@@ -18,9 +18,9 @@ namespace NusantaraFPS.Player.Tests
         [SetUp]
         public void SetUp()
         {
-            managerType = Type.GetType("TeamDeathmatchManager, Assembly-CSharp");
-            spawnerType = Type.GetType("PrototypeEnemySpawner, Assembly-CSharp");
-            markerType = Type.GetType("PrototypeBotMarker, Assembly-CSharp");
+            managerType = Type.GetType("TeamDeathmatchManager, NusantaraFPS.Match");
+            spawnerType = Type.GetType("PrototypeEnemySpawner, NusantaraFPS.Match");
+            markerType = Type.GetType("PrototypeBotMarker, NusantaraFPS.Match");
             Assert.IsNotNull(managerType);
             Assert.IsNotNull(spawnerType);
             Assert.IsNotNull(markerType);
