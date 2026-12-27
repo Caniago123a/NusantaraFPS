@@ -190,3 +190,8 @@ Account takeover, credential stuffing, identity-link collision, recovery abuse, 
 ## Addendum — Provider token and session abuse Gate 3.1
 
 Threat cases include forged/expired/wrong-audience/wrong-environment provider tokens, replay, identity-subject collision, concurrent first-login duplication, refresh-token reuse, stolen session and credential leakage. Required defenses include official server-side provider verification, unique atomic identity mapping, short-lived scoped game sessions, refresh rotation/revocation, rate limits, environment isolation, redaction and auditable security events. Client-side token decoding is not proof of identity. No provider verifier, session manager or live abuse control is deployed by this addendum.
+
+
+## Addendum — Player safety moderation and appeals Gate 3.7
+
+Gate 3.7 merinci player safety: report adalah risk signal, bukan proof; coordinated/retaliatory reporting harus dipertimbangkan; automated detection tidak boleh menjatuhkan permanent sanction sendiri. Evidence access, moderator roles, least privilege, audit, reversible containment, notification privacy dan independent appeal harus disiapkan. Block state tetap dimiliki Social Authority. Lihat `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`. Tidak ada live anti-abuse/moderation runtime yang ditambahkan.
