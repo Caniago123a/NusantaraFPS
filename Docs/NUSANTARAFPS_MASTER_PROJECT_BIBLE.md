@@ -1318,3 +1318,16 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Accessibility mencakup screen reader, scalable text, contrast, reduced motion, touch ergonomics dan status non-color-only. Target touch 48dp dan performa adalah proposal untuk validasi, bukan klaim hasil.
 - Device matrix, performance budgets, cache TTL, payload caps, SLO, OS support dan release thresholds tetap menunggu benchmark dan persetujuan.
 - Status: dokumentasi saja; tidak ada Unity UI, APK, profiler, benchmark, network simulation, accessibility audit, optimization patch atau Android device validation.
+
+
+## Gate 5.13 — Tournament Quality Assurance, End-to-End Testing, Release Certification & Production Readiness
+
+- Dokumen: `Docs/TOURNAMENT_QUALITY_ASSURANCE_END_TO_END_TESTING_RELEASE_CERTIFICATION_PRODUCTION_READINESS_GATE_5_13.md`.
+- Menetapkan QA berlapis: static/source, unit/property, contract/integration, end-to-end, adversarial/security, Android device/accessibility, performance/load, resilience, backup/restore dan rollback.
+- Test wajib terikat requirement, source commit, artifact digest, environment, fixture version, timestamp dan bukti. Skip/blocked/unexecuted bukan pass.
+- QA/staging menggunakan akun, event dan ledger sintetis; tidak boleh melakukan transaksi uang nyata atau mutasi wallet produksi. Environment dan secret harus terisolasi.
+- Validasi 5v5 tepat 10 manusia unik, 5 GARUDA/5 RAJAWALI; invalid/incomplete/disputed match tidak otomatis memfinalisasi hasil atau memajukan bracket.
+- Tournament reward diuji melalui Gate 1.5 Wallet Authority secara idempotent; seluruh diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit. Tidak ada sumber/reward baru.
+- Release dossier mengikat source/artifact/config/schema yang persis diuji; memerlukan hasil test, security/privacy review, backup/restore, rollback, monitoring dan persetujuan manusia sesuai peran.
+- Release gates berstatus HOLD bila bukti hilang/gagal. Commit GitHub atau dokumen saja tidak berarti siap produksi.
+- Status: dokumen QA/governance saja; tidak ada test suite, build Android/server, test report, pentest, load test, restore drill, certification, CI/CD atau production release yang diklaim.
