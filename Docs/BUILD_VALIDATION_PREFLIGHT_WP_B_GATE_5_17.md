@@ -187,3 +187,17 @@ Inspected `EnemyChase.cs`, `PrototypeEnemySpawner.cs`, `PlayerWeapon.cs`, `Targe
 - Mobile joystick/look handlers are pointer-driven; source inspection cannot establish multitouch behavior, device compatibility or layout usability.
 
 No Unity compilation, EditMode/Play Mode test, bot simulation, Android test or online test was run. The code change is source-level only and must be validated in Unity before release.
+
+## 14. Respawn, healing, HUD and combat lifecycle follow-up
+
+Follow-up review covered `PlayerHealth.cs`, `TeamDeathmatchManager.cs`, `MatchHUD.cs`, `TeamIdentity.cs`, `TeamSpawnPoint.cs`, `EnemyChase.cs`, `PrototypeEnemySpawner.cs`, `TargetHealth.cs`, and `PlayerWeapon.cs`.
+
+- Confirmed local same-team damage is rejected in player and target health handlers when both identities exist. Neutral practice targets remain damageable by design.
+- Confirmed player death is guarded by `IsDead`, target death by `isDead`; this prevents repeated health callbacks from counting multiple eliminations through the current damage entry points. Manager stats remain local-only and are not trusted online results.
+- Confirmed respawn waits for the configured delay, disables/re-enables CharacterController, prefers same-team spawn markers, checks clearance/opponent distance, and suppresses respawn after the manager marks the match finished. Physical spawn geometry and timing remain untested.
+- Confirmed bot spawner replaces only `EnemyChase` objects identified as Rajawali, and stops replacement after a finished match. Bot AI stops when its manager reports the match is not running/finished.
+- Confirmed HUD subscribes/unsubscribes to match-end events and displays local score, timer, K/D/A and result panel. No UI runtime/visual validation.
+- Found a defensive health-range inconsistency: `Awake` and respawn clamp maximum health to at least one, but `RestoreHealth` previously used raw serialized `maxHealth`. Updated healing to reject non-positive amounts/dead players and clamp health to `[1, max(1, maxHealth)]`. Commit: `9328e37f376929ec46da6a911f0972ac1537d5f8`.
+- No further source changes made to assist attribution or match-end logic because static inspection did not establish a reproducible additional defect. Test coverage/runtime behavior still needs Unity validation.
+
+No compilation, EditMode tests, Play Mode, bot simulation, or Android device testing was performed.
