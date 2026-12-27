@@ -191,3 +191,8 @@ Gate 3.7 is policy/UX/service contract only. No block/report/appeal UI, moderati
 Gate closes only after product/legal policies are approved, services and least-privilege moderator tooling are implemented, abuse/privacy/security controls are tested, appeals are operational, and Android client acceptance tests pass.
 
 **Status akhir Gate 3.7:** dokumentasi dan rancangan kontrak saja — tidak ada fitur runtime yang diklaim selesai.
+
+
+## Addendum — Support escalation and appeal boundary Gate 3.8
+
+Support Center dapat membantu aksesibilitas, navigasi dan status appeal yang diizinkan, tetapi tidak menggantikan Appeal Authority, tidak mengungkap reporter/evidence/reviewer, dan tidak menghapus sanction. Appeal lifecycle, review, decision dan audit tetap dimiliki Moderation/Appeal Authority. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada support/appeal runtime yang dibuat.
