@@ -1742,3 +1742,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - No backend, database, production endpoint, credentials, payment integration, or runtime C# source was created/changed.
 - Section 51 aligns documentation only; wallet transfer is not implemented or launched.
 - Next gate: define canonical C# DTO migration mapping and golden JSON payload fixtures for v1, then implement only after a trusted backend and serializer choice are available.
+
+
+## 52. WP-B follow-up — canonical wallet DTO v1 migration map (2026-12-27)
+
+- Migration map: `Docs/WP_B_CANONICAL_WALLET_DTO_V1_MIGRATION_MAP_2026-12-27.md`.
+- Re-fetched and inspected all seven direct wallet C# files identified by Section 49: general wallet DTOs, wallet service, transport interface, duplicate Nusantara DTO files, and both wallet EditMode test files.
+- Confirmed the active `DiamondWalletService` and `IDiamondWalletTransport` use the general `DiamondWallet*` DTO family; the separate Nusantara-branded DTO family is not wired into this service/transport in the inspected branch.
+- Mapped legacy wallet identity fields to canonical v1 names: snapshot/ledger owner `playerId` → `accountId`; transfer recipient `recipientPlayerId` → `recipientAccountId`; optional ledger counterparty → `counterpartyAccountId`. These names must carry stable Nusantara Account IDs, never raw Unity Player IDs.
+- Mapped transfer result to the Section 51 response contract: success only (`accepted: true`, `transactionId`, `senderWallet`); no `recipientWallet` disclosure. Non-2xx error envelopes are handled separately by the transport.
+- Defined explicit string bucket mapping only: `TopUp` ↔ `TopUp`, `TournamentReward` ↔ `TournamentReward`; duplicate-family names `Purchased` and `TournamentPrize` require a deliberate adapter and must not be equated by enum integer values.
+- Bounded the active migration to seven direct C# consumer files. The two Nusantara-branded files must be explicitly deprecated or retained behind a tested adapter after non-C#/external consumer review. Unrelated profile/progression `playerId` fields must not be globally renamed.
+- Listed JSON golden-payload, header/body idempotency, error mapping, account identity, source-bucket provenance, null/unknown-field, and Unity test requirements.
+- No C# source or tests changed. No serializer selected, JSON tests, OpenAPI validator, Unity compile, NUnit run, backend deployment, Android build, or online 5v5 test was performed.
+- Section 52 completes the design-level field mapping only. Runtime migration remains blocked until serializer choice and duplicate DTO consumer status are resolved.
+- Next gate: inspect non-C# references and repository asset/fixture formats for the duplicate DTO family, then choose an explicit serializer implementation/version before the atomic C# migration.
