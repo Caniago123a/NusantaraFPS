@@ -1046,3 +1046,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Mission/achievement diamond reward tetap BLOCKED sampai Wallet menyediakan MissionReward source resmi dan seluruh policy/ledger/transfer/provenance/correction flow disetujui serta diimplementasikan. Jangan memakai TournamentPrize/TopUp sebagai workaround.
 - Aturan global diamond tidak berubah: semua diamond termasuk TopUp dan hadiah turnamen tetap transferable; provenance audit dipertahankan. Mission restriction bukan pembatasan transfer sumber diamond yang sudah ada.
 - Gate 3.9 dokumentasi/kontrak saja. Belum ada mission runtime, UI, backend, claim API, reward worker, Wallet MissionReward, deployment atau Unity/Android validation.
+
+
+## 87. Gate 4.0 — Player Achievement, Career Milestones, Titles, Badges & Trophy Collection (27 Desember 2026)
+
+- Dokumen: `Docs/PLAYER_ACHIEVEMENT_CAREER_MILESTONES_TITLES_BADGES_TROPHIES_GATE_4_0.md`.
+- Achievement Authority (domain usulan) memiliki katalog berversi, progress, unlock dan claim; fakta tetap berasal dari Match/Campaign/Tournament/Progression dan layanan tepercaya terkait.
+- Hanya event server terautentikasi dan tervalidasi yang dapat menambah progress. Practice, bot, hasil match tidak final, klaim client dan event replay tidak menghasilkan competitive achievement.
+- Career milestone bertahan melewati season rollover; season achievement terikat season/catalog version yang immutable. Tidak ada perubahan K/D/A, rank, MMR, win/loss atau leaderboard akibat unlock.
+- Title, badge dan trophy adalah entitlement kosmetik/presentasi; kepemilikan/equip divalidasi server. Tidak memberi bonus combat atau AttributeEquipment.
+- XP melalui Progression Authority; item melalui Store/Inventory Authority. Diamond dari achievement/misi tetap BLOCKED sampai Wallet memiliki source resmi dan kontrak ledger/transfer/provenance/correction yang disetujui. Jangan memakai TournamentPrize/TopUp sebagai workaround.
+- Aturan global diamond tidak berubah: semua diamond TopUp dan hadiah turnamen tetap transferable dengan provenance audit; spending priority tetap belum diputuskan.
+- Gate 4.0 dokumentasi/kontrak saja. Belum ada backend, achievement engine, catalog admin, UI, title equip, trophy collection, reward worker, deployment atau Unity/Android validation.
