@@ -2439,3 +2439,13 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - No cursor encoding, cryptographic format, lifetime, endpoint, error code, client traversal coordinator, transport, database, or backend was invented or implemented.
 - Status: API DRAFT AND AUDIT DOCUMENTATION ADA DI BRANCH; Unity compilation/tests, backend integration tests, OpenAPI linting, staging, Android build, and device verification remain BELUM DILAKUKAN. No secure cursor or live leaderboard is claimed.
 - Economy invariants unchanged: TopUp and TournamentReward diamonds remain transferable with provenance retained; ordinary matches do not grant diamonds.
+
+## 22. Profile and leaderboard integration boundary (Section 112, 2026-12-27)
+
+- Added `Docs/PROFILE_LEADERBOARD_INTEGRATION_BOUNDARY_SECTION_112.md` after inspecting profile, career, season, leaderboard entry/page models and their existing EditMode test sources.
+- `PlayerProfileSummary` checks profile/career public player reference and overlapping career counters; leaderboard rows are season-scoped. Lifetime career counters must not be treated as season leaderboard counters.
+- Matching public-safe `playerId` values are display references only. They do not establish account ownership, matching snapshot time, freshness, or atomic consistency. Internal `game_account_id` and provider subject must never be used as public join keys.
+- Updated `Docs/PLAYER_PROFILE_API.md` to keep profile/career and season leaderboard read models semantically separate. The `/v1/me/profile-summary` scope remains session-derived; leaderboard rows remain public-safe season data.
+- No aggregate DTO, shared snapshot/version field, endpoint, freshness guarantee, serializer, HTTP transport, or backend was invented. If atomic cross-model consistency is needed later, its backend contract and tests must be approved before client wiring.
+- Status: **AUDIT AND API DRAFT DOCUMENTATION ADA DI BRANCH**; Unity compilation/tests, parser validation, OpenAPI linting, backend integration, staging, Android build, and device verification remain **BELUM DILAKUKAN**. No live integration is claimed.
+- Economy invariants unchanged: TopUp and TournamentReward diamonds remain transferable with source provenance retained; ordinary matches do not grant diamonds.
