@@ -200,3 +200,8 @@ Gate 5.9 portal may present official announcements and participant inbox referen
 ## Addendum — Tournament onboarding and rules education Gate 5.11
 
 Portal Gate 5.9 may expose a resumable Android-first onboarding/tutorial. It explains account safety, event rules revision, explicit participant slot consent, captain boundaries, check-in, lobby admission, fair play, disputes and reward status. Tutorial completion is educational progress only; it cannot substitute for rules acknowledgement, identity verification, roster acceptance, check-in, match authorization or reward claim. Offline cache cannot perform critical event mutations. No tutorial UI or runtime is implemented.
+
+
+## Addendum — Mobile portal performance and offline safety Gate 5.12
+
+The portal/team dashboard/Tournament Pass should use compact paginated read models, lazy optional media, accessible responsive layouts and account-scoped revision-aware cache. Cached pass, screenshot, QR or stale roster is never admission proof. Offline mode is read-only; registration, consent, check-in and lobby actions require online server authorization. Mutation timeouts must be reconciled idempotently and must not show false success. Performance budgets require Android benchmark validation; none is claimed.
