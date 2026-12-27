@@ -138,3 +138,17 @@ No trusted match authority, authoritative combat simulation, event ingestion/fin
 Tournament profile totals, placements, tournament titles, runner-up/third-place records, and MVP history may update only from a finalized tournament record produced by the trusted tournament service. The service must reference verified finalized match results, locked tournament roster/bracket revisions, and a completed dispute process. Repeated award/finalization events are idempotent. Corrections append audited correction records and must not silently rewrite prior history.
 
 A tournament placement or MVP record is not itself a wallet credit. Diamond prizes require a separate unique finalized award instruction and wallet settlement on the TournamentPrize bucket. Client-submitted placements, MVP choices, or prize amounts are never authoritative.
+
+
+## Addendum — Profile, match statistics and leaderboard integration Gate 1.8
+
+See `Docs/PLAYER_PROFILE_MATCH_STATS_LEADERBOARD_INTEGRATION_GATE_1_8.md`.
+
+- Existing profile/career/summary/match-history/leaderboard DTOs and profile service/transport were fetched and inspected. They remain client read models, not backend authority.
+- Only trusted finalized Match Authority participant records may update K/D/A, career/season totals and match history. Local practice/bots and client-reported results are excluded.
+- Finalization and aggregate effects are idempotent through immutable event IDs, unique participant records, transactional updates and deduplicated outbox consumers.
+- Career and season aggregates are separate. Abandoned/forfeit/disconnect semantics require explicit versioned policy; no rating/MMR formula is invented.
+- Leaderboards require approved board definitions, metric/eligibility, algorithm version, deterministic tie-breaks and immutable page snapshots/cursors.
+- Public profile and leaderboard must not expose internal account IDs, provider subject, tokens, device/IP, recovery evidence or wallet/payment data.
+- Tournament profile records require finalized tournament results after dispute resolution; wallet prize settlement remains separate.
+- Gate 1.8 is design only. No APIs, database, trusted event pipeline, leaderboard calculator, UI or tests are implemented.
