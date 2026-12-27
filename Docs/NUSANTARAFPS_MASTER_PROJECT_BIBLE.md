@@ -1119,3 +1119,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Formula, parameter, team-balance objective, party aggregation/splitting, placement, region/latency, disconnect, season carryover/reset dan public rating masih terbuka.
 - Risk signals bukan bukti otomatis untuk sanksi permanen atau confiscation rating.
 - Gate 4.5 dokumentasi/kontrak saja. Belum ada rating engine, matchmaking runtime, team balancer, ranked UI, deployment atau Unity/Android validation.
+
+
+## 93. Gate 4.6 — Ranked Mode, Competitive Playlist, Placement Matches & Promotion/Demotion (27 Desember 2026)
+
+- Dokumen: `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`.
+- Ranked playlist dipisahkan dari casual Quick Match, private room, campaign, practice dan tournament; hanya playlist ranked resmi yang dapat memicu rating Ranked.
+- Eligibility diperiksa server-side dan divalidasi ulang sebelum allocation serta roster lock.
+- Placement/provisional state, division, promosi/demosi dan perlindungan batas rank harus mengikuti policy versioned; jumlah placement, nama division, threshold dan penalti belum diputuskan.
+- MMR Gate 4.5, leaderboard Gate 4.4 dan 21 tier XP tetap tiga sistem terpisah.
+- Standard 5v5 wajib 10 pemain manusia unik, 5 GARUDA dan 5 RAJAWALI; Match Authority mengunci roster, tanpa silent bot fill.
+- Disconnect, outage, reconnect, forfeit, remake, season reset/carryover dan reward butuh policy resmi.
+- Gate 4.6 dokumentasi/kontrak saja. Belum ada Ranked runtime, placement engine, promotion/demotion service, UI, deployment atau Unity/Android validation.
