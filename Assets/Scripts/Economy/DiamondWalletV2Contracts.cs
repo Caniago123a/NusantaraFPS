@@ -61,7 +61,7 @@ namespace NusantaraFPS.Economy
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(recipientPublicPlayerId))
+            if (string.IsNullOrWhiteSpace(recipientPublicPlayerId) || recipientPublicPlayerId.Length > 128)
             {
                 errorCode = "recipient_public_player_id_invalid";
                 return false;
