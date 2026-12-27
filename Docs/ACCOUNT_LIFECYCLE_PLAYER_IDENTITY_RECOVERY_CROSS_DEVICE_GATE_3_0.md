@@ -133,3 +133,8 @@ Gate 3.1 memisahkan provider credential, internal account mapping dan game sessi
 ## Addendum — Account persistence and legacy identity migration Gate 3.2
 
 Gate 3.2 memperjelas penyimpanan `game_account_id` internal, provider mapping unik, session/refresh credential hash, linking/recovery challenge, serta audit status akun. Migrasi identitas lama harus additive dan idempotent; kasus ambiguous tidak boleh auto-merge. Wallet dan seluruh aset harus direkonsiliasi sebelum FK account UUID diberlakukan. Legacy economy migration 002 masih menggunakan `player_id TEXT`; tidak boleh diasumsikan sudah menjadi internal UUID. Lihat `Docs/ACCOUNT_DATABASE_SCHEMA_IDENTITY_MAPPING_SESSION_PERSISTENCE_MIGRATION_GATE_3_2.md`. Belum ada database migration atau pemindahan data.
+
+
+## Addendum — Account API, session/device controls and recovery Gate 3.3
+
+Gate 3.3 merinci login exchange, refresh, logout satu/semua sesi, pengelolaan perangkat, linking, guest upgrade dan recovery. Recovery tidak boleh mengandalkan public ID atau screenshot dan tidak boleh mengubah wallet/inventory/progression. Session revocation dan challenge sekali pakai wajib server-side, atomic dan diaudit. Lihat `Docs/ACCOUNT_API_SESSION_DEVICE_RECOVERY_WORKFLOW_GATE_3_3.md`. Belum ada login/recovery endpoint atau UI produksi.
