@@ -96,6 +96,40 @@ namespace NusantaraFPS.Player.Tests
             Assert.AreEqual("profile_summary_achievement_invalid", error);
         }
 
+
+        [Test]
+        public void TryValidate_UnknownAchievementAwardEnum_ReturnsFalse()
+        {
+            PlayerProfileSummary summary = CreateValidSummary();
+            PlayerAchievementHistoryEntry achievement = CreateAchievement("award_unknown");
+            achievement.awardType = (PlayerSeasonAwardType)99;
+            summary.recentAchievements.Add(achievement);
+
+            Assert.IsFalse(summary.TryValidate(out string error));
+            Assert.AreEqual("profile_summary_achievement_invalid", error);
+        }
+
+        [Test]
+        public void TryValidate_DuplicateAchievementRecordId_ReturnsFalse()
+        {
+            PlayerProfileSummary summary = CreateValidSummary();
+            summary.recentAchievements.Add(CreateAchievement("award_duplicate"));
+            summary.recentAchievements.Add(CreateAchievement("award_duplicate"));
+
+            Assert.IsFalse(summary.TryValidate(out string error));
+            Assert.AreEqual("profile_summary_duplicate_achievement", error);
+        }
+
+        [Test]
+        public void TryValidate_NullAchievementEntry_ReturnsFalse()
+        {
+            PlayerProfileSummary summary = CreateValidSummary();
+            summary.recentAchievements.Add(null);
+
+            Assert.IsFalse(summary.TryValidate(out string error));
+            Assert.AreEqual("profile_summary_achievement_invalid", error);
+        }
+
         private static PlayerAchievementHistoryEntry CreateAchievement(string recordId)
         {
             return new PlayerAchievementHistoryEntry
