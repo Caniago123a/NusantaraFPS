@@ -1839,3 +1839,19 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Next gate: search tracked repository files and serialized/config assets for duplicate DTO references, inspect UI/call sites, and verify Unity 6.3 serializer/package availability before choosing a serializer and writing golden JSON fixtures.
 - No C# source/tests, UI, assets, package manifest/lock, backend, SQL, database, endpoint, or payment integration changed. No serializer selected, JSON test, OpenAPI validation, Unity compile, NUnit/EditMode run, backend deployment, Android build, device test, or online 5v5 test was performed. Wallet transfer remains unimplemented/unverified.
 - Section 57 is a focused source audit only, not an exhaustive external-consumer scan or runtime validation.
+
+
+## 58. WP-B follow-up — wallet DTO duplicate-reference and UI call-site audit (2026-12-27)
+
+- Audit report: `Docs/WP_B_WALLET_DTO_DUPLICATE_REFERENCE_UI_CALLSITE_AUDIT_2026-12-27.md`.
+- Read the complete recursive feature-branch Git tree: 231 tracked paths; GitHub reported `truncated=false`. The content review itself was focused and must not be described as a full content scan of every tracked file.
+- Re-fetched the known wallet DTO/service/transport/test files and confirmed the active path remains `DiamondWalletService` → `IDiamondWalletTransport` → general `DiamondWallet*` DTOs.
+- Confirmed active service method names still use legacy `recipientPlayerId` in `CreateTransferRequest`, with `LoadWalletAsync` and `TransferAsync`; transport methods remain `GetWalletAsync` and `TransferAsync`.
+- Inspected `MobileHUDBuilder.cs` and `NusantaraRoomUIController.cs`; neither contains wallet DTO references or direct wallet service calls. No direct wallet UI integration was established in these inspected files; this does not prove there are no call sites elsewhere.
+- Confirmed the duplicate `NusantaraDiamond*` family remains unreferenced by the inspected service/transport and retains legacy `recipientPlayerId`, `counterpartyPlayerId`, `Purchased`, and `TournamentPrize` names. Do not delete/deprecate it until a complete tracked-source, serialized-asset, documentation, and external-consumer review is complete.
+- Representative non-wallet profile/progression contracts still use `playerId` (PlayerProfile, PlayerTournamentProfile, PlayerLeaderboardEntry, PlayerAchievementHistoryEntry, PlayerCareerStatistics, PlayerSeasonAward). Do not globally rename these unrelated domain fields during wallet migration.
+- Existing wallet tests use fake transport and do not establish JSON serialization, HTTP behavior, v1 compatibility, or UI integration.
+- Safe migration decision: preserve current runtime signatures until serializer and transport are selected; keep the general DTO family as migration baseline; limit identity changes to wallet-owned fields; coordinate DTO/service/transport/UI/tests atomically when implementation is authorized.
+- Next gate: perform a bounded full tracked-text reference sweep for exact duplicate DTO type names and wallet service methods, inspect matching serialized/config assets, and then decide whether duplicate DTOs are deprecated, adapted, or retained.
+- No C# source/tests, UI, assets, assembly definitions, package manifest/lock, backend, SQL, database, or API changed. No DTO renamed/deleted, serializer selected, Unity compile, NUnit/EditMode run, JSON test, OpenAPI validation, backend deployment, Android build, device test, or online 5v5 test was performed.
+- Section 58 is a focused audit, not proof of absence of uninspected references or operational wallet transfer.
