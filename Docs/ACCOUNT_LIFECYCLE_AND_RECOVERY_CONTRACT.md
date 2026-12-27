@@ -222,3 +222,13 @@ This remains design-only. No provider-specific linking adapter, UI, endpoint, da
 - The coordinator accepts the already-composed `PlayerAccountOverviewService`; it does not invent backend transports, endpoint URLs, UI objects, or scene references.
 - Added EditMode source tests for superseding loads, disposal, and missing dependencies.
 - Verification boundary: GitHub source write/read-back only. Unity compilation, EditMode execution, scene/UI wiring, backend/API integration, and Android runtime remain unverified.
+
+
+## 16. Read-only account overview screen adapter (Section 92)
+
+- Added `PlayerAccountScreenPresentation` to map immutable account snapshots into Indonesian UI text for loading, ready, guest-unlinked, authentication-required, profile-unavailable, and service-unavailable states.
+- Presentation text does not expose internal player IDs, provider subjects, access tokens, or raw transport exception details. A service outage is explicitly described as an unverified security status, never as a guest account.
+- Added `PlayerAccountOverviewScreenController` as a Unity UI view adapter. It accepts an already-composed `PlayerAccountOverviewService` through `Configure`, uses the lifecycle coordinator for refresh, cancels work when disabled, and supports a serialized refresh button and text fields.
+- The controller does not construct request transports, select an identity provider, create a scene/prefab, or perform account linking/recovery. A scene composition root and approved backend request transports are still required before the screen can load live data.
+- Added source tests for guest prompting, linked-provider display, service-outage fail-closed messaging, authentication-required profile hiding, and null snapshots.
+- Verification boundary: GitHub source write/read-back only. Unity compilation, EditMode execution, Inspector wiring, scene integration, backend/API integration, and Android device behavior remain unverified.
