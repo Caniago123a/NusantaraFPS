@@ -186,3 +186,7 @@ Do not invent MMR formula, region promise, capacity, timeout, provider, price, b
 ## Addendum — Dedicated server allocation and combat authority Gate 2.6
 
 Queue allocation must hand off a validated locked roster to an authenticated dedicated server instance. Matchmaking does not simulate combat or finalize results. Server readiness, match-scoped credentials, failure reconciliation and authoritative event handoff are required. Relay/peer connectivity alone is not proof of dedicated authoritative simulation. See `Docs/DEDICATED_MATCH_SERVER_NETWORK_COMBAT_AUTHORITY_GATE_2_6.md`. No server allocation or combat integration is implemented by this addendum.
+
+## Addendum — Deployment capacity and queue backpressure Gate 2.7
+
+Matchmaking allocation must respect the dedicated-server fleet's authenticated readiness and approved capacity bounds. Queue admission/backpressure must respond safely when no healthy capacity is available; it must not over-allocate, silently add bots or claim a match is ready before the server and roster are validated. Draining instances stop new allocations while existing matches follow the approved completion/failure policy. Capacity, region limits, queue thresholds, provider and cost ceilings remain open and must be measured/approved. No matchmaking capacity or deployment runtime is implemented by this addendum. See `Docs/SERVER_DEPLOYMENT_PIPELINE_BUILD_AUTOMATION_INFRASTRUCTURE_COST_CONTROL_GATE_2_7.md`.
