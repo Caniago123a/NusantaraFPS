@@ -1900,3 +1900,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Required tests include golden JSON, camelCase, exact string buckets, required/null/type/range checks, unknown-property rejection, no sender/recipient-balance leakage, int64 boundaries, idempotency header/body equality and retry reuse, HTTP error mapping, OpenAPI validation, Unity 6.3 EditMode, and Android IL2CPP/AOT.
 - Only this report and Bible entry were added. No package, manifest, lock, asmdef, C# source/tests, OpenAPI, backend, database, asset, or serializer code changed. No Unity compile, NUnit/EditMode test, OpenAPI validation, Android build, backend deployment, or live transfer was performed.
 - The serializer is a selected candidate for future implementation, not a verified dependency. Wallet transfer remains non-operational.
+
+
+## 62. WP-B — API v1 golden JSON fixture and contract-test specification (2026-12-27)
+
+- Report: `Docs/WP_B_WALLET_API_V1_GOLDEN_JSON_CONTRACT_TEST_SPEC_2026-12-27.md`.
+- Re-fetched API markdown, OpenAPI 3.1 draft, active wallet contracts/service/transport and current wallet EditMode tests.
+- Confirmed existing C# tests cover domain validation, balance arithmetic and fake-transport service orchestration only. They do not test JSON serialization/deserialization, API wire DTOs, idempotency header construction, HTTP error mapping or OpenAPI conformance.
+- Confirmed OpenAPI models HTTP 200 transfer success only (`accepted: true`) and uses a separate `Error` schema for non-2xx responses. Do not invent HTTP 200 `accepted: false` business rejections.
+- The report defines target golden examples for wallet snapshot, TopUp transfer request, TournamentReward transfer request, sender-only transfer success, insufficient-balance error and temporary-unavailability error. It also defines negative cases for missing/null/unknown/wrong-case/wrong-type fields, enum numeric tokens, int64 boundaries, extra recipient wallet data, and idempotency header/body mismatch.
+- Defined test groups: exact serialization, strict deserialization, HTTP status/error mapping, bucket provenance/account identity, and OpenAPI fixture validation.
+- Proposed future fixture/test locations under `Assets/Tests/Fixtures/WalletApiV1/` and `Assets/Tests/EditMode/WalletApiV1/`. These are design targets only; no executable fixture files or test code were added because the serializer is not yet installed/resolved and v1 wire DTOs do not yet exist.
+- Reaffirmed identity and economy rules: recipient key is Nusantara Account ID, sender is derived server-side from verified auth, both TopUp and TournamentReward are transferable with provenance preserved, ordinary matches do not grant diamonds, and success responses must not disclose recipient balances.
+- Noted documentation drift to reconcile during a later API docs update: OpenAPI Error enum is the canonical enumerated set, while the backend markdown's example list is not exhaustive. The report does not silently alter either contract file.
+- Only this report and Bible entry were added. No JSON fixture, C# source/test, serializer code, OpenAPI/API markdown, manifest, asmdef, package lock, backend, database or UI was changed. No JSON/OpenAPI validation, Unity compilation, NUnit/EditMode tests, Android build, backend deployment or live transfer was performed.
+- This section is a specification, not evidence of working serialization or wallet transfer. Wallet transfer remains non-operational.
