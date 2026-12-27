@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using UnityEngine;
 
 namespace NusantaraFPS.Player.Tests
@@ -20,7 +21,7 @@ namespace NusantaraFPS.Player.Tests
         [Test]
         public void FindFirst_ReturnsNullWhenNoMatchManagerExists()
         {
-            Assert.IsNull(CombatInterfaceLookup.FindFirst<ICombatMatchState>());
+            Assert.IsNull(CombatInterfaceLookup.FindUnique<ICombatMatchState>(Array.Empty<MonoBehaviour>()));
         }
 
         [Test]
@@ -29,7 +30,7 @@ namespace NusantaraFPS.Player.Tests
             firstManagerObject = new GameObject("Unique Combat Match Manager");
             TeamDeathmatchManager manager = firstManagerObject.AddComponent<TeamDeathmatchManager>();
 
-            Assert.AreSame(manager, CombatInterfaceLookup.FindFirst<ICombatMatchState>());
+            Assert.AreSame(manager, CombatInterfaceLookup.FindUnique<ICombatMatchState>(new MonoBehaviour[] { manager }));
         }
 
         [Test]
@@ -40,7 +41,7 @@ namespace NusantaraFPS.Player.Tests
             firstManagerObject.AddComponent<TeamDeathmatchManager>();
             secondManagerObject.AddComponent<TeamDeathmatchManager>();
 
-            Assert.IsNull(CombatInterfaceLookup.FindFirst<ICombatMatchState>());
+            Assert.IsNull(CombatInterfaceLookup.FindUnique<ICombatMatchState>(new MonoBehaviour[] { firstManagerObject.GetComponent<TeamDeathmatchManager>(), secondManagerObject.GetComponent<TeamDeathmatchManager>() }));
         }
     }
 }
