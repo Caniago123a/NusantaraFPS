@@ -947,3 +947,12 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 ## 77. Gate 3.0 — Account Lifecycle
 
 Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, guest upgrade, login provider, account linking, recovery lintas perangkat, session rotation/revocation, dan privasi akun. Provider, metode recovery/MFA, masa sesi, kebijakan unlink/retensi, serta aturan dukungan tetap terbuka. Wallet, inventaris, progresi dan riwayat tetap melekat pada account ID server; pergantian perangkat tidak boleh menggandakan aset. Kedua bucket diamond tetap transferable dan provenance tetap dicatat. Lihat `Docs/ACCOUNT_LIFECYCLE_PLAYER_IDENTITY_RECOVERY_CROSS_DEVICE_GATE_3_0.md`. Ini rancangan; tidak ada login permanen, recovery backend, atau validasi Android yang diklaim selesai.
+
+## 78. Authentication Provider Integration, Token Verification & Secure Session — Gate 3.1 (27 Desember 2026)
+
+- Dokumen baru `Docs/AUTH_PROVIDER_TOKEN_VERIFICATION_SECURE_SESSION_GATE_3_1.md`.
+- Memisahkan provider credential, internal `game_account_id`, dan game session; provider token wajib diverifikasi di server melalui mekanisme resmi provider.
+- UGS anonymous sign-in yang sudah ada tetap hanya prototipe; bukan akun permanen atau recovery lintas perangkat.
+- Menetapkan uniqueness mapping `(provider_key, provider_subject)`, guest upgrade conflict-safe, session rotation/revocation, secret separation, environment isolation dan test plan.
+- Provider, verifier mechanism, token/session lifetime, limits, recovery factors dan biaya belum diputuskan.
+- Gate 3.1 blueprint saja. Tidak ada provider final, verifier, API, session service, deployment, Unity login UI atau integration test yang diklaim selesai.
