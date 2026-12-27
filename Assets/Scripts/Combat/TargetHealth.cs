@@ -19,13 +19,16 @@ public class TargetHealth : MonoBehaviour
         if (attacker != null && victim != null && attacker.Team == victim.Team)
             return;
 
+        TeamDeathmatchManager manager = FindObjectOfType<TeamDeathmatchManager>();
+        if (manager != null && attacker != null && victim != null)
+            manager.RegisterPlayerDamage(attacker, victim);
+
         currentHealth = Mathf.Max(0, currentHealth - amount);
         if (currentHealth > 0) return;
 
         isDead = true;
-        TeamDeathmatchManager manager = FindObjectOfType<TeamDeathmatchManager>();
         if (manager != null && attacker != null && victim != null)
-            manager.RegisterElimination(attacker, victim);
+            manager.RegisterPlayerElimination(attacker, victim);
 
         Destroy(transform.root.gameObject);
     }
