@@ -128,3 +128,8 @@ Gate 3.5 adalah kontrak desain. Belum ada search endpoint/index, friend discover
 Gate dapat ditutup setelah policy produk disetujui; Search/Discovery dan Social Authority diimplementasikan dengan authorization server-side; block/privacy enforcement dan concurrency/idempotency lulus pengujian; abuse monitoring serta appeal tersedia; integrasi notification/party/chat/voice tervalidasi; dan Android client diuji lintas perangkat.
 
 **Status akhir Gate 3.5:** dokumentasi dan kontrak saja — tidak ada fitur runtime yang diklaim selesai.
+
+
+## Addendum — Social Hub presentation Gate 3.6
+
+Gate 3.6 menempatkan Search/Discovery Gate 3.5 sebagai sumber kandidat untuk UI Social Hub. UI tidak memiliki authority atas discoverability, friendship, block, presence atau profile; setiap action membuka ulang state canonical dan divalidasi server-side. Search results dan cache bukan authorization. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada Search UI/runtime yang diimplementasikan.
