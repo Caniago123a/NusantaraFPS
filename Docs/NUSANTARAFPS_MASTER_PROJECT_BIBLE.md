@@ -2249,3 +2249,13 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added EditMode source tests for superseding requests, disposal, and constructor dependency validation.
 - This is a lifecycle primitive, not a completed account screen. No scene, prefab, UI binding, concrete backend transport, endpoint, or live service was added.
 - Verification boundary: source and documentation committed and read back from GitHub. Unity compilation, EditMode execution, scene/UI integration, backend/API integration, Android build/device testing, and production runtime remain unverified.
+
+
+## 92. WP-B — Read-only account overview screen adapter
+
+- Added `PlayerAccountScreenPresentation` to provide Indonesian display text for account overview states without exposing internal player IDs, provider subjects, access tokens, or raw exception details.
+- Service unavailability is displayed as an unverified security status and is never mislabeled as a guest account. Authentication-required state does not expose profile details.
+- Added `PlayerAccountOverviewScreenController` under `Assets/Scripts/UI`. It receives an already-composed `PlayerAccountOverviewService` through `Configure`, uses Section 91 lifecycle coordination for refresh, and cancels active work when disabled.
+- Added EditMode source tests for guest warning, linked provider display, fail-closed service outage messaging, authentication-required profile hiding, and null snapshot handling.
+- This is a view adapter only. No scene, prefab, Inspector references, composition root, HTTP transport, endpoint, provider linking, recovery operation, or backend deployment was added.
+- Verification boundary: source and docs committed/read back from GitHub. Unity compilation, EditMode execution, Inspector wiring, scene integration, backend/API integration, Android build/device testing, and production runtime remain unverified.
