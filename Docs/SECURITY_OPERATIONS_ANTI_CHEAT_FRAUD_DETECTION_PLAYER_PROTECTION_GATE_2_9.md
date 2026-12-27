@@ -215,3 +215,8 @@ Threat model rating meliputi boosting, win trading, collusion, smurf/alternate a
 ## Addendum — Ranked eligibility, disconnect and sanction safeguards Gate 4.6
 
 Ranked eligibility harus membaca canonical account/moderation state dari owning authority; risk score tidak boleh sendirian dianggap bukti atau memicu permanent ranked ban. Disconnect/server outage, forfeit, remake, no-contest dan rating correction memerlukan authoritative terminal state dari Match Authority serta audit/appeal policy. Public rank tidak boleh mengungkap private anti-cheat evidence. Lihat `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`. Tidak ada ranked enforcement runtime.
+
+
+## Addendum — AFK/disconnect evidence and ranked fair play Gate 4.9
+
+AFK, disconnect and collusion detections are risk signals, not proof. A single report, heartbeat loss, low score or network degradation cannot alone impose a loss or permanent sanction. Enforcement must be proportionate, audited, reviewable and appealable; thresholds remain open. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada detector/enforcement runtime.
