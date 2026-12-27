@@ -2449,3 +2449,13 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - No aggregate DTO, shared snapshot/version field, endpoint, freshness guarantee, serializer, HTTP transport, or backend was invented. If atomic cross-model consistency is needed later, its backend contract and tests must be approved before client wiring.
 - Status: **AUDIT AND API DRAFT DOCUMENTATION ADA DI BRANCH**; Unity compilation/tests, parser validation, OpenAPI linting, backend integration, staging, Android build, and device verification remain **BELUM DILAKUKAN**. No live integration is claimed.
 - Economy invariants unchanged: TopUp and TournamentReward diamonds remain transferable with source provenance retained; ordinary matches do not grant diamonds.
+
+## 23. Public profile access and display-name security (Section 113, 2026-12-27)
+
+- Added `Docs/PLAYER_PROFILE_ACCESS_AND_DISPLAY_NAME_SECURITY_SECTION_113.md`.
+- Expanded `Assets/Tests/EditMode/Player/PlayerProfileTests.cs` with source test cases for embedded spaces/control whitespace, non-ASCII names under the current ASCII-only client validator, and 3/16-character boundary examples. These tests have not been executed in Unity.
+- Updated `Docs/PLAYER_PROFILE_API.md`: self-profile read remains session-bound; leaderboard public references do not authorize arbitrary private-profile lookup. Any future public profile requires public-safe references, field allowlisting, and explicit privacy/visibility policy.
+- Any future rename must be authorized by the Nusantara game session and server-enforced for canonicalization, uniqueness, moderation, abuse limits, and conflict behavior. Client validation is UX-only and does not reserve a name or authorize mutation.
+- Final Unicode/normalization and case-folding policy, reserved names, rename limits/cooldowns, public visibility defaults, allowlisted fields, and conflict semantics remain unapproved. No rename/public-profile endpoint, cooldown value, or server algorithm was invented.
+- Status: **TEST SOURCE AND API/AUDIT DOCUMENTATION ADA DI BRANCH**; Unity compilation/test execution, moderation integration, backend/API deployment, Android build, and device verification remain **BELUM DILAKUKAN**. No profile mutation or public-profile runtime is claimed.
+- Economy invariants unchanged: TopUp and TournamentReward diamonds remain transferable with source provenance retained; ordinary matches do not grant diamonds.
