@@ -70,11 +70,8 @@ public class MobileHUDBuilder : MonoBehaviour
         RectTransform fireRect = CreatePanel(safeAreaRoot, "FIRE",
             new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(160f, 160f),
             new Vector2(-150f, 150f), new Color(0.75f, 0.16f, 0.12f, 0.85f));
-        Button fireButton = fireRect.gameObject.AddComponent<Button>();
         MobileFireButton fire = fireRect.gameObject.AddComponent<MobileFireButton>();
         fire.Configure(weapon);
-        fireButton.targetGraphic = fireRect.GetComponent<Image>();
-        fireButton.onClick.AddListener(fire.Fire);
         fireRect.SetAsLastSibling();
         BuildMatchScoreboard(safeAreaRoot);
     }
