@@ -38,3 +38,12 @@ Weapon attachments or weapon-specific attribute items may modify only compatible
 ## Not implemented yet
 
 These files define data contracts and validation only. They do not connect bonuses to the character controller, weapon firing/reload code, Store UI, preview renderer, matchmaking rules, or a backend. The final mapping of individual products to attributes, their values, and real weapon values still needs an approved balance catalog. No Unity compile, playtest, or Android build has been run.
+
+
+## Runtime integration boundary — Gate 1.7
+
+The existing attribute bonus and loadout code resolves catalog-authored percentage contributions only. It does not apply gameplay formulas to character or weapon controllers. Runtime activation requires a trusted match-locked equipment snapshot, approved per-stat baseline/formula/rounding/safety limits, and one authoritative calculator shared by health, movement, sprint and weapon systems. Respawn/reconnect/scene reload must not cumulatively apply bonuses. Positive percentages do not imply the same mathematical direction for every stat (for example, a reload-duration reduction needs an explicit rule). AttributeEquipment remains disabled for competitive gameplay until balance and fairness policy are approved.
+
+Technical collection limits in current DTOs (500 equipped IDs, 64 aggregate bonus records, 8 effects per item and 1,000 catalog entries) are not product slot rules; align approved maxima and reject oversized requests early.
+
+No Unity compile, Play Mode, runtime controller integration or Android tests are claimed.
