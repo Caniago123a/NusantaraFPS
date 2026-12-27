@@ -782,3 +782,24 @@ Gate 2.6 adalah kontrak arsitektur dedicated server; belum ada server atau comba
 - [ ] Unity compile, Android build, dedicated server build, staging deployment, load test dan rollback benar-benar dijalankan sebelum release.
 
 Gate 2.7 adalah kontrak desain deployment dan cost control; pipeline, artifact, hosting, deployment dan tes belum tersedia/terverifikasi.
+
+### AO. Server Observability, SRE, Incident Response, Capacity Planning & Disaster Recovery Gate 2.8 (DESIGN ONLY — NOT RUN)
+
+- [ ] Metrics, structured logs dan traces menghubungkan alur layanan dengan correlation IDs.
+- [ ] Telemetry client dipisahkan dari pengukuran authoritative server.
+- [ ] Secret, payment token, private chat/voice content dan PII yang tidak perlu diredaksi/tidak dicatat.
+- [ ] Akses, enkripsi, audit, retensi dan data residency disetujui serta diterapkan.
+- [ ] SLI diukur; SLO/error budget dan threshold ditetapkan dari benchmark representatif.
+- [ ] Alert actionable, deduplicated, memiliki owner/runbook dan diuji end-to-end.
+- [ ] Incident commander, escalation, provider support dan responder coverage ditetapkan.
+- [ ] Runbook identity, match, wallet, payment, tournament, database, communication, security dan cost diuji.
+- [ ] Capacity/degraded-mode test membuktikan backpressure aman dan tidak ada bot substitution diam-diam.
+- [ ] Backup terenkripsi/terisolasi; retention dan RPO/RTO disetujui.
+- [ ] Restore drill memverifikasi ledger, idempotency, inventory, progression, tournament dan outbox invariants.
+- [ ] Match crash/recovery tidak membuat winner atau reward palsu.
+- [ ] Region failover/failback diuji dengan pemeriksaan konsistensi.
+- [ ] Incident communication dan post-incident review dilatih.
+- [ ] Biaya observability, paging, backup dan standby region disetujui sebelum aktivasi.
+- [ ] Unity/server, Android, load/soak, outage, restore dan disaster recovery tests dijalankan sebelum production.
+
+Gate 2.8 adalah kontrak reliability dan disaster recovery; monitoring, backup, failover dan recovery drill belum tersedia/terverifikasi.
