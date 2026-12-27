@@ -4,9 +4,11 @@
 
 ## Security model
 
-- All endpoints require HTTPS and a short-lived access token issued by the selected identity provider.
-- The backend verifies token signature, issuer, audience, expiry, and subject.
-- The backend derives the account/player ID from the verified token. Never accept a player ID from the client as proof of identity.
+- All endpoints require HTTPS and a valid Nusantara-issued game-session credential, as defined by Gate 3.3 and Section 94.
+- A Unity/provider access token is accepted only at the explicitly approved provider-proof verification and exchange boundary; it is not a substitute for the protected-API game-session credential.
+- The backend verifies the game-session credential according to its approved issuer, audience, expiry, revocation, and account-lifecycle contract.
+- The backend derives the canonical internal account owner from the verified session. Never accept a client-supplied account ID, player ID, username, or display name as proof of identity.
+- Any `playerId` returned in a public profile/leaderboard read model must be a public-safe player reference, never the internal `game_account_id` or provider subject.
 - Profile, career totals, season results, awards, and leaderboard rank are server-owned read models.
 - The Android client may display these values but must not write or award them.
 - Never put database credentials, service-account secrets, signing keys, or privileged server keys in the APK.
@@ -16,7 +18,7 @@
 `GET /v1/me/profile-summary`
 
 Headers:
-- `Authorization: Bearer <access-token>`
+- `Authorization: Bearer <nusantara-game-session-credential>`
 - `Accept: application/json`
 
 The endpoint returns only the profile belonging to the authenticated account. It has no player ID path or query parameter.
@@ -100,16 +102,15 @@ Example response (illustrative data only):
 
 ```json
 {
-  "error": {
-    "code": "unauthorized",
-    "message": "Authentication is required."
-  }
+  "code": "SESSION_EXPIRED",
+  "message": "Authentication is required.",
+  "correlation_id": "server-generated-reference"
 }
 ```
 
 Recommended status handling:
-- `401`: missing, invalid, or expired access token; re-authenticate through the identity provider.
-- `403`: account is restricted or lacks access.
+- `401`: missing, invalid, expired, or revoked Nusantara game session; stop protected requests and follow the approved session refresh/re-authentication lifecycle. Never retry by substituting a Unity/provider token.
+- `403`: account is restricted or lacks access; do not treat this as a guest session or retry around the restriction.
 - `404`: profile or season does not exist or is not visible.
 - `409`: conflicting state where applicable.
 - `429`: rate limit; respect `Retry-After` when supplied.
@@ -121,14 +122,16 @@ Recommended status handling:
 - Do not return email, provider subject, device identifiers, IP address, wallet data, or support-only moderation notes.
 - Rate-limit profile and leaderboard reads.
 - Validate and moderate display names server-side; enforce uniqueness there.
-- Log request IDs and outcomes without logging bearer tokens.
+- Use the shared Gate 3.3 error envelope (`code`, `message`, `correlation_id`); the server generates a valid correlation reference even if the optional `X-Correlation-ID` request header is absent or untrusted.
+- Log correlation references and safe outcomes without logging bearer tokens or private identity fields.
 - Use pagination; do not return an unbounded leaderboard.
 
 ## Release gates
 
 Before implementation or launch:
 1. Select a backend and identity provider compatible with Unity 6.3 LTS.
-2. Implement server-side token verification and account mapping.
+2. Implement provider-proof verification/exchange, Nusantara game-session issuance, revocation, and canonical account mapping.
+3. Approve the public-safe semantics of `playerId`; never serialize internal `game_account_id` or provider subject.
 3. Define and test stable leaderboard tie-break rules.
 4. Add authorization, rate-limit, pagination, privacy, and abuse tests.
 5. Confirm retention, account deletion, privacy policy, and support workflows.
