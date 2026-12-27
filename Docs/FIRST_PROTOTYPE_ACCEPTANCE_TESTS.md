@@ -559,3 +559,25 @@ Gate 1.6 adalah rancangan fulfillment store; tidak ada pembelian live atau item 
 - [ ] Backend APIs, runtime adapter, multiplayer replication, automated tests, Unity compile, Play Mode and Android tests are not yet implemented/run.
 
 Gate 1.7 is a runtime integration/security contract only. No live competitive attribute effects are enabled.
+
+
+### AE. Player Profile, Match Statistics & Leaderboard Integration Gate 1.8 (DESIGN ONLY — NOT RUN)
+
+- [ ] Existing profile/career/summary/history/leaderboard DTOs and profile service/transport reused; no duplicate model set.
+- [ ] Authenticated session resolves caller account; public player ID is never authorization proof.
+- [ ] Client cannot submit career totals, match result, K/D/A, score, duration, XP, rank or rating.
+- [ ] Only trusted finalized Match Authority participant events update competitive statistics.
+- [ ] Practice/greybox/bots and incomplete matches never affect ranked stats, XP, leaderboard, tournament standings or diamonds.
+- [ ] Roster membership, finalization revision, trusted service identity and event provenance are validated.
+- [ ] Duplicate/concurrent event delivery updates history/career/season once; changed payload under same event ID conflicts.
+- [ ] Transaction rollback prevents partial history, aggregate or outbox effects.
+- [ ] Career totals survive season rollover; abandoned/forfeit/disconnect follow published policy.
+- [ ] History pagination uses opaque account-bound cursor and stable snapshot.
+- [ ] Leaderboard uses approved board definition, algorithm version, deterministic tie-break and snapshot-consistent pagination.
+- [ ] Public data excludes internal account ID, provider subject, credentials, device/IP, recovery evidence, wallet ledger and payment IDs.
+- [ ] Tournament profile totals require finalized tournament result; diamond award remains separate Wallet settlement.
+- [ ] Name moderation, privacy visibility, data retention/export and appeal policies approved.
+- [ ] Backend APIs, database, event consumer, aggregation, leaderboard calculator, UI and automated tests not yet implemented/run.
+- [ ] Unity compile, Play Mode, Android build/device and online integration tests not yet performed.
+
+Gate 1.8 is an integration/security contract only; no production profile/statistics/leaderboard service is claimed.
