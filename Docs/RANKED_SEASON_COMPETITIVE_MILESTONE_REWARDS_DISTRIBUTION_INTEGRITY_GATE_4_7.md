@@ -181,3 +181,8 @@ Reward catalog and quantities; season and milestone eligibility; finalization/di
 - [ ] Unity compile, Play Mode, Android build/device and live ranked reward validation — not run.
 
 **Gate 4.7 is documentation and integration contract only. No reward catalog, diamond reward, settlement worker, live fulfillment or Ranked runtime is claimed.**
+
+
+## Addendum — Season lifecycle and archive Gate 4.8
+
+Gate 4.7 reward settlement harus memakai final immutable season snapshot dari Season Authority. Calendar/lifecycle, close, dispute, finalization, correction dan archive mengikuti Gate 4.8. Reward Orchestrator tidak boleh memfinalisasi season atau mengubah standings. Settlement/receipt tetap terkait season revision; correction setelah grant menggunakan owning authority. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada scheduler/archive runtime.
