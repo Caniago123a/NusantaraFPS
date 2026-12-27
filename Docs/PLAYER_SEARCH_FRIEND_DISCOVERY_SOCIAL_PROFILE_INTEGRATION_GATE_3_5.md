@@ -133,3 +133,8 @@ Gate dapat ditutup setelah policy produk disetujui; Search/Discovery dan Social 
 ## Addendum — Social Hub presentation Gate 3.6
 
 Gate 3.6 menempatkan Search/Discovery Gate 3.5 sebagai sumber kandidat untuk UI Social Hub. UI tidak memiliki authority atas discoverability, friendship, block, presence atau profile; setiap action membuka ulang state canonical dan divalidasi server-side. Search results dan cache bukan authorization. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada Search UI/runtime yang diimplementasikan.
+
+
+## Addendum — Tournament roster and guild discovery boundary Gate 5.1
+
+Player search, friendship and public profile discovery may help users find teammates but do not prove guild/team membership, captain role, consent or tournament eligibility. Tournament Authority must resolve team membership and explicit participant acceptance through trusted integration. Public player ID remains non-authenticating. See `Docs/TOURNAMENT_REGISTRATION_TEAM_GUILD_ROSTER_CAPTAIN_AUTHORITY_CHECKIN_GATE_5_1.md`.
