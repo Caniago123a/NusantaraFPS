@@ -185,3 +185,8 @@ Friendship atau hasil pencarian pemain tidak memberi akses otomatis ke party. Pa
 ## Addendum — Invitation Center presentation Gate 3.6
 
 Invitation Center adalah presentation layer atas canonical Party Authority/Inbox state. Push notification atau stale card tidak menjadi authorization. Accept/Decline selalu revalidate recipient, inviter authority, expiry, block/privacy, capacity, sanction dan party lifecycle. Accept tidak otomatis join chat/voice, queue atau match. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada Invitation Center runtime yang dibuat.
+
+
+## Addendum — Party fairness in ranked matchmaking Gate 4.5
+
+Party Authority tetap pemilik canonical membership dan membership revision. Ranked queue ticket harus terikat revision dan revalidate membership, leader, block/privacy, sanction, capacity dan eligibility sebelum allocation. Party rating aggregation, maximum party size, solo/group queue, opposing premade policy dan party split/keep-together belum diputuskan; client tidak boleh menentukan team atau rating. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada party/ranked runtime baru.
