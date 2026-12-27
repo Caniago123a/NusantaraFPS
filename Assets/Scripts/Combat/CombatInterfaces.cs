@@ -69,7 +69,7 @@ public static class CombatInterfaceLookup
         T candidate = null;
         for (int i = 0; i < behaviours.Length; i++)
         {
-            if (behaviours[i] == null || !(behaviours[i] is T match))
+            if (behaviours[i] == null || !behaviours[i].isActiveAndEnabled || !(behaviours[i] is T match))
                 continue;
 
             if (candidate != null)
