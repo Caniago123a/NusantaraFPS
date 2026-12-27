@@ -219,3 +219,10 @@ Kontrak wire v1 diselaraskan dengan OpenAPI:
 - `Idempotency-Key` header wajib identik dengan `requestId` body.
 - `/v1` adalah versi URL; perubahan wire yang tidak kompatibel memerlukan versi baru.
 - Tidak ada perubahan C# runtime pada Section 51. DTO lama yang masih memiliki `recipientPlayerId` dan `recipientWallet` belum kompatibel dengan kontrak final ini dan harus dimigrasikan bersama transport/serializer pada tahap implementasi.
+
+
+## Section 77 — canonical client DTO boundary
+
+The new `Assets/Scripts/Economy/DiamondWalletV1Contracts.cs` defines separate v1 DTOs using `accountId` and `recipientAccountId`; it intentionally has no sender ID field and does not expose a recipient wallet snapshot in transfer results. Validation covers identifiers, balance overflow, positive amounts, and both transferable source buckets.
+
+This is a compatibility-safe contract layer only. The legacy `DiamondWalletContracts.cs`, service, and transport interface are not yet wired to these DTOs. No HTTP transport or live endpoint exists. Tests were added but not run. Do not mark wallet v1 runtime integration complete until the selected backend is available and the transport/serializer is compiled and tested against staging.
