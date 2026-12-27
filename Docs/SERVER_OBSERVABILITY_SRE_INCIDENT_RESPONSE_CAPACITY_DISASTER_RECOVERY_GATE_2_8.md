@@ -214,3 +214,4 @@ Live event operations must use Gate 2.8 incident runbooks, service ownership, al
 ## Addendum — Continuity, recovery and governance Gate 5.16
 
 Disaster recovery plans must include maintainer/account access recovery, provider exit, cost spike, data corruption, identity compromise, wallet reconciliation and orderly pause/shutdown. Recovery objectives and staffing remain open until measured and approved. No restore drill, failover or production continuity is claimed.
+\n\n## Addendum — Observability dan recovery dalam roadmap Gate 5.17\n\nSebelum rollout, work package harus membuktikan metrik/log/traces yang aman, runbook, alert ownership, backup/restore dan rekonsiliasi Wallet/match/tournament. Nilai SLO, RPO/RTO dan ambang alert tetap menunggu benchmark serta persetujuan; tidak ditetapkan oleh roadmap.\n
