@@ -796,3 +796,17 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Respawn/reconnect/scene reload/weapon swap tidak boleh menerapkan bonus berulang. Cosmetic dapat ditampilkan setelah ownership dikonfirmasi; AttributeEquipment tetap tidak aktif untuk stat kompetitif sampai formula, balance, runtime authority dan fairness policy disetujui.
 - Audit menemukan batas teknis berbeda: 500 equipped IDs, 64 aggregate bonus records, 8 bonus/item, 1.000 catalog entries. Itu bukan jumlah slot produk. Maksimum item/bonus perlu disetujui dan validasi awal diselaraskan.
 - Gate 1.7 desain/integration contract saja. Backend, runtime adapter, multiplayer replication, compile, Play Mode, dan Android tests belum dibuat/dijalankan.
+
+
+## 65. Player Profile, Match Statistics & Leaderboard Integration — Gate 1.8 (27 Desember 2026)
+
+- Dokumen baru `Docs/PLAYER_PROFILE_MATCH_STATS_LEADERBOARD_INTEGRATION_GATE_1_8.md`.
+- Audit source membuktikan DTO/read model yang sudah ada: `PlayerProfile`, `PlayerCareerStatistics`, `PlayerProfileSummary`, `PlayerMatchHistoryEntry`, `PlayerLeaderboardEntry`, `PlayerProfileService`, dan `AuthenticatedPlayerProfileTransport`.
+- Source tersebut adalah read models dan transport abstraction client. Belum membuktikan provider token adapter, backend verifier/API, database, match result ingestion, atau leaderboard calculator.
+- Hanya participant result dari Match Authority yang finalized dan tervalidasi dapat memengaruhi K/D/A, career, season, history, XP, atau leaderboard. Practice lokal/bot dan client-submitted result dikecualikan.
+- Event finalization dan aggregate update harus idempotent, transactional, roster-bound, immutable/auditable, dan menggunakan deduplicated outbox.
+- Career dan season aggregates terpisah. Kebijakan abandoned/forfeit/disconnect belum ditentukan. Tidak ada formula MMR/rating, rank tier, season duration, atau tie-break yang dikarang.
+- Leaderboard harus punya board definition, metric, eligibility, algorithm version, tie-break, snapshot/cursor yang stabil.
+- Public profile/history/leaderboard tidak boleh membocorkan internal account ID, provider subject, token, device/IP, recovery evidence, wallet ledger, atau payment identifiers.
+- Tournament profile placement/MVP harus berasal dari finalized Tournament service setelah dispute selesai; diamond settlement tetap operasi Wallet terpisah.
+- Gate 1.8 dokumentasi saja; backend API, database, event consumer, leaderboard calculator, UI, tests, Unity/Android validation belum dibuat/dijalankan.
