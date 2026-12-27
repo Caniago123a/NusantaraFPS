@@ -95,3 +95,19 @@ Reviewed the Economy production assembly definition, both EditMode test assembly
 | Player production assembly | UnityEngine API usage | Keep engine references enabled | Not compiled |
 
 No source code or gameplay behavior was changed in this follow-up.
+
+## 8. Newly identified blocking issue — cyclic assembly dependency
+
+A deeper dependency review found a source-level assembly cycle that the earlier per-assembly settings review did not catch:
+
+- Assets/Scripts/Economy/NusantaraStoreContracts.cs imports NusantaraFPS.Player and uses NusantaraAttributeBonus plus NusantaraPlayerInventorySnapshot.
+- Assets/Scripts/Player/NusantaraAttributeEquipmentLoadout.cs, NusantaraAttributeLoadoutResolver.cs, and NusantaraCosmeticLoadout.cs import NusantaraFPS.Economy and use store catalog/item contract types.
+- The Economy asmdef currently has an empty references array, while Player source files directly use Economy types. Simply adding Player to Economy references would therefore create a circular assembly dependency; simply adding Economy to Player would leave Economy's Player dependency unresolved.
+
+This is a real dependency-graph defect visible from source structure, not a Unity compiler result. No assembly reference was changed in this pass.
+
+### Required resolution before compile
+
+Refactor the assembly boundary so each dependency points in one direction. Candidate approaches include moving the store/loadout contract family into a single owning assembly, or introducing a small shared contracts assembly for the types genuinely shared by Player and Economy. Before editing, inventory every source/test reference to the affected types, select one ownership model, update all asmdefs and file locations together, and add/adjust EditMode tests. Do not apply a one-line reference-only patch that creates a cycle.
+
+WP-B source preflight remains **blocked on assembly dependency refactor**, in addition to the unavailable Unity Editor validation. No compile or test result is claimed.
