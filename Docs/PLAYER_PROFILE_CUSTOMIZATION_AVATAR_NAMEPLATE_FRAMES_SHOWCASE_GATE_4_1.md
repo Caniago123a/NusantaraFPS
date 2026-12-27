@@ -129,3 +129,7 @@ Avatar/frame/nameplate/banner catalog; default assets; slot count; layout; asset
 ## Addendum — Profile showcase of championship records Gate 5.6
 
 Profile showcase may expose only public, finalized championship/MVP entitlements and approved event-time team identity under Gate 3.4 privacy, social block rules and event consent. It must not reveal private roster/account data, moderation/security evidence or payment details. Ceremony/Hall of Fame display does not itself grant ownership.
+
+## Addendum — Mobile profile presentation performance and accessibility Gate 5.12
+
+Profile cosmetics and showcase should use bounded thumbnail sizes, lazy loading, safe cache eviction, scalable text and accessible labels. Asset cache cannot prove ownership or equip entitlement; server validation remains required. Avoid large eager asset downloads and ensure account privacy/block rules apply to cached views. No asset pipeline, performance benchmark or Android validation is implied.
