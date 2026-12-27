@@ -2547,3 +2547,16 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Ordinary matches award no diamonds. No client combat event or match result can create wallet credit.
 - No network protocol, event ID format, sequence policy, backend/provider, database/transaction design, endpoint, anti-cheat threshold or penalty policy was invented. No runtime code changed.
 - Status: **AUDIT AND ACCEPTANCE MATRIX ADA DI BRANCH**. No Match Authority service, durable event store, replay cache, server transaction, Unity compilation/tests, multiplayer staging, Android build or live 5v5 verification is claimed.
+
+
+## 31. Match result finalization, match history & competitive integrity (Section 121, 2026-12-27)
+
+- Added `Docs/MATCH_RESULT_FINALIZATION_HISTORY_COMPETITIVE_INTEGRITY_AUDIT_SECTION_121.md` and `Docs/MATCH_RESULT_FINALIZATION_COMPETITIVE_INTEGRITY_ACCEPTANCE_MATRIX_SECTION_121.md`.
+- Inspected `TeamDeathmatchManager.cs` and Sections 120 audit/matrix. The existing Unity manager keeps score, K/D/A, assists, timer and finish state in local process memory; `FinishMatch()` invokes a local Unity event. This is prototype behavior, not authenticated or durable online match finalization.
+- Match Authority alone may finalize from trusted session/Identity mapping, locked roster/team snapshot, approved ruleset and accepted server combat event history. Client-supplied winner, score, duration, statistics, roster and Unity callbacks are never authoritative.
+- Final result must be durable, immutable, provenance-linked and idempotent. Retries resolve to the same result; unknown commit outcomes remain pending/reconcilable. Late events cannot mutate finalized state.
+- Match history ownership derives from locked roster and canonical Identity mapping. History ingestion is idempotent per finalized match/participant and private history is scoped to the authenticated account.
+- Leaderboard, rank, XP, season progression and tournament evidence consume only trusted finalized records and deduplicate retries. Missing/conflicting provenance is quarantined/reconciled, not partially applied. Tournament awards continue to obey Section 117; match results do not directly credit Wallet.
+- Ordinary matches award no diamonds. No match-history, leaderboard, rank or XP event may create wallet credit.
+- Tie/draw, cancellation/disconnect/abandonment, completion conditions, score/time/tie-break rules, rank/XP formulas, season policy, history retention/privacy/correction windows, schema/endpoints and infrastructure remain unresolved; no values or policies were invented.
+- Status: **AUDIT AND ACCEPTANCE MATRIX ADA DI BRANCH**. No Match Authority backend, persistent result/history store, leaderboard/rank/XP consumer, database/queue, Unity compilation/tests, staging recovery/concurrency tests, Android build or live 5v5 verification is claimed.
