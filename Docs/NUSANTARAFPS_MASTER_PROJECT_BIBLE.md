@@ -623,3 +623,12 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Kandidat dibandingkan berdasarkan kompatibilitas Unity 6.3/Android, verifikasi token resmi, recovery, database/transaction path, region/latency, billing/overage, backup, dan beban operasional.
 - Tidak ada provider dipilih, SDK ditambahkan, sandbox dibuat, server/database dideploy, credential diverifikasi, akun dimigrasikan, pembayaran dilakukan, atau Unity/Android test dijalankan.
 - Gate 0.2 masih tahap spesifikasi. POC baru dapat dinyatakan lulus setelah synthetic-account test benar-benar dijalankan dan hasilnya dicatat. Persetujuan pemilik proyek tetap diperlukan sebelum provider dipilih atau akun produksi disentuh.
+
+
+## 50. Backend Identity Sandbox Preparation — Gate 0.3 (27 Desember 2026)
+
+- Dokumen baru Docs/BACKEND_IDENTITY_SANDBOX_PREPARATION_GATE_0_3.md mencatat pemisahan local/sandbox/production, kebijakan secret, model identity mapping, synthetic fixtures, bukti evaluasi provider, dan exit criteria.
+- Audit repository menemukan Packages/manifest.json dengan Multiplayer Services 2.6.0, tetapi Packages/packages-lock.json tidak ditemukan pada tree branch yang diperiksa. Versi resolved/transitif belum dapat dipastikan.
+- .gitignore diperkuat untuk mengabaikan file environment lokal, direktori secret, credential/service-account JSON, dan private key/certificate containers. Ignore rules bukan pengganti secret scanning dan revocation.
+- Gate ini hanya persiapan dokumen dan hygiene repository. Tidak ada provider/sandbox/cloud project, secret, database, endpoint, deployment, pembayaran, atau akun pemain yang dibuat/diubah.
+- Gate 0.2 POC tetap belum dijalankan dan belum lulus. Langkah berikutnya adalah verifikasi resmi metode token validation dan kebutuhan biaya/region untuk kandidat, kemudian meminta persetujuan sebelum membuat sandbox.
