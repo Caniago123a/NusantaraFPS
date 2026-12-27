@@ -54,6 +54,7 @@ Changes:
 - Event delegates now capture the exact originating `ISession`.
 - Event handlers verify reference identity against the active session before publishing state or clearing it.
 - Detach uses the stored delegate instances and the originating session.
+- `OnDestroy` detaches the service's active session callbacks so a destroyed scene component does not remain subscribed.
 
 This closes the obvious stale-callback cross-session path in source. SDK event ordering, callback races and reconnect behavior still need runtime tests.
 
@@ -108,7 +109,7 @@ This remains local prototype logic. Physics behavior, retry behavior and match-e
 ### D. Room and multiplayer
 - [ ] Add tests around Create/Join/Leave serialization and exception cleanup.
 - [ ] Test stale callbacks from session A after session B becomes active.
-- [ ] Test event detach and service destruction while callbacks are pending.
+- [ ] Runtime-test event detach and service destruction while callbacks are pending.
 - [ ] Confirm ParticipantId is exactly the trusted Unity session player ID used by the snapshot builder.
 - [ ] Define the authoritative mapping for `NusantaraRoomRosterSnapshot.RoomId` versus Unity session identity.
 - [ ] Add host authorization and server-side roster locking; local validation is not authority.
