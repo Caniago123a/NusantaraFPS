@@ -186,3 +186,7 @@ Do not invent thresholds, product limits, sanction periods, legal conclusions or
 ## Addendum — Account lifecycle and recovery security Gate 3.0
 
 Account takeover, credential stuffing, identity-link collision, recovery abuse, refresh-token reuse and account enumeration are explicit threat cases. Recovery and linking require server-verified proof, one-time scoped challenges, rate limits, audit and conflict-safe handling; public player ID/display name is never sufficient proof. Session revocation after recovery and privacy-safe security notifications are required. Staff must never request passwords, OTPs, full tokens or recovery codes. Gate 3.0 does not change diamond transfer rights or provenance. No live account recovery/security control is claimed.
+
+## Addendum — Provider token and session abuse Gate 3.1
+
+Threat cases include forged/expired/wrong-audience/wrong-environment provider tokens, replay, identity-subject collision, concurrent first-login duplication, refresh-token reuse, stolen session and credential leakage. Required defenses include official server-side provider verification, unique atomic identity mapping, short-lived scoped game sessions, refresh rotation/revocation, rate limits, environment isolation, redaction and auditable security events. Client-side token decoding is not proof of identity. No provider verifier, session manager or live abuse control is deployed by this addendum.
