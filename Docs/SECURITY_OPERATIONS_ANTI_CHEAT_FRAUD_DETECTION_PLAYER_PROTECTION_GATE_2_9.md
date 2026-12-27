@@ -240,3 +240,4 @@ Gate 5.5 applies threat modeling, detection-signal provenance, investigation wor
 ## Addendum — Security governance and succession Gate 5.16
 
 Critical access must be role-based, least-privilege, recoverable and auditable. Do not store secrets in repository or continuity documents. Key-person unavailability triggers safe freeze of high-risk changes and authorized succession, not credential sharing. Risk documentation does not replace technical security controls or human review.
+\n\n## Addendum — Security gate pada roadmap Gate 5.17\n\nSetiap work package Gate 5.17 harus memiliki threat review, least privilege, secret handling, audit trail dan failure/abuse tests sesuai risikonya. Sinyal anti-cheat/fraud tetap petunjuk untuk investigasi, bukan bukti tunggal atau hukuman otomatis. Roadmap tidak menggantikan kontrol keamanan runtime.\n
