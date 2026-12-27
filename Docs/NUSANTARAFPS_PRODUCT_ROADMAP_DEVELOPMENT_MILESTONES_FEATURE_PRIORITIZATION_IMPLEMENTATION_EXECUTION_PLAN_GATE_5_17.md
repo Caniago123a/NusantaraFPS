@@ -236,3 +236,11 @@ The Editor scene builder exists, but its generated greybox scene is absent from 
 Preflight menemukan dan memperbaiki satu konfigurasi assembly yang tidak konsisten: Player assembly memerlukan Unity Engine references karena script di dalamnya memakai UnityEngine. `noEngineReferences` kini `false` (commit `8511701510b5ccd1fcffbf0f2e9509d6c8fffeec`). Catatan lengkap: `Docs/BUILD_VALIDATION_PREFLIGHT_WP_B_GATE_5_17.md`.
 
 Perubahan ini belum diuji dengan Unity. Project import, package resolution, compilation, EditMode tests, scene builder, Play Mode, Android build dan real-device testing tetap BLOCKED sampai tersedia Unity 6.3 LTS Editor/toolchain. Jangan tandai build atau test lulus berdasarkan source review saja.
+
+## 11. WP-B follow-up — assembly-definition static review
+
+A follow-up review inspected the Economy production assembly definition, Economy and Player EditMode test assembly definitions, the corrected Player production assembly definition, and representative test sources.
+
+Result: the Economy production assembly and both test assemblies have configuration consistent with the inspected source boundaries; no additional `noEngineReferences` change was justified. The Player production assembly correctly enables Unity Engine references. No gameplay source was changed.
+
+This does not complete Unity validation. Package resolution, Unity compilation, test discovery/execution, prototype scene generation, Play Mode and Android device validation remain blocked pending a Unity-capable environment. WP-B remains **source preflight in progress; Unity validation pending**.
