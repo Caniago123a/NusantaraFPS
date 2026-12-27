@@ -4,6 +4,10 @@
 
 ## 1. Scope and invariants
 
+**Canonical architecture decision (Section 55):** future wallet/economy writes use migration 002's `economy_transactions`, `economy_wallet_balances`, `economy_ledger_entries`, and `economy_outbox` model only. Migration 001's `wallet_transfers` / `wallet_balances` / `wallet_ledger` is a legacy reference draft and must not be activated as a second authoritative writer. This is a design decision; actual deployment state remains unknown.
+
+**Canonical identity:** every wallet owner and ledger owner is a stable Nusantara Account ID (`account_id`); transaction actor is `actor_account_id`. Unity Authentication Player ID is only an authentication subject mapped by trusted backend and is never the wallet owner key.
+
 The engine is the only component permitted to mutate wallet balances and ledger entries. It operates on canonical buckets:
 - `top_up` (legacy labels TopUp / Purchased)
 - `tournament_reward` (legacy labels TournamentReward / TournamentPrize)
@@ -13,7 +17,7 @@ Both buckets are transferable. A transfer debits and credits the same bucket, pr
 Non-negotiable invariants:
 1. No bucket balance below zero.
 2. Every posted ledger line has positive integer amount.
-3. A transfer has exactly two postings: one debit and one equal credit, same bucket, different players.
+3. A transfer has exactly two postings: one debit and one equal credit, same bucket, different accounts.
 4. No transaction posts twice for the same actor + operation + idempotency key.
 5. Reuse of an idempotency key with different canonical payload is rejected.
 6. Balance projection updates, ledger postings, transaction status, and outbox insert commit or roll back together.
@@ -24,7 +28,9 @@ Non-negotiable invariants:
 
 ## 2. Trusted service boundary
 
-- API gateway authenticates the player session and resolves stable internal `player_id`.
+- Authentication middleware verifies the selected provider credential and resolves the stable Nusantara Account ID from a trusted server-side identity mapping. Never trust an Account ID supplied by the client as the authenticated caller.
+
+- API gateway authenticates the player session and resolves stable stable Nusantara `account_id`.
 - Wallet command service validates request and policy; client request is intent only.
 - Provider adapter verifies Google Play purchase state independently.
 - Tournament adapter authenticates issuer and verifies award finalization/dispute completion.
@@ -53,7 +59,7 @@ Idempotency uniqueness is scoped to actor + operation + key. Server canonicaliza
 3. Insert `economy_transactions` envelope under unique actor/operation/idempotency constraint.
 4. If uniqueness conflict: read existing envelope; return stored result only if payload hash matches and transaction is terminal. If still pending, wait/retry according to bounded server policy; if hash differs, reject conflict.
 5. Ensure balance rows exist for sender and recipient in selected bucket. Use a safe insert-on-conflict operation.
-6. Lock both rows in deterministic lexical `player_id`, then bucket order using `SELECT ... FOR UPDATE`. All wallet operations must use the same lock ordering.
+6. Lock both rows in deterministic lexical `account_id`, then bucket order using `SELECT ... FOR UPDATE`. All wallet operations must use the same lock ordering.
 7. Re-read balances after locks. Check sender balance and overflow-safe recipient addition.
 8. Update sender and recipient balances and increment revisions.
 9. Insert exactly two ledger lines with same transaction ID, bucket, amount, opposite directions, and unique line numbers.
@@ -90,7 +96,7 @@ Implementation must additionally handle concurrent duplicate requests safely. A 
 
 ## 6. Locking, concurrency, and deadlock rules
 
-- Lock all affected player/bucket rows in a globally consistent order.
+- Lock all affected account/bucket rows in a globally consistent order.
 - Ensure missing balance rows exist before attempting row locks.
 - Every operation that changes the same wallet must use the same lock discipline.
 - Use database constraints as a second line of defense; application checks alone are insufficient.
@@ -118,7 +124,7 @@ Implementation must additionally handle concurrent duplicate requests safely. A 
 
 ## 8. Reconciliation and operational controls
 
-- Scheduled reconciliation computes ledger totals independently from balance projections for every player/bucket.
+- Scheduled reconciliation computes ledger totals independently from balance projections for every account/bucket.
 - Detect missing rows, duplicate source references, unbalanced transfers, negative/overflow values, orphaned outbox events, and stale pending commands.
 - Reconciliation output is evidence; do not auto-adjust without a reviewed correction workflow.
 - Restrict DB roles: API role cannot update/delete ledger rows; migration role separate; read-only reporting role separate; admin adjustment uses narrowly scoped audited procedure.
@@ -168,3 +174,12 @@ No values are invented here. Do not enable real-money or live economy mutations 
 - [ ] Unity compile, Play Mode, Android build/device test — not run.
 
 **Gate 1.2 is a backend transaction-engine design contract only.**
+
+
+## 12. Section 56 canonical naming and architecture alignment
+
+- Canonical persistence names: `account_id`, `actor_account_id`, `sender_account_id`, and `recipient_account_id`; any existing `*_player_id` column is ambiguous until its stored namespace is proven.
+- Canonical idempotency uniqueness scope: `(actor_account_id, operation, idempotency_key)`.
+- Canonical API wire names are defined only by `Docs/DIAMOND_WALLET_BACKEND_API.md` and its matching OpenAPI v1: `accountId`, `recipientAccountId`, `sourceBucket`, and exact bucket strings `TopUp` / `TournamentReward`.
+- No client-supplied sender identity. The service derives sender Account ID from verified authentication and trusted mapping.
+- This document remains a design contract. No SQL, API, backend or database implementation is implied by this terminology alignment.
