@@ -268,3 +268,11 @@ The repository contains no tracked scenes/prefabs and no metadata files for the 
 Static inspection confirms Unity 6000.3.0f1 and Multiplayer Services 2.6.0 in the manifest; Unity's official 6000.3 released-package listing identifies Multiplayer Services 2.6.0 as released for that Editor version. Test Framework 1.4.5 is explicitly listed in the manifest, but Unity 6.3 treats Test Framework as a core package supplied with the Editor. Because `Packages/packages-lock.json` is absent, the resolved version cannot be verified; do not change the pin without Package Manager evidence from the target Editor.
 
 Both EditMode test asmdefs are Editor-only and use `UNITY_INCLUDE_TESTS` plus `TestAssemblies`. Sampled test files use NUnit and do not import UnityEngine. No test discovery or execution is claimed. The repository tree has no package lock, CI workflow, tracked scene, or prefab. Package resolution, compilation, tests, scene generation, and Android validation remain pending.
+
+## 16. WP-B Android/prototype static audit
+
+The prototype scene builder creates only a single local practice scene and appends it to Build Settings; it does not generate the 18 map scenes or provide authoritative online 5v5. The map validator is read-only and checks 18 map scene paths plus enabled Build Settings entries. Neither Editor tool has been executed. The HUD source is runtime-generated; touch usability and safe-area behavior require physical Android validation.
+
+Only `ProjectSettings/ProjectVersion.txt` is tracked under ProjectSettings. No tracked EditorBuildSettings/ProjectSettings asset, custom Android manifest, Gradle template, keystore, APK or AAB was found. This is not proof Unity cannot generate defaults. Android Build Support, SDK/NDK/JDK, Player Settings, signing and build must be checked in Unity Editor. No secrets should be committed.
+
+Detailed evidence checklist is in `Docs/ANDROID_BUILD_SETTINGS_AND_PROTOTYPE_SCENE_PREFLIGHT_WP_B_GATE_5_17.md`. WP-B remains statically audited but not Unity-validated.
