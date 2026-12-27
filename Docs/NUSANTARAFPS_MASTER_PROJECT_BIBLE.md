@@ -578,3 +578,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Aturan self-transfer, limit harian/per transaksi, biaya, retensi ledger/idempotency, provider database/hosting, dan proses dispute masih terbuka; tidak ada angka atau kebijakan yang dikarang.
 - Acceptance checklist menambahkan skenario keamanan dan transaksi backend, tetapi seluruhnya berstatus desain/belum dijalankan.
 - Dokumen ini bukan backend aktif, database, endpoint, deployment, atau bukti transfer live. Unity compile, Play Mode, dan Android test juga belum dilakukan.
+
+
+## 46. Blueprint arsitektur backend dan urutan implementasi (ditambahkan 2026-12-27)
+
+- Dokumen baru `Docs/BACKEND_ARCHITECTURE_BLUEPRINT.md` menyatukan batas kepercayaan client/API/backend, domain Identity, Profile, Wallet/Economy, Store/Inventory, Progression, Match Authority, Tournament, Leaderboard/History, Moderation/Risk, persistence, dan background processing.
+- Bentuk awal yang diusulkan untuk dievaluasi adalah modular monolith dengan relational database dan worker kecil bila dibutuhkan, untuk menghindari kompleksitas microservices terlalu dini. Ini rekomendasi arsitektur, belum keputusan vendor atau deployment.
+- Alur wallet read, transfer, Google Play TopUp, hadiah turnamen, dan finalisasi match/XP ditulis sebagai alur server-authoritative. Semua diamond tetap dapat ditransfer dan provenance Purchased/TournamentPrize dipertahankan.
+- Blueprint menegaskan purchase token client bukan bukti pembayaran; receipt harus diverifikasi server-side dan fulfillment idempoten. Hadiah turnamen berasal dari award final tepercaya; XP/statistik kompetitif hanya dari match authority, bukan practice bot atau client.
+- Urutan delivery: pemilihan provider/arsitektur; fondasi identity; persistence dan wallet read; mutasi economy; competitive authority; release hardening. Biaya kuota/overage, dukungan Android/Unity 6.3, region, dan migrasi harus diperiksa sebelum vendor dipilih.
+- Acceptance checklist menambahkan Gate 0–5 dan skenario release-gate arsitektur. Dokumen ini tidak membuat backend runtime, database, endpoint, Billing, authoritative server, atau deployment.
+- Belum ada Unity compile, Play Mode, automated backend test, APK, atau tes perangkat Android.
