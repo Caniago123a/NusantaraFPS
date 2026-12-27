@@ -119,3 +119,8 @@ Gate 3.5 menggunakan public ID/username Gate 3.4 hanya sebagai lookup key, bukan
 ## Addendum — Support identity disclosure boundary Gate 3.8
 
 Public Player ID/username dapat membantu routing ticket, tetapi bukan credential, proof of ownership atau recovery factor. Support UI dan agent views hanya menampilkan allowlisted profile data sesuai role; private identity/contact/recovery/session/payment fields tetap restricted. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada support/profile runtime.
+
+
+## Addendum — Profile customization and avatar ownership Gate 4.1
+
+Gate 4.1 memperjelas bahwa avatar catalog, frame, nameplate, banner dan profile presentation tidak mengubah identitas/authentication. Avatar upload/arbitrary URL tetap disabled sampai moderation, privacy, copyright, storage dan cost policy disetujui. Equipped cosmetic harus berasal dari authoritative catalog dan ownership Inventory/Achievement yang tervalidasi; profile service tidak dapat mint entitlement. Public/friend views wajib mematuhi per-field privacy dan block enforcement. Lihat `Docs/PLAYER_PROFILE_CUSTOMIZATION_AVATAR_NAMEPLATE_FRAMES_SHOWCASE_GATE_4_1.md`. Tidak ada profile customization runtime.
