@@ -521,3 +521,23 @@ Gate 1.4 adalah rancangan integrasi Google Play; tidak ada pembelian TopUp live.
 - [ ] Unity compile, Play Mode, Android build/device tests belum dilakukan.
 
 Gate 1.5 adalah rancangan verifikasi dan distribusi hadiah; tidak ada hadiah turnamen live.
+
+
+### AC. Store Purchase & Inventory Fulfillment Gate 1.6 (DESIGN ONLY — NOT RUN)
+
+- [ ] Catalog revision, item availability, type/category, price and bonuses resolved from trusted server catalog.
+- [ ] Client cannot submit account ID, price, wallet balance, spend bucket authority, ownership or attribute values.
+- [ ] Unapproved spending priority between `top_up` and `tournament_reward` does not silently default.
+- [ ] Atomic purchase binds debit ledger, store order, permanent ownership, balance projection, posted status and outbox.
+- [ ] Retry same key/payload returns original receipt; changed payload conflicts.
+- [ ] Concurrent requests cannot double charge, duplicate grant or overspend.
+- [ ] Inventory separates cosmetic asset IDs, permanent store item IDs and trial/permanent weapon entitlements.
+- [ ] Missing ownership data fails closed; trial weapon cannot become permanent store ownership.
+- [ ] Cosmetic/AttributeEquipment category and 5% per-item attribute rules are enforced by trusted catalog/backend.
+- [ ] Compatible attribute effects from different equipped items can stack; no invented combined 5% cap.
+- [ ] Attribute equipment does not affect competitive gameplay until formula, balance and server runtime are approved.
+- [ ] Refund/revocation/recovery and spent/transferable diamond policy approved before live store.
+- [ ] Catalog/purchase APIs, inventory persistence, transaction engine, workers and reconciliation implemented and tested.
+- [ ] Unity compile, Play Mode, Android build/device tests not yet performed.
+
+Gate 1.6 adalah rancangan fulfillment store; tidak ada pembelian live atau item grant yang diklaim.
