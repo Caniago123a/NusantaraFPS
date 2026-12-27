@@ -651,3 +651,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Backend harus menurunkan provider subject dari token yang sudah terverifikasi. Client tidak boleh memilih game_account_id. Identity verifier tidak diberi kewenangan mengubah diamond, wallet, XP, inventory, atau hadiah turnamen.
 - Gate 0.5 adalah security contract/design only. Tidak ada verifier, endpoint, sandbox, backend deployment, provider selection final, atau automated tests.
 - Implementasi tetap menunggu verifikasi token profile terkini, Unity 6.3 resolved package/API, pilihan runtime/database/hosting, dan tinjauan biaya.
+
+
+## 53. Account Linking & Recovery Security — Gate 0.6 (27 Desember 2026)
+
+- Dokumen baru Docs/ACCOUNT_LINKING_RECOVERY_SECURITY_GATE_0_6.md merinci state machine keamanan akun, challenge linking sekali pakai, login perangkat baru, unlink dengan step-up authentication, recovery case, batas bukti dukungan, notifikasi, privasi, dan acceptance test.
+- Linking wajib mempertahankan game_account_id yang sama serta seluruh profil, campaign, pangkat, inventory, entitlement, statistik, histori, dan kepemilikan wallet. Tidak boleh ada auto-merge atau pemindahan saldo.
+- Akun guest tidak boleh dijanjikan dapat dipulihkan lintas perangkat sebelum linking/recovery diuji end-to-end.
+- Operasi bernilai (TopUp, transfer diamond, paid tournament, prize claim, identity rebind, dan reward kompetitif) tetap terkunci sampai autentikasi, otorisasi backend, linking/recovery, dan kontrol abuse lulus pengujian.
+- Keputusan diamond tetap: bucket Purchased/TopUp dan TournamentPrize disimpan terpisah untuk audit, tetapi keduanya dapat ditransfer antarpemain. Proses recovery tidak mengubah saldo maupun provenance.
+- Gate 0.6 hanya security policy dan acceptance design. Belum ada UI, endpoint, database, support operation, backend, synthetic E2E test, Unity compile, atau Android test.
