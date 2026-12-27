@@ -237,3 +237,8 @@ Reconnect grace, token TTL, retry policy, AFK definition/thresholds, warning flo
 - [ ] Unity compile, Play Mode, Android device/network and live ranked 5v5 tests — not run.
 
 **Gate 4.9 is documentation and integration contract only. No live AFK detector, disconnect penalty engine, reconnect service, ranked enforcement or online 5v5 validation is claimed.**
+
+
+## Addendum — Ranked tournament qualification and championship Gate 5.0
+
+Tournament qualification must use a finalized immutable season snapshot and published qualification policy. Tournament Authority owns registration, roster, seeding, bracket, disputes and finalization. Ranked rank/MMR is not itself tournament placement. See `Docs/RANKED_TOURNAMENT_QUALIFICATION_SEEDING_CHAMPIONSHIP_INTEGRATION_GATE_5_0.md`. No tournament qualification or bracket runtime is implemented.
