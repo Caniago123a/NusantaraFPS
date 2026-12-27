@@ -516,3 +516,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Kontrak loadout dan checklist acceptance diperbarui untuk mencatat perilaku resolver serta kasus uji agregasi lintas item.
 - Commit resolver: `9d2cbd36f014413f10549d5f6326bba8cac271b1`; dokumentasi kontrak: `c8840f510b35127b193e4435fbab35cb92c0b91a`; acceptance tests: `b00e3e0d83949d5b7eeecf3e340fdd289e8b51e2`.
 - Belum ada compile Unity, unit test run, Play Mode, backend deployment, atau Android test.
+
+
+## 40. Koreksi validasi slot equipment agar tidak mengunci aturan yang belum disetujui (ditambahkan 2026-12-27)
+
+- Review terhadap `NusantaraAttributeEquipmentLoadout.cs` menemukan bahwa batas lima item dan larangan dua item dari kategori sama sebelumnya tertanam langsung dalam validator, padahal kontrak produk menyatakan kebijakan jumlah/konflik slot belum diputuskan.
+- Validator diperbaiki: batas koleksi teknis menjadi 500 entri untuk perlindungan payload, ID item yang sama tetap ditolak, dan kategori AttributeEquipment yang diizinkan tetap divalidasi. Validator tidak lagi memaksakan satu item per kategori atau menganggap jumlah slot final.
+- Keputusan slot, jumlah item, kombinasi outfit, dan konflik kategori tetap harus berasal dari konfigurasi server yang disetujui. Perubahan ini tidak mengubah aturan 5% per atribut per item maupun stacking antar-item.
+- Acceptance checklist dan kontrak loadout diselaraskan agar tidak mengklaim aturan slot yang belum disetujui.
+- File kode dan dua dokumen berhasil diperbarui di branch kerja. Ini belum membuktikan konfigurasi slot server tersedia atau integrasi runtime berjalan.
+- Belum ada kompilasi Unity, automated test run, Play Mode, deployment backend, APK, atau uji perangkat Android.
