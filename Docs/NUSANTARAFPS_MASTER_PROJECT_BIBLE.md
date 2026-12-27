@@ -1035,3 +1035,14 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Store ownership dan tournament reward tetap melalui owning authority. Support tidak bisa membuat fulfillment/award manual.
 - Ticket, attachment, diagnostic consent, agent RBAC, audit, privacy, SLA dan retention dirancang; keputusan produk/legal/operasional tetap terbuka.
 - Gate 3.8 dokumentasi dan kontrak saja. Belum ada Support UI/backend/agent console/attachment service, payment verifier, refund tooling, deployment atau Unity/Android validation.
+
+
+## 86. Gate 3.9 — Player Retention, Daily Login, Daily Missions, Weekly Missions & Engagement System (27 Desember 2026)
+
+- Dokumen baru: `Docs/PLAYER_RETENTION_DAILY_LOGIN_DAILY_WEEKLY_MISSIONS_ENGAGEMENT_GATE_3_9.md`.
+- Daily check-in dan mission assignment/progress/claim harus server-owned, cycle-bound, versioned dan idempotent; device clock, client progress dan practice/bot outcomes tidak menjadi sumber reward kompetitif.
+- Daily/weekly cycle menggunakan server time; UTC baseline Gate 1.9 dipertahankan sampai timezone/reset policy diputuskan. Tidak ada reset hour, streak, jumlah misi, target atau reward amount yang diasumsikan.
+- XP hanya melalui Progression Authority; item melalui Store/Inventory Authority. Notification tidak mengubah progress/claim.
+- Mission/achievement diamond reward tetap BLOCKED sampai Wallet menyediakan MissionReward source resmi dan seluruh policy/ledger/transfer/provenance/correction flow disetujui serta diimplementasikan. Jangan memakai TournamentPrize/TopUp sebagai workaround.
+- Aturan global diamond tidak berubah: semua diamond termasuk TopUp dan hadiah turnamen tetap transferable; provenance audit dipertahankan. Mission restriction bukan pembatasan transfer sumber diamond yang sudah ada.
+- Gate 3.9 dokumentasi/kontrak saja. Belum ada mission runtime, UI, backend, claim API, reward worker, Wallet MissionReward, deployment atau Unity/Android validation.
