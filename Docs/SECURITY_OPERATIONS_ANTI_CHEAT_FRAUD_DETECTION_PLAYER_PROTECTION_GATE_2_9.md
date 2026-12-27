@@ -220,3 +220,8 @@ Ranked eligibility harus membaca canonical account/moderation state dari owning 
 ## Addendum — AFK/disconnect evidence and ranked fair play Gate 4.9
 
 AFK, disconnect and collusion detections are risk signals, not proof. A single report, heartbeat loss, low score or network degradation cannot alone impose a loss or permanent sanction. Enforcement must be proportionate, audited, reviewable and appealable; thresholds remain open. Lihat `Docs/RANKED_MATCH_INTEGRITY_DISCONNECT_PENALTIES_RECONNECT_AFK_FAIR_PLAY_GATE_4_9.md`. Tidak ada detector/enforcement runtime.
+
+
+## Addendum — Spectator abuse and competitive information protection Gate 5.3
+
+Public spectator viewing must not reveal hidden player state, privileged anti-cheat signals, private team communication or real-time tactical information outside the approved anti-collusion policy. Access is revocable and auditable; rate limits, scraping defenses and privacy filtering are required. Reports remain signals, not proof. No monitoring/detection runtime is implemented.
