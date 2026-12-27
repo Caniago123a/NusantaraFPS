@@ -154,3 +154,7 @@ Do not invent numeric limits, sanction durations, default privacy choices or ser
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests — not run.
 
 **Gate 2.1 is a social-system design/security contract only. No live friends, presence, invitations, blocking or reporting service is claimed.**
+
+## Addendum — Chat authorization and moderation boundary Gate 2.2
+
+Chat access must consume Gate 2.1 canonical block/privacy state and authenticated social identity. Friend status alone does not grant access to party, room or match channels. Channel membership is revalidated by server for every send/read/subscribe; team channels derive from locked Match Authority roster. Blocked users cannot bypass policy through stale conversation IDs, replies, reconnect or replay. Reports reference immutable server-resolved message evidence and do not automatically sanction. See `Docs/CHAT_SYSTEM_TEXT_MODERATION_COMMUNICATION_SAFETY_GATE_2_2.md`. No chat service or UI is implemented by this addendum.
