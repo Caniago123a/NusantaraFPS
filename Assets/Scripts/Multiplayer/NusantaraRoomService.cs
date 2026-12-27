@@ -177,17 +177,23 @@ public class NusantaraRoomService : MonoBehaviour
             return;
 
         ISession sessionToLeave = activeSession;
-        activeSession = null;
 
         try
         {
             await sessionToLeave.LeaveAsync();
+
+            // Clear the local reference only after the SDK confirms the leave.
+            // If LeaveAsync fails, retain the session so the player can retry
+            // and the UI does not falsely report that they left the room.
+            if (ReferenceEquals(activeSession, sessionToLeave))
+                activeSession = null;
+
             SetStatus("Kamu sudah keluar dari room.");
             PlayerCountChanged?.Invoke(0, RoomCapacity);
         }
         catch (Exception exception)
         {
-            SetStatus("Gagal keluar dari room: " + exception.Message);
+            SetStatus("Gagal keluar dari room. Kamu masih tercatat di room; coba keluar lagi. " + exception.Message);
             Debug.LogException(exception);
             throw;
         }
