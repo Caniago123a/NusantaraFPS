@@ -810,3 +810,16 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Public profile/history/leaderboard tidak boleh membocorkan internal account ID, provider subject, token, device/IP, recovery evidence, wallet ledger, atau payment identifiers.
 - Tournament profile placement/MVP harus berasal dari finalized Tournament service setelah dispute selesai; diamond settlement tetap operasi Wallet terpisah.
 - Gate 1.8 dokumentasi saja; backend API, database, event consumer, leaderboard calculator, UI, tests, Unity/Android validation belum dibuat/dijalankan.
+
+
+## 66. Achievement, Mission & Reward Integrity — Gate 1.9 (27 Desember 2026)
+
+- Dokumen baru `Docs/ACHIEVEMENT_MISSION_REWARD_INTEGRITY_GATE_1_9.md`.
+- Misi/achievement hanya menerima event dari authority terpercaya dan aktivitas yang telah finalized. Client counters, latihan lokal, bot, greybox/debug, dan local save bukan sumber reward.
+- Progres harian/mingguan memakai waktu UTC server dan definisi cycle berversi. Durasi, timezone, reset, jumlah misi, objective, dan reward belum ditentukan.
+- Claim harus server-derived, revision-checked, idempotent, transactional/durable, dan memiliki receipt. Retry tidak boleh menggandakan hadiah.
+- XP hanya melalui Progression authority. Sumber/nilai XP, threshold 21 tier, dan lima commendation conditions tetap belum disetujui.
+- Item Store, cosmetic, dan weapon entitlement diberikan oleh authority masing-masing, tidak melalui client.
+- Wallet saat ini tidak memiliki source MissionReward. Hadiah diamond dari misi/achievement diblokir sampai ada keputusan produk dan desain ledger/API baru. Jangan memakai TournamentPrize sebagai jalan pintas.
+- Diamond TopUp dan hadiah turnamen tetap transferable dengan provenance tercatat. Match biasa tetap tidak memberi diamond.
+- Gate 1.9 dokumentasi saja; mission catalog, backend consumer, claim API, reward adapter, UI, tests, deployment, Unity/Android validation belum dibuat/dijalankan.
