@@ -30,7 +30,7 @@ Non-negotiable invariants:
 
 - Authentication middleware verifies the selected provider credential and resolves the stable Nusantara Account ID from a trusted server-side identity mapping. Never trust an Account ID supplied by the client as the authenticated caller.
 
-- API gateway authenticates the player session and resolves stable stable Nusantara `account_id`.
+- API gateway authenticates the player session and resolves the stable Nusantara `account_id`.
 - Wallet command service validates request and policy; client request is intent only.
 - Provider adapter verifies Google Play purchase state independently.
 - Tournament adapter authenticates issuer and verifies award finalization/dispute completion.
