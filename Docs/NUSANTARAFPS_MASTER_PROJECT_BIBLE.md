@@ -696,3 +696,15 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Aturan diamond tetap: Purchased/TopUp dan TournamentPrize dicatat terpisah untuk audit, tetapi keduanya dapat ditransfer antarpemain dengan provenance terjaga.
 - Paid tournament/entry fee tidak boleh diaktifkan sebelum pemeriksaan tertulis kebijakan Google Play, penyedia pembayaran, dan hukum Indonesia.
 - Gate 0.9 masih desain. Backend turnamen, bracket, UI/admin, pembayaran, award settlement, dan tes end-to-end belum ada.
+
+
+## 57. Backend Economy & Wallet Implementation Blueprint — Gate 1.0 (27 Desember 2026)
+
+- Dokumen baru: `Docs/BACKEND_ECONOMY_WALLET_IMPLEMENTATION_BLUEPRINT_GATE_1_0.md`.
+- Audit branch menemukan wallet DTO/service/interface, SQL draft `Backend/postgres/001_wallet_schema.sql`, OpenAPI draft, security test plan, dan Unity client integration plan.
+- Temuan penting: SQL 001 saat ini transfer-only; belum memodelkan lengkap TopUp receipt, tournament award, store debit/grant, refund/chargeback reversal, dan admin adjustment.
+- Vocabulary bucket lama TopUp/TournamentReward dan kontrak lain Purchased/TournamentPrize harus dipetakan secara canonical sebelum API/DB diimplementasikan.
+- Gate 1.0 menetapkan alur server authoritative untuk Google Play receipt verification, transfer, store purchase + inventory grant, tournament prize, ledger immutable, idempotency, reconciliation, outbox, security, dan staged sandbox gates.
+- Aturan produk tidak berubah: kedua bucket bisa ditransfer antarpemain dan provenance tetap dipertahankan; match biasa tidak memberi diamond.
+- Harga Rp5.000 = 50 diamond, entry fee turnamen, store pricing, spending priority, transfer limits, provider, dan hosting tetap keputusan terbuka; jangan dianggap aktif.
+- Status: blueprint dan audit repository saja. Backend/database deployment, migration apply, wallet API, HTTP transport, Google Play Billing, store transaction, tournament award endpoint, sandbox tests, Unity compile, dan Android tests belum dilakukan.
