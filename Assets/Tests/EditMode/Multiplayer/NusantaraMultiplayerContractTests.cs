@@ -130,6 +130,76 @@ public class NusantaraMultiplayerContractTests
             new[] { "one", "two" }, out _, out _));
     }
 
+
+    [Test]
+    public void Roster_RejectsNullInputNegativeVersionAndInvalidRoomId()
+    {
+        Assert.IsFalse(NusantaraRoomRosterSnapshot.TryCreate(
+            "room", -1, false, new NusantaraRoomParticipant[0], out _, out _));
+        Assert.IsFalse(NusantaraRoomRosterSnapshot.TryCreate(
+            " ", 0, false, new NusantaraRoomParticipant[0], out _, out _));
+        Assert.IsFalse(NusantaraRoomRosterSnapshot.TryCreate(
+            "room", 0, false, null, out _, out _));
+    }
+
+    [Test]
+    public void Roster_RejectsNullParticipantAndMoreThanTenPlayers()
+    {
+        Assert.IsFalse(NusantaraRoomRosterSnapshot.TryCreate(
+            "room", 0, false, new NusantaraRoomParticipant[] { null }, out _, out _));
+
+        var tooMany = new List<NusantaraRoomParticipant>();
+        for (int i = 0; i < 11; i++)
+            tooMany.Add(new NusantaraRoomParticipant(
+                "account-" + i, "participant-" + i, "Player " + i,
+                NusantaraParticipantConnectionState.Connected));
+
+        Assert.IsFalse(NusantaraRoomRosterSnapshot.TryCreate(
+            "room", 0, false, tooMany, out _, out _));
+    }
+
+    [Test]
+    public void Snapshot_CopiesInputAndExposesReadOnlyParticipants()
+    {
+        var source = new List<NusantaraRoomParticipant>
+        {
+            new NusantaraRoomParticipant("a1", "p1", "One", NusantaraParticipantConnectionState.Connected)
+        };
+        Assert.IsTrue(NusantaraRoomRosterSnapshot.TryCreate(
+            "room", 4, false, source, out var snapshot, out var error), error);
+
+        source.Add(new NusantaraRoomParticipant(
+            "a2", "p2", "Two", NusantaraParticipantConnectionState.Connected));
+        Assert.AreEqual(1, snapshot.PlayerCount);
+
+        var readOnly = snapshot.Participants as IList<NusantaraRoomParticipant>;
+        Assert.IsNotNull(readOnly);
+        Assert.Throws<NotSupportedException>(() => readOnly.Add(
+            new NusantaraRoomParticipant("a3", "p3", "Three", NusantaraParticipantConnectionState.Connected)));
+    }
+
+    [Test]
+    public void StartReadiness_RejectsNullAndUnlockedRoster()
+    {
+        Assert.IsFalse(NusantaraRoomStartReadiness.TryValidate(null, out _));
+        Assert.IsTrue(NusantaraRoomRosterSnapshot.TryCreate(
+            "room", 1, false, CreateLockedRoster(), out var unlocked, out var error), error);
+        Assert.IsFalse(NusantaraRoomStartReadiness.TryValidate(unlocked, out _));
+    }
+
+    [Test]
+    public void TeamAssignment_RejectsNullAndBlankPlayerIds()
+    {
+        Assert.IsFalse(NusantaraTeamAssignment.TryCreateBalancedTeams(
+            null, out var nullResult, out _));
+        Assert.AreEqual(0, nullResult.Count);
+
+        var blankId = new List<string> { " ", "2", "3", "4", "5", "6", "7", "8", "9", "10" };
+        Assert.IsFalse(NusantaraTeamAssignment.TryCreateBalancedTeams(
+            blankId, out var blankResult, out _));
+        Assert.AreEqual(0, blankResult.Count);
+    }
+
     private static int CountTeam(Dictionary<string, GameTeam> assignments, GameTeam team)
     {
         int count = 0;
