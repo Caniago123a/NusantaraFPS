@@ -244,3 +244,9 @@ A follow-up review inspected the Economy production assembly definition, Economy
 Result: the Economy production assembly and both test assemblies have configuration consistent with the inspected source boundaries; no additional `noEngineReferences` change was justified. The Player production assembly correctly enables Unity Engine references. No gameplay source was changed.
 
 This does not complete Unity validation. Package resolution, Unity compilation, test discovery/execution, prototype scene generation, Play Mode and Android device validation remain blocked pending a Unity-capable environment. WP-B remains **source preflight in progress; Unity validation pending**.
+
+## 12. WP-B blocker — Player/Economy assembly cycle
+
+A deeper source dependency inspection supersedes the earlier preliminary conclusion that all assembly boundaries were consistent. Economy store contracts use Player inventory/attribute types, while Player loadout source uses Economy store catalog/item types. The Economy and Player assemblies therefore have dependencies in both directions at the source level. Adding a reference to only one asmdef would not safely resolve this.
+
+Next action: inventory all references to the affected loadout, store, inventory and attribute types; choose a one-directional ownership boundary (single owning assembly or a shared contracts assembly); migrate files/references coherently; then validate with Unity compilation and EditMode tests when a Unity environment is available. No code/asmdef refactor or compile success is claimed yet. WP-B remains **source preflight in progress; assembly-cycle blocker open; Unity validation pending**.
