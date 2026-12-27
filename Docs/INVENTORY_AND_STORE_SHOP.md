@@ -115,3 +115,13 @@ These source changes have not been compiled or tested in Unity. Backend schema m
 - Store purchase ledger entries are debits. Which bucket is consumed first when buying an item is intentionally **not decided**; the backend must not silently assume a spending priority until the product rule is approved.
 - Ledger entries carry a unique transaction ID, UTC timestamp, bucket, source, direction, positive amount, and counterparty ID for player-to-player transfers. The client validates response shape and duplicate IDs but treats the authenticated backend as the source of truth.
 - These DTOs do not implement a wallet database, Google Play Billing verification, top-up fulfillment, transfer UI, fraud controls, rate limits, or live transaction endpoints. Never award diamonds from a client-submitted match result or local practice match.
+
+
+## Player-to-player diamond transfer request/response contract
+
+- New client-intent DTO: `NusantaraDiamondTransferRequest`. It contains only a request ID, recipient public player ID, source/provenance bucket, and positive amount.
+- The request deliberately contains no sender ID, account ID, wallet balance, transaction ID, or authority flags. The backend must resolve the sender from the authenticated session.
+- Either `Purchased` or `TournamentPrize` may be selected. Both are transferable; the bucket only preserves the diamond's origin for audit.
+- `NusantaraDiamondTransferResult` validates response shape. An accepted response requires a transaction ID and a valid updated sender wallet; a rejected response requires an error code. This DTO does not prove that the service is trusted or that a transfer occurred.
+- The backend must validate recipient existence/status, self-transfer policy, amount and available balance in the selected bucket, transfer limits, fraud/risk controls, idempotency, and atomic sender-debit/recipient-credit with provenance preserved. The precise limits and any fees remain product decisions, not client constants.
+- No transfer endpoint, database transaction, anti-fraud service, UI, or live player-to-player transfer is implemented by these DTOs.
