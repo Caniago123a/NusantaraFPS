@@ -215,3 +215,8 @@ Announcements/inbox should be text-first, paginated, revision-aware and privacy-
 ## Addendum — Official launch communication Gate 5.14
 
 Launch and beta announcements must be authorized, versioned and factual. Clearly state scope, exclusions, supported Android/device limitations, feedback/privacy choices and official support route. Push remains best-effort; in-app status is authoritative. Do not promise launch dates, uptime, prizes, support response times or refunds without approved evidence. A notice cannot change cohort access, event registration, check-in or rewards.
+
+
+## Addendum — Live event and community communications Gate 5.15
+
+Event status and post-event notices must be authorized, factual, versioned and audience-scoped. Push remains best-effort; the authenticated inbox/status is authoritative. Public community summaries must not expose private player, anti-cheat, moderation or security data. Notices cannot mutate registration, check-in, roster, bracket, result or rewards.
