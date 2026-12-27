@@ -157,3 +157,8 @@ Provider identity final, PostgreSQL/provider database final, format session/acce
 Gate baru dapat dinyatakan selesai setelah schema migration direview dan dijalankan di staging; uniqueness/FK teruji; provider mapping dan session rotation lulus concurrency/replay tests; legacy ID mapping dan wallet reconciliation terbukti; backup restore berhasil; privacy/security review disetujui; dan rollback plan diuji.
 
 **Status akhir Gate 3.2:** blueprint database dan migrasi. Tidak ada SQL migration baru yang dijalankan, database dibuat/diubah, backend API/session service dideploy, provider dipilih, data pemain dimigrasikan, atau Unity/Android test dilakukan.
+
+
+## Addendum — Account API, session/device and recovery workflow Gate 3.3
+
+Gate 3.3 mendefinisikan endpoint konseptual untuk provider exchange, session refresh, logout current/all, daftar sesi, revoke per sesi, identity linking/guest upgrade dan account recovery. Semua account principal berasal dari game session yang diverifikasi server; client tidak dapat memilih account ID. Refresh rotation, logout/revoke, link/recovery challenge dan idempotency harus atomic serta replay-safe. Recovery harus mencegah account enumeration dan tidak boleh mengubah kepemilikan aset. Lihat `Docs/ACCOUNT_API_SESSION_DEVICE_RECOVERY_WORKFLOW_GATE_3_3.md`. Tidak ada endpoint atau backend yang diimplementasikan.
