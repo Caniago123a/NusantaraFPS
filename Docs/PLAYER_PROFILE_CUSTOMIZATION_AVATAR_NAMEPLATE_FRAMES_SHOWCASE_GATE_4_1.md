@@ -124,3 +124,8 @@ Avatar/frame/nameplate/banner catalog; default assets; slot count; layout; asset
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests — not run.
 
 **Gate 4.1 is documentation and integration contract only. No live profile customization or asset pipeline is claimed.**
+
+
+## Addendum — Profile showcase of championship records Gate 5.6
+
+Profile showcase may expose only public, finalized championship/MVP entitlements and approved event-time team identity under Gate 3.4 privacy, social block rules and event consent. It must not reveal private roster/account data, moderation/security evidence or payment details. Ceremony/Hall of Fame display does not itself grant ownership.
