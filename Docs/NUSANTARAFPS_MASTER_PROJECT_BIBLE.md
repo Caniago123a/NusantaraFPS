@@ -1618,3 +1618,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Defined the join/membership validation flow, account-linking/recovery requirements, backend uniqueness/audit constraints, fail-closed behavior, and acceptance criteria for a future adapter.
 - No runtime source was changed. No deployed Nusantara identity backend, token verification endpoint, session membership adapter, Unity package resolution/compile, NUnit execution, live session test, Android build, or online 5v5 was performed.
 - Next gate: resolve Multiplayer Services 2.6.0 in Unity 6.3 and verify the exact `ISession.Players` API; then implement a read-only membership adapter and backend mapping only against verified SDK/API behavior.
+
+
+## 44. WP-B follow-up — session membership adapter design (2026-12-27)
+
+- Design document: `Docs/WP_B_SESSION_MEMBERSHIP_ADAPTER_DESIGN_2026-12-27.md`.
+- Re-inspected the current room service, identity-binding contract, roster/readiness contracts, and package manifest (Multiplayer Services 2.6.0).
+- Confirmed Unity's SDK-managed session Players collection represents current members and is updated as players join/leave. Player lifecycle events include joined, leaving, left, properties changed, and removed-from-session.
+- Confirmed SDK updates its local ISession state before firing events, but event delivery may be unreliable or out of order. The designed adapter therefore treats events as invalidation signals and reconciles from the latest current-membership snapshot.
+- Defined a future read-only NusantaraSessionMembershipAdapter boundary: read SDK player IDs, resolve them through the trusted backend to Nusantara Account IDs, create immutable AccountId/ParticipantId records, and fail closed on missing/duplicate/unmapped identities.
+- Clarified Multiplayer Services 2.6.0 WithPlayerMapping maps NGO client IDs to session player IDs only; it is not Nusantara Account ID mapping. Current manifest does not directly declare Netcode for GameObjects, so no NGO-specific option was enabled.
+- Runtime implementation remains gated on resolving package 2.6.0 in Unity 6.3 and verifying concrete player/event API signatures. No runtime source changed; no backend endpoint deployed, Unity compile, NUnit execution, live session test, Android build, or online 5v5 test was performed.
+- Next gate: verify exact SDK API in Unity, implement read-only membership adapter and pure reconciliation tests, then add trusted backend batch identity resolution.
