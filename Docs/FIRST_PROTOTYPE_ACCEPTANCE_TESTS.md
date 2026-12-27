@@ -839,3 +839,19 @@ Gate 2.9 adalah kontrak desain security/player protection; anti-cheat, fraud det
 - [ ] Privasi, retensi, penutupan akun, dukungan dan kebijakan yurisdiksi ditinjau.
 - [ ] Semua tes masih NOT RUN sampai dijalankan dan dicatat pada implementasi nyata.
 
+## AR. Authentication Provider, Token Verification & Secure Session Gate 3.1 — DESIGN ONLY / NOT RUN
+
+- [ ] Provider token/status/signature/issuer/audience/subject/expiry/environment diverifikasi server.
+- [ ] Provider subject unik terikat pada tepat satu internal `game_account_id`.
+- [ ] Concurrent first-login tidak membuat akun/mapping ganda.
+- [ ] Guest upgrade mempertahankan account ID dan semua aset tepat satu kali.
+- [ ] Linking conflict ditolak tanpa merge/overwrite.
+- [ ] Refresh rotation atomik; reuse terdeteksi; revoked session tidak dapat dipakai.
+- [ ] Logout local, logout server, revoke satu sesi dan revoke semua sesi diuji.
+- [ ] Dev/staging credential tidak diterima di production.
+- [ ] Secret/token tidak muncul pada source, APK, logs, traces, analytics atau crash reports.
+- [ ] Login, refresh, linking dan recovery memiliki rate limit dan proteksi replay.
+- [ ] Cross-device login mengakses wallet/inventory/progression server yang sama tanpa duplikasi.
+- [ ] Semua tes memakai synthetic identity/sandbox; belum dijalankan.
+
+
