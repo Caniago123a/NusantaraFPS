@@ -205,3 +205,8 @@ Portal Gate 5.9 may expose a resumable Android-first onboarding/tutorial. It exp
 ## Addendum — Mobile portal performance and offline safety Gate 5.12
 
 The portal/team dashboard/Tournament Pass should use compact paginated read models, lazy optional media, accessible responsive layouts and account-scoped revision-aware cache. Cached pass, screenshot, QR or stale roster is never admission proof. Offline mode is read-only; registration, consent, check-in and lobby actions require online server authorization. Mutation timeouts must be reconciled idempotently and must not show false success. Performance budgets require Android benchmark validation; none is claimed.
+
+
+## Addendum — Participant portal beta and launch Gate 5.14
+
+Tournament portal, team dashboard and Tournament Pass may be enabled by approved stage and cohort only after the exact candidate passes Gate 5.13 and operational/support/privacy readiness. Beta disclosure must distinguish test-only data, disabled rewards/payments and production state. Cached portal/pass/screenshot never grants admission or check-in. No public launch or participant cohort is claimed.
