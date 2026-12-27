@@ -1,0 +1,84 @@
+# NusantaraFPS — First Prototype Acceptance Tests
+
+Repository: `Caniago123a/NusantaraFPS`
+Branch: `feature/faksi-skenario-nusantara`
+Target: Unity 6.3 LTS / Android
+
+## Purpose and status
+
+This checklist defines the first local greybox vertical-slice verification. It is a test plan, not a test report. Every item remains **NOT RUN** until someone opens the project in Unity, performs the check, and records the result. Source-code presence is not runtime evidence.
+
+The first prototype is one local player plus practice bots. It is not a ten-human-player online match.
+
+## A. Before opening Play Mode
+
+- [ ] Open the project with Unity 6.3 LTS.
+- [ ] Wait for import and inspect the Console.
+- [ ] Resolve compile errors before continuing; record the first error and affected file if any remain.
+- [ ] Run `NusantaraFPS/Validate Map Scenes`; save the report. Missing catalog scenes are expected at this stage and must not be reported as completed maps.
+- [ ] Run `NusantaraFPS/Build First Prototype Scene`.
+- [ ] Confirm `Assets/Scenes/Prototype_DesaNusantara.unity` exists and is saved.
+- [ ] Confirm the builder preserved existing Build Settings entries and added the prototype scene.
+
+## B. Scene and mobile HUD
+
+- [ ] Open the generated prototype scene and confirm there is one local player, practice bots, a practice target, a TDM manager, and the greybox village.
+- [ ] Confirm HUD labels use GARUDA (Biru) and RAJAWALI (Merah), not BLUE/RED or legacy faction names.
+- [ ] Test joystick movement and touch-look independently.
+- [ ] Test FIRE and LOMPAT independently; verify their touch regions do not overlap.
+- [ ] Test on at least one narrow/tall aspect ratio and one device with a display cutout if available.
+- [ ] Confirm all controls remain inside the safe area and the look region still receives touch input.
+- [ ] Record frame rate, device model, Android version, and any heat/memory issue during a short session.
+
+## C. Local combat and match rules
+
+- [ ] Confirm a bot without a valid opposing `TeamIdentity` does not become a target.
+- [ ] Confirm a bot selects only living players on the opposing team.
+- [ ] Confirm same-team damage does not reduce health.
+- [ ] Confirm opposing-team damage reduces health.
+- [ ] Confirm one elimination increments only the attacker's team score once.
+- [ ] Confirm the timer reaches zero and ends the match.
+- [ ] Confirm reaching the score limit ends the match.
+- [ ] Confirm weapons stop firing after match completion.
+- [ ] Confirm dead players do not respawn after match completion.
+
+## D. Team spawn behavior
+
+- [ ] Confirm the prototype builder creates five GARUDA and five RAJAWALI spawn markers.
+- [ ] Confirm a GARUDA player respawns only at an eligible GARUDA marker.
+- [ ] Confirm a RAJAWALI player respawns only at an eligible RAJAWALI marker.
+- [ ] Place an obstruction near a marker and confirm the blocked marker is rejected.
+- [ ] Place a living opponent within the configured 8 metre exclusion radius and confirm that marker is rejected.
+- [ ] Confirm fallback behavior when every team marker is rejected; record the selected position and whether it is safe.
+- [ ] Repeat respawn tests several times to detect inconsistent placement.
+
+## E. Roster contract tests (model-level; not online gameplay)
+
+Use isolated test data or Unity tests; do not create ten real accounts just to validate the pure roster rules.
+
+- [ ] Ten unique player IDs can be assigned as exactly five GARUDA and five RAJAWALI.
+- [ ] Nine or eleven participants are rejected for a locked 5v5 roster.
+- [ ] Duplicate, empty, or missing player IDs are rejected.
+- [ ] A locked roster with a 4/6 or 6/4 split is rejected.
+- [ ] A roster containing a disconnected participant is rejected by the local start-readiness gate.
+- [ ] A valid locked 5/5 roster is accepted by the local preflight gate.
+
+Passing these model checks does not prove server authority, network synchronization, matchmaking, or online combat.
+
+## F. Evidence required before marking the prototype verified
+
+Record all of the following in a dated test report:
+
+1. Unity editor version and project commit SHA.
+2. Compile result and Console errors/warnings.
+3. Scene asset path and Build Settings result.
+4. Checklist pass/fail for sections B–E.
+5. Android device model, Android version, screen resolution/aspect ratio, and observed performance.
+6. Screenshots or short recordings for HUD, controls, combat, respawn, and match end.
+7. Known defects and the next corrective commit.
+
+## Current result
+
+**NOT RUN — no Unity Editor compilation, scene-builder execution, Play Mode test, model test run, Android device test, or APK build is claimed by this document.**
+
+Next milestone: complete sections A–D on the first greybox scene, fix blocking defects, then run section E as automated EditMode tests where the project test setup permits. Only after the local vertical slice passes should production map-scene work expand beyond the first prototype.
