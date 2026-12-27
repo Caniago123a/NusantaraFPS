@@ -241,3 +241,8 @@ Documentation and launch governance only. No beta program, cohort invitation, fe
 ## Addendum — Post-launch operations Gate 5.15
 
 Gate 5.14 rollout approval does not itself provide a live operations team or service. Any future stage must assign event operations, SRE, support and moderation ownership; use authoritative service state; define safe pause/recovery; and complete post-event review. No live event or operations coverage is currently claimed.
+
+
+## Addendum — Long-term governance Gate 5.16
+
+Gate 5.14 rollout stages require ongoing governance beyond initial launch approval: named accountable owners, risk review, budget ceiling, vendor exit considerations and documented stop/review conditions. Beta or public rollout does not imply permanent funding, legal approval or service guarantees.
