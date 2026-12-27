@@ -632,3 +632,13 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - .gitignore diperkuat untuk mengabaikan file environment lokal, direktori secret, credential/service-account JSON, dan private key/certificate containers. Ignore rules bukan pengganti secret scanning dan revocation.
 - Gate ini hanya persiapan dokumen dan hygiene repository. Tidak ada provider/sandbox/cloud project, secret, database, endpoint, deployment, pembayaran, atau akun pemain yang dibuat/diubah.
 - Gate 0.2 POC tetap belum dijalankan dan belum lulus. Langkah berikutnya adalah verifikasi resmi metode token validation dan kebutuhan biaya/region untuk kandidat, kemudian meminta persetujuan sebelum membuat sandbox.
+
+
+## 51. Backend Identity Technical Verification — Gate 0.4 (27 Desember 2026)
+
+- Dokumen baru Docs/BACKEND_IDENTITY_TECHNICAL_VERIFICATION_GATE_0_4.md mencatat hasil verifikasi dokumentasi resmi UGS Authentication dan PlayFab.
+- UGS ID token adalah JWT. Dokumentasi resmi Unity menyediakan JWKS endpoint dan langkah verifikasi signature serta claim exp, nbf, issuer, dan project_id. Ini membuat UGS Auth + relational backend kandidat POC pertama yang paling kecil gangguannya terhadap source identity existing; bukan keputusan provider final.
+- PlayFab menyediakan Server AuthenticateSessionTicket dengan Title Secret Key yang wajib berada di server. Respons dapat memuat PII. Evaluation Mode membatasi 1.000 lifetime unique accounts dan tidak menyediakan Multiplayer Servers; MPS memerlukan usage-based billing.
+- UGS anonymous identity tetap tidak portable/pulih jika session token hilang sebelum account ditautkan ke metode recovery.
+- Audit tree masih tidak menemukan Packages/packages-lock.json. Versi resolved dependency dan kompatibilitas SDK belum terbukti.
+- Gate 0.4 hanya verifikasi dokumentasi. Belum ada verifier, sandbox, provider, backend, database, deployment, synthetic account test, Unity compile, atau Android test.
