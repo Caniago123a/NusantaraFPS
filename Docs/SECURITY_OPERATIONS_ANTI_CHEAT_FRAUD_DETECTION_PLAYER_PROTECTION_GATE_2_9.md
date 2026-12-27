@@ -205,3 +205,8 @@ Threat model Gate 4.0 mencakup event spoof/replay, farming, kill trading, collus
 ## Addendum — Leaderboard manipulation and competitive season safeguards Gate 4.4
 
 Risiko leaderboard meliputi win trading, boosting, collusion, smurfing, queue/region manipulation, intentional feeding dan replay/duplicate result. Semua ranking input harus berasal dari finalized trusted Match Authority records dengan dedupe/revision checks. Risk signal bukan bukti dan tidak boleh sendirian memicu permanent sanction atau irreversible rank confiscation. Koreksi leaderboard harus dapat diaudit, berbasis source evidence, policy revision dan appeal. Public leaderboard tidak boleh membocorkan threshold anti-cheat atau moderation evidence. Lihat `Docs/PLAYER_LEADERBOARD_GLOBAL_REGIONAL_COMPETITIVE_SEASONS_GATE_4_4.md`. Tidak ada anti-cheat/ranking runtime baru.
+
+
+## Addendum — MMR manipulation, boosting and rating abuse Gate 4.5
+
+Threat model rating meliputi boosting, win trading, collusion, smurf/alternate accounts, intentional feeding/losses, queue dodging, party manipulation, disconnect abuse dan region hopping. Rating update hanya dari trusted finalized Match Authority result dan harus idempotent/auditable. Risk signals hanya memicu investigasi; tidak menjadi bukti tunggal untuk permanent sanction atau irreversible rating confiscation. Koreksi perlu source evidence, authorized actor, policy revision, audit dan appeal. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada anti-cheat/rating runtime baru.
