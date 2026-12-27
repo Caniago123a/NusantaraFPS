@@ -308,6 +308,48 @@ public class NusantaraMultiplayerContractTests
             roster, members, assignments, spawned, out _));
     }
 
+    [Test]
+    public void IdentityBinding_RejectsNullAndDuplicateTrustedSessionMembers()
+    {
+        CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
+        members[0] = null;
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+
+        CreateIdentityBindingFixture(out roster, out members, out assignments, out spawned);
+        members[0] = new NusantaraSessionMemberIdentity("account-g-1", "participant-g-0");
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+
+        CreateIdentityBindingFixture(out roster, out members, out assignments, out spawned);
+        members[0] = new NusantaraSessionMemberIdentity("account-g-0", "participant-g-1");
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+    }
+
+    [Test]
+    public void IdentityBinding_RejectsAssignmentKeysThatAreNotCanonical()
+    {
+        CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
+        assignments.Remove("account-g-0");
+        assignments.Add(" account-g-0 ", GameTeam.Garuda);
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+    }
+
+    [Test]
+    public void IdentityBinding_NormalizesSpawnedAccountIdsButRejectsBlankIds()
+    {
+        CreateIdentityBindingFixture(out var roster, out var members, out var assignments, out var spawned);
+        spawned[0] = " account-g-0 ";
+        Assert.IsTrue(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out var error), error);
+
+        spawned[0] = "   ";
+        Assert.IsFalse(NusantaraRoomIdentityBinding.TryValidate(
+            roster, members, assignments, spawned, out _));
+    }
+
     private static int CountTeam(Dictionary<string, GameTeam> assignments, GameTeam team)
     {
         int count = 0;
