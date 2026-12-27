@@ -2614,3 +2614,17 @@ Tanggal: 2026-12-27. Part 124 menutup temuan Part 123 tentang spawner yang berpo
 - Tidak mengubah aturan faksi/tim, damage, K/D/A, assist, skor, respawn, atau finalisasi match.
 - Online 5v5 tetap wajib memakai roster/AI ownership dari catatan participant server tepercaya; komponen Unity di client bukan bukti identitas.
 - Status: **Part 124 source change dan test authoring selesai; Unity validation pending**. Unity compile, Test Runner, Play Mode, scene generation, Android build/device, backend dan online 5v5 belum diverifikasi.
+
+
+## 36. Part 125 — Practice Bot Spawn & Replacement Lifecycle
+
+Tanggal: 2026-12-27. Part 125 melanjutkan Part 124 dengan mengunci lifecycle spawner bot latihan lokal. Audit rinci: `Docs/PART_125_PRACTICE_BOT_SPAWN_REPLACEMENT_LIFECYCLE_AUDIT.md`.
+
+- `PrototypeEnemySpawner.Start` kini hanya mengambil referensi `TeamDeathmatchManager`; gelombang awal tidak lagi dibuat sebelum status match diketahui.
+- `Update` menunggu sampai manager berada pada status running dan menolak spawn/replacement ketika match belum berjalan atau sudah selesai.
+- Gelombang awal hanya dibuat satu kali melalui guard `hasSpawnedInitialWave`.
+- Replacement berikutnya mengikuti interval pemeriksaan dan hanya menghitung bot lokal yang memenuhi marker kepemilikan Part 124, komponen AI, dan tim Rajawali.
+- Jika manager tidak tersedia, helper masih mendukung greybox standalone lokal. Ini bukan mode online atau kompetitif.
+- Ditambahkan `Assets/Tests/EditMode/Player/PrototypeEnemySpawnerLifecycleTests.cs` dengan empat authored test cases: menunggu match aktif, gelombang awal satu kali, replacement setelah interval, dan berhenti setelah match selesai.
+- Tidak mengubah kontrak combat pemain, wallet/diamond, inventory, tournament, match result/history, leaderboard, rank, atau XP.
+- Status: **Part 125 source change dan test authoring selesai; Unity validation pending**. Unity compile, Test Runner, Play Mode, scene build, Android build/device, backend, dan online 5v5 belum diverifikasi.
