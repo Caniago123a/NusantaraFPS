@@ -649,3 +649,27 @@ Gate 2.0 adalah kontrak desain notifikasi/inbox/reward delivery; tidak ada push 
 - [ ] Unity compile, Play Mode, Android device, reconnect, race, abuse dan online integration tests belum dilakukan.
 
 Gate 2.1 adalah kontrak desain sistem sosial; tidak ada layanan sosial live yang diklaim.
+
+
+### AI. Chat System, Text Moderation & Communication Safety Gate 2.2 (DESIGN ONLY — NOT RUN)
+
+- [ ] Send/read/subscribe mewajibkan sesi terverifikasi; cross-account dan revoked session ditolak.
+- [ ] Client tidak dapat spoof sender, team, channel membership, moderator atau system identity.
+- [ ] Team chat GARUDA/RAJAWALI memakai locked authoritative roster, bukan HUD/client label.
+- [ ] Lifecycle room/match dan membership change mencabut akses; stale channel ID/cursor tidak melewati otorisasi.
+- [ ] Gate 2.1 block/privacy ditegakkan server-side; old conversation/reply/reconnect/replay tidak bypass.
+- [ ] Duplicate send retry menghasilkan satu pesan; payload berbeda pada idempotency key yang sama ditolak.
+- [ ] Pagination/order stabil pada concurrent send, delayed delivery dan reconnect.
+- [ ] Message size, Unicode/confusable, markup, malformed payload dan malicious links ditangani aman.
+- [ ] Spam, repeated mentions, link floods dan unsolicited DM dilindungi rate limit/abuse controls.
+- [ ] Filter punya review path; report count saja tidak memicu irreversible sanction otomatis.
+- [ ] Report merujuk evidence server-side, deduplicated, dan tidak membocorkan reporter/internal moderation notes.
+- [ ] Mute preference bukan server ban; block adalah authority untuk scope yang disetujui.
+- [ ] Moderation action role-scoped, policy-versioned, reasoned, audited dan appealable.
+- [ ] Chat outage/backpressure tidak mengubah match, wallet, XP, inventory atau tournament state.
+- [ ] Reconnect revalidates session, block, channel membership dan lifecycle.
+- [ ] Retention, export/deletion, legal hold, encryption dan staff access policy direview.
+- [ ] Backend, realtime transport, chat UI, moderation tooling dan automated abuse/security tests belum diimplementasikan.
+- [ ] Unity compile, Play Mode, Android keyboard/layout, network loss/reconnect dan online integration tests belum dilakukan.
+
+Gate 2.2 adalah kontrak desain chat/communication safety; tidak ada layanan chat live yang diklaim.
