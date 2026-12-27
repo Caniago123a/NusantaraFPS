@@ -483,3 +483,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - File kontrak dibuat di branch kerja melalui commit `38f478e347453b2d59030286d862df55fa385020`. Bible diperbarui terpisah setelah fetch SHA terbaru.
 - Belum ada kompilasi Unity, test backend, deployment, APK, atau uji Android.
 
+
+
+## 37. Kontrak loadout dan penerapan atribut (ditambahkan 2026-12-27)
+
+- Dokumen baru: `Docs/LOADOUT_EQUIPMENT_ATTRIBUTE_INTEGRATION_CONTRACT.md`.
+- Menetapkan sumber kebenaran backend untuk katalog, inventori, loadout, ownership, dan bonus; client hanya mengirim permintaan equip/unequip dan menampilkan hasil terkonfirmasi.
+- Mempertahankan aturan 5% per atribut per item, stacking antar-item yang kompatibel tanpa cap gabungan 5%, cosmetic visual-only, dan daftar atribut yang didukung.
+- Menentukan validasi ownership, ketersediaan item, kategori/slot, revision, transaksi atomik, idempotency, dan pencegahan bonus ganda pada respawn/reconnect/scene reload.
+- Formula additive/multiplicative, rounding, baseline atribut, batas total keamanan per atribut, dan aturan konflik slot masih memerlukan keputusan produk; tidak ada formula atau harga baru yang dikarang.
+- Kontrak ini adalah dokumen desain. Backend inventory/loadout, endpoint equip, penerapan atribut ke controller/senjata, UI inventori/loadout/store, compile Unity, Play Mode, deployment, dan APK belum diverifikasi.
+- Dokumen dibuat pada branch kerja melalui commit `34804b4aa1568699c3beb694937aa6834d88c73c`.
