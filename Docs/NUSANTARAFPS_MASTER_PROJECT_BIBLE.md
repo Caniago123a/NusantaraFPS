@@ -2384,3 +2384,14 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Four EditMode test cases were added to cover credential forwarding, missing session, cancellation, and missing dependencies.
 - The legacy `AuthenticatedPlayerProfileTransport` using raw provider access-token strings remains present and is not silently repurposed. The profile API draft must be reconciled with Gates 3.1/3.3 and Sections 93–96 before any concrete API transport is wired.
 - Status: **ADA DI REPOSITORY** for adapter/test/doc sources; **BELUM DIVERIFIKASI** for Unity compilation, test execution, secure credential storage, token refresh/revocation, backend/API integration, staging, and Android device behavior. No online profile feature is claimed as working.
+
+
+## 17. Player Profile API game-session contract reconciliation (Section 107, 2026-12-27)
+
+- Updated `Docs/PLAYER_PROFILE_API.md` in commit `2988895144d3ddfeefe6a8b419ed618989f1c0c0` and corrected the leaderboard credential header/release-gate numbering in a follow-up commit.
+- Updated `Docs/PLAYER_PROFILE_BACKEND_INTEGRATION.md` in commit `df85b80bec8cc415305c24a44103577f19343bcd`.
+- Protected profile and leaderboard reads now specify a Nusantara-issued game-session credential. Unity/provider proof is restricted to the approved verification/exchange boundary.
+- Server derives the canonical internal account owner from the verified session. Client-supplied account IDs, player IDs, usernames, and display names never prove ownership. Public `playerId` response values must not expose internal `game_account_id` or provider subject.
+- Profile API errors now use the shared Gate 3.3 `code`, `message`, `correlation_id` envelope. A 401 follows approved game-session refresh/re-auth; a 403 remains an authoritative restriction/access denial.
+- The Section 106 typed adapter remains unwired to HTTP. No backend host, token format, session issuer, secure storage, refresh lifecycle, serializer, API endpoint deployment, or live profile/leaderboard functionality is claimed.
+- Status: **KONTRAK DOKUMENTASI DISELARASKAN DAN DIBACA ULANG**; Unity compile/tests, OpenAPI validation, backend implementation, staging, and Android verification remain **BELUM DILAKUKAN**.
