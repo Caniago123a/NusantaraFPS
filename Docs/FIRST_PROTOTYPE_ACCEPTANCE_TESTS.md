@@ -396,3 +396,21 @@ Gate 0.7 is design-only. No session backend, global logout, device UI, credentia
 - [ ] Outage or lost authoritative state cannot fabricate a winner or prize; evidence and tokens are handled with privacy controls.
 
 Gate 0.8 is design-only. No authoritative server, anti-cheat runtime, tournament settlement, online 5v5, or security/load tests are implemented or verified.
+
+
+### V. Tournament integrity & prize protection Gate 0.9 (DESIGN ONLY)
+
+- [ ] Turnamen memiliki lifecycle server-authoritative berversi dari DRAFT sampai SETTLED/CANCELLED.
+- [ ] Aturan, format, map, jadwal, kapasitas, biaya (jika disetujui), hadiah, MVP, tie-breaker, dan masa sanggah dipublikasikan sebelum pendaftaran.
+- [ ] Pendaftaran menggunakan akun terautentikasi; akun ganda, slot ganda, dan pemain pada dua guild dalam satu Guild War ditolak.
+- [ ] Captain hanya mengelola roster melalui otorisasi dan persetujuan anggota; roster lock tidak dapat diubah oleh klien.
+- [ ] Bracket/seed berasal dari snapshot roster eligible dan algoritme berversi; perubahan memiliki audit trail.
+- [ ] Hasil hanya diterima dari match authority Gate 0.8; placement/MVP bukan input bebas klien.
+- [ ] Sengketa menahan award terkait sampai keputusan final; masa sanggah harus diumumkan sebelum pendaftaran.
+- [ ] Prize award hanya dikirim setelah FINALIZED dan masa sanggah berakhir, dengan awardId unik dan idempotency.
+- [ ] Wallet hanya menerima award tepercaya pada bucket TournamentPrize; tidak ada kredit langsung dari tournament client/service tanpa verifikasi.
+- [ ] Biaya masuk Reguler Rp5.000/pemain dan Guild War Rp25.000/guild tetap rancangan, bukan pembayaran aktif; legal/platform review wajib sebelum aktivasi.
+- [ ] Diamond TopUp dan TournamentPrize tetap dapat ditransfer, dengan provenance terpisah.
+- [ ] Admin dual-control, audit, privacy, appeal, outage, refund/reversal, dan anti-replay lulus pengujian.
+
+Gate 0.9 adalah desain saja. Tournament backend, bracket engine, pembayaran, award settlement, UI/admin console, dan pengujian belum diimplementasikan.
