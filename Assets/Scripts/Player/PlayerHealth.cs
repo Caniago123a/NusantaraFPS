@@ -65,7 +65,11 @@ public class PlayerHealth : MonoBehaviour, ICombatantHealth
 
         // Keep runtime healing consistent with the minimum health used by Awake/respawn.
         int safeMaxHealth = Mathf.Max(1, maxHealth);
-        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 1, safeMaxHealth);
+        // Compare before adding so a very large positive heal cannot overflow
+        // int and wrap CurrentHealth back toward zero.
+        CurrentHealth = amount >= safeMaxHealth - CurrentHealth
+            ? safeMaxHealth
+            : CurrentHealth + amount;
     }
 
     private Transform FindTeamSpawnPoint()
