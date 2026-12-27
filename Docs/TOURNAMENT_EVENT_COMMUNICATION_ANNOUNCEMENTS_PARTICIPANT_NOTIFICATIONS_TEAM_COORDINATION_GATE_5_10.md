@@ -200,3 +200,8 @@ Documentation and integration contract only. No announcement service, notificati
 - Gate 5.4–5.5: organizer permissions, dispute and integrity review.
 - Gate 5.8: sponsor/advertising and financial transparency.
 - Gate 5.9: participant portal, team dashboard and Tournament Pass.
+
+
+## Addendum — Onboarding communication and education Gate 5.11
+
+Gate 5.10 announcements/inbox may link to versioned onboarding lessons and current event rule revisions. Notifications only remind; opening a lesson or push does not acknowledge rules, accept roster slot, check in, enter lobby or claim reward. If rules or safety content changes, the portal fetches the authoritative revision and clearly distinguishes educational completion from formal Tournament Authority acknowledgement. No new notification or tutorial runtime is implied.
