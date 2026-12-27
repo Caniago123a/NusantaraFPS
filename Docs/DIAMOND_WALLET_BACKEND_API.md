@@ -48,7 +48,6 @@ Contoh respons:
 ```json
 {
   "accountId": "server-derived-nusantara-account-id",
-  "accountId": "server-derived-nusantara-account-id",
   "topUpBalance": 50,
   "tournamentRewardBalance": 120,
   "revision": "wallet-revision"
