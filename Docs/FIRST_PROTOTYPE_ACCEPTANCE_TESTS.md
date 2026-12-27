@@ -673,3 +673,27 @@ Gate 2.1 adalah kontrak desain sistem sosial; tidak ada layanan sosial live yang
 - [ ] Unity compile, Play Mode, Android keyboard/layout, network loss/reconnect dan online integration tests belum dilakukan.
 
 Gate 2.2 adalah kontrak desain chat/communication safety; tidak ada layanan chat live yang diklaim.
+
+
+### AJ. Voice Chat, Audio Safety & Push-to-Talk Gate 2.3 (DESIGN ONLY — NOT RUN)
+
+- [ ] Microphone permission diminta saat diperlukan; denial/revocation tidak memblokir gameplay/text chat.
+- [ ] UI menunjukkan status mic, mute, push-to-talk dan permission dengan jelas.
+- [ ] Push-to-talk berhenti saat release, touch cancellation, focus loss, interruption, background, disconnect, channel exit dan match end.
+- [ ] Tidak ada stuck transmission setelah Android dialog, rotasi layar, incoming call, sleep atau network loss.
+- [ ] Join/publish/subscribe menolak sesi tidak sah, expired/revoked token, cross-account dan channel salah.
+- [ ] Client tidak dapat spoof identity, faction, room membership, moderator atau roster.
+- [ ] Team voice GARUDA/RAJAWALI berasal dari locked Match Authority roster.
+- [ ] Kick, block sesuai scope, suspension, room close dan match lifecycle mencabut akses terkait.
+- [ ] Token lama/expired/replay tidak dapat memulihkan akses.
+- [ ] Local mute menghentikan capture/transmission; server restriction tidak dapat dilewati dengan manipulasi UI.
+- [ ] Recording/transcription default off; evidence optional harus melewati consent/legal/privacy/retention review terpisah.
+- [ ] Report diaudit dan tidak auto-ban hanya berdasarkan jumlah laporan.
+- [ ] Bluetooth, wired headset, speaker routing, audio focus, incoming call dan lifecycle Android diuji.
+- [ ] Voice outage tidak mengubah match/economy/progression state.
+- [ ] Log/crash report tidak memuat provider secrets, session token atau data pribadi berlebihan.
+- [ ] Notification tidak memuat audio/transcript/room credential dan tidak auto-join.
+- [ ] Automated security, token, membership, replay, abuse, privacy dan outage tests belum dijalankan.
+- [ ] Unity compile, Play Mode, Android device, multi-device dan 10-player online voice tests belum dilakukan.
+
+Gate 2.3 adalah kontrak desain voice; tidak ada layanan voice live yang diklaim.
