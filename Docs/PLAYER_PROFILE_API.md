@@ -78,6 +78,12 @@ Rules:
 - Stable ordering is required for equal ratings (for example, a documented tie-break policy).
 - The response includes a next cursor or null when there are no more rows.
 
+- Each page contains at most 50 entries; an empty page is valid.
+- Every entry's `seasonId` must equal the requested season and the page's `seasonId`.
+- A player may appear at most once in a page.
+- Entries are ordered by non-decreasing rank; equal ranks are allowed for ties. The backend remains responsible for the stable tie-break order across pages.
+- `nextCursor` is either null or a non-empty opaque backend value. Clients must preserve it unchanged and must not parse, edit, synthesize, or treat it as an authorization credential.
+
 Example response (illustrative data only):
 
 ```json
