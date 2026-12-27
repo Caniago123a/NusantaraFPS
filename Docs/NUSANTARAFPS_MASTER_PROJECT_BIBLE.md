@@ -1823,3 +1823,19 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - No OpenAPI validation, PostgreSQL test, Unity compile, NUnit, Play Mode, Android build, or online 5v5 test was performed. Wallet transfer and live economy are not active.
 - Section 56 resolves documentation terminology conflicts and records the intended future architecture; it does not authorize live transactions.
 - Next gate: inspect the remaining C# wallet DTO and serializer references, then prepare a coordinated, versioned client DTO migration plan without changing runtime fields until serializer and compatibility requirements are established.
+
+
+## 57. WP-B follow-up — canonical wallet DTO runtime dependency audit (2026-12-27)
+
+- Audit report: `Docs/WP_B_CANONICAL_WALLET_DTO_RUNTIME_DEPENDENCY_AUDIT_2026-12-27.md`.
+- Re-fetched and inspected the seven known direct wallet C# files from Section 49: general wallet DTOs, service, transport interface, duplicate Nusantara DTOs, and both wallet EditMode test files.
+- Confirmed the active `DiamondWalletService` and `IDiamondWalletTransport` still use the general `DiamondWallet*` family. The duplicate Nusantara-branded DTO family is not wired into the inspected service/transport.
+- Confirmed legacy fields remain in source: general snapshot/ledger `playerId`, transfer `recipientPlayerId`, result `recipientWallet`; duplicate family transfer `recipientPlayerId` and ledger `counterpartyPlayerId`. No runtime DTO migration occurred.
+- The transport interface has no concrete HTTP implementation, serializer, endpoint, authentication-header implementation, or wire-version negotiation. No serializer selection is evidenced by the inspected files.
+- Existing wallet tests cover validation, balance arithmetic, service orchestration, and fake transport behavior. They do not test JSON round-trips, golden v1 payloads, HTTP idempotency headers, OpenAPI compatibility, or real backend integration.
+- Reaffirmed approved v1 contract: stable Nusantara Account ID fields `accountId`, `recipientAccountId`, `counterpartyAccountId`; request fields `requestId`, `recipientAccountId`, `sourceBucket`, `amount`; exact string buckets `TopUp` and `TournamentReward`; `Idempotency-Key` equals `requestId`; sender is backend-derived; successful response exposes sender wallet only and never recipient wallet.
+- The general DTO family remains the active migration starting point because the service/transport depend on it. Do not silently wire the duplicate DTO family into the service. Classify all repository and serialized-asset references before retiring it or retaining it behind an explicit adapter.
+- Future implementation must coordinate DTOs, service validation/factory, transport, serializer mapping, UI consumers, and tests. Prefer explicit wire mapping rather than assuming public-field serializer defaults. Preserve int64, required/null/unknown-field behavior, error mapping, idempotency, AccountId semantics, and bucket provenance.
+- Next gate: search tracked repository files and serialized/config assets for duplicate DTO references, inspect UI/call sites, and verify Unity 6.3 serializer/package availability before choosing a serializer and writing golden JSON fixtures.
+- No C# source/tests, UI, assets, package manifest/lock, backend, SQL, database, endpoint, or payment integration changed. No serializer selected, JSON test, OpenAPI validation, Unity compile, NUnit/EditMode run, backend deployment, Android build, device test, or online 5v5 test was performed. Wallet transfer remains unimplemented/unverified.
+- Section 57 is a focused source audit only, not an exhaustive external-consumer scan or runtime validation.
