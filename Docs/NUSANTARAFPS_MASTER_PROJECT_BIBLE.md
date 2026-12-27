@@ -2056,3 +2056,17 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Existing room code remains a Unity Multiplayer Services session/Relay starter for 10 participants. It is not a completed authoritative 5v5 FPS networking implementation.
 - No new tests were added or executed. No Unity compile, EditMode test, multiplayer session, Relay allocation, Android build or device test was run. Verification performed here is repository read-back of the changed source only.
 - Next gate: inspect the SDK's actual session change/event API and current Unity package lock before implementing live roster/player-count updates; do not guess event signatures or claim live counts until verified. Then add failure-path tests for leave retry and UI state.
+
+
+## 73. WP-MP — live session membership events and SDK 2.6 leave lifecycle (2026-12-27)
+
+- Confirmed project dependencies: `com.unity.services.multiplayer` 2.6.0 and Unity Editor 6000.3.0f1.
+- Implemented event subscriptions in `NusantaraRoomService` for `ISession.Changed`, `PlayerJoined`, `PlayerHasLeft`, `RemovedFromSession`, `Deleted` and `StateChanged`; matching unsubscriptions are performed when clearing the local session.
+- The service now republishes `PlayerCountChanged` from the current SDK session count on session/player changes, rather than updating the UI only at create/join/leave button operations.
+- When the local player is removed, the session is deleted, or its state becomes Disconnected/Deleted, the service clears the matching active session, publishes an empty room count and clears the displayed room code.
+- Important correction to Section 72: the earlier “retain session on every LeaveAsync exception” assumption is not safe for Multiplayer Services 2.6.0. The 2.6 release notes state that partial leave/delete/sign-out failures can still disconnect and remove the local session while the operation throws. The implementation now inspects `ISession.State`: clear the session if Disconnected/Deleted; retain it for retry only if it remains active. This supersedes the blanket retry assumption in Section 72.
+- Official API references used: Unity Multiplayer Services SDK session events, session player events, session states and 2.6.0 release notes. Session event delivery can be unreliable or out of order; UI count is therefore read from the SDK's current session snapshot when callbacks arrive, not inferred by incrementing/decrementing a local counter.
+- Scope remains limited to client-side session lifecycle and displayed member count. This does not provide canonical account identity mapping, authoritative game roster/team assignment, host-only match start, Netcode for GameObjects gameplay synchronization, dedicated-server authority, reconnect UX, or production multiplayer verification.
+- Source was read back from GitHub after the change. Static text checks were performed for event subscription/unsubscription, live count publication and leave-state handling; these are not compiler or runtime tests.
+- No Unity compile, EditMode tests, multiplayer session, Relay connection, Android build or device test was executed. No live service was accessed.
+- Next gate: inspect exact player collection and member identity APIs for package 2.6.0, then build a trusted mapping from SDK session member IDs to canonical account IDs without using display names as identity. Preserve host/server authority checks and do not infer match roster readiness from player count alone.
