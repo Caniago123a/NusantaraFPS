@@ -468,3 +468,20 @@ Gate 1.1 adalah schema proposal dan kontrak; tidak ada wallet database live.
 - [ ] Unity compile, Play Mode, Android build/device tests belum dilakukan.
 
 Gate 1.2 adalah desain transaction engine; belum ada wallet runtime aktif.
+
+
+### Z. Wallet API & Identity Integration Gate 1.3 (DESIGN ONLY — NOT RUN)
+
+- [ ] Endpoint konseptual wallet read, transaction history, transfer create, transfer status, dan minimal current-player identity didokumentasikan.
+- [ ] Semua wallet owner diturunkan dari token/session yang diverifikasi server; sender/account ID dari client tidak dipercaya.
+- [ ] Token signature, issuer, audience, expiry, project/environment, dan session/revocation diperiksa sesuai profil provider resmi.
+- [ ] Wallet read/history hanya dapat mengakses akun pemanggil; pagination cursor terikat akun dan query.
+- [ ] Transfer menerima request ID, recipient public ID, bucket, amount; tidak menerima sender ID.
+- [ ] Kedua bucket `top_up` dan `tournament_reward` tetap transferable dengan provenance yang sama.
+- [ ] Tidak ada public client endpoint untuk langsung mengkredit TopUp atau tournament reward.
+- [ ] TopUp server-side verified; tournament award berasal dari issuer tepercaya setelah finalisasi/dispute.
+- [ ] Unity token provider dan HTTP wallet transport tetap belum diimplementasikan.
+- [ ] Authentication, privacy, authorization, pagination, replay, account-switch dan integration tests belum dijalankan.
+- [ ] Unity compile, Play Mode, Android build/device tests belum dilakukan.
+
+Gate 1.3 adalah kontrak API dan integrasi identitas; belum ada wallet API live.
