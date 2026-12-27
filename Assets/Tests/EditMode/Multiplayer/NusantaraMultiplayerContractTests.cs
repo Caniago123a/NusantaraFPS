@@ -188,6 +188,48 @@ public class NusantaraMultiplayerContractTests
     }
 
     [Test]
+    public void ConnectedParticipants_RequiresReadyLockedRosterAndExactMembership()
+    {
+        var roster = CreateLockedRoster();
+        Assert.IsTrue(NusantaraRoomRosterSnapshot.TryCreate(
+            "room", 3, true, roster, out var snapshot, out var createError), createError);
+
+        var connectedIds = new List<string>();
+        foreach (var participant in roster)
+            connectedIds.Add(participant.ParticipantId);
+
+        Assert.IsTrue(NusantaraRoomStartReadiness.TryValidateConnectedParticipants(
+            snapshot, connectedIds, out var validError), validError);
+
+        var duplicateIds = new List<string>(connectedIds);
+        duplicateIds[0] = duplicateIds[1];
+        Assert.IsFalse(NusantaraRoomStartReadiness.TryValidateConnectedParticipants(
+            snapshot, duplicateIds, out _));
+
+        var missingId = new List<string>(connectedIds);
+        missingId.RemoveAt(0);
+        Assert.IsFalse(NusantaraRoomStartReadiness.TryValidateConnectedParticipants(
+            snapshot, missingId, out _));
+
+        Assert.IsTrue(NusantaraRoomRosterSnapshot.TryCreate(
+            "room", 4, false, roster, out var unlockedSnapshot, out var unlockedError), unlockedError);
+        Assert.IsFalse(NusantaraRoomStartReadiness.TryValidateConnectedParticipants(
+            unlockedSnapshot, connectedIds, out _));
+
+        var disconnectedRoster = CreateLockedRoster();
+        disconnectedRoster[0] = new NusantaraRoomParticipant(
+            "account-g-0", "participant-g-0", "Garuda 0",
+            NusantaraParticipantConnectionState.Reconnecting, true, GameTeam.Garuda);
+        Assert.IsTrue(NusantaraRoomRosterSnapshot.TryCreate(
+            "room", 5, true, disconnectedRoster, out var disconnectedSnapshot, out var disconnectedError), disconnectedError);
+        var disconnectedIds = new List<string>();
+        foreach (var participant in disconnectedRoster)
+            disconnectedIds.Add(participant.ParticipantId);
+        Assert.IsFalse(NusantaraRoomStartReadiness.TryValidateConnectedParticipants(
+            disconnectedSnapshot, disconnectedIds, out _));
+    }
+
+    [Test]
     public void TeamAssignment_RejectsNullAndBlankPlayerIds()
     {
         Assert.IsFalse(NusantaraTeamAssignment.TryCreateBalancedTeams(
