@@ -262,3 +262,9 @@ This is not Unity compile evidence. WP-B source-level assembly-cycle blocker is 
 Post-refactor inspection confirms the Economy-to-Player namespace import is limited to `NusantaraStoreContracts.cs`, whose referenced attribute and inventory types were moved into Contracts while preserving namespace. Player references Economy and Contracts; Economy references Contracts; Contracts has no project assembly references. The inspected Economy and Contracts sources do not use UnityEngine. No additional source/asmdef changes were justified by this pass.
 
 The repository contains no tracked scenes/prefabs and no metadata files for the moved scripts, so serialized Unity references and generated GUID behavior cannot be validated from GitHub. WP-B is **static assembly dependency review completed for inspected scope; Unity validation pending**. Do not report compilation or tests as passed.
+
+## 15. WP-B package and test preflight update
+
+Static inspection confirms Unity 6000.3.0f1 and Multiplayer Services 2.6.0 in the manifest; Unity's official 6000.3 released-package listing identifies Multiplayer Services 2.6.0 as released for that Editor version. Test Framework 1.4.5 is explicitly listed in the manifest, but Unity 6.3 treats Test Framework as a core package supplied with the Editor. Because `Packages/packages-lock.json` is absent, the resolved version cannot be verified; do not change the pin without Package Manager evidence from the target Editor.
+
+Both EditMode test asmdefs are Editor-only and use `UNITY_INCLUDE_TESTS` plus `TestAssemblies`. Sampled test files use NUnit and do not import UnityEngine. No test discovery or execution is claimed. The repository tree has no package lock, CI workflow, tracked scene, or prefab. Package resolution, compilation, tests, scene generation, and Android validation remain pending.
