@@ -161,3 +161,8 @@ Event format and placement schema, finalization/dispute windows, MVP method/metr
 ## 14. Implementation status
 
 Documentation and authority contract only. No tournament championship backend, bracket finalization engine, MVP selector, ceremony scene/UI, Hall of Fame database/API, reward worker, broadcast pipeline, production deployment, Unity compilation, Play Mode, APK or Android validation has been implemented or verified.
+
+
+## Addendum — Tournament season and annual recognition Gate 5.7
+
+Hall of Fame may consume only finalized Tournament Season/Series snapshots and approved annual award decisions. Event champion records remain event-scoped and immutable; series champion is a separate derived result. Corrections append superseding revisions and never silently rewrite event history. No season/award runtime is implemented.
