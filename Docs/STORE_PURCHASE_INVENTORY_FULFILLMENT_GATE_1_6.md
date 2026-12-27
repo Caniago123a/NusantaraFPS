@@ -200,3 +200,8 @@ Do not invent prices, items, balance formulas, slot rules, or spending priority.
 ## Addendum — Customer Support store dispute boundary Gate 3.8
 
 Support dapat membuka reconciliation case untuk missing item/order mismatch, tetapi Store Authority tetap memverifikasi order/price/idempotency dan Inventory Authority tetap pemilik entitlement. Agent tidak boleh grant/revoke item atau mengedit ownership secara lokal. Refund/revoke mengikuti approved policy dan audited compensating flow. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada store support runtime.
+
+
+## Addendum — Profile cosmetic presentation boundary Gate 4.1
+
+Store/Inventory Authority tetap satu-satunya sumber store cosmetic ownership. Profile Presentation hanya dapat equip item setelah server memverifikasi confirmed fulfillment, current ownership, catalog state dan slot compatibility. Pending payment, screenshot, client cache atau local asset ID tidak memberikan ownership. Refund/revocation mengikuti owning authority audited correction flow; profile layer tidak dapat grant/revoke item. Existing store items remain non-transferable. Lihat `Docs/PLAYER_PROFILE_CUSTOMIZATION_AVATAR_NAMEPLATE_FRAMES_SHOWCASE_GATE_4_1.md`. Tidak ada store/profile runtime integration.
