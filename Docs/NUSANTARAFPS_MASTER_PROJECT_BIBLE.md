@@ -2648,7 +2648,7 @@ Tanggal: 2026-12-27. Part 126 menutup risiko operasi asynchronous yang tumpang t
 
 Tanggal: 2026-12-27. Part 127 menindaklanjuti audit mendalam setelah Part 126. Rincian checklist dan temuan tersisa: `Docs/PART_127_DEEP_ASSEMBLY_ROSTER_RESPAWN_HARDENING_AUDIT.md`.
 
-- Ditambahkan assembly definition eksplisit untuk Combat dan Match. Combat mereferensikan Contracts; Match mereferensikan Combat, Contracts, dan Unity UGUI; Player mereferensikan Combat. Test assembly mereferensikan Player, Match, Combat, Contracts, dan Economy.
+- Ditambahkan assembly definition eksplisit untuk Combat dan Match. Combat mereferensikan Contracts; Match mereferensikan Combat, Contracts, dan Unity UGUI; Player mereferensikan Combat. Test assembly mereferensikan Player, Match, Combat, Multiplayer.Contracts, Contracts, dan Economy.
 - Ditambahkan `CombatInterfaces.cs` untuk memisahkan kontrak health, damageable target, dan match state. PlayerHealth, EnemyChase, PlayerWeapon, TargetHealth, dan TeamDeathmatchManager kini berkomunikasi melalui interface yang menghindari referensi silang Player/Combat/Match yang membentuk siklus.
 - Reflection-based tests diperbarui agar mencari tipe di assembly eksplisit, bukan mengasumsikan semua tipe berada di `Assembly-CSharp`.
 - Room-start validation kini membandingkan himpunan `NusantaraRoomParticipant.ParticipantId` secara tepat dengan Unity session player IDs yang benar-benar terhubung. Jumlah sama tetapi anggota berbeda, ID duplikat, dan anggota yang hilang ditolak. Ditambahkan empat test source untuk helper perbandingan ini.
