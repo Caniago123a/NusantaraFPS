@@ -200,6 +200,7 @@ components:
       properties:
         errorCode:
           type: string
+          description: Stable machine-readable code mapped to the HTTP status documented by each operation response.
           enum:
             - malformed_request
             - idempotency_key_mismatch
