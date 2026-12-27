@@ -1506,3 +1506,12 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Multiplayer contracts depend on `GameTeam` from Combat; the roster applier additionally depends on `TeamIdentity : MonoBehaviour` from Combat. Adding a Multiplayer asmdef in isolation would therefore risk invalid assembly dependency direction.
 - Decision: do not add a speculative Multiplayer test asmdef or claim tests exist. First establish the production assembly boundary, preserve enum numeric values/legacy aliases, then add executable EditMode tests for roster validation, locked 5/5 readiness, deterministic assignment and safe roster application.
 - Unity compile, test discovery and test execution remain NOT RUN.
+
+
+## 33. WP-B follow-up — shared GameTeam contract extraction (2026-12-27)
+
+- Moved the shared `GameTeam` enum from `Assets/Scripts/Combat/GameTeam.cs` to `Assets/Scripts/Contracts/GameTeam.cs`, placing it inside the existing `NusantaraFPS.Contracts` assembly.
+- Preserved explicit numeric values: `Garuda = 0`, `Rajawali = 1`; preserved legacy aliases `Aparat`, `KelompokLawan`, `Blue`, and `Red` with the same numeric mapping.
+- Removed the former Combat enum source file after creating the Contracts source file. Existing scripts can continue referencing the global `GameTeam` type because the Contracts asmdef is auto-referenced by predefined Unity assemblies.
+- This is a source-level dependency preparation only. It has NOT been compiled or validated in Unity 6.3; serialized asset compatibility and all script references remain pending Editor verification.
+- Next: isolate pure multiplayer contract files from Unity Services/session and `TeamIdentity` adapters, then create the dedicated multiplayer runtime/test assembly boundary without introducing a reference from an asmdef assembly back to predefined `Assembly-CSharp`.
