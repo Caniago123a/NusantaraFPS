@@ -1677,3 +1677,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Recursive repository tree enumerated 82 tracked C# files. A full-content scan of all 82 could not complete within the connected GitHub tool-call limit; report does not claim a repository-wide exhaustive reference scan. Reviewed wallet-related source/test files were fetched in full.
 - No C# source, tests, scene, prefab, serialized asset, or package manifest changed. No Unity compile, NUnit run, serializer compatibility test, backend test, or Android build was performed.
 - Next gate: Section 48 consolidates the duplicate wallet contract families into one versioned canonical DTO contract after full reference inventory, then updates C# and tests atomically.
+
+
+## 48. WP-B follow-up — canonical wallet DTO consolidation design (2026-12-27)
+
+- Design report: `Docs/WP_B_CANONICAL_WALLET_DTO_CONSOLIDATION_DESIGN_2026-12-27.md`.
+- Re-inspected complete current-branch contents of the two wallet DTO families, the wallet service and transport interface, store contracts, wallet EditMode tests, and Section 47 report.
+- Confirmed the active `DiamondWalletService` / `IDiamondWalletTransport` implementation is coupled to the general `DiamondWalletSnapshot`, `DiamondTransferRequest`, and `DiamondTransferResult` family. The Nusantara-branded transfer and history contracts form a second independent family; they are not interchangeable.
+- Confirmed two bucket vocabularies exist: `TopUp/TournamentReward` and `Purchased/TournamentPrize`. Their integer values do not establish wire compatibility. Explicit versioned mapping is required.
+- The current branch recursive Git tree was enumerated with `truncated=false` and lists 82 C# paths. GitHub code search is indexed against the default branch, so empty search results cannot establish that this feature branch has no references. The full content scan remains incomplete.
+- Canonical identity semantics reaffirmed: `accountId` is durable Nusantara wallet owner; `recipientAccountId` is transfer destination; `counterpartyAccountId` is optional ledger counterparty. No client-supplied sender field; backend derives sender from verified authentication.
+- Canonical economy semantics reaffirmed: `TopUp` and `TournamentReward` both remain transferable; original source bucket/provenance is retained in debit and credit ledger postings; ordinary matches grant no diamonds.
+- Defined target responsibilities for one wallet snapshot, one transfer request/result, one ledger entry shape, and one transaction history shape. Avoid parallel public DTO families and avoid conflating wire DTOs with UI view models.
+- Defined migration gates: full branch-specific C# and serializer/UI/backend reference inventory; legacy payload provenance and compatibility decision; explicit wire version; atomic DTO/service/transport/UI/test/OpenAPI migration; new tests; Unity 6.3 compile and EditMode execution.
+- No runtime C# or test source changed. No serialized assets, scenes, prefabs, package manifest, database, backend, endpoint, payment integration, or production config changed. No Unity compile, NUnit run, serializer test, backend test/deployment, Android build, or online 5v5 test was performed.
+- Next gate: Section 49 completes the branch-specific reference inventory in deterministic batches and prepares an exact atomic source migration. If the full inventory cannot be completed, defer runtime renames rather than claiming safety.
