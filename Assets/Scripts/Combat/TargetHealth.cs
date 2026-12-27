@@ -1,12 +1,17 @@
 using UnityEngine;
 
-public class TargetHealth : MonoBehaviour
+public class TargetHealth : MonoBehaviour, ICombatDamageable
 {
     [SerializeField] private int maxHealth = 100;
     private int currentHealth;
     private bool isDead;
+    private ICombatMatchState matchManager;
 
-    private void Awake() { currentHealth = Mathf.Max(1, maxHealth); }
+    private void Awake()
+    {
+        currentHealth = Mathf.Max(1, maxHealth);
+        matchManager = CombatInterfaceLookup.FindFirst<ICombatMatchState>();
+    }
 
     public void TakeDamage(int amount) { TakeDamage(amount, null); }
 
@@ -19,16 +24,15 @@ public class TargetHealth : MonoBehaviour
         if (attacker != null && victim != null && attacker.Team == victim.Team)
             return;
 
-        TeamDeathmatchManager manager = FindObjectOfType<TeamDeathmatchManager>();
-        if (manager != null && attacker != null && victim != null)
-            manager.RegisterPlayerDamage(attacker, victim);
+        if (matchManager != null && attacker != null && victim != null)
+            matchManager.RegisterPlayerDamage(attacker, victim);
 
         currentHealth = Mathf.Max(0, currentHealth - amount);
         if (currentHealth > 0) return;
 
         isDead = true;
-        if (manager != null && attacker != null && victim != null)
-            manager.RegisterPlayerElimination(attacker, victim);
+        if (matchManager != null && attacker != null && victim != null)
+            matchManager.RegisterPlayerElimination(attacker, victim);
 
         Destroy(transform.root.gameObject);
     }
