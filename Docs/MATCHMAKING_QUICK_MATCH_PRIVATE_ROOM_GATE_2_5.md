@@ -181,3 +181,8 @@ Do not invent MMR formula, region promise, capacity, timeout, provider, price, b
 - [ ] Unity compile, Play Mode, Android device, network/reconnect and 10-player online tests — not run.
 
 **Gate 2.5 is a matchmaking/private-room design contract only. No live Quick Match, private-room service, authoritative 5v5 hosting or production deployment is claimed.**
+
+
+## Addendum — Dedicated server allocation and combat authority Gate 2.6
+
+Queue allocation must hand off a validated locked roster to an authenticated dedicated server instance. Matchmaking does not simulate combat or finalize results. Server readiness, match-scoped credentials, failure reconciliation and authoritative event handoff are required. Relay/peer connectivity alone is not proof of dedicated authoritative simulation. See `Docs/DEDICATED_MATCH_SERVER_NETWORK_COMBAT_AUTHORITY_GATE_2_6.md`. No server allocation or combat integration is implemented by this addendum.
