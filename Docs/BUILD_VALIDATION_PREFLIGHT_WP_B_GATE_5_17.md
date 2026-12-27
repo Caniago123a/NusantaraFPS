@@ -1,0 +1,79 @@
+# WP-B — Build & Validation Preflight (Gate 5.17)
+
+Status: source-level preflight and one configuration correction committed. Unity import, compilation, test execution, scene generation, Android build and device validation have NOT been run.
+
+Repository: `Caniago123a/NusantaraFPS`
+Branch: `feature/faksi-skenario-nusantara`
+
+## 1. Preflight findings
+
+### 1.1 Unity version and package manifest
+- `ProjectSettings/ProjectVersion.txt` declares Unity `6000.3.0f1`.
+- `Packages/manifest.json` includes Multiplayer Services `2.6.0`, Test Framework `1.4.5`, TextMeshPro `3.0.9`, UGUI `2.0.0`.
+- Manifest is syntactically valid JSON by source inspection. Unity Package Manager resolution and package compatibility have not been tested.
+
+### 1.2 Player assembly engine-reference correction
+The original `Assets/Scripts/Player/NusantaraFPS.Player.asmdef` set `noEngineReferences: true`, while `Assets/Scripts/Player/PlayerMobileController.cs` imports and uses `UnityEngine` types such as `MonoBehaviour`, `CharacterController`, `Vector2`, `Vector3`, `Time` and `Quaternion`.
+
+This is an incompatible assembly configuration: the Player assembly needs Unity Engine references. The setting was changed to `noEngineReferences: false` in commit `8511701510b5ccd1fcffbf0f2e9509d6c8fffeec` (file blob `f837a888762f2e1900cbebf7b9250c1fb9ad0c62`).
+
+This is a source-level correction only. It is not yet proven to resolve all compiler errors; Unity must import and compile the project to confirm.
+
+### 1.3 Test assembly setup
+- Economy and Player EditMode test assembly definitions reference their corresponding production assemblies.
+- Both test assembly definitions use `UNITY_INCLUDE_TESTS` and `TestAssemblies`.
+- Test sources exist, but no test was run. Test discovery and runner compatibility remain unverified.
+
+### 1.4 Scene and Build Settings
+- No `ProjectSettings/EditorBuildSettings.asset` is tracked in the inspected repository snapshot.
+- The prototype scene builder creates `Assets/Scenes` when needed, generates `Prototype_DesaNusantara.unity`, and appends it to Build Settings.
+- The scene builder has not been run in Unity. No generated scene or Build Settings asset is claimed.
+- The map validator is read-only and checks 18 catalog entries against scene files and enabled Build Settings paths. The 18 map scenes are not present in the inspected tree.
+
+### 1.5 Mobile HUD and prototype scene
+- The builder creates a player, CharacterController, camera, weapon, HUD, match manager, practice enemy spawner, spawn markers and a practice target.
+- The HUD builder creates an EventSystem if absent, then builds touch controls and a local scoreboard.
+- The source has not been visually inspected in a running scene. Safe area, touch hit areas, orientation, scaling, input conflicts, performance and gameplay wiring remain unverified.
+- Prototype village geometry is generated at runtime by `PrototypeVillageBuilder.Start()`; repeated generation clears only its owned child objects.
+
+## 2. Source-level correction log
+
+| File | Change | Reason | Verification |
+|---|---|---|---|
+| `Assets/Scripts/Player/NusantaraFPS.Player.asmdef` | `noEngineReferences` changed from `true` to `false` | Player assembly contains scripts that use UnityEngine | Source verified; Unity compile pending |
+
+No unrelated gameplay or economy logic was changed.
+
+## 3. Required Unity validation sequence
+
+1. Open the repository in Unity `6000.3.0f1` on a suitable Unity-capable environment.
+2. Allow Package Manager resolution to complete; record errors and resolved package versions.
+3. Wait for asset import and inspect Console compiler errors.
+4. Confirm Player and Economy assemblies compile.
+5. Run all EditMode tests; capture total discovered, passed, failed and skipped tests.
+6. Use menu `NusantaraFPS > Build First Prototype Scene` to generate the greybox scene.
+7. Open the generated scene and inspect player/camera references, HUD, EventSystem, spawn markers, collisions, ground, lighting, practice bots and target.
+8. Run Play Mode and check movement, look, jump, fire, match timer, score, death/respawn and match end.
+9. Use `NusantaraFPS > Validate Map Scenes`; expect the 18 map scenes to remain missing until they are actually authored.
+10. Configure Android Build Profiles/Player Settings, build an APK and test on a real device only after editor validation passes.
+
+## 4. Acceptance evidence
+
+A successful WP-B build milestone requires:
+- Exact source commit and Unity editor revision.
+- Package Manager resolution log.
+- Clean compilation log or documented non-blocking warnings.
+- EditMode test report with test counts.
+- Generated scene path and committed scene/metadata if the scene is accepted.
+- Play Mode checklist and recorded results.
+- Android build artifact digest and real-device test record.
+
+Until those artifacts exist, the state remains **source-preflight corrected; Unity validation pending**.
+
+## 5. Device and budget constraint
+
+The owner currently works from an Android phone with very limited funds. Repository inspection and small edits can continue via GitHub mobile/browser. Unity Editor import, compilation, Play Mode and Android build cannot be honestly substituted by reading source code on a phone. Do not purchase or provision paid services without explicit approval. If no suitable Unity environment is available, keep the Unity-dependent tasks blocked and continue only with phone-feasible source review.
+
+## 6. Explicit non-claims
+
+This preflight does not claim that the project compiles, tests pass, scene exists, HUD works, map scenes are complete, Android build succeeds, APK exists, online 5v5 is operational or any backend/payment service is deployed.
