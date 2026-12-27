@@ -825,3 +825,17 @@ Gate 2.8 adalah kontrak reliability dan disaster recovery; monitoring, backup, f
 - [ ] Adversarial, concurrency, privacy, payment, wallet dan appeal tests lulus sebelum release.
 
 Gate 2.9 adalah kontrak desain security/player protection; anti-cheat, fraud detector, moderation dan enforcement belum tersedia/terverifikasi.
+
+## AQ. Account lifecycle — NOT RUN
+
+- [ ] Provider token diverifikasi server (issuer, audience, expiry, nonce/state, environment).
+- [ ] Guest upgrade mempertahankan satu account ID dan semua aset tepat satu kali.
+- [ ] Login perangkat kedua memulihkan akun yang sama tanpa duplikasi wallet/inventaris/progresi.
+- [ ] Linking identity conflict ditolak tanpa merge/overwrite dan replay ditolak.
+- [ ] Recovery membuktikan kontrol identitas, mencegah account enumeration, dan diaudit.
+- [ ] Session refresh rotation, reuse detection, per-device revoke dan global revoke diuji.
+- [ ] Credential tidak masuk log, telemetry, crash report atau push.
+- [ ] Account mapping dan aset tetap konsisten setelah recovery/pergantian perangkat.
+- [ ] Privasi, retensi, penutupan akun, dukungan dan kebijakan yurisdiksi ditinjau.
+- [ ] Semua tes masih NOT RUN sampai dijalankan dan dicatat pada implementasi nyata.
+
