@@ -183,3 +183,8 @@ No amount, threshold, timeline, or provider is invented by this gate.
 ## Addendum — Customer Support tournament dispute boundary Gate 3.8
 
 Support hanya membuat/mengarahkan dispute case; Tournament Authority dan Match Authority tetap memverifikasi roster, trusted result, finalization dan award eligibility. Support tidak dapat mengubah bracket, menyatakan pemenang atau menerbitkan diamond manual. Wallet tetap satu-satunya authority credit/reversal melalui ledger idempotent dan audited. Lihat `Docs/PLAYER_SUPPORT_CUSTOMER_SERVICE_ACCOUNT_APPEALS_DISPUTE_RESOLUTION_GATE_3_8.md`. Tidak ada tournament support runtime.
+
+
+## Addendum — Ranked and tournament reward source separation Gate 4.7
+
+Tournament Authority tetap memproses tournament awards dari finalized tournament lifecycle; Ranked Season reward adalah program/source terpisah. Jangan gunakan TournamentPrize sebagai source untuk Ranked rewards atau sebaliknya. Wallet tetap satu-satunya authority diamond credit/reversal. Semua diamond TopUp dan tournament reward yang sudah ada tetap transferable dengan provenance audit. Ranked diamond source memerlukan persetujuan khusus sebelum ada credit. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada settlement runtime.
