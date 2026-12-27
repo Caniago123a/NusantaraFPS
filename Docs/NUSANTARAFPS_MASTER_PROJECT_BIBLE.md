@@ -1971,3 +1971,17 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Retention values remain unapproved. No idempotency tombstone expiry may make an old request ID reusable. TopUp and TournamentReward remain transferable with source bucket unchanged; ordinary matches grant no diamonds.
 - Added this design report and Bible entry only. No SQL migration/schema/trigger/procedure/index/role, backend service, API/OpenAPI, C# code, tests, fixtures or UI changed. No PostgreSQL validation/execution, database/concurrency test, backend deployment, Unity compile/EditMode test, Android build or live transfer performed.
 - Migration 002 remains design-only; migration 001 remains legacy reference. Next gate: establish migration deployment state and canonical Account registry, then design a tested additive SQL enforcement migration and transaction procedure before any database execution.
+
+
+## 67. WP-B — canonical account registry and wallet identity migration alignment (2026-12-27)
+
+- Report: `Docs/WP_B_CANONICAL_ACCOUNT_REGISTRY_WALLET_IDENTITY_MIGRATION_ALIGNMENT_2026-12-27.md`.
+- Re-fetched wallet SQL migrations 001/002, wallet AccountId migration design, AccountId identity mapping contract, Gate 3.2 account database blueprint and this Bible.
+- Reaffirmed one canonical durable account identifier: database semantic key `game_account_id UUID`; product/API name `NusantaraAccountId` / `accountId` refers to that same identifier, not a second registry or UUID. Unity Authentication Player ID remains a verified provider principal mapped server-side; it is never a wallet owner key.
+- Existing Gate 3.2 blueprint already defines conceptual `game_accounts` and `provider_identities`. Section 67 aligns wallet ownership to that model and explicitly avoids creating a parallel `nusantara_accounts` identity table.
+- Audited migration 002 and found owner fields remain ambiguous `TEXT` columns (`actor_player_id`, multiple `player_id` fields) without canonical account foreign keys. Do not assume these values are UUIDs or Nusantara Account IDs. Migration 001 remains legacy reference only; do not dual-write two wallet engines.
+- Defined staged migration gates: determine actual deployment state; verify legacy ID namespace; establish canonical registry/provider mapping; build auditable legacy-ID mapping; quarantine unmatched/conflicting/ambiguous rows; additive backfill; add FK/NOT NULL only after proof; reconcile ledger and balances; test staging, rollback and backup restore before cutover.
+- No direct TEXT-to-UUID cast, display-name inference, automatic account merge, destructive rename or invented owner mapping is permitted. No database migration SQL was added.
+- Economy rules unchanged: TopUp and TournamentReward remain transferable with source provenance preserved; ordinary matches grant no diamonds.
+- Added Section 67 report and this Bible entry only. No SQL schema/migration, database, backend, API, C# source/tests, fixtures, UI or Unity assets changed. No SQL validation/execution, database test, backend deployment, Unity compile/EditMode test, Android build or live transfer was performed.
+- Account registry, provider mapping, wallet backend and migration remain design-only. Next gate: review the legacy ID namespace and actual migration deployment state; only then design the smallest additive staging migration and preflight queries.
