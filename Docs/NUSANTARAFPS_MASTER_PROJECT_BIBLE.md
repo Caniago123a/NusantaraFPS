@@ -2168,7 +2168,7 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 
 ## 83. WP-B — Shared Unity Services and player authentication bootstrap
 
-- Added `Assets/Scripts/Player/PlayerAuthenticationBootstrap.cs`. It serializes initialization/sign-in through a semaphore so callers share a single in-process authentication lifecycle.
+- Added `Assets/Scripts/Player/PlayerAuthenticationBootstrap.cs`. Its `Shared` singleton serializes initialization/sign-in through one semaphore so all callers share a single in-process authentication lifecycle.
 - The production adapter initializes Unity Services when not initialized, checks `AuthenticationService.Instance.IsAuthorized`, and calls `SignInAnonymouslyAsync` only when authorization is absent. It verifies authorization again before returning success.
 - This follows Unity's documented cached-session behavior: `SignInAnonymouslyAsync` restores a cached player when session credentials exist; otherwise it creates an anonymous player. The project must still add a recoverable external identity-linking/account recovery flow. Never clear session tokens merely to force a new player.
 - `NusantaraRoomService.InitializeAsync` now delegates to the shared bootstrap, removing its duplicate `isInitializing` loop and checking valid authorization rather than only `IsSignedIn`.
