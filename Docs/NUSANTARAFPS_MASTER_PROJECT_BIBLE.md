@@ -1294,3 +1294,15 @@ Gate 3.0 menetapkan akun permanen, identitas internal stabil `game_account_id`, 
 - Deep link hanya navigasi; server wajib autentikasi ulang dan memeriksa audience, event, roster, policy revision serta eligibility. Link tidak otomatis melakukan aksi privileged.
 - Tidak boleh mengirim diamond, XP, item, atau mengubah roster/bracket/result melalui notifikasi. Semua reward tetap di domain pemiliknya.
 - Status: dokumentasi saja; tidak ada announcement service, push provider, inbox UI, team chat, API, Unity/Android build, deployment atau komunikasi turnamen live.
+
+
+## Gate 5.11 — Tournament Player Onboarding, Tutorial, Rules Education & First-Time Participant Experience
+
+- Dokumen: `Docs/TOURNAMENT_PLAYER_ONBOARDING_TUTORIAL_RULES_EDUCATION_FIRST_TIME_PARTICIPANT_EXPERIENCE_GATE_5_11.md`.
+- Onboarding Android-first mengajarkan alur event, keamanan akun, rules revision, registrasi, consent roster, batas captain, check-in, lobby, fair play, hasil dan dispute.
+- Tutorial completion tidak menggantikan identitas, eligibility, persetujuan rules, penerimaan slot roster, check-in, admission, atau klaim reward.
+- Setiap pemain menerima slotnya sendiri; captain tidak boleh mengatasnamakan peserta lain. Public Player ID, screenshot, Tournament Pass, push notification dan room code bukan bukti identitas/admission/check-in.
+- Status dan perubahan event berasal dari Tournament Authority; hasil final dari Match Authority; sanction dari Moderation Authority; support tidak dapat mengubah hasil, roster, wallet atau identity ownership.
+- Tutorial tidak membuka reward, XP, MMR, leaderboard, qualification atau diamond. Semua reward mengikuti owning authority; tidak ada sumber diamond baru.
+- Progress edukasi diminimalkan, versioned dan terikat akun terautentikasi. Offline tutorial boleh dibaca, tetapi critical tournament mutations harus online dan divalidasi server.
+- Status: dokumentasi/kontrak saja; tidak ada tutorial UI, CMS, API, Unity/Android build, deployment atau pengujian live.
