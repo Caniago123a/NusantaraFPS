@@ -1660,3 +1660,20 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - The C# DTO source still exposes legacy serialized field names `playerId` and `recipientPlayerId`. These were intentionally not renamed until all references, serializers, UI bindings, tests, and compatibility implications are audited and compiled together.
 - No backend source, SQL migration, database/provider, production endpoint, secret, or payment integration was created. No Unity compile, NUnit/backend test, deployment, live session, Android build, or online 5v5 test was performed.
 - Next gate: audit every C# reference to legacy wallet DTO fields, design safe recipient lookup by Nusantara Account ID, then perform a coordinated DTO/wire migration and provider-specific schema design after backend selection.
+
+
+## 47. WP-B follow-up — wallet DTO identity reference audit (2026-12-27)
+
+- Audit report: `Docs/WP_B_WALLET_DTO_REFERENCE_AUDIT_2026-12-27.md`.
+- Reviewed wallet source and tests: `DiamondWalletContracts.cs`, `DiamondWalletService.cs`, `IDiamondWalletTransport.cs`, `NusantaraDiamondTransferContracts.cs`, `NusantaraDiamondWalletContracts.cs`, wallet EditMode tests, Economy asmdefs, plus store and weapon contract files.
+- Found two parallel wallet DTO families:
+  - `DiamondWalletContracts.cs`: `playerId`, `recipientPlayerId`, and `TopUp` / `TournamentReward`.
+  - `NusantaraDiamondTransferContracts.cs` / `NusantaraDiamondWalletContracts.cs`: `recipientPlayerId`, `counterpartyPlayerId`, no owner Account ID on wallet snapshot, and `Purchased` / `TournamentPrize`.
+- The two bucket vocabularies represent similar business origins but are distinct serialized enum names. They must be mapped explicitly at a versioned boundary, not assumed interchangeable because their integer values align.
+- Confirmed transfer request DTOs omit sender identity, which remains required: backend derives sender from verified authentication and clients must never submit senderAccountId.
+- Reaffirmed canonical durable identity: Nusantara Account ID for wallet owner, ledger owner, transfer destination, and counterparty; Unity Player ID remains authentication identity / room ParticipantId.
+- Recommended canonical wire names: `accountId`, `recipientAccountId`, `counterpartyAccountId`; no client-supplied sender field. Both TopUp and TournamentReward diamond buckets remain transferable with source provenance preserved; ordinary matches do not grant diamonds.
+- C# source migration intentionally deferred because DTOs are public serializable fields and a breaking rename can affect serializers, UI, tests, and external transports. Need complete reference inventory, one canonical DTO family, versioned rollout/compatibility decision, and coordinated test/compile.
+- Recursive repository tree enumerated 82 tracked C# files. A full-content scan of all 82 could not complete within the connected GitHub tool-call limit; report does not claim a repository-wide exhaustive reference scan. Reviewed wallet-related source/test files were fetched in full.
+- No C# source, tests, scene, prefab, serialized asset, or package manifest changed. No Unity compile, NUnit run, serializer compatibility test, backend test, or Android build was performed.
+- Next gate: Section 48 consolidates the duplicate wallet contract families into one versioned canonical DTO contract after full reference inventory, then updates C# and tests atomically.
