@@ -2429,3 +2429,13 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - The page validator is defensive client-side consistency checking only. It cannot authenticate rows, verify cursor integrity/expiry/query binding, enforce cross-page uniqueness, or guarantee global stable ordering. Those remain backend responsibilities.
 - Status: **SOURCE CODE, TEST SOURCES, API DRAFT, AND DOCUMENTATION ADA DI BRANCH**; Unity compilation/test execution, strict parser, HTTP transport, backend pagination, OpenAPI validation, staging, Android build, and device verification remain **BELUM DILAKUKAN**. No live leaderboard is claimed.
 - Economy invariants unchanged: TopUp and TournamentReward diamonds remain transferable with provenance retained; ordinary matches do not grant diamonds.
+
+## 21. Leaderboard pagination consistency and cursor security (Section 111, 2026-12-27)
+
+- Added Docs/LEADERBOARD_PAGINATION_SECURITY_SECTION_111.md.
+- Updated Docs/PLAYER_PROFILE_API.md to require cursor binding to authenticated access context, season, effective limit, sort/tie-break policy, and filters; server-side integrity/expiry checks; and re-authentication on every protected page request.
+- Backend must explicitly choose and document snapshot-consistent or best-effort pagination. Snapshot guarantees must not be implied unless implemented. Cross-page uniqueness is a backend guarantee only when promised by the selected consistency model.
+- Added release requirements for cursor expiry, query mismatch, modified cursors, season closure, traversal/rate limits, concurrent leaderboard changes, stable tie-break ordering, and cross-page duplicate behavior.
+- No cursor encoding, cryptographic format, lifetime, endpoint, error code, client traversal coordinator, transport, database, or backend was invented or implemented.
+- Status: API DRAFT AND AUDIT DOCUMENTATION ADA DI BRANCH; Unity compilation/tests, backend integration tests, OpenAPI linting, staging, Android build, and device verification remain BELUM DILAKUKAN. No secure cursor or live leaderboard is claimed.
+- Economy invariants unchanged: TopUp and TournamentReward diamonds remain transferable with provenance retained; ordinary matches do not grant diamonds.
