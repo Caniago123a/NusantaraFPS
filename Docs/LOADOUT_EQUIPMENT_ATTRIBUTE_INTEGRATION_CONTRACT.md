@@ -126,3 +126,15 @@ New source: `Assets/Scripts/Player/NusantaraAttributeLoadoutResolver.cs`.
 - Callers must provide the latest server-confirmed inventory, catalog, and loadout snapshots. This resolver is client-side consistency logic, not an authority boundary; the backend must independently validate and calculate competitive results.
 
 The resolver has not been compiled or tested in Unity.
+
+
+## 11. Runtime integration addendum — Gate 1.7
+
+- Inventory, cosmetic loadout, attribute-equipment loadout, catalog and bonus resolver are client-side validation foundations, not backend authority.
+- Match authority must bind authenticated player, inventory/catalog/loadout revisions and approved balance revision into an immutable match equipment snapshot.
+- Equip/unequip is a server-validated, revision-checked and idempotent request. Client updates visuals only after confirmation.
+- Runtime attributes, when approved, are resolved once by a trusted gameplay authority and consumed consistently by health, movement, sprint and weapon systems.
+- Respawn/reconnect/scene reload/weapon swap must reuse the same match snapshot and never cumulatively reapply modifiers.
+- Cosmetic visuals may be applied after ownership confirmation; AttributeEquipment must not affect competitive stats until formula, balance, server runtime and fairness rules are approved.
+- Technical limits currently differ (500 loadout IDs, 64 aggregate bonus entries, 8 bonuses/item, 1,000 catalog entries). These are validation bounds, not approved equipment slots. Product maximums and early aggregate rejection must be aligned before production.
+- Gate 1.7 does not implement backend, runtime stat adapter, match snapshot replication, or tests.
