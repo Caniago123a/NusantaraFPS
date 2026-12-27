@@ -188,3 +188,8 @@ Support hanya membuat/mengarahkan dispute case; Tournament Authority dan Match A
 ## Addendum — Ranked and tournament reward source separation Gate 4.7
 
 Tournament Authority tetap memproses tournament awards dari finalized tournament lifecycle; Ranked Season reward adalah program/source terpisah. Jangan gunakan TournamentPrize sebagai source untuk Ranked rewards atau sebaliknya. Wallet tetap satu-satunya authority diamond credit/reversal. Semua diamond TopUp dan tournament reward yang sudah ada tetap transferable dengan provenance audit. Ranked diamond source memerlukan persetujuan khusus sebelum ada credit. Lihat `Docs/RANKED_SEASON_COMPETITIVE_MILESTONE_REWARDS_DISTRIBUTION_INTEGRITY_GATE_4_7.md`. Tidak ada settlement runtime.
+
+
+## Addendum — Ranked qualification versus tournament award lifecycle Gate 5.0
+
+Ranked qualification and seeding are admission/placement inputs only; they do not authorize a tournament prize. Tournament awards remain payable only after Tournament Authority FINALIZED lifecycle and Wallet validation under this gate. Gate 5.0 does not permit client/operator direct balance changes, nor reuse of tournament_reward for Ranked Season rewards. No live qualification or settlement service is implemented.
