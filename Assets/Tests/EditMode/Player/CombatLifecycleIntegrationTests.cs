@@ -20,10 +20,10 @@ namespace NusantaraFPS.Player.Tests
         [SetUp]
         public void SetUp()
         {
-            managerType = Type.GetType("TeamDeathmatchManager, Assembly-CSharp");
-            identityType = Type.GetType("TeamIdentity, Assembly-CSharp");
-            playerHealthType = Type.GetType("PlayerHealth, Assembly-CSharp");
-            targetHealthType = Type.GetType("TargetHealth, Assembly-CSharp");
+            managerType = Type.GetType("TeamDeathmatchManager, NusantaraFPS.Match");
+            identityType = Type.GetType("TeamIdentity, NusantaraFPS.Combat");
+            playerHealthType = Type.GetType("PlayerHealth, NusantaraFPS.Player");
+            targetHealthType = Type.GetType("TargetHealth, NusantaraFPS.Combat");
             Assert.IsNotNull(managerType);
             Assert.IsNotNull(identityType);
             Assert.IsNotNull(playerHealthType);
@@ -95,7 +95,7 @@ namespace NusantaraFPS.Player.Tests
         {
             GameObject obj = new GameObject(objectName);
             Component identity = obj.AddComponent(identityType);
-            Invoke(identity, "SetTeam", Enum.Parse(Type.GetType("GameTeam, Assembly-CSharp"), team));
+            Invoke(identity, "SetTeam", Enum.Parse(Type.GetType("GameTeam, NusantaraFPS.Contracts"), team));
             if (playerHealth)
             {
                 obj.AddComponent<CharacterController>();
