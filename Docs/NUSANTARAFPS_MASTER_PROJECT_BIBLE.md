@@ -1410,3 +1410,12 @@ The follow-up source inspection confirms the current assembly-reference intent:
 - Economy and Player EditMode test assemblies remain Editor-only, constrained by `UNITY_INCLUDE_TESTS`, and reference `TestAssemblies` plus their matching production assembly.
 
 No further assembly configuration change was made. These are repository source observations only. Unity compilation, test discovery/execution, scene generation, Play Mode and Android validation remain unverified.
+
+## 21. WP-B blocker — assembly dependency cycle
+
+A deeper source-level review identified a dependency cycle between NusantaraFPS.Player and NusantaraFPS.Economy:
+- Economy store contracts consume Player attribute and inventory snapshot types.
+- Player loadout/resolver source consumes Economy store catalog/item types.
+- The current Economy asmdef has no Player reference; adding references in only one direction would not resolve the reverse dependency safely.
+
+This is recorded as a source-level blocker, not as a compiler result. Before Unity validation, the affected types need a coherent one-directional assembly ownership model (either a single owning assembly or a small shared contracts assembly), with all source/test references updated together. No unsafe one-line asmdef change was made. WP-B remains in source preflight with this refactor open; Unity compilation and tests remain unverified.
