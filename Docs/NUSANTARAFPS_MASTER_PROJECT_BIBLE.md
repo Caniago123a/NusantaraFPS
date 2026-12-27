@@ -599,3 +599,16 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - PlayFab menjadi kandidat proof-of-concept backend game terintegrasi; biaya/region Asia dan migrasi identitas UGS harus diperiksa. Supabase menjadi kandidat database relasional untuk transaksi wallet, tetapi Free dapat pause setelah aktivitas rendah dan Pro tercantum mulai $25/bulan. Firebase Cloud Functions memerlukan Blaze dan billing account.
 - Rekomendasi sementara: proof-of-concept tanpa uang sungguhan dan tanpa migrasi akun untuk membandingkan PlayFab dengan UGS + backend relasional. Tidak ada provider dipilih/disambungkan dan tidak ada billing/deployment.
 - Gate 0 selesai pada tahap riset saja. Berikutnya audit UGS anonymous sign-in/session dan rencana proof-of-concept. Tidak ada Unity compile, server test, latency test, atau deployment yang diklaim.
+
+
+## 48. Audit UGS anonymous identity dan room session — Gate 0.1 (27 Desember 2026)
+
+- Audit source branch memeriksa package manifest, `NusantaraRoomService.cs`, token provider abstraction, authenticated profile transport, account-link UI state, dan kontrak identity/room.
+- Package manifest menggunakan Unity Multiplayer Services 2.6.0. Room service membuat/join/leave sesi 10 pemain dan memakai anonymous sign-in melalui Unity Authentication.
+- `TryValidateCurrentRoomStart` hanya preflight lokal. Tidak ditemukan otoritas server untuk roster lock, pemetaan participant ke internal account, atau keputusan match-start idempoten.
+- `IPlayerAccessTokenProvider` dan wrapper authenticated profile transport tersedia sebagai abstraksi, tetapi audit tree tidak menemukan implementasi konkret token provider. `PlayerAccountLinkState` hanya state tampilan, bukan autentikasi.
+- Anonymous Unity identity tidak boleh dianggap sebagai akun permanen/recoverable; internal `game_account_id` harus tetap dibuat dan dipetakan oleh backend setelah verifikasi token. Jangan migrasi identity atau membuat wallet baru secara diam-diam.
+- Source memeriksa `AuthenticationService.Instance.IsSignedIn` sebelum `UnityServices.InitializeAsync()`. Ini dicatat sebagai urutan yang perlu diuji, bukan bug yang telah terbukti. Perubahan ditunda sampai ada reproduksi/compile/device test.
+- Dokumen baru `Docs/UGS_ANONYMOUS_IDENTITY_AUDIT_GATE_0_1.md` mencatat bukti, risiko, keputusan, dan acceptance tests.
+- Gate 0.1 selesai pada tahap audit source/dokumentasi. Belum ada perubahan source identity, provider permanen, linking/recovery, token verification backend, database, Unity compile, Play Mode, tes perangkat kedua/reinstall, deployment, atau APK.
+- Berikutnya: siapkan POC identity adapter dan token verification dengan synthetic accounts; bandingkan PlayFab dan UGS + backend relasional tanpa menyentuh akun, saldo, atau pembayaran nyata.
