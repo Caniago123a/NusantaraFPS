@@ -191,3 +191,7 @@ Future CI/CD must produce immutable, traceable Android and dedicated-server arti
 ## Addendum — Observability, SRE and disaster recovery Gate 2.8
 
 Critical service boundaries require metrics, structured logs, traces, correlation IDs, privacy controls, actionable alerts and owned runbooks. Recovery must preserve identity, wallet ledger/idempotency, inventory ownership, progression, tournament settlement and outbox invariants; never correct balances from client values. Match Authority validates event streams before downstream rewards. Backup/restore, RPO/RTO, SLO, retention, region failover, responder coverage and monitoring provider remain undecided. No monitoring, backup, failover or operational service is deployed. See `Docs/SERVER_OBSERVABILITY_SRE_INCIDENT_RESPONSE_CAPACITY_DISASTER_RECOVERY_GATE_2_8.md`.
+
+## Addendum — Security operations and fraud/player protection Gate 2.9
+
+Security services must respect service ownership: Identity controls sessions, Match Authority finalizes trusted results, Wallet Authority mutates the ledger, Store Authority grants ownership, Tournament Authority validates awards and Moderation Authority manages sanctions/appeals. Risk detection is advisory until evidence is reviewed; no client may set balances/results and no automated signal alone may confiscate diamonds or impose permanent sanctions. All diamond provenance buckets remain transferable. See `Docs/SECURITY_OPERATIONS_ANTI_CHEAT_FRAUD_DETECTION_PLAYER_PROTECTION_GATE_2_9.md`. No security/fraud runtime is deployed.
