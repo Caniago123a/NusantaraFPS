@@ -161,6 +161,7 @@ components:
         revision:
           type: string
           minLength: 1
+          maxLength: 256
           description: Opaque server revision; not an owner identifier.
     TransferRequestV2:
       type: object
@@ -179,6 +180,7 @@ components:
         recipientPublicPlayerId:
           type: string
           minLength: 1
+          maxLength: 128
           description: Public Player ID lookup key only. Never an account owner ID or authorization credential.
         sourceBucket:
           $ref: '#/components/schemas/DiamondBucket'
@@ -200,6 +202,7 @@ components:
         transactionId:
           type: string
           minLength: 1
+          maxLength: 256
         senderWallet:
           $ref: '#/components/schemas/WalletSnapshotV2'
     ErrorV2:
