@@ -1772,3 +1772,19 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - No C# runtime source, tests, SQL DDL, JSON fixtures, serializer, endpoint, backend, or database was implemented. No SQL test, OpenAPI validation, Unity compile, NUnit run, backend deployment, Android build, or online 5v5 test was performed.
 - Section 53 completes a focused documentation/schema identity audit only; it does not prove a complete non-C# repository or external-consumer sweep.
 - Next gate: finish non-C# asset/config consumer inventory and design an additive SQL identity-column migration for review; then select the serializer and proceed with the coordinated C# v1 migration.
+
+
+## 54. WP-B follow-up — wallet database AccountId migration design (2026-12-27)
+
+- Migration design: `Docs/WP_B_WALLET_ACCOUNT_ID_DATABASE_MIGRATION_DESIGN_2026-12-27.md`.
+- Inspected both PostgreSQL schema drafts and the transfer transaction specification. Both schema files identify themselves as design-only and not deployed; no provider, server version, live database, or applied migration registry is known.
+- Defined canonical database identity semantics: wallet owner, sender, recipient, ledger owner, and economy actor columns must represent stable Nusantara Account IDs. Unity Authentication Player ID is only an authentication principal and must not be used as a wallet owner key.
+- Recorded exact rename inventory for migration 001: `wallet_balances.player_id` → `account_id`; `wallet_transfers.sender_player_id` → `sender_account_id`; `wallet_transfers.recipient_player_id` → `recipient_account_id`; `wallet_ledger.player_id` → `account_id`.
+- Recorded exact rename inventory for migration 002: `economy_transactions.actor_player_id` → `actor_account_id`; `economy_wallet_balances.player_id` → `account_id`; `economy_ledger_entries.player_id` → `account_id`; `verified_store_purchases.player_id` → `account_id`; `verified_tournament_awards.player_id` → `account_id`; `economy_store_orders.player_id` → `account_id`.
+- Defined two mutually exclusive deployment paths: amend baseline drafts only if confirmed never applied, or preserve applied migrations and create a new numbered additive migration after backup, catalog preflight, identity proof, and dependency inventory.
+- Added explicit stop conditions for mixed/unknown identity namespaces, old/new column conflicts, partial migrations, schema drift, and untested backup restoration.
+- Defined data-preservation checks for wallet rows, per-bucket balances, revisions, transfer idempotency, ledger debit/credit pairs, Google Play purchase references, tournament award references, and whole-economy reconciliation.
+- Rollback is conditional; a simple column rename reversal is not automatically safe after new-version writes. Never drop columns or infer AccountId mappings from client values.
+- No executable SQL migration 003 was created; no database provider/version selected; no database connection, migration, SQL test, backend, C# source, Unity build, or Android build occurred.
+- Section 54 is a design/runbook only and does not authorize database migration.
+- Next gate: finish non-C# dependency discovery and select database provider/PostgreSQL version; then author and test executable migration plus rollback against a disposable database before production consideration.
