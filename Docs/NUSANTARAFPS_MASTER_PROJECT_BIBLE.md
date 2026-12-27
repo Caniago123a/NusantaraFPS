@@ -2574,3 +2574,16 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Account switch/logout/revocation isolates prior-account cache and rejects stale responses/old cursors. History reads do not mutate wallet; ordinary matches award no diamonds.
 - Visibility policy, endpoint/schema, cursor format/lifetime, ordering/tie-break, consistency model, retention/deletion, numeric limits and backend remain unresolved.
 - Status: **AUDIT AND API CONTRACT REQUIREMENTS ADA DI BRANCH**. No match-history endpoint, public-history feature, backend, cursor implementation, Unity compilation/tests, staging security tests, Android build or live history service is claimed.
+
+
+## 33. WP-B follow-up — local combat K/D/A, assist, timer and draw audit
+
+Tanggal: 2026-12-27. Pemeriksaan lanjutan WP-B dilakukan pada jalur K/D/A, assist, bot/respawn, timer dan hasil seri. Audit sumber disimpan di `Docs/LOCAL_COMBAT_KDA_ASSIST_TIMER_DRAW_AUDIT_WP_B_FOLLOWUP_2026-12-27.md`.
+
+- `TeamDeathmatchManager` menggunakan satu jalur eliminasi untuk statistik lokal dan skor tim, dengan deduplikasi satu eliminasi per kehidupan. Assist berasal dari kontribusi damage terbaru rekan satu tim selain killer yang masih berada dalam assist window.
+- `PlayerHealth` dan `TargetHealth` mendaftarkan damage dan eliminasi pada manager lokal. Friendly fire ditolak bila kedua identitas tim tersedia. Eliminasi tanpa attacker tetap mencatat death, tetapi tidak memberi kill atau skor.
+- Respawn mengaktifkan kembali deduplikasi setelah pemain hidup kembali dan tidak melakukan respawn setelah match selesai. `EnemyChase` hanya memilih target hidup bertag Player yang memiliki identitas tim lawan.
+- Timer habis dan score limit menggunakan jalur finalisasi lokal yang sama. Skor seri dilaporkan ke HUD dengan sentinel enum negatif dan ditampilkan sebagai pertandingan seri; sentinel ini bukan kontrak hasil online.
+- `Assets/Tests/EditMode/Player/TeamDeathmatchManagerTests.cs` diperluas dari 6 menjadi 10 test source: assist satu kali, null attacker, eliminasi setelah match selesai, serta timer habis dengan skor seri. Test belum dijalankan.
+- Status tetap **source audit/test source siap untuk validasi; Unity validation pending**. Unity import/compile, Test Runner discovery/execution, Play Mode, Android build/device test, backend, dan online 5v5 belum diverifikasi.
+- Tidak ada klaim perubahan ini membuat statistik lokal menjadi authoritative. Hasil online, K/D/A, assist, timer dan finalisasi tetap harus berasal dari Match Authority tepercaya.
