@@ -603,3 +603,25 @@ Gate 1.8 is an integration/security contract only; no production profile/statist
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests not yet performed.
 
 Gate 1.9 is a design/security contract only; no live mission or reward service is claimed.
+
+
+### AG. Player Notification, Inbox & Reward Delivery Gate 2.0 (DESIGN ONLY — NOT RUN)
+
+- [ ] Inbox hanya dapat dibaca/diubah oleh akun dari sesi terautentikasi; cross-account access ditolak.
+- [ ] Client tidak dapat membuat notifikasi, memilih penerima, memalsukan source event atau menyisipkan payload reward.
+- [ ] Hanya issuer/domain authority terautentikasi dan event eligible/finalized yang dapat membuat notifikasi.
+- [ ] Duplicate source event menghasilkan satu logical inbox record; payload berbeda pada key sama ditolak.
+- [ ] Inbox dan delivery outbox atomic; provider outage tidak membatalkan match, wallet, store atau reward transaction.
+- [ ] Retry, replay dan dead-letter tidak menggandakan reward atau membuat inbox duplicate tanpa batas.
+- [ ] Read/dismiss/batch dan cursor pagination account-scoped, bounded, stable dan idempotent.
+- [ ] Push payload tidak memuat saldo, purchase token, email, private match data, recovery data atau personal identifier.
+- [ ] Push token refresh, logout, account switch, revoke dan invalid-token cleanup diuji.
+- [ ] Deep link mewajibkan autentikasi dan otorisasi; tidak dapat mengklaim hadiah.
+- [ ] Notifikasi Tournament, TopUp, Store, XP dan Mission hanya setelah authority domain mengonfirmasi status.
+- [ ] Notifikasi misi tidak mengkredit diamond; TopUp/tournament provenance dan transfer rules tetap dipertahankan.
+- [ ] Penolakan izin push tidak menghilangkan inbox in-app.
+- [ ] Template injection, spoofing, rate limit, privacy, retention, export/deletion, moderation dan outage recovery diuji.
+- [ ] Database/API, dispatcher/provider adapter, inbox/preferences UI, deep-link handler dan reconciliation worker belum diimplementasikan.
+- [ ] Unity compile, Play Mode, Android permission/device, backend integration dan provider sandbox tests belum dilakukan.
+
+Gate 2.0 adalah kontrak desain notifikasi/inbox/reward delivery; tidak ada push atau inbox live yang diklaim.
