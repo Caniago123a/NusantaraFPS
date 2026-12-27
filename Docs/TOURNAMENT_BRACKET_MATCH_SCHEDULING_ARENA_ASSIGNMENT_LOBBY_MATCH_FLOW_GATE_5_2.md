@@ -128,3 +128,8 @@ Tournament admin dashboard is a read/orchestration surface. It cannot alter matc
 ## Addendum — Match and bracket hold on integrity uncertainty Gate 5.5
 
 If authoritative server event integrity, roster binding or result finalization is uncertain, Tournament Authority holds the affected progression under published policy. No automatic winner, bracket advancement, XP, MMR, achievement or award is produced until Match Authority resolves the trusted result. Corrections create auditable bracket revisions. No enforcement runtime is implemented.
+
+
+## Addendum — Grand Final bracket finalization Gate 5.6
+
+Championship readiness requires all predecessor matches finalized against the current bracket revision, valid event roster revisions and approved ruleset. The final match result must be finalized by Match Authority and unresolved dispute/integrity holds resolved before Tournament Authority atomically commits final placement. Corrections create new revisions; no inferred placement from an incomplete bracket.
