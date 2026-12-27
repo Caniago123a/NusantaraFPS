@@ -234,3 +234,8 @@ Dedicated match servers must emit privacy-safe authoritative health signals for 
 ## Addendum — Anti-cheat evidence and false-positive safeguards Gate 2.9
 
 Dedicated server validates legal movement, weapon, ammo, cooldown, hit and state transitions; client-reported telemetry or post-match statistics are supplementary signals only. Detection must account for latency, packet loss, device variance and accessibility. Evidence must be privacy-minimized and versioned; a single anomaly/report must not trigger irreversible sanction. Match Authority alone finalizes results and downstream rewards. See `Docs/SECURITY_OPERATIONS_ANTI_CHEAT_FRAUD_DETECTION_PLAYER_PROTECTION_GATE_2_9.md`. No anti-cheat runtime or enforcement is implemented.
+
+
+## Addendum — Match history provenance and finalized participant records Gate 4.3
+
+Dedicated Match Server hanya memasok event combat kepada Match Authority melalui authenticated server event stream. Gate 4.3 boleh membaca match/participant records setelah Match Authority memvalidasi dan memfinalisasi hasil. Client telemetry, screenshot scoreboard, local history dan event stream yang tidak tervalidasi tidak boleh menjadi match history atau performance aggregate. Jika hasil void/dispute/correction, state harus eksplisit dan projection mengikuti revision resmi; timeline tidak menentukan winner. Lihat `Docs/PLAYER_CAREER_TIMELINE_MATCH_HISTORY_SEASON_RECORDS_PERFORMANCE_OVERVIEW_GATE_4_3.md`. Tidak ada match server atau history runtime baru.
