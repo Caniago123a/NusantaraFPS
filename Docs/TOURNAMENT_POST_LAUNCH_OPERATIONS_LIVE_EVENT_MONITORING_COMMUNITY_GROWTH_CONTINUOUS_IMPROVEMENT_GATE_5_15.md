@@ -220,4 +220,8 @@ Documentation and operating model only. No live event, monitoring dashboard, on-
 ## Addendum — Business continuity and governance Gate 5.16
 
 Gate 5.15 live operations must be supported by approved continuity ownership, secure maintainer succession, provider dependency inventory, cost register and pause/handover runbooks before production commitments. Operations remains coordination-only and cannot bypass domain authorities. No live continuity process or staffing is claimed.
-\n\n## Addendum — Prioritas operasi Gate 5.17\n\nRoadmap Gate 5.17 menempatkan observability, incident ownership, support/moderation readiness, cost monitoring dan recovery evidence sebelum rollout. Operasi tidak mengambil alih otoritas Match, Tournament, Wallet atau Moderation. Tidak ada layanan live atau staf operasi yang diklaim.\n
+
+
+## Addendum — Prioritas operasi Gate 5.17
+
+Roadmap Gate 5.17 menempatkan observability, incident ownership, support/moderation readiness, cost monitoring dan recovery evidence sebelum rollout. Operasi tidak mengambil alih otoritas Match, Tournament, Wallet atau Moderation. Tidak ada layanan live atau staf operasi yang diklaim.
