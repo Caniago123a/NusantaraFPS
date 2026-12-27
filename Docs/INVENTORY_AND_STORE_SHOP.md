@@ -108,10 +108,10 @@ These source changes have not been compiled or tested in Unity. Backend schema m
 
 ## Diamond wallet buckets and transaction history
 
-- The wallet snapshot keeps `purchasedDiamondBalance` and `tournamentPrizeDiamondBalance` as separate nonnegative balances. A combined display total may be calculated only when the sum does not overflow; the separate source balances must remain available to the trusted service.
-- Diamonds obtained through TopUp are credited to the Purchased bucket and **are transferable** to another player.
-- Diamonds awarded by an official tournament are credited to the TournamentPrize bucket. This bucket is transferable too; it is not the exclusive source for transfers.
-- A player-to-player diamond transfer may use diamonds from either Purchased or TournamentPrize balance. The backend must preserve each diamond's original provenance while atomically debiting the sender and crediting the recipient. It must validate sender, recipient, amount, limits, and idempotency; a client request is never proof of transfer.
+- The canonical API v1 wallet snapshot keeps `topUpBalance` and `tournamentRewardBalance` as separate nonnegative balances. A combined display total may be calculated only when the sum does not overflow; the separate source balances must remain available to the trusted service. Legacy `purchasedDiamondBalance` / `tournamentPrizeDiamondBalance` names require an explicit versioned adapter and are not v1 wire aliases.
+- Diamonds obtained through TopUp are credited to the `TopUp` bucket and **are transferable** to another player.
+- Diamonds awarded by an official tournament are credited to the `TournamentReward` bucket. This bucket is transferable too; it is not the exclusive source for transfers.
+- A player-to-player diamond transfer may use diamonds from either `TopUp` or `TournamentReward` balance. The backend must preserve each diamond's original provenance while atomically debiting the sender and crediting the recipient. It must validate sender, recipient, amount, limits, and idempotency; a client request is never proof of transfer.
 - Store purchase ledger entries are debits. Which bucket is consumed first when buying an item is intentionally **not decided**; the backend must not silently assume a spending priority until the product rule is approved.
 - Ledger entries carry a unique transaction ID, UTC timestamp, bucket, source, direction, positive amount, and counterparty ID for player-to-player transfers. The client validates response shape and duplicate IDs but treats the authenticated backend as the source of truth.
 - These DTOs do not implement a wallet database, Google Play Billing verification, top-up fulfillment, transfer UI, fraud controls, rate limits, or live transaction endpoints. Never award diamonds from a client-submitted match result or local practice match.
@@ -119,9 +119,19 @@ These source changes have not been compiled or tested in Unity. Backend schema m
 
 ## Player-to-player diamond transfer request/response contract
 
-- New client-intent DTO: `NusantaraDiamondTransferRequest`. It contains only a request ID, recipient public player ID, source/provenance bucket, and positive amount.
+- The existing `NusantaraDiamondTransferRequest` is a legacy client-intent DTO, not the approved API v1 wire model. The canonical v1 request contains `requestId`, `recipientAccountId`, `sourceBucket` (exact string `TopUp` or `TournamentReward`), and positive `amount`. A public player handle may be accepted by a separate recipient-lookup flow, but the server must resolve it to a stable Nusantara Account ID before transfer submission.
 - The request deliberately contains no sender ID, account ID, wallet balance, transaction ID, or authority flags. The backend must resolve the sender from the authenticated session.
-- Either `Purchased` or `TournamentPrize` may be selected. Both are transferable; the bucket only preserves the diamond's origin for audit.
-- `NusantaraDiamondTransferResult` validates response shape. An accepted response requires a transaction ID and a valid updated sender wallet; a rejected response requires an error code. This DTO does not prove that the service is trusted or that a transfer occurred.
+- Either `TopUp` or `TournamentReward` may be selected. Both are transferable; the bucket only preserves the diamond's origin for audit. Legacy enum labels `Purchased` and `TournamentPrize` are not v1 wire values and require an explicit versioned adapter if old data is ever imported.
+- `NusantaraDiamondTransferResult` remains a legacy DTO and is not the approved v1 response contract. API v1 success returns `accepted: true`, `transactionId`, and `senderWallet` only; it never returns the recipient wallet balance. Non-2xx error envelopes are handled separately. A DTO shape alone does not prove that the service is trusted or that a transfer occurred.
 - The backend must validate recipient existence/status, self-transfer policy, amount and available balance in the selected bucket, transfer limits, fraud/risk controls, idempotency, and atomic sender-debit/recipient-credit with provenance preserved. The precise limits and any fees remain product decisions, not client constants.
 - No transfer endpoint, database transaction, anti-fraud service, UI, or live player-to-player transfer is implemented by these DTOs.
+
+
+## API v1 identity and legacy DTO alignment (Section 59)
+
+- Canonical wallet owner and recipient identifiers are stable Nusantara Account IDs: `accountId` and `recipientAccountId`. Unity Authentication Player ID is an authentication subject resolved by the trusted backend, not a wallet owner key.
+- A public player ID/handle used for discovery is a presentation/lookup identifier; it must be resolved server-side and must not be substituted directly for `recipientAccountId`.
+- The active legacy C# `DiamondWallet*` service still uses `playerId` / `recipientPlayerId` and has not yet been migrated. The separate `NusantaraDiamond*` DTO family is also legacy and is not wired into the inspected service/transport.
+- Do not globally rename unrelated profile/progression `playerId` fields. Do not delete either wallet DTO family until all source, serialized-asset, documentation, and external-consumer references are classified.
+- API v1 bucket strings are exactly `TopUp` and `TournamentReward`; legacy `Purchased` / `TournamentPrize` require an explicit versioned mapping and are not aliases.
+- Both TopUp and TournamentReward diamonds remain transferable with provenance preserved. Ordinary matches award no diamonds.
