@@ -2016,3 +2016,18 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Economy rules unchanged: TopUp and TournamentReward are both transferable with provenance preserved; ordinary matches award no diamonds.
 - Added Section 69 report and this Bible entry only. No SQL/schema/database/backend/API/C# source/tests/fixtures/Unity assets changed or executed. No SQL validation, database test, backend deployment, Unity compile/EditMode test, Android build/device test or live transfer was performed.
 - Next gate: obtain an authorized redacted read-only evidence pack and signed Path A / Path B / hold decision. Do not author executable migration SQL until that evidence exists.
+
+
+## 70. WP-B — wallet security threat model and abuse prevention design (2026-12-27)
+
+- Report: `Docs/WP_B_WALLET_SECURITY_THREAT_MODEL_ABUSE_PREVENTION_2026-12-27.md`.
+- Re-fetched and reviewed the existing wallet backend security test plan, wallet API v1 contract, Gate 3.1 provider token verification design, Gate 2.9 security operations design, Section 63 API error mapping and Section 69 migration readiness gates.
+- Established trust boundaries: Android client is untrusted; Identity Authority verifies credentials and maps provider principal to canonical `game_account_id`; Wallet Authority alone mutates balances/ledger; Store Authority verifies purchases; Tournament Authority settles finalized awards.
+- Threat coverage includes forged client fields, account/session compromise, transfer replay and concurrency, recipient enumeration, mule/circular transfers, purchase-token replay/chargebacks, forged tournament awards, insider misuse and infrastructure/secret compromise.
+- Required controls include server-derived sender identity, strict token issuer/audience/environment/expiry verification, TLS, exact request validation, sender-bound idempotency and payload fingerprint, atomic same-bucket debit/credit, append-only ledger, per-account authorization, scoped service credentials, purchase/award verification, secret/log redaction, least privilege and auditable privileged operations.
+- Defined server-side rate-limit scopes and candidate policy dimensions. Numeric thresholds, cooldowns, account-age rules, caps and risk thresholds remain UNSET pending economy analysis, privacy review and operational approval; no values were invented.
+- Detection signals are investigation leads, not proof. Reports, IP/device correlations or automated scores cannot alone justify permanent bans, confiscation, disqualification or irreversible account closure. Human review, proportional reversible controls, evidence provenance and appeal path are required.
+- Reaffirmed all diamond balances are transferable, including TopUp and TournamentReward, with source provenance preserved. Ordinary matches award no diamonds.
+- Added Section 70 report and this Bible entry only. No backend, database, rate limiter, fraud detector, admin console, payment verifier, tournament settlement service, C# source/tests, Unity assets or client integration was implemented or tested.
+- No production telemetry/data accessed, SQL executed, Unity compile/EditMode test, Android build/device test, backend deployment or live transfer performed.
+- Next gate: Wallet Security Acceptance Test Traceability Matrix mapping threats and controls to server-side tests, evidence, owners and release gates. Numeric thresholds remain pending policy approval.
