@@ -44,8 +44,7 @@ namespace NusantaraFPS.Player
 
             // Cancel outside the lock so arbitrary cancellation callbacks
             // cannot re-enter this coordinator while its state is locked.
-            if (previous != null)
-                previous.Cancel();
+            CancelSafely(previous);
 
             try
             {
@@ -86,8 +85,23 @@ namespace NusantaraFPS.Player
                 activeLoad = null;
             }
 
-            if (pending != null)
-                pending.Cancel();
+            CancelSafely(pending);
+        }
+
+        private static void CancelSafely(CancellationTokenSource source)
+        {
+            if (source == null)
+                return;
+
+            try
+            {
+                source.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+                // The load may have completed and disposed its source after
+                // this coordinator released the lock.
+            }
         }
 
         private void ThrowIfDisposed()
