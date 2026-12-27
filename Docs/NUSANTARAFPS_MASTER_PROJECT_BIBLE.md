@@ -494,3 +494,14 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 - Formula additive/multiplicative, rounding, baseline atribut, batas total keamanan per atribut, dan aturan konflik slot masih memerlukan keputusan produk; tidak ada formula atau harga baru yang dikarang.
 - Kontrak ini adalah dokumen desain. Backend inventory/loadout, endpoint equip, penerapan atribut ke controller/senjata, UI inventori/loadout/store, compile Unity, Play Mode, deployment, dan APK belum diverifikasi.
 - Dokumen dibuat pada branch kerja melalui commit `34804b4aa1568699c3beb694937aa6834d88c73c`.
+
+
+## 38. Kepemilikan equipment atribut dan validasi loadout (ditambahkan 2026-12-27)
+
+- `NusantaraPlayerInventorySnapshot.cs` kini memisahkan `permanentlyOwnedCosmeticIds` dari `permanentlyOwnedStoreItemIds`; keduanya tidak dapat saling menggantikan. Weapon entitlement trial/permanen tetap menjadi koleksi tersendiri.
+- File baru `NusantaraAttributeEquipmentLoadout.cs` memvalidasi equipment terhadap snapshot inventori dan katalog: item harus dimiliki permanen, tersedia, bertipe AttributeEquipment, berada di kategori Outfit/Headgear/Backpack/Gloves/Footwear, memiliki bonus valid, dan tidak bentrok dengan kategori yang sama.
+- `NusantaraCosmeticLoadout.cs` diperketat agar slot kosmetik hanya menerima item bertipe Cosmetic, tersedia, dan sesuai kategori. AttributeEquipment tidak dapat dipasang melalui jalur kosmetik.
+- Dokumentasi inventori/store menjelaskan migrasi payload backend untuk field `permanentlyOwnedStoreItemIds`. Backend lama yang belum mengirim field ini belum kompatibel; data kosong/tidak tersedia tidak boleh dianggap sebagai kepemilikan.
+- Checklist penerimaan menambah skenario pemisahan ownership, item tidak dimiliki, tipe salah, item tidak tersedia, kategori bentrok, serta batas bonus per item.
+- Perubahan source tersimpan di branch kerja: inventory snapshot commit `a4c1cd80eb72abd0b9782f4818262458de6485ca`; attribute loadout commit `5f08d0368cbc3d63557a67930eeb2731878dec4b`; validasi cosmetic loadout commit `5041afdad99c27d6edbf8455ebd79bd8fca7fabd`. Dokumentasi diperbarui pada commit `177e4bd72dc6c23acaf14e6b36d0aed6e81b3d89` dan `8359ec4568225598905eba3baf2889887d8a078e`.
+- Ini adalah model dan validasi snapshot sisi client; bukan backend ownership enforcement, equip endpoint, penerapan statistik runtime, atau UI. Belum ada compile Unity, automated tests, Play Mode, Android test, atau APK.
