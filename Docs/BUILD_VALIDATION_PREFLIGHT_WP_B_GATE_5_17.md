@@ -159,3 +159,17 @@ Findings:
 - Unity 6.3's official documentation describes running EditMode/PlayMode tests through Test Runner; actual execution still requires Unity Editor. (https://docs.unity.com/en-us/engine/6000.3/manual/programming-environment/test-framework-introduction)
 
 No package version was changed because the exact resolved package state is unavailable and changing a core-package pin without Editor verification would be speculative. Next action remains an Editor-side package resolve and compile on Unity 6000.3.0f1, followed by EditMode test discovery and execution. No successful build or test is claimed.
+
+## 12. Android build settings and prototype scene preflight
+
+A focused static review was completed for `NusantaraPrototypeSceneBuilder.cs`, `NusantaraMapSceneValidator.cs`, `MobileHUDBuilder.cs`, and `PlayerMobileController.cs`.
+
+- The Editor menu `NusantaraFPS/Build First Prototype Scene` creates one local scene at `Assets/Scenes/Prototype_DesaNusantara.unity`, creates five Garuda and five Rajawali spawn markers, local match/practice components, player/camera/weapon/HUD, and appends the scene to Build Settings without removing existing entries.
+- This builder is not the 18-map catalog generator and does not create online 5v5 server gameplay. It has not been run in Unity.
+- The read-only map validator checks 18 catalog entries against `Map_<id>.unity` files and enabled Build Settings entries. It has not been run; the tracked repository currently has no `.unity` scenes.
+- Mobile HUD is runtime-generated using Screen Space Overlay, CanvasScaler, EventSystem, joystick/look/jump/fire controls and local scoreboard. Visual/touch/safe-area behavior remains unverified on a device.
+- The only tracked `ProjectSettings` file is `ProjectVersion.txt`; `EditorBuildSettings.asset` and `ProjectSettings.asset` are absent. No custom Android manifest, Gradle template, keystore, APK or AAB is tracked. This does not prove Android support is unavailable; Editor configuration, SDK/NDK/JDK and Android module status must be checked in Unity.
+
+Detailed checklist: `Docs/ANDROID_BUILD_SETTINGS_AND_PROTOTYPE_SCENE_PREFLIGHT_WP_B_GATE_5_17.md`.
+
+WP-B remains blocked on actual Unity Editor access for package resolution, compile, EditMode tests, prototype scene generation, Play Mode and Android device build. No successful build or test is claimed.
