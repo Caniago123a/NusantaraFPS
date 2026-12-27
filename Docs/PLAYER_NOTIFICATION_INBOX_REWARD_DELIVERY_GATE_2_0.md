@@ -172,3 +172,8 @@ Voice/party notifications may contain only minimal approved metadata. Never incl
 ## Addendum — Party invitation notification privacy Gate 2.4
 
 Party invite/status notifications may carry only minimal approved metadata. A notification cannot accept an invitation, add a member, join a queue/room or grant chat/voice access. The recipient must open the app and the server must revalidate authenticated account, inviter authority, invitation expiry, block/privacy, capacity, sanctions and current party lifecycle. Do not reveal block/report state or private room credentials in payloads. See `Docs/PARTY_SQUAD_TEAM_INVITATION_LIFECYCLE_GATE_2_4.md`. No party notification integration is implemented by this addendum.
+
+
+## Addendum — Social Hub inbox presentation Gate 3.6
+
+Social Hub Inbox hanya menampilkan notifikasi canonical dan unread state dari Notification/Inbox Authority. Badge lokal tidak menjadi source of truth; deep link membuka ulang app dan melakukan reauthorization. Notifikasi party tidak menerima invitation, menambahkan anggota, join queue/room, atau memberikan chat/voice access. Payload tetap minimal dan tidak berisi private room code, block/report state atau konten privat. Lihat `Docs/SOCIAL_HUB_FRIENDS_SEARCH_UI_INVITATION_CENTER_GATE_3_6.md`. Tidak ada Inbox UI integration yang diimplementasikan.
