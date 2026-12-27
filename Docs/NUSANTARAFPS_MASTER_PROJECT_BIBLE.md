@@ -2045,3 +2045,14 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - This is a traceability/design document only. No backend controls, database/SQL, credentials, test fixtures, C# source/tests, Unity assets, payment verifier, fraud tooling or admin tooling were implemented or executed. No staging tests, database query, Unity compile/EditMode test, Android build or deployment was performed.
 - Current wallet production activation remains NO-GO until all Critical tests pass with evidence, High controls are accepted, accountable owners are assigned and release review is signed.
 - Next gate: obtain an authorized redacted environment evidence pack and assign accountable owners; then implement and test server-side controls. Do not activate the wallet from documentation alone.
+
+
+## 72. WP-MP — room leave failure-state correction (2026-12-27)
+
+- Audited `NusantaraRoomService`, roster snapshot/readiness contracts, team roster applier, room UI controller and multiplayer EditMode contract tests.
+- Found a state-consistency defect in `LeaveRoomAsync`: the local `activeSession` reference was cleared before awaiting `ISession.LeaveAsync()`. If the SDK operation failed, the client lost its retry/reference state and could incorrectly present itself as no longer in a room.
+- Corrected the operation order: retain the session while leave is pending; clear the reference only after `LeaveAsync()` succeeds and only if the active reference still points to that session. On failure, retain the session, report that the player may still be in the room and rethrow for the UI error path.
+- This is a client-side failure-state correction only. It does not establish authoritative host identity, server roster locking, synchronized gameplay, or successful remote membership removal after an ambiguous network timeout.
+- Existing room code remains a Unity Multiplayer Services session/Relay starter for 10 participants. It is not a completed authoritative 5v5 FPS networking implementation.
+- No new tests were added or executed. No Unity compile, EditMode test, multiplayer session, Relay allocation, Android build or device test was run. Verification performed here is repository read-back of the changed source only.
+- Next gate: inspect the SDK's actual session change/event API and current Unity package lock before implementing live roster/player-count updates; do not guess event signatures or claim live counts until verified. Then add failure-path tests for leave retry and UI state.
