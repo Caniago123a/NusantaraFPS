@@ -195,3 +195,8 @@ Threat cases include forged/expired/wrong-audience/wrong-environment provider to
 ## Addendum — Player safety moderation and appeals Gate 3.7
 
 Gate 3.7 merinci player safety: report adalah risk signal, bukan proof; coordinated/retaliatory reporting harus dipertimbangkan; automated detection tidak boleh menjatuhkan permanent sanction sendiri. Evidence access, moderator roles, least privilege, audit, reversible containment, notification privacy dan independent appeal harus disiapkan. Block state tetap dimiliki Social Authority. Lihat `Docs/PLAYER_SAFETY_BLOCK_REPORT_MODERATION_APPEAL_GATE_3_7.md`. Tidak ada live anti-abuse/moderation runtime yang ditambahkan.
+
+
+## Addendum — Achievement, trophy and title abuse Gate 4.0
+
+Threat model Gate 4.0 mencakup event spoof/replay, farming, kill trading, collusion, multi-account abuse, tournament result manipulation, forged client trophy/title ownership dan reward duplication. Hanya trusted source event yang diterima; duplicate event/reward harus idempotent; altered payload conflicts menjadi signal. Automated risk score bukan proof dan tidak boleh sendirian memicu permanent sanction atau irreversible confiscation. Corrections/revocations memerlukan source evidence, actor, reason, timestamp, audit dan appeal path sesuai policy. Public profile tidak boleh membocorkan anti-cheat thresholds atau private moderation evidence. Achievement/mission diamond tetap blocked sampai Wallet source resmi tersedia; semua existing TopUp dan tournament-reward diamonds tetap transferable dengan provenance audit. Lihat `Docs/PLAYER_ACHIEVEMENT_CAREER_MILESTONES_TITLES_BADGES_TROPHIES_GATE_4_0.md`. Tidak ada live anti-cheat/fraud control baru.
