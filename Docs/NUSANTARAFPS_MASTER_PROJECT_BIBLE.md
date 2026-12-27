@@ -1595,3 +1595,15 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Re-fetched the committed test source and confirmed 24 `[Test]` attributes. This is source count only; no test pass is claimed.
 - The room service still lacks a verified trusted AccountId-to-ParticipantId adapter, and the roster applier is not yet wired to the identity-binding contract. This source-level hardening does not authenticate clients or establish host/server authority.
 - Unity import/compile, NUnit discovery/execution, runtime integration, backend deployment, Android build/device testing, and online 5v5 remain NOT RUN / NOT IMPLEMENTED.
+
+
+## 42. WP-B follow-up — trusted session identity source audit (2026-12-27)
+
+- Audit document: `Docs/WP_B_TRUSTED_SESSION_IDENTITY_SOURCE_AUDIT_2026-12-27.md`.
+- Re-fetched and inspected `NusantaraRoomService`, `NusantaraRoomIdentityBinding`, roster/readiness contracts, `NusantaraTeamRosterApplier`, room UI, and package manifest.
+- Confirmed `NusantaraRoomService` signs in anonymously and retains an `ISession`, but does not enumerate session members or map them to roster AccountIds. Its pre-start validation checks capacity/count/readiness only.
+- Official Unity Multiplayer Services documentation defines a session Player ID as the Unity Authentication Player ID and lists `Players` as service-managed session membership. It does not justify inventing a separate session-scoped participant ID. The official docs also distinguish member `ISession`, host-only `IHostSession`, and server-level `IServerSession`; session events can be unreliable/out of order.
+- Decision: keep Nusantara's internal `AccountId` separate unless the project explicitly adopts Unity Authentication Player ID as its canonical account key. A trusted account service/mapping is required before the existing AccountId-to-ParticipantId binding can be wired. Never use display names or client-submitted identity lists as trusted membership.
+- Exact C# session-player member fields and compatibility with resolved Multiplayer Services 2.6.0 remain to be confirmed inside Unity 6.3; repository package lock/source and Editor compilation were unavailable. No guessed adapter was added.
+- This section changed documentation only. No Unity compile, NUnit execution, live session test, backend deployment, Android build, or online 5v5 test was performed.
+- Next gate: inspect the resolved 2.6.0 package API in Unity, decide the trusted Unity Player ID ↔ Nusantara AccountId mapping, then implement and test a session-membership adapter plus authoritative host/server checks.
