@@ -2348,3 +2348,17 @@ Status: **RANCANGAN KEAMANAN / BELUM DIWIRE KE RUNTIME.** Audit memeriksa kontra
 - Tidak dibuat transport palsu, token dummy, atau endpoint placeholder yang diklaim aktif. OpenAPI v2 tetap draft dan `.invalid` bukan endpoint layanan.
 - Kedua bucket `TopUp` dan `TournamentReward` tetap transferable dengan provenance ledger; match biasa tidak memberi diamond. Tidak ada perubahan ekonomi atau runtime wiring.
 - Tidak ada klaim Unity compile, test execution, Android secure storage, backend, staging, HTTPS, atau transaksi online berhasil. Seluruhnya masih menunggu implementasi dan pengujian nyata.
+
+
+## 100. Penyelarasan batas schema dan validasi Wallet v2 (2026-12-27)
+
+Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan diperbarui; eksekusi Unity belum diverifikasi.**
+
+- Laporan: `Docs/WALLET_V2_SCHEMA_BOUNDS_VALIDATION_SECTION_100.md`.
+- Batas panjang diselaraskan: `revision` 1–256, `recipientPublicPlayerId` 1–128, `transactionId` 1–256, `requestId` 1–128, dan `message` maksimum 256 karakter.
+- `DiamondWalletV2Contracts.cs` menolak Public Player ID lebih dari 128 karakter; tes sumber menambahkan kasus recipient/revision/transaction ID yang melewati batas.
+- OpenAPI v2 draft diperbarui dengan `maxLength` yang sesuai dan tetap mempertahankan `additionalProperties: false`.
+- Strict JSON parsing runtime BELUM tersedia. Belum dipilih serializer yang dapat menjamin penolakan properti asing, duplikasi key, tipe salah, atau payload malformed; `JsonUtility` tidak boleh diasumsikan strict.
+- Batas Public Player ID 128 karakter merupakan keputusan draft baru yang perlu disepakati backend sebelum OpenAPI final. Tidak ada transport, endpoint aktif, backend, atau runtime wiring baru.
+- V1 dan model historis tetap terpisah. TopUp dan TournamentReward tetap transferable dengan provenance terpisah; match biasa tidak memberikan diamond.
+- Unity compilation, NUnit/EditMode execution, OpenAPI linting, serializer behavior, backend/staging, dan Android testing belum dijalankan atau diverifikasi.
