@@ -542,9 +542,20 @@ Setiap pembaruan proyek harus menambahkan catatan singkat:
 
 - File baru `Assets/Scripts/Economy/NusantaraDiamondWalletContracts.cs` menyediakan model snapshot wallet dua bucket: `purchasedDiamondBalance` dan `tournamentPrizeDiamondBalance`, dengan validasi saldo nonnegatif, revision, dan overflow saat menghitung total.
 - Ledger transaksi membedakan sumber TopUp, hadiah turnamen, pembelian Store, dan transfer turnamen; arah credit/debit; bucket; jumlah positif; timestamp UTC; serta counterparty untuk transfer. Snapshot riwayat menolak transaction ID duplikat.
-- Aturan produk dipertahankan: diamond TopUp masuk bucket Purchased dan tidak dapat ditransfer. Diamond hadiah turnamen masuk bucket TournamentPrize dan hanya bucket ini yang boleh menjadi sumber transfer antarpemain.
-- Transfer wajib diproses backend secara atomik: debit pengirim dan kredit penerima, dengan autentikasi, validasi penerima/jumlah/eligibility, batas keamanan, dan idempotency. DTO client tidak menjadi otoritas saldo atau bukti transfer.
+- Aturan produk: seluruh diamond dapat ditransfer antarpemain, baik yang berasal dari TopUp (bucket Purchased) maupun hadiah turnamen (bucket TournamentPrize). Kedua bucket dipisahkan untuk provenance/audit, bukan untuk membatasi transfer.
+- Transfer dari kedua bucket wajib diproses backend secara atomik: debit pengirim dan kredit penerima dengan provenance sumber tetap tercatat, autentikasi, validasi penerima/jumlah, batas keamanan, dan idempotency. DTO client tidak menjadi otoritas saldo atau bukti transfer.
 - Urutan pemakaian bucket saat Store purchase belum diputuskan. Kontrak hanya menandai pembelian sebagai debit; backend tidak boleh mengarang prioritas pemakaian sebelum keputusan produk dibuat.
 - Dokumentasi Store Shop dan acceptance checklist diperbarui. Ini adalah kontrak/model data, bukan wallet database, endpoint, Google Play Billing, top-up fulfillment, transfer service/UI, atau anti-fraud production.
 - Source dibuat pada commit `24367ebd59f96cdbdf7005ad68c14844ec61d4c2`; dokumentasi Store pada commit `0f22d35019c66f8d5112a8a085aa7e11060ad1db`; acceptance checklist pada commit `09236f12402522bf73714bfb083c4563590fc216`.
 - Belum ada compile Unity, automated test run, Play Mode, backend deployment, transaksi Google Play, APK, atau pengujian Android.
+
+
+## 43. Koreksi aturan transfer diamond — seluruh sumber dapat ditransfer (ditambahkan 2026-12-27)
+
+- Klarifikasi terbaru dari pemilik proyek menegaskan bahwa **semua diamond dapat ditransfer antarpemain**, termasuk diamond hasil TopUp dan diamond hadiah turnamen. Aturan ini selaras dengan keputusan awal pada bagian 8 Master Project Bible.
+- Pemisahan bucket `Purchased` dan `TournamentPrize` hanya untuk mencatat asal/provenance dan audit, bukan untuk membatasi kemampuan transfer.
+- Validator `NusantaraDiamondTransaction` telah dikoreksi: transaksi `TournamentTransfer` dapat mempertahankan bucket asal Purchased maupun TournamentPrize, selama memiliki counterparty yang valid. Aturan TopUp sebagai credit Purchased dan hadiah turnamen sebagai credit TournamentPrize tetap berlaku.
+- Store purchase tetap merupakan debit; prioritas bucket yang digunakan saat pembelian belum diputuskan dan tidak boleh dikarang.
+- Dokumentasi Store Shop dan acceptance checklist dikoreksi agar pengujian mencakup transfer dari kedua bucket. Backend tetap wajib mengotorisasi serta memproses debit/kredit secara atomik dan idempoten.
+- Source diperbarui pada commit `e76775f8626a29f7ee6b5382eaa5b2976890fbb8`; Store doc pada `d0961425fedcc47ce4ae3cd49879e83db8aff71d`; acceptance checklist pada `e593f9a899b8b4ccd61b0ac90d2ab741423983d6`.
+- Perubahan belum dikompilasi atau diuji di Unity; backend transfer, UI, dan transaksi live belum tersedia.
