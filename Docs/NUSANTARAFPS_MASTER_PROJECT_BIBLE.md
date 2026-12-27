@@ -1944,3 +1944,17 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - UI rules block duplicate submissions while submitting/unknown, clearly communicate uncertain outcome, and keep recipient wallet private. Both TopUp and TournamentReward remain transferable with provenance; ordinary matches grant no diamonds.
 - Added the Section 64 report and Bible entry only. No C# source/DTO/transport/UI, tests/fixtures, serializer package, manifest, asmdef, API/OpenAPI, backend or database changed. No Unity compilation, EditMode test, Android build, deployment or live transfer performed.
 - Wallet transfer remains non-operational. Next gate: define backend idempotency retention and in-progress duplicate semantics, plus a secure transaction reconciliation contract, before implementation.
+
+
+## 65. WP-B — idempotency retention and transaction reconciliation contract (2026-12-27)
+
+- Report: `Docs/WP_B_WALLET_IDEMPOTENCY_RETENTION_RECONCILIATION_CONTRACT_2026-12-27.md`.
+- Re-fetched API markdown/OpenAPI and Sections 63/64. Confirmed current API does not define idempotency retention, concurrent in-progress duplicate behavior, a status lookup resource, or expired-key semantics.
+- Defined sender-scoped idempotency record keyed by authenticated stable Nusantara Account ID + request ID, with canonical payload fingerprint, processing/final state, transaction reference, timestamps and replay data/reference.
+- Required one atomic database commit for sender debit, recipient credit, both provenance-preserving ledger postings, transfer record and final idempotency outcome. Same-payload concurrent duplicates must never execute twice; changed payload remains HTTP 409.
+- Explicitly did not invent a numeric retention period. Owner/security/legal decisions are required for client recovery window, replay response retention, minimal tombstone/audit retention and deletion policy. Replay-cache expiry must never make an old request ID reusable.
+- Proposed (not published or implemented) authenticated sender-scoped reconciliation resource `GET /v1/wallet/transfers/{requestId}` with `processing`, `succeeded`, and `rejected` states. No balance snapshots; unknown and non-owned IDs must have indistinguishable not-found behavior. Route and exact expired/not-found semantics need approval before adding to OpenAPI.
+- Client handling for unknown outcomes: retain original request; reconcile; retry original POST only with same key/payload when authoritative not-found within approved recovery window; otherwise keep unresolved and route to support. Never automatically create a replacement transfer.
+- Defined concurrent duplicate, worker-crash, privacy, security and acceptance-test requirements. TopUp and TournamentReward remain transferable with provenance preserved; ordinary matches grant no diamonds.
+- Only this report and Bible entry were added. No API markdown/OpenAPI, code, schema/migration, endpoint, test, fixture, UI or backend changed. No concurrency/API/OpenAPI tests, Unity compile/EditMode test, Android build, deployment or live transfer performed.
+- Reconciliation endpoint is a proposal only; wallet transfer remains non-operational. Next gate: obtain owner-approved retention/recovery values and decide v1 additive route vs v2 before modifying the API contract or implementation.
