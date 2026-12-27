@@ -1524,3 +1524,11 @@ Static review checked friendly-fire rejection, death guards, respawn delay/team 
 - Added `Assets/Tests/EditMode/Multiplayer/NusantaraFPS.Multiplayer.Contracts.Tests.asmdef`, referencing Contracts and Multiplayer.Contracts with Unity TestAssemblies enabled.
 - Added `NusantaraMultiplayerContractTests.cs` with source tests for participant validation, partial unlocked rosters, duplicate identities, locked 10-player 5/5 rules, complete team assignment, all-connected readiness, deterministic assignment, and invalid assignment input.
 - The test suite is source-only at this point. Unity Editor import, C# compilation, test discovery and NUnit execution are all NOT RUN. Do not interpret added test source as passing tests.
+
+
+## 35. WP-B follow-up — multiplayer contract edge-case test coverage (2026-12-27)
+
+- Expanded `NusantaraMultiplayerContractTests.cs` from 8 to 13 NUnit test methods.
+- Added edge-case source coverage for negative roster versions, blank room IDs, null roster input, null participants, roster over-capacity, defensive snapshot copying/read-only participant collection, null/unlocked readiness, and null/blank team-assignment IDs.
+- Existing coverage remains for duplicate IDs, locked 10-player 5/5 requirements, all-connected readiness, deterministic team assignment, and invalid player counts.
+- This improves intended test coverage only. Unity import/compile, EditMode discovery and NUnit execution remain NOT RUN; no test is claimed to pass.
