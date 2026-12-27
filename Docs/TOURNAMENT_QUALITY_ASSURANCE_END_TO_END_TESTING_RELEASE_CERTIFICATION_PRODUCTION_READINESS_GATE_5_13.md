@@ -265,4 +265,8 @@ Gate 5.13 certification evidence is a prerequisite but not an automatic launch a
 ## Addendum — Live event monitoring and continuous improvement Gate 5.15
 
 Release evidence under Gate 5.13 must be supplemented by event-level monitoring, incident ownership, privacy-safe feedback triage, regression validation and post-event corrective actions. Operations dashboards are coordination/read models only and cannot override Match Authority, Tournament Authority, Wallet or Moderation Authority. No monitoring runtime or live operations capability is implied.
-\n\n## Addendum — Bukti QA sebagai gerbang roadmap Gate 5.17\n\nGate 5.17 menggunakan Gate 5.13 sebagai gerbang bukti: source revision, toolchain, artifact digest, automated/manual test, security/privacy review, rollback dan persetujuan harus terikat pada kandidat rilis yang sama. Missing/failed evidence berarti HOLD. Roadmap tidak menyatakan pengujian atau sertifikasi telah dilakukan.\n
+
+
+## Addendum — Bukti QA sebagai gerbang roadmap Gate 5.17
+
+Gate 5.17 menggunakan Gate 5.13 sebagai gerbang bukti: source revision, toolchain, artifact digest, automated/manual test, security/privacy review, rollback dan persetujuan harus terikat pada kandidat rilis yang sama. Missing/failed evidence berarti HOLD. Roadmap tidak menyatakan pengujian atau sertifikasi telah dilakukan.
