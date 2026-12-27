@@ -183,3 +183,8 @@ Ranking system/formula; metrics and weights; tie-breaks; qualification rules; pl
 ## Addendum — Leaderboard versus matchmaking MMR Gate 4.5
 
 Gate 4.4 leaderboard position adalah urutan dalam published snapshot, bukan input feedback untuk MMR. Rating Authority menghitung skill estimate dari eligible finalized match records sesuai policy tersendiri. Leaderboard hanya boleh menampilkan rating jika display policy disetujui; rank, MMR, progression 21 tier dan tournament placement tidak disamakan. Season carryover/reset harus diselaraskan melalui keputusan eksplisit Gate 4.4/4.5. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada rating/leaderboard runtime.
+
+
+## Addendum — Ranked division versus leaderboard placement Gate 4.6
+
+Ranked division merupakan display band opsional dari policy Gate 4.5/4.6, sedangkan leaderboard position adalah urutan dalam snapshot Gate 4.4. Keduanya tidak saling menentukan. Ranked season finalization/carryover harus diselaraskan dengan Season Authority; reward tidak boleh diterbitkan sebelum standings final dan owning authority memvalidasi fulfillment. Lihat `Docs/RANKED_MODE_COMPETITIVE_PLAYLIST_PLACEMENT_PROMOTION_DEMOTION_GATE_4_6.md`. Tidak ada leaderboard/ranked runtime.
