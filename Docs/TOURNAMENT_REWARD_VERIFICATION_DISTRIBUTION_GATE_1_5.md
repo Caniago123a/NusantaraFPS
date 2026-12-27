@@ -208,3 +208,8 @@ Gate 5.2 schedule, lobby readiness and match completion are not prize authorizat
 ## Addendum — Admin access cannot settle rewards Gate 5.4
 
 Tournament organizer, referee, support and admin dashboard cannot credit/debit Wallet or grant items/XP directly. Award eligibility and finalization follow Gate 1.5; Wallet remains sole diamond ledger authority. Corrections use audited compensating entries through the owning service. All TopUp and tournament reward diamonds remain transferable with provenance audit.
+
+
+## Addendum — Tournament fraud and award integrity Gate 5.5
+
+Tournament fraud signals may trigger review or a policy-authorized hold, but never direct balance edits. Gate 1.5 award eligibility and Wallet idempotent ledger issuance remain mandatory. All TopUp and tournament reward diamonds remain transferable with provenance audit. Mission/Achievement/Ranked reward sources remain blocked until explicit Wallet approval; no surrogate source is permitted.
