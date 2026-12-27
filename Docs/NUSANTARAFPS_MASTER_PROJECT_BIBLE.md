@@ -2395,3 +2395,15 @@ Status: **ADA DI REPOSITORY — DTO, OpenAPI draft, tes sumber, dan laporan dipe
 - Profile API errors now use the shared Gate 3.3 `code`, `message`, `correlation_id` envelope. A 401 follows approved game-session refresh/re-auth; a 403 remains an authoritative restriction/access denial.
 - The Section 106 typed adapter remains unwired to HTTP. No backend host, token format, session issuer, secure storage, refresh lifecycle, serializer, API endpoint deployment, or live profile/leaderboard functionality is claimed.
 - Status: **KONTRAK DOKUMENTASI DISELARASKAN DAN DIBACA ULANG**; Unity compile/tests, OpenAPI validation, backend implementation, staging, and Android verification remain **BELUM DILAKUKAN**.
+
+
+## 18. Player Profile wire DTO and parser boundary audit (Section 108, 2026-12-27)
+
+- Added `Docs/PLAYER_PROFILE_WIRE_DTO_BOUNDARY_AUDIT_SECTION_108.md`.
+- Updated `Assets/Tests/EditMode/Player/PlayerProfileSummaryTests.cs` in commit `14594f89219f0840bef48500074361ccf234307f` with source cases for unknown achievement enum values, duplicate achievement record IDs, and null achievement entries.
+- Audit confirms the current profile service consumes domain/read models directly; no dedicated versioned wire DTO layer, explicit mapper, strict JSON parser, or golden profile JSON fixtures were found in the inspected path.
+- DTO `TryValidate` methods do not establish strict JSON parsing. Unknown fields, duplicate keys, missing/null fields, wrong primitive types, fractional integer values, overflow, payload size and nesting depth still require parser-level rejection tests.
+- No speculative JSON package or parser was added. Section 101 remains authoritative until Unity 6.3/Android compatibility, license, dependency closure, and strict behavior are verified.
+- Before implementation, approve exact versioned wire schema, public-safe Player ID semantics, required/nullability/bounds, enum representation, parser limits, and explicit wire-to-domain mapping. `createdAtUtc`/`avatarId` profile field rules and leaderboard page-envelope validation remain open decisions.
+- Status: **AUDIT DOKUMENTASI DAN SUMBER TES ADA DI REPOSITORY**; test execution, Unity compilation, parser selection, OpenAPI validation, backend, staging, and Android verification remain **BELUM DILAKUKAN**.
+- Economy invariants unchanged: TopUp and TournamentReward diamond buckets remain transferable with provenance retained; ordinary matches do not grant diamonds.
