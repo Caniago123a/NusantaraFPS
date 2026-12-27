@@ -183,3 +183,8 @@ Security findings under Gate 5.5 may block publication until Tournament Authorit
 ## Addendum — Series integrity and annual awards Gate 5.7
 
 Security cases and integrity holds affecting an event must be resolved or explicitly excluded under the published series policy before its placement contributes to finalized series standings. Risk signals are not verdicts. Annual awards cannot be published from pending, disputed, voided or unverified event records. No scoring or award formula is selected here.
+
+
+## Addendum — Tournament integrity education Gate 5.11
+
+Player education may explain prohibited conduct, account sharing, unauthorized software, collusion, bug exploitation, fair-play reporting and dispute channels. It must not expose hidden anti-cheat signals, thresholds or evasion details. Tutorial completion, quiz answers or reports are not proof of innocence/guilt and do not trigger automatic sanctions. Moderation and appeal authority remain unchanged.
