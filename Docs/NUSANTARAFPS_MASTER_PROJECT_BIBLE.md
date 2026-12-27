@@ -1437,3 +1437,9 @@ The Git tree has no tracked scenes or prefabs and does not include `.meta` files
 Static package review: Unity Editor target is 6000.3.0f1; Multiplayer Services 2.6.0 is listed by Unity as released for 6000.3. Test Framework is pinned as 1.4.5 in `Packages/manifest.json`, but is a Unity 6.3 core package distributed with the Editor; the resolved version is unknown because `Packages/packages-lock.json` is not tracked. Do not alter this version based on guesswork; resolve packages in the actual target Editor first.
 
 Both test assemblies are Editor-only and constrained by `UNITY_INCLUDE_TESTS`, with `TestAssemblies` enabled. Sampled tests are NUnit-based and do not use UnityEngine directly. This does not establish that Unity discovers or passes them. The tracked repository has no package lock, CI workflow, scenes, or prefabs. Package resolution, compilation, EditMode execution, prototype scene generation, Play Mode, and Android device/build validation remain pending. No build/test success is claimed.
+
+## 25. WP-B Android and prototype scene preflight
+
+Static review confirms the prototype builder is a single local practice-scene generator, while the map validator only checks 18 catalog scene paths and Build Settings. Neither has been run. No tracked Unity scenes/prefabs, `EditorBuildSettings.asset`, `ProjectSettings.asset`, custom Android manifest, Gradle template, keystore, APK or AAB were present in the audited tree. The only tracked ProjectSettings file is `ProjectVersion.txt`. Unity may generate defaults; Android module and SDK/NDK/JDK availability are unknown until inspected in Editor.
+
+Mobile HUD source is runtime-generated, but no visual, touch, safe-area, performance, or physical-device validation has occurred. Detailed checklist: `Docs/ANDROID_BUILD_SETTINGS_AND_PROTOTYPE_SCENE_PREFLIGHT_WP_B_GATE_5_17.md`. Do not claim scene generation, Unity compilation, test pass, APK, or online 5v5 readiness without actual evidence.
