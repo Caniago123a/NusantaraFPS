@@ -247,3 +247,22 @@ These are architecture release gates only; no backend or production integration 
 - [ ] No real payment, real wallet balance, paid plan, or production account migration is used during proof of concept.
 
 These are design requirements only; no provider selected, test run, or backend deployment is claimed.
+
+
+### N. UGS anonymous identity dan room session audit (SOURCE REVIEW / TESTS NOT RUN)
+
+- [ ] Unity Services initialization dan AuthenticationService access diuji pada cold start sesuai versi package yang terkunci.
+- [ ] Anonymous sign-in pada sesi baru tidak disalahartikan sebagai akun permanen yang otomatis dapat dipulihkan.
+- [ ] Sesi anonim tersimpan, sign-out, reinstall, clear data, dan kehilangan perangkat diuji terpisah.
+- [ ] Kegagalan jaringan saat initialize/sign-in dapat di-retry tanpa membuat duplicate internal game account.
+- [ ] Concrete `IPlayerAccessTokenProvider` tersedia dan hanya mengembalikan short-lived access token dari sesi aktif.
+- [ ] Profile request menolak token kosong/kedaluwarsa; backend memverifikasi issuer, audience, signature, dan expiry.
+- [ ] Provider subject dipetakan server-side ke satu internal `game_account_id`; client tidak dapat menentukan account owner.
+- [ ] Account linking mempertahankan profil, wallet, progression, inventory, dan tournament history pada account ID yang sama.
+- [ ] Login perangkat kedua setelah linking memuat akun internal yang sama.
+- [ ] Reinstall guest tanpa recovery method menampilkan batasan pemulihan dengan jujur dan tidak menjanjikan restore.
+- [ ] Room create/join/leave tetap berfungsi tanpa menjadikan room code sebagai bukti autentikasi.
+- [ ] Roster preflight lokal tidak dapat memulai ranked match tanpa otoritas server yang terverifikasi.
+- [ ] Relay/session setup tidak dianggap sebagai replikasi movement, firing, damage, health, respawn, score, atau match result.
+
+Audit source Gate 0.1 selesai untuk file yang dicantumkan dalam `Docs/UGS_ANONYMOUS_IDENTITY_AUDIT_GATE_0_1.md`. Checklist di atas belum dijalankan; belum ada provider permanen, token verification backend, account linking/recovery, deployment, Unity compile, atau Android test.
