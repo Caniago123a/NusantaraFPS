@@ -178,3 +178,8 @@ Ranking system/formula; metrics and weights; tie-breaks; qualification rules; pl
 - [ ] Unity compile, Play Mode, Android build/device and online integration tests — not run.
 
 **Gate 4.4 is documentation and integration contract only. No live leaderboard, rating engine, regional ranking or competitive season runtime is claimed.**
+
+
+## Addendum — Leaderboard versus matchmaking MMR Gate 4.5
+
+Gate 4.4 leaderboard position adalah urutan dalam published snapshot, bukan input feedback untuk MMR. Rating Authority menghitung skill estimate dari eligible finalized match records sesuai policy tersendiri. Leaderboard hanya boleh menampilkan rating jika display policy disetujui; rank, MMR, progression 21 tier dan tournament placement tidak disamakan. Season carryover/reset harus diselaraskan melalui keputusan eksplisit Gate 4.4/4.5. Lihat `Docs/COMPETITIVE_MATCHMAKING_MMR_SKILL_RATING_FAIRNESS_GATE_4_5.md`. Tidak ada rating/leaderboard runtime.
