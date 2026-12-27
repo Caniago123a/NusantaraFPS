@@ -198,3 +198,8 @@ Season reward hanya boleh dihitung dari immutable finalized snapshot yang melewa
 ## Addendum — Season final standings and historical archive Gate 4.8
 
 Leaderboard Authority menerbitkan final immutable snapshot setelah trusted result/dispute review selesai. Provisional standings bukan arsip final; koreksi harus membuat superseding revision dengan audit trail. Lifetime career dan season records tetap terpisah. Lihat `Docs/COMPETITIVE_SEASON_CALENDAR_RESET_SOFT_RESET_RANK_DECAY_HISTORICAL_ARCHIVE_GATE_4_8.md`. Tidak ada archive runtime.
+
+
+## Addendum — Ranked leaderboard and Tournament Series separation Gate 5.7
+
+Ranked global/regional/season leaderboards remain based on their approved ranked policy. Tournament Series standings are a separate domain based on finalized Tournament Authority placements and a separate versioned scoring policy. Neither system may infer or overwrite the other's rank.
