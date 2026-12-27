@@ -122,3 +122,12 @@ All routes require backend token verification and internal account resolution. P
 **Not verified / not implemented:** concrete identity provider adapter, production token verification, profile database, profile/match/leaderboard endpoints, authoritative match-result ingestion, pagination backend, rating calculation, moderation workflow, public profile UI, match-history UI, leaderboard UI, season finalization, deployment, Unity compilation, and Android device tests.
 
 Next implementation should be incremental and should reuse the existing models. First select and validate the backend/authentication architecture; then implement authenticated read endpoints and tests. Do not add client-side fake leaderboard ranks or fabricate match history to make screens appear populated.
+
+
+## Addendum — Match integrity Gate 0.8
+
+See `Docs/MATCH_INTEGRITY_ANTI_CHEAT_SECURITY_GATE_0_8.md` for the trusted match lifecycle, immutable roster version, 5v5 team assignment, server-side combat validation, event ledger, idempotent finalization, anti-cheat review, dispute handling, and tournament/economy boundaries.
+
+Career statistics, K/D/A, match history, XP, leaderboard, and tournament standings must derive only from finalized trusted match events. Local practice and bots are excluded. A match result does not directly mint diamonds; a unique finalized tournament award is required for prize credit. Both diamond provenance buckets remain transferable.
+
+No trusted match authority, authoritative combat simulation, event ingestion/finalization service, anti-cheat runtime, or tournament settlement is implemented by this addendum.
