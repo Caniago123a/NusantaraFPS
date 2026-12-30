@@ -30,7 +30,15 @@ public class PlayerMobileController : MonoBehaviour
 
     private void Update()
     {
-        if (controller == null) return;
+        // A CharacterController can be disabled temporarily during spawn/reset.
+        // Skip movement until the component and its GameObject are active.
+        if (controller == null ||
+            !controller.enabled ||
+            !controller.gameObject.activeInHierarchy)
+        {
+            return;
+        }
+
         if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
         if (jumpRequested && controller.isGrounded)
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
